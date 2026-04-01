@@ -1,0 +1,556 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09E0B98E9F3BEEB29C29369E /* MappingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30722AD70E2F28BF7FFF19B /* MappingEngine.swift */; };
+		0B230A7B35E618116CF3B433 /* KeyboardSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6FC89D9A658406DCF245B7 /* KeyboardSettingsView.swift */; };
+		0BC3629337757DB7B0FDA5AF /* ProfileEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B7E4683A2812274D2362E2C /* ProfileEditorView.swift */; };
+		0DAD8D82758B2BC874792E3C /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D1765E0D5EE9F64D9FA60D /* ProfileStore.swift */; };
+		0F3A14DE64D91D7ADCB6C8EA /* mappings.json in Resources */ = {isa = PBXBuildFile; fileRef = 433AAFBADF9FF03AC269E037 /* mappings.json */; };
+		127914A3104FB4CDD171D985 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66C9C6ADFCC17686880EE81 /* KeyboardView.swift */; };
+		153AE5E5E4C4195403FF4510 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E25DFDBA77DBDDAB5348B6 /* SettingsView.swift */; };
+		15B49F7E82A7B923AE82C0E5 /* mappings.json in Resources */ = {isa = PBXBuildFile; fileRef = 433AAFBADF9FF03AC269E037 /* mappings.json */; };
+		1E558D210969CDDADAC5B60E /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 88BF51BF81811B73CDD8D1AE /* KeyboardKit */; };
+		37EA64FFD9EC4BA135ECC223 /* Latin22Keyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9A87A5D916B7E4F7A8641402 /* Latin22Keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3BDC2B3E5C97EE5128556BA1 /* clips.json in Resources */ = {isa = PBXBuildFile; fileRef = 8147810170EB40F65AB4241F /* clips.json */; };
+		3E27634553C51D9C84586BA0 /* KeyboardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 14E614ED4413EDDD98187213 /* KeyboardKit */; };
+		434D3CD2E6DB33CA592A71F5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4165307236D07217E95395B0 /* ContentView.swift */; };
+		68B63C239DCCC56FABDE40CF /* EmojiPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0BC5405667B23714BC8BA5E /* EmojiPickerView.swift */; };
+		910782942237F9435C57E719 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70D8DC4AD7B7782C88ECF423 /* KeyboardViewController.swift */; };
+		93E028925F192AEECBDCF99A /* emojis.json in Resources */ = {isa = PBXBuildFile; fileRef = 61572305A801F80BE51E9A1C /* emojis.json */; };
+		A36B8CBC50E9880B5FDE9854 /* Latin22App.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1128689E7161A8160B815E1 /* Latin22App.swift */; };
+		B9B58EFCA9398C4CAE4539E1 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1ED9112748396F4924C49DD /* Profile.swift */; };
+		D509D7C0DB7730E439AD988B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C3D8852D60270B39F29B9302 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EE17AF777BD61ACBE7D20AFF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73E74F8BD0B2D589AB438C12 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 25F57018918576A7CCF716B4;
+			remoteInfo = Latin22Keyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		978442D5294997AA8E645B4E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				37EA64FFD9EC4BA135ECC223 /* Latin22Keyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0274E9A7E62E2163EC70A9A1 /* Latin22.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Latin22.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4165307236D07217E95395B0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		433AAFBADF9FF03AC269E037 /* mappings.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = mappings.json; sourceTree = "<group>"; };
+		4B7E4683A2812274D2362E2C /* ProfileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditorView.swift; sourceTree = "<group>"; };
+		61572305A801F80BE51E9A1C /* emojis.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = emojis.json; sourceTree = "<group>"; };
+		70D8DC4AD7B7782C88ECF423 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		7F202DD02178FDAF0500628F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8147810170EB40F65AB4241F /* clips.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = clips.json; sourceTree = "<group>"; };
+		9A87A5D916B7E4F7A8641402 /* Latin22Keyboard.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = Latin22Keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3E25DFDBA77DBDDAB5348B6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B1128689E7161A8160B815E1 /* Latin22App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Latin22App.swift; sourceTree = "<group>"; };
+		B30722AD70E2F28BF7FFF19B /* MappingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MappingEngine.swift; sourceTree = "<group>"; };
+		C1D1765E0D5EE9F64D9FA60D /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		C3D8852D60270B39F29B9302 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CB6FC89D9A658406DCF245B7 /* KeyboardSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSettingsView.swift; sourceTree = "<group>"; };
+		D1ED9112748396F4924C49DD /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		D5A687060E4919E30512A34B /* Latin22.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Latin22.entitlements; sourceTree = "<group>"; };
+		E66C9C6ADFCC17686880EE81 /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
+		F0BC5405667B23714BC8BA5E /* EmojiPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiPickerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		48E52E91DB72BFD32C14A84A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E27634553C51D9C84586BA0 /* KeyboardKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A54DB8B51C42765159C6BF23 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E558D210969CDDADAC5B60E /* KeyboardKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		031F629896B1F151B2AF9A5C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				CB6FC89D9A658406DCF245B7 /* KeyboardSettingsView.swift */,
+				D1ED9112748396F4924C49DD /* Profile.swift */,
+				4B7E4683A2812274D2362E2C /* ProfileEditorView.swift */,
+				C1D1765E0D5EE9F64D9FA60D /* ProfileStore.swift */,
+				A3E25DFDBA77DBDDAB5348B6 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		13718CE109B051D51869AD38 /* Latin22App */ = {
+			isa = PBXGroup;
+			children = (
+				C3D8852D60270B39F29B9302 /* Assets.xcassets */,
+				4165307236D07217E95395B0 /* ContentView.swift */,
+				7F202DD02178FDAF0500628F /* Info.plist */,
+				D5A687060E4919E30512A34B /* Latin22.entitlements */,
+				B1128689E7161A8160B815E1 /* Latin22App.swift */,
+				031F629896B1F151B2AF9A5C /* Settings */,
+			);
+			path = Latin22App;
+			sourceTree = "<group>";
+		};
+		1E9CA3C8C4A6011E16C0C1F7 = {
+			isa = PBXGroup;
+			children = (
+				13718CE109B051D51869AD38 /* Latin22App */,
+				47DF698496C9900DDA20822C /* Latin22Keyboard */,
+				20022CF6E90D9E4AFE290873 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		20022CF6E90D9E4AFE290873 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0274E9A7E62E2163EC70A9A1 /* Latin22.app */,
+				9A87A5D916B7E4F7A8641402 /* Latin22Keyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		47DF698496C9900DDA20822C /* Latin22Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				F0BC5405667B23714BC8BA5E /* EmojiPickerView.swift */,
+				E66C9C6ADFCC17686880EE81 /* KeyboardView.swift */,
+				70D8DC4AD7B7782C88ECF423 /* KeyboardViewController.swift */,
+				B30722AD70E2F28BF7FFF19B /* MappingEngine.swift */,
+				6EE5B86EAD833781A91654F9 /* Resources */,
+			);
+			path = Latin22Keyboard;
+			sourceTree = "<group>";
+		};
+		6EE5B86EAD833781A91654F9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8147810170EB40F65AB4241F /* clips.json */,
+				61572305A801F80BE51E9A1C /* emojis.json */,
+				433AAFBADF9FF03AC269E037 /* mappings.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		25F57018918576A7CCF716B4 /* Latin22Keyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 226E1C828F6739CB4D5A3AB8 /* Build configuration list for PBXNativeTarget "Latin22Keyboard" */;
+			buildPhases = (
+				FEFC986340F39DC2500F6C3C /* Sources */,
+				C9A394BA61776DE3B73ABED7 /* Resources */,
+				A54DB8B51C42765159C6BF23 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Latin22Keyboard;
+			packageProductDependencies = (
+				88BF51BF81811B73CDD8D1AE /* KeyboardKit */,
+			);
+			productName = Latin22Keyboard;
+			productReference = 9A87A5D916B7E4F7A8641402 /* Latin22Keyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		ECB20EBC3068DC85655EEB8C /* Latin22 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FFD23621162208CA837EEB7C /* Build configuration list for PBXNativeTarget "Latin22" */;
+			buildPhases = (
+				80F2B370CC4B815798F3C059 /* Sources */,
+				7E31362FD3A68676C43F9430 /* Resources */,
+				48E52E91DB72BFD32C14A84A /* Frameworks */,
+				978442D5294997AA8E645B4E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D5BC98673F595CCE92AD680 /* PBXTargetDependency */,
+			);
+			name = Latin22;
+			packageProductDependencies = (
+				14E614ED4413EDDD98187213 /* KeyboardKit */,
+			);
+			productName = Latin22;
+			productReference = 0274E9A7E62E2163EC70A9A1 /* Latin22.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		73E74F8BD0B2D589AB438C12 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					25F57018918576A7CCF716B4 = {
+						DevelopmentTeam = ;
+						ProvisioningStyle = Automatic;
+					};
+					ECB20EBC3068DC85655EEB8C = {
+						DevelopmentTeam = ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B89C2DB13647585EDAF3A29F /* Build configuration list for PBXProject "Latin22" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1E9CA3C8C4A6011E16C0C1F7;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F30524BF3A8AFB4D07CA3CD0 /* XCRemoteSwiftPackageReference "KeyboardKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 20022CF6E90D9E4AFE290873 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ECB20EBC3068DC85655EEB8C /* Latin22 */,
+				25F57018918576A7CCF716B4 /* Latin22Keyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7E31362FD3A68676C43F9430 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D509D7C0DB7730E439AD988B /* Assets.xcassets in Resources */,
+				0F3A14DE64D91D7ADCB6C8EA /* mappings.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9A394BA61776DE3B73ABED7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BDC2B3E5C97EE5128556BA1 /* clips.json in Resources */,
+				93E028925F192AEECBDCF99A /* emojis.json in Resources */,
+				15B49F7E82A7B923AE82C0E5 /* mappings.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80F2B370CC4B815798F3C059 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				434D3CD2E6DB33CA592A71F5 /* ContentView.swift in Sources */,
+				0B230A7B35E618116CF3B433 /* KeyboardSettingsView.swift in Sources */,
+				A36B8CBC50E9880B5FDE9854 /* Latin22App.swift in Sources */,
+				B9B58EFCA9398C4CAE4539E1 /* Profile.swift in Sources */,
+				0BC3629337757DB7B0FDA5AF /* ProfileEditorView.swift in Sources */,
+				0DAD8D82758B2BC874792E3C /* ProfileStore.swift in Sources */,
+				153AE5E5E4C4195403FF4510 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FEFC986340F39DC2500F6C3C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68B63C239DCCC56FABDE40CF /* EmojiPickerView.swift in Sources */,
+				127914A3104FB4CDD171D985 /* KeyboardView.swift in Sources */,
+				910782942237F9435C57E719 /* KeyboardViewController.swift in Sources */,
+				09E0B98E9F3BEEB29C29369E /* MappingEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7D5BC98673F595CCE92AD680 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 25F57018918576A7CCF716B4 /* Latin22Keyboard */;
+			targetProxy = EE17AF777BD61ACBE7D20AFF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		025BB7E2DF0915188E14F3C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Latin22App/Latin22.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Latin22App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.latin22.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2CEDCB82FF51A3F58A4F4F29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
+				CODE_SIGN_ENTITLEMENTS = Latin22Keyboard/Latin22Keyboard.entitlements;
+				INFOPLIST_FILE = Latin22Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.latin22.app.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6F6019C15D33156F104E1567 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		782978A53684EE5FA5020E8F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
+				CODE_SIGN_ENTITLEMENTS = Latin22Keyboard/Latin22Keyboard.entitlements;
+				INFOPLIST_FILE = Latin22Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.latin22.app.keyboard;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		83410C5FE5A49CD45DD28714 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		85815FFA89DD038FC4A82C6B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Latin22App/Latin22.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Latin22App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.latin22.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		226E1C828F6739CB4D5A3AB8 /* Build configuration list for PBXNativeTarget "Latin22Keyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				782978A53684EE5FA5020E8F /* Debug */,
+				2CEDCB82FF51A3F58A4F4F29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B89C2DB13647585EDAF3A29F /* Build configuration list for PBXProject "Latin22" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83410C5FE5A49CD45DD28714 /* Debug */,
+				6F6019C15D33156F104E1567 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FFD23621162208CA837EEB7C /* Build configuration list for PBXNativeTarget "Latin22" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				025BB7E2DF0915188E14F3C5 /* Debug */,
+				85815FFA89DD038FC4A82C6B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F30524BF3A8AFB4D07CA3CD0 /* XCRemoteSwiftPackageReference "KeyboardKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/KeyboardKit/KeyboardKit";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 10.3.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		14E614ED4413EDDD98187213 /* KeyboardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F30524BF3A8AFB4D07CA3CD0 /* XCRemoteSwiftPackageReference "KeyboardKit" */;
+			productName = KeyboardKit;
+		};
+		88BF51BF81811B73CDD8D1AE /* KeyboardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F30524BF3A8AFB4D07CA3CD0 /* XCRemoteSwiftPackageReference "KeyboardKit" */;
+			productName = KeyboardKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 73E74F8BD0B2D589AB438C12 /* Project object */;
+}
