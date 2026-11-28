@@ -144,7 +144,10 @@ public class DiafonInputController: IMKInputController {
     /// The tail standing before the caret becomes `text`: only what differs is touched, by
     /// whole letters, so a letter that only follows the tail is a plain insertion.
     private func rewrite(_ client: IMKTextInput, _ caret: Int, _ text: String) {
-        let keep = zip(shown, text).prefix { $0 == $1 }.count
+        var keep = zip(shown, text).prefix { $0 == $1 }.count
+        // a tail that only gets shorter (sz, then s over it) would insert nothing, and apps
+        // drop an empty insertion with its range: the letter before goes in again with it
+        if keep > 0, keep == text.count, keep < shown.count { keep -= 1 }
         let gone = (String(shown.dropFirst(keep)) as NSString).length
         let new = String(text.dropFirst(keep))
         if gone == 0 {
