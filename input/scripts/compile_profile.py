@@ -37,7 +37,8 @@ TEXTS = ['cyak a joq soq', 'ni3 kqaw3, syiy4 cqie4', 'anyy cityy boyy', 'the cit
          'syy tqq', 'h2o abc123 x9 2x', 'Syok syeqp nyaqr, hossuq alma', 'Magyar, oyt, tuyz, uyq, oyq', 'SYOK Ssy SSY',
          'cyunq1kuo2 zyeyn2 ry4 luy4 ma5', 'say sayy, they theyy', 'aqq yy qq y q', 'tyuqk gyoyngy edy ketyteoy', 'ray ry rry',
          'tqink dqis sinq kqan', 'dobozz, add; eddy.', 'aay aaq aa', 'syy1 sy1y', 'h22o abc1123 x99 ni33 ma3 a2233',
-         'bomq vemq blamq, simq', 'tyqak kyqalb hyqubb gyqajn', 'eqy oqy oqyq aqy aqyq, pqyq', 'ryqeka wyit, bry-d', 'sqiemq somq']
+         'bomq vemq blamq, simq', 'tyqak kyqalb hyqubb gyqajn', 'eqy oqy oqyq aqy aqyq, pqyq', 'ryqeka wyit, bry-d', 'sqiemq somq',
+         'tax0i X0eqnia sy0 ss0 h00 a10 x0']
 
 
 def vectors(eng):
@@ -46,7 +47,7 @@ def vectors(eng):
         + [(k[0] * 2 + k[1:]).upper() for k in inv if k[0] in eng.doubling] + TEXTS    # KK: both capitals
     return {'render': [[t, eng.render(t)] for t in texts],
             'joined': [[t, eng.render(t, join=True)] for t in texts if eng.render(t, join=True) != eng.render(t)],
-            'stream': {t: trace(eng, t) for t in TEXTS[:6] + TEXTS[-5:]}}
+            'stream': {t: trace(eng, t) for t in TEXTS[:6] + TEXTS[-6:]}}
 
 
 def languages(c):

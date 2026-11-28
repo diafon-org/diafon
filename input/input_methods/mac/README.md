@@ -47,7 +47,8 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   (`../../spec/diafon-v1.json`): `y` and `q` mark the letter before them
   (`sy` ș, `cy` c̦, `oyq` ő), a doubled consonant is long (`ssy` șș), a
   doubled `y` or `q` is the plain letter (`cityy` city), and a digit after a
-  letter is its tone (`ni3 kqaw3`), doubled the plain digit (`h22o`).
+  letter is its tone (`ni3 kqaw3`), doubled the plain digit (`h22o`). A `0` after a letter leaves the letter
+  as its key (`tax0i` taxi on a language's keyboard, where `x` alone is dz).
 - **No dictionaries.** The input method carries no word list. A language
   is offered when its spelling is written by its letters alone; English,
   whose spelling is a dictionary, is not, and comes out in the script.

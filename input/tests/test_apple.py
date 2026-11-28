@@ -31,7 +31,9 @@ TYPED = [('out:stage:hu', 'syok seqp nyaqr, hossuq alma', 'sok szép nyár, hoss
          ('render', 'KUKKA Kukka HOSSYUQ', 'KUKKA Kukka HOȘȘÚ'), ('keys', 'KUKKA Kukka HOȘȘÚ', 'KUKKA Kukka HOSSyUq'),   # all in capitals
          ('out:stage:zh', 'ni3 kqaw3, cyunq1kuo2', 'nǐ hǎo, zhōngguó'), ('convert:stage:zh|script', 'ni3 hao3, Xī\'ān', 'niˇ ḳawˇ, Ṣiˉanˉ'),   # pinyin, by its table
          ('convert:script|stage:zh', 'Niˇ ḳawˇ, șïˋ c̣ieˋ', 'Nǐ hǎo, shì jiè'),
-         ('out:stage:hu', 'ADD HOSSUQ Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD')]
+         ('out:stage:hu', 'ADD HOSSUQ Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD'),
+         ('out:stage:hu', 'tax0i sex0 X0eqnia tex0tiqlia feksik w0c h00 boxa', 'taxi szex Xénia textília fekszik wc h0 bodza'),   # a 0 after a letter: the letter as its keys
+         ('render', 'tax0i h00', 'taxi h0'), ('out:stage:cs', 'tax0i', 'taxi'), ('out:stage:zh', 'ni3 x0', 'nǐ x')]
 
 
 def build(out):

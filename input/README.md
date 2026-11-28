@@ -50,6 +50,9 @@ language of the alphabet in full.
   operator with nothing to apply to is plain too: you, quick.
 - A digit after a letter is its tone: `ni3 kqaw3` niˇ ḳawˇ. Doubled, it is
   the plain digit: `h22o` h2o.
+- A `0` after a letter leaves the letter as its keys, in every output:
+  `tax0i` is taxi in a language's spelling, where `x` alone is the
+  alphabet's x (dz). The plain 0 after a letter is doubled: `h00` h0.
 
 The profile is data (`profiles/diafon-v1.yaml`); compiled
 (`spec/diafon-v1.json`) it carries its key table, the languages it writes

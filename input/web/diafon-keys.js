@@ -6,13 +6,14 @@
 //   keys.render(typed, {join})   typed text -> script text
 //   keys.stream(buffer)          -> [committed script text, pending keys]: what a
 //                                keyboard commits, and the last letter still open
-//   keys.segments(typed)         -> [{typed, script, letter}]: key by key, for a lesson
+//   keys.segments(typed)         -> [{typed, script, letter, plain}]: key by key, for a lesson
 //
 // The rules are the profile's (see its yaml): the text is cut by longest match
 // over the key table; a doubled consonant key is the long letter (both keys
 // in capitals: both letters capitals), and an operator after it applies to both; a doubled operator, or one with nothing
 // to apply to, is the plain letter; a digit after a letter is its tone, a
-// doubled digit the plain digit.
+// doubled digit the plain digit; a 0 after a letter leaves the letter as its
+// keys (x0 is the key's x in every output, where x alone is the alphabet's x).
 (function (root) {
   'use strict';
   const isDigit = ch => /^\p{Nd}$/u.test(ch);
@@ -37,6 +38,11 @@
           if (j + 1 < n && low[j + 1] === low[j]) { escaped = chars[j]; break; }
           if (!(key + low[j] in keys)) break;
           key += low[j]; j++;
+        }
+        // a 0 after the letter's keys: the keys stand as typed (a doubled 0 is the plain digit)
+        if (tones && escaped === null && j < n && chars[j] === '0' && !(j + 1 < n && chars[j + 1] === '0')) {
+          out.push({ typed: chars.slice(i, j + 1).join(''), raw: chars.slice(i, j).join(''), plain: true });
+          i = j + 1; continue;
         }
         let tone = '';
         while (tones && escaped === null && j < n && isDigit(chars[j])) {
@@ -64,11 +70,12 @@
     const render = (text, opts) => cut(text).map(s => glyph(s, opts && opts.join)).join('');
     function stream(buffer) {
       const segs = cut(buffer);
-      const open = segs.length && segs[segs.length - 1].raw === undefined;
+      const last = segs[segs.length - 1];
+      const open = segs.length && (last.raw === undefined || last.plain);      // x0 may still be x00
       const head = open ? segs.slice(0, -1) : segs;
       return [head.map(s => glyph(s, false)).join(''), open ? segs[segs.length - 1].typed : ''];
     }
-    const segments = text => cut(text).map(s => ({ typed: s.typed, script: glyph(s, false), letter: s.raw === undefined }));
+    const segments = text => cut(text).map(s => ({ typed: s.typed, script: glyph(s, false), letter: s.raw === undefined || !!s.plain, plain: !!s.plain }));
     return { render, stream, segments, profile };
   }
 

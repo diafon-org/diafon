@@ -34,9 +34,17 @@
     return target === 'script' ? script : core.convert(script, 'script', target);
   }
 
-  /* What was typed, written out. */
+  /* What was typed, written out. A letter left as its keys (a 0 after it: x0) is no
+     letter of the alphabet's, so a language's spelling does not respell it: tax0i is taxi. */
   root.diafonRender = function (typed, target, tones, join) {
     if (target === 'transport') return typed;
+    if (target !== 'script' && typed.indexOf('0') >= 0) {
+      var parts = [''], plain = false;
+      keys.segments(typed).forEach(function (s) {
+        if (s.plain) { parts.push(s.script, ''); plain = true; } else parts[parts.length - 1] += s.typed;
+      });
+      if (plain) return parts.map(function (part, n) { return n % 2 || !part ? part : root.diafonRender(part, target, tones, join); }).join('');
+    }
     return out(keys.render(typed, { join: join && target === 'script' }), target, tones);
   };
 

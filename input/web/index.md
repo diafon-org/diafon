@@ -32,6 +32,7 @@ put a mark on it.
 - A doubled consonant is the long one, and the key after it marks both: `ssy` is <span class="ug">șș</span>.
 - A digit after a letter is its tone: `ni3 kqaw3` is <span class="ug">niˇ ḳawˇ</span>.
 - For a plain y, q or digit after a letter, type it twice: `cityy` is city, `h22o` is h2o.
+- A `0` after a letter leaves the letter as its key. On a keyboard that writes a language's spelling, `tax0i` is taxi; x alone is Diafon's <span class="ug">x</span> there, spelled dz.
 
 ## Every letter and its keys
 

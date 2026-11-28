@@ -23,6 +23,9 @@
 #   (my and by are m̦ and b̦ here: every consonant takes the anchor; the plain words are myy, byy.)
 # - A digit after a letter is its tone (ni3 kqaw3); doubled, it is the plain
 #   digit (h22o is h2o). A digit anywhere else is the digit.
+# - A 0 after a letter leaves the letter as its keys: x0 is the key's x in
+#   every output (tax0i is taxi in a language's spelling, where x alone is
+#   the alphabet's x, dz). The plain 0 after a letter is doubled: h00 is h0.
 # - A letter commits when the next one starts.
 #
 # Immutable once released: a change to this file is then diafon-v2.
