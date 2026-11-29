@@ -45,6 +45,7 @@ def lex(code):
             _CACHE[code].setdefault('choices', {})
             _CACHE[code].setdefault('match', 'word')
             _CACHE[code].setdefault('lengthen', {})
+            _CACHE[code].setdefault('before_vowel', {})
             _CACHE[code]['common'] = set(_CACHE[code].get('common', []))
             _CACHE[code]['native'] = set(_CACHE[code].get('native', []))
     return _CACHE[code]

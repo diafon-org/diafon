@@ -325,7 +325,7 @@
         read: data.read || {}, write: data.write || {}, loans: data.loans || false, choices: data.choices || {},
         match: data.match || 'word', lengthen: data.lengthen || {}, foreign: data.foreign || null,
         native: new Set(data.native || []), sample: data.sample, tones: data.tones || 'numbers',
-        hand: data.hand || {}, hosts: data.hosts || {},
+        hand: data.hand || {}, hosts: data.hosts || {}, beforeVowel: data.before_vowel || {},
         foreignRe: null, sortedKeys: null,
       };
       L.hasRead = false;
@@ -878,8 +878,21 @@
       const tbl = table(stage, true, true);
       let out = [];
       let i = 0;
+      const L = lex(stage.code);
+      const turn = L ? L.beforeVowel : {};
+      let held = null;                               // a word that changes before a vowel sound: where its tokens start, its form
       for (const m of wordMatches(text)) {
-        out = out.concat(readLetters(text.slice(i, m.index), tbl), readWordIn(m[0], stage)[0]);
+        const gap = text.slice(i, m.index);
+        out = out.concat(readLetters(gap, tbl));
+        const r = readWordIn(m[0], stage);
+        // the apple: the word before is said otherwise when this one starts with a vowel, a space between
+        if (held && gap === ' ' && r[0].length && !isRaw(r[0][0]) && (VOWELS.has(r[0][0].c[0]) || r[0][0].c.join() === 'r,flip')) {   // r̈ is a vowel too: the earth
+          out.splice(held[0], held[1], ...read(held[2]));
+        }
+        held = null;
+        const form = r[1] === 'lexicon' ? own(turn, m[0].toLowerCase()) : undefined;
+        if (form !== undefined) held = [out.length, r[0].length, recase(form, m[0])];
+        out = out.concat(r[0]);
         i = m.index + m[0].length;
       }
       return out.concat(readLetters(text.slice(i), tbl));

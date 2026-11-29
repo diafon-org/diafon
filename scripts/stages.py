@@ -360,9 +360,21 @@ def parse(text, source):
     stage = load(source[6:])
     text = ud.normalize('NFC', text)
     out, i = [], 0
+    turn = (stage.get('lexicon') or {}).get('before_vowel') or {}
+    held = None                                    # a word that changes before a vowel sound: where its points start, its form
     for m in lexicon.WORD.finditer(text):
-        out += read_letters(text[i:m.start()], table(stage))
-        out += read_word(m.group(0), stage)[0]
+        gap = text[i:m.start()]
+        out += read_letters(gap, table(stage))
+        toks, how = read_word(m.group(0), stage)
+        # the apple: the word before is said otherwise when this one starts with a vowel, a space between
+        if held and gap == ' ' and toks and toks[0].point and (toks[0].comp[0] in script.VOWELS or toks[0].comp == ('r', ('flip',))):   # r̈ is a vowel too: the earth
+            at, n, form = held
+            out[at:at + n] = script.read(form)
+        held = None
+        w = m.group(0)
+        if how == 'lexicon' and w.lower() in turn:
+            held = (len(out), len(toks), lexicon.recase(turn[w.lower()], w))
+        out += toks
         i = m.end()
     out += read_letters(text[i:], table(stage))
     return out

@@ -66,8 +66,10 @@ LEX_TEXTS = {'stage:hu': ['Sok szép nyár. Folyó, gally, hely; helyes.', 'Meet
                           'Jamaicai franchise-ba, akinek traumái; Bach, pech, technika, chat.',
                           'Streamingajánlójában online teaház, felkerült; tea, team.', 'Cudjoe East, Ocho Rios.',
                           'Míting és meeting; lájk, like, lájkol.'],
-             'stage:en': ['The quick brown fox jumps over the lazy dog.', 'Shakespeare wrote Hamlet; Diafon reads it.'],
-             'stage:en-gb': ['The car is hot; go near the nurse.', 'Water after the bath.'],
+             'stage:en': ['The quick brown fox jumps over the lazy dog.', 'Shakespeare wrote Hamlet; Diafon reads it.',
+                          'The apple, the hour, the university, the earth; THE END. The, apple.'],
+             'stage:en-gb': ['The car is hot; go near the nurse.', 'Water after the bath.',
+                             'The apple, the hour, the university; to eat, to go. The end.'],
              'stage:zh': ['Ni3 hao3, shi4 jie4!', 'nihao ma', "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ."]}
 
 

@@ -15,6 +15,9 @@ sample_text: one keyboard, one script, many languages
 sources:
   - sources/britfone.csv     # https://github.com/JoseLlarena/Britfone (MIT)
   - sources/en_50k.txt       # https://github.com/hermitdave/FrequencyWords (CC BY-SA 4.0): ranks a homophone's spellings
+before_vowel:                # a word said otherwise before a vowel sound: the apple, to eat
+  the: ḍi
+  to: tu
 ipa:                         # the dictionary's symbols -> script text (stress marks stripped)
   ə: ë
   ɪ: i

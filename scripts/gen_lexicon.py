@@ -145,6 +145,11 @@ def write(code, data):
     cfg = load_yaml(code)
     if cfg.get('output') is False:
         data['output'] = False
+    if cfg.get('before_vowel'):                     # the form a word takes before a vowel sound; it writes back as the word
+        data['before_vowel'] = cfg['before_vowel']
+        for w, t in cfg['before_vowel'].items():
+            check(t)
+            data['write'].setdefault(t, w)
     if cfg.get('sample_text'):
         data['sample'] = sample(cfg, data['read'], data['kind'])
     json.dump(data, open(out_path(code), 'w'), ensure_ascii=False, separators=(',', ':'))

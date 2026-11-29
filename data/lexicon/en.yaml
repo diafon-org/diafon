@@ -12,6 +12,8 @@ sample_text: one keyboard, one script, many languages
 sources:
   - sources/cmudict.dict     # https://github.com/cmusphinx/cmudict (BSD)
   - sources/en_50k.txt       # https://github.com/hermitdave/FrequencyWords (CC BY-SA 4.0): ranks a homophone's spellings
+before_vowel:                # a word said otherwise before a vowel sound: the apple, ḍi äpël
+  the: ḍi
 prefer:                      # homographs whose commoner reading is not CMUdict's first: word -> its (n) variant
   wind: 2                    #   the noun /wɪnd/, not to wind /waɪnd/
   live: 2                    #   /lɪv/

@@ -11314,10 +11314,10 @@
    "output": true,
    "sizes": {
     "read": 126053,
-    "write": 115000
+    "write": 115001
    },
    "file": "data/lexicon/en.json",
-   "sha256": "d8faef7050860a6f69f82f00c745a52cc0d959d40ae377555ffb385287f4074b"
+   "sha256": "7ea394e444c2b69e56c8983f3693c67700e586a0afd6b97281ac625c2625ca08"
   },
   "en-gb": {
    "name": "English (UK)",
@@ -11333,7 +11333,7 @@
     "write": 15398
    },
    "file": "data/lexicon/en-gb.json",
-   "sha256": "36e25836cdcf719aabdcac1269daab5eec06c2ce5bbbc1623abf4bb4c5784e1d"
+   "sha256": "872f68b9337215c33e1b4a6d843d7f41527e2f5aa944fc2dc6822aa03c104c0b"
   },
   "hu": {
    "name": "Hungarian",
@@ -11382,10 +11382,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41339
+    "write": 41340
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "cadcdfe24d592bc59d5f6bd739dc1babc2cd693ed65d28a06bcb6755163ec208"
+   "sha256": "128e053c15efa53708df1c720803a60d8a0d276c7c1b62ec0bab7102e89e12c4"
   },
   "zh": {
    "name": "Mandarin",
@@ -31157,6 +31157,11 @@
      "Șejkspír rowt Hämlët; Diafon rídz it."
     ],
     [
+     "stage:en",
+     "The apple, the hour, the university, the earth; THE END. The, apple.",
+     "Ḍi äpël, ḍi awr̈, ḍë júnëvr̈sëtí, ḍi r̈ṭ; ḌI END. Ḍë, äpël."
+    ],
+    [
      "stage:en-gb",
      "The car is hot; go near the nurse.",
      "Ḍë ká iz hot; gëw nië ḍë ne̋s."
@@ -31165,6 +31170,11 @@
      "stage:en-gb",
      "Water after the bath.",
      "Wótë áftë ḍë báṭ."
+    ],
+    [
+     "stage:en-gb",
+     "The apple, the hour, the university; to eat, to go. The end.",
+     "Ḍi äpël, ḍi awë, ḍë júnive̋siti; tu ít, të gëw. Ḍi end."
     ],
     [
      "stage:zh",
@@ -31224,6 +31234,11 @@
      "Shakespeare wrote Hamlet; Diafon reads it."
     ],
     [
+     "stage:en",
+     "The apple, the hour, the university, the earth; THE END. The, apple.",
+     "The apple, the our, the university, the earth; THE END. The, apple."
+    ],
+    [
      "stage:en-gb",
      "The car is hot; go near the nurse.",
      "The car is hot; go near the nurse."
@@ -31232,6 +31247,11 @@
      "stage:en-gb",
      "Water after the bath.",
      "Water after the bath."
+    ],
+    [
+     "stage:en-gb",
+     "The apple, the hour, the university; to eat, to go. The end.",
+     "The apple, the our, the university; to eat, to go. The end."
     ],
     [
      "stage:zh",
@@ -31283,11 +31303,19 @@
      "script"
     ],
     [
+     "The apple, the hour, the university, the earth; THE END. The, apple.",
+     "stage:en"
+    ],
+    [
      "The car is hot; go near the nurse.",
      "stage:en"
     ],
     [
      "Water after the bath.",
+     "stage:en"
+    ],
+    [
+     "The apple, the hour, the university; to eat, to go. The end.",
      "stage:en"
     ],
     [
