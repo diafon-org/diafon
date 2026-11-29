@@ -109,7 +109,7 @@ targets:
     info:
       path: KeyboardHU/Info.plist
       properties:
-        CFBundleDisplayName: Diafon – Magyar
+        CFBundleDisplayName: magyar (hu)
         DiafonOutput: "stage:hu"
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
