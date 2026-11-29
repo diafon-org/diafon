@@ -11,8 +11,14 @@ final class Prefs {
     private func bool(_ key: String, _ def: Bool) -> Bool { d.object(forKey: key) == nil ? def : d.bool(forKey: key) }
     private func set(_ v: Any?, _ key: String) { d.set(v, forKey: key); NotificationCenter.default.post(name: Prefs.changed, object: nil) }
 
+    /// A keyboard that writes one thing only (an iOS keyboard per language, as the Mac has): its
+    /// Info.plist names the output under DiafonOutput, and nothing here changes it.
+    static let fixedOutput: String? = (Bundle.main.object(forInfoDictionaryKey: "DiafonOutput") as? String).flatMap { o in
+        o == "script" || (o.hasPrefix("stage:") && Prefs.spelled(String(o.dropFirst(6)))) ? o : nil
+    }
+
     /// Conversion on; off is a plain keyboard.
-    var enabled: Bool { get { bool("enabled", true) } set { set(newValue, "enabled") } }
+    var enabled: Bool { get { Prefs.fixedOutput != nil || bool("enabled", true) } set { set(newValue, "enabled") } }
     /// A language is offered when it is written by its letters alone.
     func offers(_ code: String) -> Bool { Prefs.spelled(code) }
     /// The quick list: what the menus show, in the list's order.
@@ -21,6 +27,7 @@ final class Prefs {
     /// spelling); "transport" only serves the escape path.
     var output: String {
         get {
+            if let fixed = Prefs.fixedOutput { return fixed }
             let o = d.string(forKey: "output") ?? "script"
             return o.hasPrefix("stage:") && !offers(String(o.dropFirst(6))) ? "script" : o
         }
@@ -32,7 +39,10 @@ final class Prefs {
     /// apart from the choice between Diafon and a spelling, so the switch back keeps it.
     /// Picking a language puts it on the quick list.
     var language: String {
-        get { d.string(forKey: "language").flatMap { Prefs.spelled($0) ? $0 : nil } ?? Prefs.defaultLanguage }
+        get {
+            if let fixed = Prefs.fixedOutput, fixed.hasPrefix("stage:") { return String(fixed.dropFirst(6)) }
+            return d.string(forKey: "language").flatMap { Prefs.spelled($0) ? $0 : nil } ?? Prefs.defaultLanguage
+        }
         set {
             d.set(newValue, forKey: "language")
             if !quickLanguages.contains(newValue) { setQuick(newValue, true) }

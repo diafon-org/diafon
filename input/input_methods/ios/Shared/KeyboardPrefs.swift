@@ -31,6 +31,7 @@ extension Prefs {
     /// The modes on the space bar's menu and in the settings: Diafon, the quick list, the language in
     /// use if it is off the list, and off (plain keys).
     var menuModes: [String] {
+        if let fixed = Prefs.fixedOutput { return [fixed] }          // a keyboard of one language: the system's globe switches
         var list = ["script"] + offeredLanguages.map { "stage:" + $0 }
         if !list.contains("stage:" + language), !universal, offers(language), list.count <= Prefs.quickMax { list.append("stage:" + language) }
         return list + ["off"]
@@ -38,6 +39,7 @@ extension Prefs {
     /// The mode in use, as the menu names it.
     var menuMode: String { !enabled ? "off" : universal ? "script" : "stage:" + language }
     func setMenuMode(_ m: String) {
+        if Prefs.fixedOutput != nil { return }
         if m == "off" { if enabled { toggleOff() }; return }
         if m.hasPrefix("stage:") { language = String(m.dropFirst(6)) } else { output = "script" }
         if !enabled { enabled = true }

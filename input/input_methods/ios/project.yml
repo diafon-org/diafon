@@ -21,7 +21,7 @@ settings:
 schemes:
   Diafon:
     build:
-      targets: {Diafon: all, DiafonKeyboard: all}
+      targets: {Diafon: all, DiafonKeyboard: all, DiafonKeyboardHU: all}
     test:
       targets: [DiafonUITests]
 targets:
@@ -37,6 +37,7 @@ targets:
         buildPhase: resources
     dependencies:
       - target: DiafonKeyboard
+      - target: DiafonKeyboardHU
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app
@@ -90,4 +91,33 @@ targets:
             IsASCIICapable: false
             PrefersRightToLeft: false
             PrimaryLanguage: mul
+            RequestsOpenAccess: false
+  DiafonKeyboardHU:                               # a trial: one keyboard per language, switched by the system's globe
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard
+        excludes: ["Info.plist"]                 # the other keyboard's
+      - Shared
+      - path: ../apple/Core
+        excludes: ["*.js"]
+      - path: ../apple/Resources                 # the alphabet, the typing, the font, the emoji words
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.keyboard-hu
+    info:
+      path: KeyboardHU/Info.plist
+      properties:
+        CFBundleDisplayName: Diafon – Magyar
+        DiafonOutput: "stage:hu"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: hu
             RequestsOpenAccess: false
