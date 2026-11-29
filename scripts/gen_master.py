@@ -98,7 +98,7 @@ def written_as():
 
 
 RULE_HUSH = {nfd(s) for s in ('ɕ', 'ʑ', 'tɕ', 'dʑ', 'ʂ', 'ʐ', 'tʂ', 'dʐ', 'ʃ', 'ʒ', 'tʃ', 'dʒ')}
-RULE_MERGED = {nfd(s) for s in ('ə', 'ʌ')}
+RULE_MERGED = {nfd(s) for s in ('ə',)}
 
 
 def rule_of(ipa):

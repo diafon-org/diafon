@@ -151,8 +151,9 @@ with the dot below.
 - <span class="ug">ị</span> /ɪ/ in Dutch and Ukrainian
 - <span class="ug">ị ọ ụ</span> /ɪ ɔ ʊ/ in Igbo, whose usual spelling marks them the same way
 
-Finnish, Estonian and Persian have a front a beside the back one. The front
-one is <span class="ug">ä</span> /æ/, with the double dot as on <span class="ug">ö</span> and <span class="ug">ü</span>.
+Finnish, Estonian, Persian and English have a front a beside another a. The
+front one is <span class="ug">ä</span> /æ/, with the double dot as on <span class="ug">ö</span> and <span class="ug">ü</span>. English *cat* is
+<span class="ug">kät</span> and *cut* is <span class="ug">kat</span>.
 
 A language that splits an area keeps the mark in its long vowels and
 diphthongs. Thai /ɔ/ is <span class="ug">ọ</span> short and <span class="ug">ọ́</span> long.
@@ -164,8 +165,8 @@ English is the same: *bit* has <span class="ug">i</span> and *beat* has <span cl
 The schwa /ə/ is <span class="ug">ë</span>, as in English *about*, German *bitte* and French
 *le*. Mandarin and Korean write their own mid vowel with the same letter.
 
-Two sounds that are one phoneme in a language share a letter. English /ʌ/
-is its stressed schwa, so it is <span class="ug">ë</span> too
+Two sounds that are one phoneme in a language share a letter. Mandarin /ə/
+and /ɤ/ are one vowel, so both are <span class="ug">ë</span>
 ([rule 3](reference.md#rule-3)).
 
 --8<-- "sounds-vowels.html"

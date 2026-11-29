@@ -24,8 +24,9 @@ pron:                        # words whose CMUdict readings are all off: word ->
   untrimmed: AH0 N T R IH1 M D   #   not in CMUdict; Sonnet 18's untrimm'd
 arpabet:                     # ARPAbet -> script text (stress digits stripped)
   AA: á
-  AE: a
-  AH: ë        # ə and ʌ, merged (mapping.yaml: STRUT is the stressed schwa)
+  AE: ä        # TRAP, the front a (cat: kät)
+  AH: a        # STRUT, stressed (sun: san); mapping.yaml: the a area's
+  AH0: ë       # the schwa: AH without stress (about: ëbawt)
   AO: ó
   AW: aw
   AY: aj

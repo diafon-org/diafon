@@ -31,8 +31,8 @@ dot below, <span class="ug">ẹ ọ ị ụ</span>, and the front a with the dou
 long vowels. Where length already tells two vowels apart, there is no mark. English /iː/
 and /ɪ/ are <span class="ug">í</span> and <span class="ug">i</span>. Dutch /i/ and /ɪ/ are <span class="ug">i</span> and <span class="ug">ị</span>.</p>
 <p id="rule-3"><b>3. One phoneme, one letter.</b> Two sounds that are one phoneme in a
-language share the letter of the main one. English /ʌ/ is its stressed schwa, <span class="ug">ë</span>.
-Mandarin /ə/ and /ɤ/ are one vowel, <span class="ug">ë</span> as well.</p>
+language share the letter of the main one. Mandarin /ə/ and /ɤ/ are one vowel, <span class="ug">ë</span>.
+French /ø/ and /œ/ are one <span class="ug">ö</span>.</p>
 <p id="rule-4"><b>4. A consonant can be a syllable.</b> A nasal, an l or an r with no
 vowel beside it is a syllable of its own and takes no mark. Swahili <span class="ug">mtu</span> is m-tu, and
 Czech <span class="ug">vlk</span> has its l at the centre. A syllabic nasal in front of its own letter takes

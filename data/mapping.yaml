@@ -246,6 +246,8 @@ overrides:
   #   and Russian щ is the long soft one (ṣṣ)
   pt:            # ɐ: the a area (its contrast with a is marginal, European only)
     ɐ: a
+  en:            # STRUT is an open vowel, the a area's (sun: san), so English has two short vowels
+    ʌ: a         #   there and the front one, TRAP, is the split: ä (cat: kät), as in Finnish
   ko:            # ㅐ ㅔ have merged for most speakers: one e (merges below)
     ɛ: e
   ja:            # the moraic nasal ん contrasts with n (kani ~ kan'i): the velar
@@ -277,7 +279,6 @@ overrides:
 
 merges:
   # reviewed within-language identifications: two symbols, one phoneme
-  en: [[ʌ, ə]]   # STRUT is the stressed schwa
   fr: [[ø, œ]]   # jeûne ~ jeune: one ö; the contrast is marginal and fading
   de: [[ɛː, eː]] # Ähre ~ Ehre: merged by most speakers; length marks the tense vowel
   ko: [[ɛ, e]]   # ㅐ ~ ㅔ: merged in today's speech

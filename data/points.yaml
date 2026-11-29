@@ -556,10 +556,10 @@ a:
   capital: A
   readings:
     a: [ar, bn, cs, de, el, es, fr, he, id, ig, it, ja, ka, ko, la, pl, pt, ro, ru, ta, th, tr, uk, vi, zh]
-    æ: [en]
     ɐ: [pt]
     ɑ: [et, fi, nl, sw]
     ɒ: [fa, hu]
+    ʌ: [en]
 aː:
   letter: a
   marks: []
@@ -576,7 +576,7 @@ aː:
   glyph: ä
   capital: Ä
   readings:
-    æ: [et, fa, fi]
+    æ: [en, et, fa, fi]
 æː:
   letter: a
   marks: [flip]
@@ -612,7 +612,7 @@ eː:
   readings:
     ə: [de, en, fr, hi, id, nl, ro, vi, zh]
     ɤ: [et, th, zh]
-    ʌ: [en, ko]
+    ʌ: [ko]
 ɤː:
   letter: e
   marks: [flip]

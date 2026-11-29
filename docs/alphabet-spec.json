@@ -1770,9 +1770,6 @@
      "vi",
      "zh"
     ],
-    "æ": [
-     "en"
-    ],
     "ɐ": [
      "pt"
     ],
@@ -1785,6 +1782,9 @@
     "ɒ": [
      "fa",
      "hu"
+    ],
+    "ʌ": [
+     "en"
     ]
    }
   },
@@ -1827,6 +1827,7 @@
    "capital": "Ä",
    "readings": {
     "æ": [
+     "en",
      "et",
      "fa",
      "fi"
@@ -1947,7 +1948,6 @@
      "zh"
     ],
     "ʌ": [
-     "en",
      "ko"
     ]
    }
@@ -4839,7 +4839,7 @@
     },
     "æ": {
      "points": [
-      "a"
+      "æ"
      ],
      "frequency": "M"
     },
@@ -4872,12 +4872,6 @@
       "ɤ"
      ],
      "frequency": "L"
-    },
-    "ʌ": {
-     "points": [
-      "ɤ"
-     ],
-     "frequency": "M"
     },
     "ɝ": {
      "points": [
@@ -4919,6 +4913,12 @@
       "j"
      ],
      "frequency": "S"
+    },
+    "ʌ": {
+     "points": [
+      "a"
+     ],
+     "frequency": "M"
     }
    }
   },
@@ -10698,7 +10698,7 @@
    "long": "double",
    "points": {},
    "caps": {},
-   "sample": "wën kíbórd, wën skript, mení langwëx̦ëz",
+   "sample": "wan kíbórd, wan skript, mení längwëx̦ëz",
    "read": {},
    "before_i": {},
    "i_softens": false,
@@ -11295,14 +11295,14 @@
    "loans": false,
    "foreign": null,
    "lengthen": {},
-   "sample": "wën kíbórd, wën skript, mení langwëx̦ëz",
+   "sample": "wan kíbórd, wan skript, mení längwëx̦ëz",
    "output": true,
    "sizes": {
     "read": 126053,
-    "write": 114882
+    "write": 115000
    },
    "file": "data/lexicon/en.json",
-   "sha256": "679c39ae290eaaa1e63fbe3570c6183ea023ce752892cab963f962e93cf8b95a"
+   "sha256": "40faa635187d989520e5a63a513bbfbf80dd3ce81b426f88971e3f203ae37808"
   },
   "hu": {
    "name": "Hungarian",
@@ -11351,10 +11351,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41293
+    "write": 41339
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "a76e5f58791d87661bbe9009a181d4f9b5aba0aa1acd642df8f856b84f9b74ba"
+   "sha256": "cadcdfe24d592bc59d5f6bd739dc1babc2cd693ed65d28a06bcb6755163ec208"
   },
   "zh": {
    "name": "Mandarin",
@@ -16771,7 +16771,7 @@
        "raw": "!"
       }
      ],
-     "Shan1, șok!"
+     "Shun1, șok!"
     ],
     [
      [
@@ -16788,7 +16788,7 @@
        "caps": true
       }
      ],
-     "SHAN"
+     "SHUN"
     ],
     [
      [
@@ -17148,7 +17148,7 @@
     [
      [
       "w",
-      "ɤ",
+      "a",
       "n",
       {
        "raw": " "
@@ -17166,7 +17166,7 @@
        "raw": " "
       },
       "w",
-      "ɤ",
+      "a",
       "n",
       {
        "raw": " "
@@ -17191,7 +17191,7 @@
        "raw": " "
       },
       "l",
-      "a",
+      "æ",
       "n",
       "g",
       "w",
@@ -19402,7 +19402,7 @@
        "raw": "!"
       }
      ],
-     "Shan1, sok!"
+     "Shun1, sok!"
     ],
     [
      [
@@ -26508,7 +26508,7 @@
      ]
     ],
     [
-     "Shan1, sok!",
+     "Shun1, sok!",
      [
       {
        "p": "ʃ",
@@ -29372,7 +29372,7 @@
     "hyvää yötä ja kaunista kesää",
     "stage:fi",
     "stage:en",
-    "hüva̋ üötä yeah kaunista kesa̋"
+    "hüva̋ üötä ja kaunista kesa̋"
    ],
    [
     "hyvää yötä ja kaunista kesää",
@@ -29492,7 +29492,7 @@
     "nnọ, kedụ ka ị mere",
     "stage:ig",
     "stage:en",
-    "n̈nọ, kedụ ka ị mere"
+    "n̈nọ, kedụ ca ị mere"
    ],
    [
     "nnọ, kedụ ka ị mere",
@@ -29726,7 +29726,7 @@
     "Șanˉ, șok!",
     "script",
     "stage:hu",
-    "Shan1, sok!"
+    "Shun1, sok!"
    ],
    [
     "ȘAN",
@@ -30230,7 +30230,7 @@
     [
      "hu",
      "taxi",
-     "taksí"
+     "täksí"
     ],
     [
      "hu",
@@ -30320,12 +30320,12 @@
     [
      "hu",
      "franchise",
-     "franc̦ajz"
+     "fränc̦ajz"
     ],
     [
      "hu",
      "chat",
-     "c̦at"
+     "c̦ät"
     ],
     [
      "hu",
@@ -30455,12 +30455,12 @@
     [
      "stage:hu",
      "Meeting, like, house, taxi, ad hoc, team, tagja, Facebook.",
-     "Mítiṇ, lajk, haws, taksí, ad hok, tím, tagja, Fejsbuk."
+     "Mítiṇ, lajk, haws, täksí, ad hok, tím, tagja, Fejsbuk."
     ],
     [
      "stage:hu",
      "Jamaicai franchise-ba, akinek traumái; Bach, pech, technika, chat.",
-     "X̦ëmejkëi franc̦ajz-ba, akinek traumái; Baḳ, peh, technika, c̦at."
+     "X̦ëmejkëi fränc̦ajz-ba, akinek traumái; Baḳ, peh, technika, c̦ät."
     ],
     [
      "stage:hu",
@@ -30480,12 +30480,12 @@
     [
      "stage:en",
      "The quick brown fox jumps over the lazy dog.",
-     "Ḍë kwik brawn fáks x̦ëmps owvr̈ ḍë lejzí dóg."
+     "Ḍë kwik brawn fáks x̦amps owvr̈ ḍë lejzí dóg."
     ],
     [
      "stage:en",
      "Shakespeare wrote Hamlet; Diafon reads it.",
-     "Șejkspír rowt Hamlët; Diafon rídz it."
+     "Șejkspír rowt Hämlët; Diafon rídz it."
     ],
     [
      "stage:zh",

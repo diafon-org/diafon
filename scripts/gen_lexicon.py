@@ -186,9 +186,10 @@ def gen_en(cfg):
         # an unstressed ER before a vowel is a schwa and an r that starts the next syllable:
         # around is ërawnd, not r̈awnd
         split = [i for i, p in enumerate(phones[:-1]) if p == 'ER0' and re.sub(r'\d', '', phones[i + 1]) in vowels]
-        phones = [re.sub(r'\d', '', p) for p in phones]
+        # a phone is looked up with its stress digit first (AH0, the schwa), then bare (AH, STRUT)
+        phones = [p if p in arpa else re.sub(r'\d', '', p) for p in phones]
         for i in reversed(split):
-            phones[i:i + 1] = ['AH', 'R']
+            phones[i:i + 1] = ['AH0', 'R']
         try:
             t = ''.join(assimilated(p, phones[i + 1] if i + 1 < len(phones) else None) or arpa[p]
                         for i, p in enumerate(phones))
