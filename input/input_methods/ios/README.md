@@ -110,9 +110,9 @@ the tail as plain text, saved like any other: it is the default since.
 | letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones; a digit pressed while the space bar is still down goes in after the space |
 | ⇧ | next letter capital; double tap locks; on at a sentence start where the field asks, if turned on in the settings (off by default) |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
-| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; hold: the settings (what is written: Universal, a language, off; the languages offered; the typing, that is the input profile; the layout) |
-| space | names the mode in use (diafon, or the language code; blank when off); goes in on release; hold: the modes (Diafon, the ticked languages the typing in use can write, off), slide and let go, or tap; after a sign, the letters come back; two spaces after a word: a full stop and a space |
-| 🌐 | the system's keyboard list; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
+| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; hold: the settings (the layout, tones, the capital at a sentence start, how the tail is shown) |
+| space | names what the keyboard writes (diafon, or the language's code); goes in on release; after a sign, the letters come back; two spaces after a word: a full stop and a space |
+| 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
 
 Characters are sent on touch down, as on Android. Touches between keys go
@@ -124,12 +124,13 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     project.yml                       the Xcode project as text (XcodeGen); Diafon.xcodeproj is generated
     Makefile                          check, data, icon, project, sim, uitest, open
     Shared/Session.swift              the streaming rule against a TextSink; no UIKit
-    Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode, the logo key's menu
+    Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode, the space bar's label
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
     Keyboard/StripView.swift          the digit row, or a word's emoji, or convert selection
-    Keyboard/ModeMenu.swift           the logo key's menu
-    Keyboard/SettingsPanel.swift      the space menu's languages (up to four), layout, capitals, tones, tail mode (no join: other apps' fonts misplace the marks around the joiner)
+    Keyboard/SettingsPanel.swift      layout, capitals, tones, tail mode (no join: other apps' fonts misplace the marks around the joiner)
+    Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
+    Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif
     App/DiafonApp.swift               the app: setup, try, convert, how-to
     App/Assets.xcassets               the icon (copied from docs/logo/png by `make icon`)
@@ -138,6 +139,27 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
 
 The shared core is `../apple/Core` (Diafon, Prefs, Emoji, Layouts), compiled
 into the macOS input method as well; it runs the site's JavaScript.
+
+## The keyboards
+
+Diafon and each language written by its letters are keyboards of their own in
+the system's list, as on the Mac: Diafon, čeština (cs), suomi (fi), magyar
+(hu), igbo (ig), polski (pl), kiswahili (sw), türkçe (tr), pinyin (zh). They
+are added in Settings (Add New Keyboard… → Diafon, a switch each) and the
+system's globe switches between them; the keyboard has no menu of its own
+for it, and no "off".
+
+The keyboard itself, the shared core and the alphabet's files are in one
+framework, DiafonKit, which the app carries once. A keyboard of the list is
+a target with one line of code that links it (`Stub/Keyboard.swift`) and an
+Info.plist that names what it writes (`DiafonOutput`: `script` or
+`stage:<code>`), its language (`PrimaryLanguage`) and DiafonKit's
+`KeyboardViewController` as its class. So a language costs its target
+alone, not a copy of the keyboard. A new one is a line under `targets` in
+project.yml, and its name in the scheme and in the app's dependencies.
+
+Without full access the keyboards share no storage, so each keeps its own
+settings (the layout, tones, the capital, the tail).
 
 ## Build
 
@@ -153,7 +175,8 @@ build then has to be re-signed every 7 days. TestFlight and the App Store
 need the Apple Developer Program.
 
 Then on the device: Settings → General → Keyboard → Keyboards → Add New
-Keyboard… → Diafon, and in a field pick it with the globe or the switcher.
+Keyboard… → Diafon, turn on Diafon and your languages, and in a field pick
+one with the globe or the switcher.
 
 ## Not yet
 

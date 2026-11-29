@@ -1,8 +1,12 @@
 # The Xcode project, as text: `make project` (XcodeGen) writes Diafon.xcodeproj,
-# which is not committed. Two targets: the app (setup, try, convert, how-to)
-# and the keyboard extension it carries. Both compile the shared core
-# (../apple/Core) and Shared/, and bundle the alphabet's files (../apple/Resources);
-# neither asks for full access.
+# which is not committed. The app (setup, try, convert, how-to) carries one
+# framework, DiafonKit: the keyboard, the shared core (../apple/Core), Shared/
+# and the alphabet's files (../apple/Resources), once. Each keyboard of the
+# system's list (Diafon, and one per language written by its letters) is a
+# small target from the Keyboard template that links the framework; its
+# Info.plist names what it writes (DiafonOutput). None asks for full access.
+# A new language: one line under `targets`, and its name in the three lists
+# (the scheme, the app's dependencies).
 name: Diafon
 options:
   bundleIdPrefix: io.diafon
@@ -21,9 +25,35 @@ settings:
 schemes:
   Diafon:
     build:
-      targets: {Diafon: all, DiafonKeyboard: all, DiafonKeyboardHU: all}
+      targets: {Diafon: all, DiafonKit: all, DiafonKeyboard: all, DiafonKeyboardCS: all, DiafonKeyboardFI: all, DiafonKeyboardHU: all, DiafonKeyboardIG: all, DiafonKeyboardPL: all, DiafonKeyboardSW: all, DiafonKeyboardTR: all, DiafonKeyboardZH: all}
     test:
       targets: [DiafonUITests]
+targetTemplates:
+  Keyboard:                                      # one keyboard of the system's list
+    type: app-extension
+    platform: iOS
+    sources: [Stub]
+    dependencies:
+      - target: DiafonKit
+        embed: false                             # the app carries it, once
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.${bundle}
+    info:
+      path: Stubs/${target_name}.plist
+      properties:
+        CFBundleDisplayName: ${title}
+        DiafonOutput: ${output}
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: DiafonKit.KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: ${language}
+            RequestsOpenAccess: false
 targets:
   Diafon:
     type: application
@@ -33,11 +63,21 @@ targets:
       - Shared
       - path: ../apple/Core
         excludes: ["*.js"]
-      - path: ../apple/Resources                 # the alphabet, the typing, the font (scripts/gen_apple.py)
+      - path: ../apple/Resources/DiafonSerif-Regular.ttf     # the app's own font (UIAppFonts); the rest it reads from DiafonKit
         buildPhase: resources
     dependencies:
+      - target: DiafonKit
+        link: false                              # carried for the keyboards; the app reads its files
+        embed: true
       - target: DiafonKeyboard
+      - target: DiafonKeyboardCS
+      - target: DiafonKeyboardFI
       - target: DiafonKeyboardHU
+      - target: DiafonKeyboardIG
+      - target: DiafonKeyboardPL
+      - target: DiafonKeyboardSW
+      - target: DiafonKeyboardTR
+      - target: DiafonKeyboardZH
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app
@@ -65,8 +105,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.uitests
         TEST_TARGET_NAME: Diafon
         GENERATE_INFOPLIST_FILE: YES
-  DiafonKeyboard:
-    type: app-extension
+  DiafonKit:                                     # the keyboard and everything it needs, once for every keyboard
+    type: framework
     platform: iOS
     sources:
       - Keyboard
@@ -77,47 +117,34 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.keyboard
-    info:
-      path: Keyboard/Info.plist
-      properties:
-        CFBundleDisplayName: Diafon
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.keyboard-service
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
-          NSExtensionAttributes:
-            IsASCIICapable: false
-            PrefersRightToLeft: false
-            PrimaryLanguage: mul
-            RequestsOpenAccess: false
-  DiafonKeyboardHU:                               # a trial: one keyboard per language, switched by the system's globe
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: Keyboard
-        excludes: ["Info.plist"]                 # the other keyboard's
-      - Shared
-      - path: ../apple/Core
-        excludes: ["*.js"]
-      - path: ../apple/Resources                 # the alphabet, the typing, the font, the emoji words
-        buildPhase: resources
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.keyboard-hu
-    info:
-      path: KeyboardHU/Info.plist
-      properties:
-        CFBundleDisplayName: magyar (hu)
-        DiafonOutput: "stage:hu"
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.keyboard-service
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
-          NSExtensionAttributes:
-            IsASCIICapable: false
-            PrefersRightToLeft: false
-            PrimaryLanguage: hu
-            RequestsOpenAccess: false
+        PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app.kit
+        GENERATE_INFOPLIST_FILE: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  DiafonKeyboard:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard, title: "Diafon", output: "script", language: mul}
+  DiafonKeyboardCS:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-cs, title: "čeština (cs)", output: "stage:cs", language: cs}
+  DiafonKeyboardFI:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-fi, title: "suomi (fi)", output: "stage:fi", language: fi}
+  DiafonKeyboardHU:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-hu, title: "magyar (hu)", output: "stage:hu", language: hu}
+  DiafonKeyboardIG:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-ig, title: "igbo (ig)", output: "stage:ig", language: ig}
+  DiafonKeyboardPL:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-pl, title: "polski (pl)", output: "stage:pl", language: pl}
+  DiafonKeyboardSW:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-sw, title: "kiswahili (sw)", output: "stage:sw", language: sw}
+  DiafonKeyboardTR:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-tr, title: "türkçe (tr)", output: "stage:tr", language: tr}
+  DiafonKeyboardZH:
+    templates: [Keyboard]
+    templateAttributes: {bundle: keyboard-zh, title: "pinyin (zh)", output: "stage:zh", language: zh-Hans}

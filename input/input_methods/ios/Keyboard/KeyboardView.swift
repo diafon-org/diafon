@@ -15,11 +15,6 @@ final class KeyboardView: UIView {
     var onKey: ((Key) -> Void)?
     /// A long press on the logo key: the settings.
     var onLogoHold: ((CGPoint) -> Void)?
-    /// A long press on the space bar: the modes (Diafon, the languages, off).
-    var onSpaceHold: (() -> Void)?
-    /// The held space touch moving over the open menu, and let go.
-    var onMenuDrag: ((CGPoint) -> Void)?
-    var onMenuRelease: ((CGPoint) -> Void)?
 
     var layoutCode = "qwerty" { didSet { if layoutCode != oldValue { rebuild() } } }
     var showsGlobe = false { didSet { if showsGlobe != oldValue { rebuild() } } }
@@ -54,14 +49,12 @@ final class KeyboardView: UIView {
     private var repeatTimer: Timer?
     /// The logo's hold and the space bar's, each its own: one key's touch never ends the other's wait.
     private var logoTimer: Timer?
-    private var spaceTimer: Timer?
     /// The logo touch: where it started (letters or signs), whether it slid off the
     /// key, whether its hold opened the menu.
     private var logoTouch: ObjectIdentifier?
     private var logoFromLetters = false, logoSlid = false, logoHeld = false
     /// The space touch: space goes in on release, unless a hold opened the modes.
     private var spaceTouch: ObjectIdentifier?
-    private var spaceHeld = false
     private let gap: CGFloat = 6
 
     override init(frame: CGRect) {
@@ -291,7 +284,7 @@ final class KeyboardView: UIView {
             switch key {
             case .logo:
                 // as the system's 123 key: the signs come up at once, so a slide can
-                // pick one; a hold that stays on the key opens the menu instead
+                // pick one; a hold that stays on the key opens the settings instead
                 logoTouch = ObjectIdentifier(t)
                 logoFromLetters = !symbolsPage
                 logoSlid = false; logoHeld = false
@@ -306,13 +299,6 @@ final class KeyboardView: UIView {
                 }
             case .space:
                 spaceTouch = ObjectIdentifier(t)
-                spaceHeld = false
-                spaceTimer?.invalidate()
-                spaceTimer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self] _ in
-                    guard let self, self.spaceTouch != nil else { return }
-                    self.spaceHeld = true
-                    self.onSpaceHold?()
-                }
             case .backspace:
                 emit(key)
                 repeatTimer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self] _ in
@@ -326,9 +312,6 @@ final class KeyboardView: UIView {
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let t = touches.first(where: { ObjectIdentifier($0) == spaceTouch }), spaceHeld {
-            onMenuDrag?(t.location(in: self)); return
-        }
         guard let t = touches.first(where: { ObjectIdentifier($0) == logoTouch }) else { return }
         let p = t.location(in: self)
         if logoHeld { return }
@@ -364,8 +347,7 @@ final class KeyboardView: UIView {
             }
             if id == spaceTouch {
                 spaceTouch = nil
-                spaceTimer?.invalidate(); spaceTimer = nil
-                if spaceHeld { if fire { onMenuRelease?(t.location(in: self)) } } else if fire { emit(.space) }
+                if fire { emit(.space) }
                 continue
             }
             if key == .backspace { repeatTimer?.invalidate(); repeatTimer = nil }
@@ -373,14 +355,12 @@ final class KeyboardView: UIView {
         setNeedsDisplay()
     }
 
-    /// The space bar writes its space when the finger lifts (a hold opens the menu
-    /// instead). A key pressed while that finger is still down, here or on the strip's
+    /// The space bar writes its space when the finger lifts. A key pressed while that finger is still down, here or on the strip's
     /// digit row, came after the space: the space goes in now, first, so two thumbs
     /// typing fast keep their order.
     func settleSpace() {
-        guard let st = spaceTouch, !spaceHeld else { return }
+        guard let st = spaceTouch else { return }
         spaceTouch = nil
-        spaceTimer?.invalidate(); spaceTimer = nil
         down.removeValue(forKey: st)
         emit(.space)
         setNeedsDisplay()

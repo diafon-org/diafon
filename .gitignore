@@ -6,7 +6,6 @@ site/
 input/input_methods/ios/Diafon.xcodeproj/
 input/input_methods/ios/build/
 input/input_methods/ios/App/Info.plist
-input/input_methods/ios/Keyboard/Info.plist
+input/input_methods/ios/Stubs/
 input/input_methods/ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 input/input_methods/apple/Resources/
-input/input_methods/ios/KeyboardHU/Info.plist

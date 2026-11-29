@@ -31,11 +31,16 @@ final class Diafon {
     /// Why nothing converts, when the files could not be loaded.
     private(set) var failure: String? = nil
 
-    /// A bundled file: from $DIAFON_RESOURCES (the check), the bundle, or its Resources folder.
+    /// A bundled file: from $DIAFON_RESOURCES (the check), the bundle this code is in (the app, or
+    /// on iOS the framework every keyboard shares), the main bundle, or that framework inside the app.
     static func resource(_ name: String) -> URL? {
         if let dir = ProcessInfo.processInfo.environment["DIAFON_RESOURCES"] { return URL(fileURLWithPath: dir).appendingPathComponent(name) }
         let ns = name as NSString
-        if let u = Bundle.main.url(forResource: ns.deletingPathExtension, withExtension: ns.pathExtension) { return u }
+        var bundles = [Bundle(for: Diafon.self), Bundle.main]
+        if let kit = Bundle.main.privateFrameworksURL.flatMap({ Bundle(url: $0.appendingPathComponent("DiafonKit.framework")) }) { bundles.append(kit) }
+        for b in bundles {
+            if let u = b.url(forResource: ns.deletingPathExtension, withExtension: ns.pathExtension) { return u }
+        }
         return Bundle.main.resourceURL?.appendingPathComponent(name)
     }
     private static func text(_ name: String) -> String? {

@@ -33,7 +33,7 @@ enum Theme {
     static func serif(_ size: CGFloat) -> UIFont {
         if !registered {
             registered = true
-            if let url = Bundle.main.url(forResource: "DiafonSerif-Regular", withExtension: "ttf") {
+            if let url = Diafon.resource("DiafonSerif-Regular.ttf") {
                 CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
             }
         }

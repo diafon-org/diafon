@@ -1,7 +1,7 @@
 // The settings, inside the keyboard: without full access a keyboard shares no
 // storage with its app, so this is where they are set (a hold on the logo
-// key): what is written (Diafon, a language's spelling, or plain keys) and the
-// languages to choose from (up to Prefs.quickMax ticked).
+// key): the layout, the tones, the capital and how the tail is shown. What is
+// written is no setting: each language is a keyboard in the system's list.
 import UIKit
 
 final class SettingsPanel: UIView {
@@ -9,8 +9,6 @@ final class SettingsPanel: UIView {
 
     private let prefs = Prefs.shared
     private let stack = UIStackView()
-    private let modeRow = UIStackView()
-    private let quickRow = UIStackView()
     private let layoutPicker = UISegmentedControl(items: Layouts.all.map(\.label))
     private let sample = UILabel()
     private let tones = UISwitch(), autoCaps = UISwitch(), marked = UISwitch()
@@ -37,7 +35,7 @@ final class SettingsPanel: UIView {
         ])
 
         let title = UILabel()
-        title.text = "Diafon"
+        title.text = prefs.label()
         title.font = .systemFont(ofSize: 17, weight: .semibold)
         title.textColor = Theme.ink
         let done = UIButton(type: .system)
@@ -47,11 +45,7 @@ final class SettingsPanel: UIView {
         done.addAction(UIAction { [weak self] _ in self?.onDone?() }, for: .touchUpInside)
         stack.addArrangedSubview(hrow([title, UIView(), done]))
 
-        stack.addArrangedSubview(caption("Writes"))
-        stack.addArrangedSubview(scrolled(modeRow))
-        stack.addArrangedSubview(caption("Languages"))
-        stack.addArrangedSubview(scrolled(quickRow))
-        stack.addArrangedSubview(caption("Tick up to \(Prefs.quickMax). Hold the space bar to switch between Diafon and these."))
+        stack.addArrangedSubview(caption("Each language is a keyboard of its own: add them in Settings, under Keyboards, and switch with the globe."))
 
         sample.numberOfLines = 0
         sample.font = Theme.serif(17)
@@ -77,74 +71,12 @@ final class SettingsPanel: UIView {
     required init?(coder: NSCoder) { fatalError() }
 
     func refresh() {
-        modeRow.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for m in prefs.menuModes {                      // Diafon, the ticked languages, off
-            let on = prefs.menuMode == m
-            modeRow.addArrangedSubview(chip(prefs.menuTitle(m), fill: Theme.key, ink: on ? Theme.accent : Theme.ink, outline: on) { [weak self] in
-                self?.prefs.setMenuMode(m)
-                self?.refresh()
-            })
-        }
-        quickRow.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        let quick = prefs.quickLanguages
-        let full = quick.count >= Prefs.quickMax
-        for (code, name) in Prefs.languages {
-            let inMenu = quick.contains(code)
-            let b = chip(inMenu ? "✓ \(name)" : name, fill: Theme.key, ink: inMenu ? Theme.accent : Theme.ink, outline: inMenu) { [weak self] in
-                guard let self else { return }
-                if inMenu {
-                    guard quick.count > 1 else { return }       // one at least, for the language spellings
-                    let universal = self.prefs.universal
-                    self.prefs.setQuick(code, false)
-                    if self.prefs.language == code, let first = self.prefs.quickLanguages.first {
-                        self.prefs.language = first             // the language in use stays on the list
-                        if universal { self.prefs.output = "script" }
-                    }
-                } else if !full {
-                    self.prefs.setQuick(code, true)
-                }
-                self.refresh()
-            }
-            b.alpha = !inMenu && full ? 0.4 : 1                   // dim: the list is full
-            quickRow.addArrangedSubview(b)
-        }
         let text = Diafon.shared.stages[prefs.language]?.sample ?? ""    // the language's own sample: the keys for it, and what they write
         sample.text = text.isEmpty ? "" : "\(Diafon.shared.keys(for: text))  →  \(prefs.writer()(text))"
         layoutPicker.selectedSegmentIndex = Layouts.all.firstIndex { $0.code == prefs.layout } ?? 0
         tones.isOn = prefs.tones
         autoCaps.isOn = prefs.autoCaps
         marked.isOn = prefs.tailMode == .marked
-    }
-
-    /// A row of chips that scrolls sideways.
-    private func scrolled(_ row: UIStackView) -> UIView {
-        row.axis = .horizontal
-        row.spacing = 6
-        let sc = UIScrollView()
-        sc.showsHorizontalScrollIndicator = false
-        row.translatesAutoresizingMaskIntoConstraints = false
-        sc.addSubview(row)
-        NSLayoutConstraint.activate([
-            row.leadingAnchor.constraint(equalTo: sc.contentLayoutGuide.leadingAnchor),
-            row.trailingAnchor.constraint(equalTo: sc.contentLayoutGuide.trailingAnchor),
-            row.topAnchor.constraint(equalTo: sc.contentLayoutGuide.topAnchor),
-            row.bottomAnchor.constraint(equalTo: sc.contentLayoutGuide.bottomAnchor),
-            row.heightAnchor.constraint(equalTo: sc.frameLayoutGuide.heightAnchor),
-            sc.heightAnchor.constraint(equalToConstant: 34),
-        ])
-        return sc
-    }
-
-    private func chip(_ title: String, fill: UIColor, ink: UIColor, outline: Bool = false, tap: @escaping () -> Void) -> UIButton {
-        var cfg = UIButton.Configuration.plain()
-        cfg.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 15), .foregroundColor: ink]))
-        cfg.background.backgroundColor = fill
-        cfg.background.cornerRadius = 8
-        if outline { cfg.background.strokeColor = Theme.accent; cfg.background.strokeWidth = 2 }
-        cfg.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 10, bottom: 4, trailing: 10)
-        let b = UIButton(configuration: cfg)
-        b.addAction(UIAction { _ in tap() }, for: .touchUpInside)
-        return b
     }
 
     private func hrow(_ views: [UIView]) -> UIStackView {

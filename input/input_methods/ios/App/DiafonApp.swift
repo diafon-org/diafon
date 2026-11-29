@@ -26,8 +26,8 @@ struct SetupView: View {
         NavigationStack {
             Form {
                 Section("Turn it on, once") {
-                    Text("1. Settings → General → Keyboard → Keyboards → Add New Keyboard… → Diafon.")
-                    Text("2. In any text field, hold the globe (or the keyboard switcher below the keys) and pick Diafon.")
+                    Text("1. Settings → General → Keyboard → Keyboards → Add New Keyboard… → Diafon, and turn on Diafon and the languages you write.")
+                    Text("2. In any text field, hold the globe (or the keyboard switcher below the keys) and pick Diafon or one of its languages.")
                     Text("Diafon does not ask for full access: no network, nothing stored but its settings.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Button("Open Settings") {
@@ -102,7 +102,7 @@ struct HowToView: View {
                 Text("After a consonant y is the anchor and q the dot. After a vowel y is the double dot, q makes it long, yq is both, and qy is the dot below.")
                 Text("A doubled consonant is the long one. For a plain y or q after a letter, type it twice.")
                 Text("The letter being typed stays provisional until the next key settles it.")
-                Text("Hold the space bar to switch between Diafon, your languages' spellings and plain keys. Hold the Diafon key for the settings.")
+                Text("Diafon and each language's spelling are keyboards of their own: switch between them with the globe, as between any keyboards. The space bar names the one in use. Hold the Diafon key for the settings.")
                 Text("A digit after a syllable is its tone, which the Diafon fonts draw above it. Turn tones off in the settings to leave them out.")
                 Text("Select text in any spelling and the strip offers to convert it to the spelling in use.")
             }
