@@ -525,6 +525,9 @@ html{font-size:115%}     /* at GitHub's scale and steady on wide screens: body ~
 .md-typeset .cv-panes textarea{font-family:var(--md-text-font-family,sans-serif);resize:vertical;width:100%}
 .md-typeset .cv-out{background:var(--sunken)}
 .md-typeset .cv-out.ug{font-family:var(--serif);font-size:1.15rem}
+.md-typeset .cv-out .cv-acc{margin:0 0 .9rem}
+.md-typeset .cv-out .cv-lab{display:block;color:var(--muted);font-family:var(--md-text-font-family,sans-serif);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase}
+.md-typeset .cv-out mark{background:color-mix(in srgb,var(--md-accent-fg-color) 22%,transparent);color:inherit;border-radius:.2em;padding:0 .1em}
 .md-typeset .cv-out:empty::before{content:attr(data-empty);color:var(--muted);font-family:var(--md-text-font-family,sans-serif);font-size:.8rem}
 .md-typeset .cv-actions{display:flex;gap:.5rem;margin:.5rem 0 0}
 .md-typeset .dicts td.num{text-align:right;font-variant-numeric:tabular-nums}

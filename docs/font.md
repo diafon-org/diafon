@@ -30,7 +30,7 @@ Other fonts show Diafon too, but place the marks less exactly.
     </select></label>
     <label>size <input type="range" id="tf-size" min="14" max="72" value="30"></label>
   </div>
-  <div class="tf-text" id="tf-text" contenteditable="true" spellcheck="false">Ḍë Nórṭ Wind ënd ḍë Sën wr̈ dispjútiṇ wic̦ wáz ḍạ stróṇr̈. Hüva̋ päiva̋, kítos. Niˇ ḳawˇ, c̦uṇˉkuoˊ. Boṃ veṃ blaṃ.</div>
+  <div class="tf-text" id="tf-text" contenteditable="true" spellcheck="false">Ḍë Nórṭ Wind ënd ḍë San wr̈ dispjútiṇ wic̦ wáz ḍạ stróṇr̈. Hüva̋ päiva̋, kítos. Niˇ ḳawˇ, c̦uṇˉkuoˊ. Boṃ veṃ blaṃ.</div>
   <p class="tryout-help">Edit the text, or paste your own from the converter below.</p>
 </div>
 
@@ -60,8 +60,9 @@ first time it is needed.
 Most languages are converted by rule, letter by letter. English and
 Mandarin spelling does not show the sound, so each of them has a
 dictionary. English has two, because its two standard accents differ in
-many words: *car* is <span class="ug">kár</span> in American English and <span class="ug">ká</span> in British English.
-The British dictionary is the smaller one, and a word it lacks is read
+many words: *car* is <span class="ug">ká</span> in English and <span class="ug">kár</span> in American. An English text
+converted to Diafon is shown in both, with the words that differ marked.
+The English dictionary is the smaller one, and a word it lacks is read
 letter by letter. Hungarian has rules, and a dictionary for the words the
 rules get wrong.
 

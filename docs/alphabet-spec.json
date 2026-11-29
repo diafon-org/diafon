@@ -10692,7 +10692,7 @@
    "lexical": false
   },
   "en": {
-   "name": "English (US)",
+   "name": "American",
    "state": "lexical",
    "letters": [],
    "long": "double",
@@ -10707,7 +10707,7 @@
    "lexical": true
   },
   "en-gb": {
-   "name": "English (UK)",
+   "name": "English",
    "state": "lexical",
    "letters": [],
    "long": "double",
@@ -11304,7 +11304,7 @@
  },
  "lexicons": {
   "en": {
-   "name": "English (US)",
+   "name": "American",
    "kind": "word",
    "match": "word",
    "loans": false,
@@ -11317,10 +11317,10 @@
     "write": 115001
    },
    "file": "data/lexicon/en.json",
-   "sha256": "7ea394e444c2b69e56c8983f3693c67700e586a0afd6b97281ac625c2625ca08"
+   "sha256": "cf56b8960e007b83d36e7925ba33119d5b9679fb7764a46f24b761ac9d40b08f"
   },
   "en-gb": {
-   "name": "English (UK)",
+   "name": "English",
    "kind": "word",
    "match": "word",
    "loans": false,
@@ -11333,7 +11333,7 @@
     "write": 15398
    },
    "file": "data/lexicon/en-gb.json",
-   "sha256": "872f68b9337215c33e1b4a6d843d7f41527e2f5aa944fc2dc6822aa03c104c0b"
+   "sha256": "2bb1e514ee251130409af85029759b1a79cc7b5882638cd33b16403ae7e452c1"
   },
   "hu": {
    "name": "Hungarian",

@@ -8,7 +8,7 @@
 # The dictionary is small (some 15,000 words): a word it lacks is read letter
 # by letter, as any word a lexicon does not know.
 code: en-gb
-name: English (UK)
+name: English
 kind: word
 match: word
 sample_text: one keyboard, one script, many languages

@@ -35,23 +35,37 @@ function load(code){
 }
 const label = side => side === 'script' ? 'Diafon' : side === 'auto' ? 'detect' : spec.stages[side.slice(6)].name;
 
+// English has two accents, each with its dictionary: an English text converted to Diafon is shown
+// in both, the chosen one first, and the words that differ are marked
+const ACCENTS = ['stage:en-gb', 'stage:en'];
+let shown = '';                                    // the result as plain text (the chosen accent's), for copy, swap and the font try-out
+function both(a, b, la, lb){
+  const ta = a.split(/(\s+)/), tb = b.split(/(\s+)/), same = ta.length === tb.length;
+  const line = (mine, other, name) => `<p class="cv-acc"><span class="cv-lab">${esc(name)}</span>` +
+    mine.map((w, i) => same && i % 2 === 0 && w !== other[i] ? `<mark>${esc(w)}</mark>` : esc(w)).join('') + '</p>';
+  return line(ta, tb, la) + line(tb, ta, lb);
+}
+
 let turn = 0;
 function convert(){
   const mine = ++turn, text = $in.value;
   store.set('from', $from.value); store.set('to', $to.value);
-  if (!text.trim()){ $out.textContent = ''; $note.textContent = ''; return; }
+  if (!text.trim()){ $out.textContent = ''; shown = ''; $note.textContent = ''; return; }
   let from = $from.value;
   if (from === 'auto'){
     try { from = core.detect(text.slice(0, 4000))[0][0]; } catch (e) { from = 'script'; }      // the best-covered reading
   }
-  const need = [...new Set([...lexiconsFor(from), ...lexiconsFor($to.value)])].filter(c => !loaded[c]);
+  const other = $to.value === 'script' && ACCENTS.includes(from) ? ACCENTS.find(a => a !== from) : null;
+  const need = [...new Set([...lexiconsFor(from), ...lexiconsFor($to.value), ...(other ? lexiconsFor(other) : [])])].filter(c => !loaded[c]);
   if (need.length) $note.textContent = 'loading the dictionary…';
   Promise.all(need.map(load)).then(() => {
     if (mine !== turn) return;
     let out;
     try { out = core.convert(text, from, $to.value); }
     catch (e) { $note.textContent = 'This text could not be converted: ' + e.message; return; }
-    $out.textContent = out;
+    shown = out;
+    if (other) $out.innerHTML = both(out, core.convert(text, other, 'script'), label(from), label(other));
+    else $out.textContent = out;
     $out.classList.toggle('ug', $to.value === 'script');
     $note.textContent = ($from.value === 'auto' ? 'read as ' + label(from) + ' · ' : '') + text.trim().split(/\s+/).length + ' words';
   }).catch(e => { if (mine === turn) $note.textContent = 'The dictionary did not load: ' + e.message; });
@@ -71,15 +85,15 @@ function sides(){
 }
 
 $('cv-swap').addEventListener('click', () => {
-  const f = $from.value === 'auto' ? 'script' : $from.value, t = $to.value, out = $out.textContent;
+  const f = $from.value === 'auto' ? 'script' : $from.value, t = $to.value, out = shown;
   $from.value = t; $to.value = f;
   if (out) $in.value = out;
   convert();
 });
-$('cv-copy').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText($out.textContent); });
+$('cv-copy').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(shown); });
 $('cv-show').addEventListener('click', () => {
-  if (!$out.textContent) return;
-  $tfText.textContent = $out.textContent;
+  if (!shown) return;
+  $tfText.textContent = shown;
   $tfText.scrollIntoView({block: 'center', behavior: 'smooth'});
 });
 $from.addEventListener('change', convert);
