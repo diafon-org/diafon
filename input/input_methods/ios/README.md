@@ -158,7 +158,7 @@ alone, not a copy of the keyboard. A new one is a line under `targets` in
 project.yml, and its name in the scheme and in the app's dependencies.
 
 The keyboards have no settings panel and nothing to set: what one writes is
-which keyboard it is, and the rest stands at its default (the QWERTY layout,
+which keyboard it is, and the rest is fixed (the QWERTY layout on every keyboard,
 tones written, no capital at a sentence start, the tail as plain text
 rewritten in place). Without full access a keyboard shares no storage with
 the app, so a setting made in the app could not reach it.
