@@ -5,7 +5,7 @@
 # Words the dictionary lacks read letter by letter as a last resort and write
 # in the script. Stress is dropped: the system carries none.
 code: en
-name: English
+name: English (US)
 kind: word
 match: word
 sample_text: one keyboard, one script, many languages

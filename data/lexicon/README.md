@@ -13,6 +13,8 @@ A lexicon has:
 
 - `read`: spelling → script text, per word (English: the pronunciation
   dictionary; Mandarin: the pinyin syllables). Consulted before the letters.
+  English has two lexicons, one per accent: `en` (American, CMUdict) and
+  `en-gb` (British, Britfone). The loan dictionary reads English from `en`.
 - `write`: script text → spelling, per word or, with `match: prefix`, per stem
   (Hungarian: the ly stems, so folyó writes ly where the letters would write
   j). Consulted before the letters when rendering.

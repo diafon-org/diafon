@@ -213,6 +213,39 @@ def gen_en(cfg):
             'read': read, 'write': {t: w for t, (k, w) in write_cands.items()}, 'common': common}
 
 
+def gen_en_gb(cfg):
+    """British English from Britfone: `WORD(n), phones` lines, the phones in IPA with stress marks.
+    The first reading of a word is its reading; names of two words (COSTA_RICA) are left out."""
+    ipa = cfg['ipa']
+    rules = cfg.get('assimilated') or {}
+    freq = {}
+    for line in open(os.path.join(LEX, cfg['sources'][1]), encoding='utf-8'):
+        w, n = line.split()
+        freq.setdefault(w, int(n))
+    read, write_cands = {}, {}
+    for n, line in enumerate(open(os.path.join(LEX, cfg['sources'][0]), encoding='utf-8')):
+        if not line.strip():
+            continue
+        word, phones = line.rstrip('\n').split(', ', 1)
+        word = re.sub(r'\(\d+\)$', '', word).lower()
+        if '_' in word:
+            continue
+        phones = [p.lstrip('ˈˌ') for p in phones.split()]
+        t = ''
+        for i, p in enumerate(phones):
+            r = rules.get(p)
+            t += r['as'] if r and i + 1 < len(phones) and phones[i + 1] in r['before'] else ipa[p]
+        check(t)
+        read.setdefault(word, t)
+        key = (bool(re.search(r"[\d']", word)), -freq.get(word, 0), len(word), n)
+        if t not in write_cands or key < write_cands[t][0]:
+            write_cands[t] = (key, word)
+    total = sum(freq.values())
+    print(f"  {cfg['code']}: {len(read)} words, {100 * sum(n for w, n in freq.items() if w in read) / total:.1f}% of running text")
+    return {'name': cfg['name'], 'kind': cfg['kind'], 'match': cfg['match'],
+            'read': read, 'write': {t: w for t, (k, w) in write_cands.items()}, 'common': sorted(w for w in read if w in freq)}
+
+
 # ---- hu ----
 
 def gen_hu(cfg):
@@ -356,7 +389,7 @@ def gen_la(cfg):
             'read': read, 'write': {v: k for k, v in read.items()}}
 
 
-GEN = {'en': gen_en, 'hu': gen_hu, 'zh': gen_zh, 'la': gen_la}
+GEN = {'en': gen_en, 'en-gb': gen_en_gb, 'hu': gen_hu, 'zh': gen_zh, 'la': gen_la}
 
 
 def yaml_codes():

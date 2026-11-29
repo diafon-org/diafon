@@ -10692,13 +10692,28 @@
    "lexical": false
   },
   "en": {
-   "name": "English",
+   "name": "English (US)",
    "state": "lexical",
    "letters": [],
    "long": "double",
    "points": {},
    "caps": {},
    "sample": "wan kíbórd, wan skript, mení längwëx̦ëz",
+   "read": {},
+   "before_i": {},
+   "i_softens": false,
+   "before_vowel": {},
+   "pairs": {},
+   "lexical": true
+  },
+  "en-gb": {
+   "name": "English (UK)",
+   "state": "lexical",
+   "letters": [],
+   "long": "double",
+   "points": {},
+   "caps": {},
+   "sample": "wan kíbód, wan skript, meni längwix̦iz",
    "read": {},
    "before_i": {},
    "i_softens": false,
@@ -11289,7 +11304,7 @@
  },
  "lexicons": {
   "en": {
-   "name": "English",
+   "name": "English (US)",
    "kind": "word",
    "match": "word",
    "loans": false,
@@ -11302,7 +11317,23 @@
     "write": 115000
    },
    "file": "data/lexicon/en.json",
-   "sha256": "40faa635187d989520e5a63a513bbfbf80dd3ce81b426f88971e3f203ae37808"
+   "sha256": "d8faef7050860a6f69f82f00c745a52cc0d959d40ae377555ffb385287f4074b"
+  },
+  "en-gb": {
+   "name": "English (UK)",
+   "kind": "word",
+   "match": "word",
+   "loans": false,
+   "foreign": null,
+   "lengthen": {},
+   "sample": "wan kíbód, wan skript, meni längwix̦iz",
+   "output": true,
+   "sizes": {
+    "read": 15206,
+    "write": 15398
+   },
+   "file": "data/lexicon/en-gb.json",
+   "sha256": "36e25836cdcf719aabdcac1269daab5eec06c2ce5bbbc1623abf4bb4c5784e1d"
   },
   "hu": {
    "name": "Hungarian",
@@ -17198,6 +17229,482 @@
       "ɤ",
       "dʒ",
       "ɤ",
+      "z"
+     ],
+     "one keyboard, one script, many languages"
+    ]
+   ],
+   "en-gb": [
+    [
+     [
+      "ʃ",
+      "o",
+      "k",
+      {
+       "raw": " "
+      },
+      "s",
+      "eː",
+      "p",
+      {
+       "raw": " "
+      },
+      "ɲ",
+      "aː",
+      "r"
+     ],
+     "shock sép n̦ár"
+    ],
+    [
+     [
+      {
+       "p": "ʃ",
+       "caps": true
+      },
+      "a",
+      {
+       "p": "n",
+       "tones": "1"
+      },
+      {
+       "raw": ","
+      },
+      {
+       "raw": " "
+      },
+      "ʃ",
+      "o",
+      "k",
+      {
+       "raw": "!"
+      }
+     ],
+     "Shun1, shock!"
+    ],
+    [
+     [
+      {
+       "p": "ʃ",
+       "caps": true
+      },
+      {
+       "p": "a",
+       "caps": true
+      },
+      {
+       "p": "n",
+       "caps": true
+      }
+     ],
+     "SHUN"
+    ],
+    [
+     [
+      {
+       "p": "gʲ",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "pʲ",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "ʕ",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "ʈ",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "y",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "ʃː",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "c": [
+        "c",
+        "twodots"
+       ],
+       "caps": true
+      },
+      "h",
+      {
+       "raw": " "
+      },
+      {
+       "p": "aː",
+       "caps": true
+      }
+     ],
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Are"
+    ],
+    [
+     [
+      "m",
+      {
+       "p": "a",
+       "tones": "1"
+      },
+      {
+       "raw": " "
+      },
+      "m",
+      {
+       "p": "a",
+       "tones": "2"
+      },
+      {
+       "raw": " "
+      },
+      "m",
+      {
+       "p": "a",
+       "tones": "3"
+      },
+      {
+       "raw": " "
+      },
+      "m",
+      {
+       "p": "a",
+       "tones": "4"
+      }
+     ],
+     "ma1 ma2 ma3 ma4"
+    ],
+    [
+     [
+      "h",
+      "o",
+      "sː",
+      "uː",
+      {
+       "raw": " "
+      },
+      "æ",
+      "l",
+      "m",
+      "æ"
+     ],
+     "hossú älmä"
+    ],
+    [
+     [
+      "tʃ",
+      {
+       "p": "i",
+       "tones": "3"
+      },
+      {
+       "raw": " "
+      },
+      "ʃ",
+      {
+       "p": "ɯ",
+       "tones": "3"
+      },
+      {
+       "raw": " "
+      },
+      "tʃ",
+      {
+       "p": "ɯ",
+       "tones": "1"
+      }
+     ],
+     "c̦i3 șï3 c̦ï1"
+    ],
+    [
+     [
+      {
+       "p": "d",
+       "caps": true
+      },
+      "i",
+      "a",
+      "f",
+      "o",
+      "n",
+      {
+       "raw": ":"
+      },
+      {
+       "raw": " "
+      },
+      "j",
+      {
+       "raw": " "
+      },
+      "i",
+      {
+       "raw": " "
+      },
+      "w",
+      {
+       "raw": "."
+      }
+     ],
+     "Diafon: j i w."
+    ],
+    [
+     [
+      "q",
+      {
+       "raw": " "
+      },
+      "ħ",
+      {
+       "raw": " "
+      },
+      "ʕ",
+      {
+       "raw": " "
+      },
+      "ʎ",
+      {
+       "raw": " "
+      },
+      "rʲ",
+      {
+       "raw": " "
+      },
+      "fʲ",
+      {
+       "raw": " "
+      },
+      "vʲ",
+      {
+       "raw": " "
+      },
+      {
+       "p": "ʎ",
+       "caps": true
+      },
+      {
+       "raw": " "
+      },
+      {
+       "p": "rʲ",
+       "caps": true
+      }
+     ],
+     "k̤ h̤ g̈ l̦ r̦ f̦ v̦ L̦ R̦"
+    ],
+    [
+     [
+      "ʈ",
+      {
+       "raw": " "
+      },
+      "ɖ",
+      {
+       "raw": " "
+      },
+      "ɳ",
+      {
+       "raw": " "
+      },
+      "sˤ",
+      {
+       "raw": " "
+      },
+      "ðˤ",
+      {
+       "raw": " "
+      },
+      {
+       "c": [
+        "c",
+        "twodots"
+       ]
+      },
+      {
+       "raw": " "
+      },
+      {
+       "c": [
+        "x",
+        "twodots"
+       ]
+      }
+     ],
+     "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
+    ],
+    [
+     [
+      "tɕ",
+      {
+       "raw": " "
+      },
+      "dʑ"
+     ],
+     "c̣ x̣"
+    ],
+    [
+     [
+      "ɝ",
+      {
+       "raw": " "
+      },
+      "r",
+      {
+       "raw": " "
+      },
+      "j",
+      {
+       "raw": " "
+      },
+      "w",
+      {
+       "raw": " "
+      },
+      "ɥ"
+     ],
+     "r̈ r j w ẅ"
+    ],
+    [
+     [
+      {
+       "c": [
+        "a",
+        "underdot"
+       ]
+      },
+      {
+       "raw": " "
+      },
+      "ɛ",
+      {
+       "raw": " "
+      },
+      "ɪ",
+      {
+       "raw": " "
+      },
+      "ɔ",
+      {
+       "raw": " "
+      },
+      "ʊ",
+      {
+       "raw": " "
+      },
+      "a",
+      "ⁿ",
+      {
+       "raw": " "
+      },
+      "e",
+      "ⁿ"
+     ],
+     "ạ ẹ ị ọ ụ aṃ eṃ"
+    ],
+    [
+     [
+      "ʈ",
+      "h",
+      {
+       "raw": " "
+      },
+      "ɖ",
+      "h",
+      {
+       "raw": " "
+      },
+      "ɾ",
+      "h",
+      {
+       "raw": " "
+      },
+      "p",
+      "f",
+      {
+       "raw": " "
+      },
+      "t",
+      "h",
+      {
+       "raw": " "
+      },
+      "k",
+      "h"
+     ],
+     "t̤h d̤h ṛh pf th kh"
+    ],
+    [
+     [
+      "w",
+      "a",
+      "n",
+      {
+       "raw": " "
+      },
+      "k",
+      "iː",
+      "b",
+      "oː",
+      "d",
+      {
+       "raw": ","
+      },
+      {
+       "raw": " "
+      },
+      "w",
+      "a",
+      "n",
+      {
+       "raw": " "
+      },
+      "s",
+      "k",
+      "r",
+      "i",
+      "p",
+      "t",
+      {
+       "raw": ","
+      },
+      {
+       "raw": " "
+      },
+      "m",
+      "e",
+      "n",
+      "i",
+      {
+       "raw": " "
+      },
+      "l",
+      "æ",
+      "n",
+      "g",
+      "w",
+      "i",
+      "dʒ",
+      "i",
       "z"
      ],
      "one keyboard, one script, many languages"
@@ -29317,6 +29824,12 @@
    [
     "dobrí den, přátelé",
     "stage:cs",
+    "stage:en-gb",
+    "dobrí den, pr̦átelé"
+   ],
+   [
+    "dobrí den, přátelé",
+    "stage:cs",
     "stage:fi",
     "dobrii den, pr̦aatelee"
    ],
@@ -29372,6 +29885,12 @@
     "hyvää yötä ja kaunista kesää",
     "stage:fi",
     "stage:en",
+    "hüva̋ üötä ja kaunista kesa̋"
+   ],
+   [
+    "hyvää yötä ja kaunista kesää",
+    "stage:fi",
+    "stage:en-gb",
     "hüva̋ üötä ja kaunista kesa̋"
    ],
    [
@@ -29437,6 +29956,12 @@
    [
     "sok szép nyár, hosszú alma",
     "stage:hu",
+    "stage:en-gb",
+    "shock sép n̦ár, hossú alma"
+   ],
+   [
+    "sok szép nyár, hosszú alma",
+    "stage:hu",
     "stage:fi",
     "šok seep n̦aar, hossuu alma"
    ],
@@ -29497,6 +30022,12 @@
    [
     "nnọ, kedụ ka ị mere",
     "stage:ig",
+    "stage:en-gb",
+    "n̈nọ, kedụ ka ị mere"
+   ],
+   [
+    "nnọ, kedụ ka ị mere",
+    "stage:ig",
     "stage:fi",
     "n̈nọ, kedụ ka ị mere"
    ],
@@ -29552,6 +30083,12 @@
     "dobra noc, kochani",
     "stage:pl",
     "stage:en",
+    "dobra noc, koḳan̦i"
+   ],
+   [
+    "dobra noc, kochani",
+    "stage:pl",
+    "stage:en-gb",
     "dobra noc, koḳan̦i"
    ],
    [
@@ -29617,6 +30154,12 @@
    [
     "habari za asubuhi, karibu sana",
     "stage:sw",
+    "stage:en-gb",
+    "habari za asubuhi, karibu sana"
+   ],
+   [
+    "habari za asubuhi, karibu sana",
+    "stage:sw",
     "stage:fi",
     "habari za asubuhi, karibu sana"
    ],
@@ -29672,6 +30215,12 @@
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:en",
+    "güneșli biṛ gün, iji günleṛ"
+   ],
+   [
+    "güneşli bir gün, iyi günler",
+    "stage:tr",
+    "stage:en-gb",
     "güneșli biṛ gün, iji günleṛ"
    ],
    [
@@ -29956,6 +30505,81 @@
      null
     ],
     [
+     "en",
+     "sun",
+     "san"
+    ],
+    [
+     "en",
+     "cat",
+     "kät"
+    ],
+    [
+     "en",
+     "car",
+     "kár"
+    ],
+    [
+     "en",
+     "about",
+     "ëbawt"
+    ],
+    [
+     "en-gb",
+     "the",
+     "ḍë"
+    ],
+    [
+     "en-gb",
+     "sun",
+     "san"
+    ],
+    [
+     "en-gb",
+     "cat",
+     "kät"
+    ],
+    [
+     "en-gb",
+     "car",
+     "ká"
+    ],
+    [
+     "en-gb",
+     "letter",
+     "letë"
+    ],
+    [
+     "en-gb",
+     "hot",
+     "hot"
+    ],
+    [
+     "en-gb",
+     "bath",
+     "báṭ"
+    ],
+    [
+     "en-gb",
+     "go",
+     "gëw"
+    ],
+    [
+     "en-gb",
+     "nurse",
+     "ne̋s"
+    ],
+    [
+     "en-gb",
+     "near",
+     "nië"
+    ],
+    [
+     "en-gb",
+     "nosuchword",
+     null
+    ],
+    [
      "zh",
      "ni",
      "ni"
@@ -30120,6 +30744,51 @@
     [
      "en",
      "zzz",
+     null
+    ],
+    [
+     "en",
+     "san",
+     "son"
+    ],
+    [
+     "en",
+     "kät",
+     "cat"
+    ],
+    [
+     "en-gb",
+     "ḍë",
+     "the"
+    ],
+    [
+     "en-gb",
+     "ká",
+     "car"
+    ],
+    [
+     "en-gb",
+     "hot",
+     "hot"
+    ],
+    [
+     "en-gb",
+     "báṭ",
+     "bath"
+    ],
+    [
+     "en-gb",
+     "gëw",
+     "go"
+    ],
+    [
+     "en-gb",
+     "ne̋s",
+     "nurse"
+    ],
+    [
+     "en-gb",
+     "kár",
      null
     ],
     [
@@ -30488,6 +31157,16 @@
      "Șejkspír rowt Hämlët; Diafon rídz it."
     ],
     [
+     "stage:en-gb",
+     "The car is hot; go near the nurse.",
+     "Ḍë ká iz hot; gëw nië ḍë ne̋s."
+    ],
+    [
+     "stage:en-gb",
+     "Water after the bath.",
+     "Wótë áftë ḍë báṭ."
+    ],
+    [
      "stage:zh",
      "Ni3 hao3, shi4 jie4!",
      "Niˇ ḳawˇ, șïˋ c̣ieˋ!"
@@ -30545,6 +31224,16 @@
      "Shakespeare wrote Hamlet; Diafon reads it."
     ],
     [
+     "stage:en-gb",
+     "The car is hot; go near the nurse.",
+     "The car is hot; go near the nurse."
+    ],
+    [
+     "stage:en-gb",
+     "Water after the bath.",
+     "Water after the bath."
+    ],
+    [
      "stage:zh",
      "Ni3 hao3, shi4 jie4!",
      "Nǐ hǎo, shì jiè!"
@@ -30592,6 +31281,14 @@
     [
      "Shakespeare wrote Hamlet; Diafon reads it.",
      "script"
+    ],
+    [
+     "The car is hot; go near the nurse.",
+     "stage:en"
+    ],
+    [
+     "Water after the bath.",
+     "stage:en"
     ],
     [
      "Ni3 hao3, shi4 jie4!",

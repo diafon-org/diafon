@@ -59,8 +59,11 @@ first time it is needed.
 
 Most languages are converted by rule, letter by letter. English and
 Mandarin spelling does not show the sound, so each of them has a
-dictionary. Hungarian has rules, and a dictionary for the words the rules
-get wrong.
+dictionary. English has two, because its two standard accents differ in
+many words: *car* is <span class="ug">kár</span> in American English and <span class="ug">ká</span> in British English.
+The British dictionary is the smaller one, and a word it lacks is read
+letter by letter. Hungarian has rules, and a dictionary for the words the
+rules get wrong.
 
 <div class="dicts" id="dicts" markdown="0"></div>
 

@@ -47,12 +47,14 @@ SENTENCES = ['șok sép n̦ár', 'Șanˉ, șok!', 'ȘAN', 'G̦ P̦ G̤ T̤ Ü Ș
 READ_ONLY = ['dd̦', 'kkk', 'tt', 't‍t', 'Șș', 'Ș‍ș', 'jj', 'x-ray: y', 'ma5 ma9', 'ǵ']    # read, not always written back the same
 DETECT = ['Șok sép n̦ár, hossú älmä', 'sok szép nyár, hosszú alma', 'dobrý den, přátelé', 'hyvää yötä kaikille',
           'Dobra noc, kochani', 'günaydın', 'habari za asubuhi', 'ma1 ma2 ma3', 'K̤ Ẹ̀']
-LEX_READ = {'en': ['the', 'quick', 'Shakespeare', 'meeting', 'facebook', 'nosuchword'],
+LEX_READ = {'en': ['the', 'quick', 'Shakespeare', 'meeting', 'facebook', 'nosuchword', 'sun', 'cat', 'car', 'about'],
+            'en-gb': ['the', 'sun', 'cat', 'car', 'letter', 'hot', 'bath', 'go', 'nurse', 'near', 'nosuchword'],
             'zh': ['ni', 'hao3', 'Ni3hao3', 'nihao', 'you', 'lü4', 'zhong1', 'xi1', 'shi4', 'si1',
                    'nǐ', 'Nǐhǎo', 'zhōngguó', "Xī'ān", 'Hénán', 'henan', 'lǜ', 'wǒ', 'BĚIJĪNG'],
             'la': ['hoc', 'vitae', 'quo'],
             'hu': ['jamaica', 'Bach', 'tea', 'Cudjoe', 'nosuchword']}
-LEX_WRITE = {'en': ['ḍë', 'kwịk', 'rid', 'rẹd', 'Șejkspir', 'zzz'],
+LEX_WRITE = {'en': ['ḍë', 'kwịk', 'rid', 'rẹd', 'Șejkspir', 'zzz', 'san', 'kät'],
+             'en-gb': ['ḍë', 'ká', 'hot', 'báṭ', 'gëw', 'ne̋s', 'kár'],
              'hu': ['fojók', 'gạjj', 'hẹjẹș', 'fọt', 'Hẹjẹs'],
              'zh': ['ni', 'ḳaw', 'c̤uṇ', 's̤ï', 'niˇ', 'ḳawˇ', 'liowˊ', 'kuejˋ', 'lüˋ', 'uoˇ', 'Ṣiˉ', 'r̈ˋ']}
 LEX_LOAN = {'hu': ['meeting', 'like', 'house', 'taxi', 'team', 'tagja', 'meetingen', 'Facebook', 'show', 'think', 'alma',
@@ -65,6 +67,7 @@ LEX_TEXTS = {'stage:hu': ['Sok szép nyár. Folyó, gally, hely; helyes.', 'Meet
                           'Streamingajánlójában online teaház, felkerült; tea, team.', 'Cudjoe East, Ocho Rios.',
                           'Míting és meeting; lájk, like, lájkol.'],
              'stage:en': ['The quick brown fox jumps over the lazy dog.', 'Shakespeare wrote Hamlet; Diafon reads it.'],
+             'stage:en-gb': ['The car is hot; go near the nurse.', 'Water after the bath.'],
              'stage:zh': ['Ni3 hao3, shi4 jie4!', 'nihao ma', "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ."]}
 
 
