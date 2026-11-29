@@ -1,7 +1,7 @@
 // The container app: how to turn the keyboard on, a field to try it in, a
-// converter for text in any spelling, and the how-to. The keyboard's own
-// settings are in the keyboard (the gear on its strip): without full access
-// the two share no storage, and Diafon asks for none.
+// converter for text in any spelling, and the how-to. The keyboards have no
+// settings: what one writes is which keyboard it is. Without full access the
+// app shares no storage with them, and Diafon asks for none.
 import SwiftUI
 
 @main
@@ -28,7 +28,7 @@ struct SetupView: View {
                 Section("Turn it on, once") {
                     Text("1. Settings → General → Keyboard → Keyboards → Add New Keyboard… → Diafon, and turn on Diafon and the languages you write.")
                     Text("2. In any text field, hold the globe (or the keyboard switcher below the keys) and pick Diafon or one of its languages.")
-                    Text("Diafon does not ask for full access: no network, nothing stored but its settings.")
+                    Text("Diafon does not ask for full access: no network, nothing stored.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Button("Open Settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -102,8 +102,8 @@ struct HowToView: View {
                 Text("After a consonant y is the anchor and q the dot. After a vowel y is the double dot, q makes it long, yq is both, and qy is the dot below.")
                 Text("A doubled consonant is the long one. For a plain y or q after a letter, type it twice.")
                 Text("The letter being typed stays provisional until the next key settles it.")
-                Text("Diafon and each language's spelling are keyboards of their own: switch between them with the globe, as between any keyboards. The space bar names the one in use. Hold the Diafon key for the settings.")
-                Text("A digit after a syllable is its tone, which the Diafon fonts draw above it. Turn tones off in the settings to leave them out.")
+                Text("Diafon and each language's spelling are keyboards of their own: switch between them with the globe, as between any keyboards. A language's keyboard has its code on the space bar.")
+                Text("A digit after a syllable is its tone, which the Diafon fonts draw above it.")
                 Text("Select text in any spelling and the strip offers to convert it to the spelling in use.")
             }
             .navigationTitle("How to")

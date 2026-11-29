@@ -1,8 +1,7 @@
 // The keyboard in the simulator, typed on as a person would: the app's Try
 // field, Diafon picked with the system's globe, keys tapped by their
 // accessibility ids (key:s, key:space, key:delete…), the field read back.
-// Every case runs in both tail modes (marked text, then rewritten plain
-// text, switched in the keyboard's own settings panel). `make uitest`.
+// `make uitest`.
 import XCTest
 
 final class KeyboardTests: XCTestCase {
@@ -53,18 +52,6 @@ final class KeyboardTests: XCTestCase {
         add(a)
     }
 
-    /// Underlined (marked) tail on or off, in the keyboard's settings panel.
-    private func setMarked(_ on: Bool) {
-        start()
-        key("diafon").press(forDuration: 0.8)          // a hold on the logo key: the settings
-        let sw = app.switches.matching(NSPredicate(format: "label CONTAINS 'Underline' OR identifier CONTAINS 'Underline'")).firstMatch
-        let toggle = sw.exists ? sw : app.switches.element(boundBy: app.switches.count - 1)
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        if (toggle.value as? String == "1") != on { toggle.tap() }
-        shot("settings, marked \(on)")
-        app.buttons["Done"].firstMatch.tap()
-    }
-
     private func cases(_ mode: String) {
         start()
         type("sy cy aq")
@@ -99,13 +86,7 @@ final class KeyboardTests: XCTestCase {
         XCTAssertEqual(value, "ok. ", "\(mode): double space")
     }
 
-    func testMarked() {
-        setMarked(true)
-        cases("marked")
-    }
-
-    func testReplace() {
-        setMarked(false)
-        cases("replace")                                  // the default, left behind
+    func testTyping() {
+        cases("replace")
     }
 }

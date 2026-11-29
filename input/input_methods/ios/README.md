@@ -25,7 +25,7 @@ network, no full access.
 
 **State:** the keystroke logic is checked on a Mac. The app and the keyboard
 build for iOS, and a UI test types on the keyboard in the simulator (iPhone
-17, iOS 26.5) in both tail modes; every case passes. Not yet run on a device
+17, iOS 26.5); every case passes. Not yet run on a device
 or in other apps.
 
 ## How an iOS keyboard works
@@ -47,8 +47,8 @@ typed in. It gets:
 Extensions run under a tight memory limit (tens of megabytes), and without
 **full access** a keyboard has no network and no storage shared with its
 app. Diafon needs neither, so it does not ask, and the system shows no
-warning when it is turned on. As a result, its settings live in the
-keyboard (hold the logo key), not in the app.
+warning when it is turned on. As a result, the keyboard has no settings:
+one made in the app could not reach it.
 
 ## The text path, and the device pass that settles it
 
@@ -66,8 +66,8 @@ because iOS apps honour marked text unevenly:
 - **replace** (the default): the tail is plain text the keyboard remembers. The next key
   deletes back only the graphemes that differ and types the rest.
 
-The settings panel switches between them ("Underline what is being
-typed"). A changed field (`textDidChange`, `selectionDidChange`) keeps the
+The keyboard uses replace; marked stays in `Session`, checked on the Mac,
+with nothing to switch it on. A changed field (`textDidChange`, `selectionDidChange`) keeps the
 tail only if the text before the cursor still ends with it. Otherwise the
 tail is left where it is, final (unmarked first, so the next key cannot
 overwrite it).
@@ -108,10 +108,10 @@ the tail as plain text, saved like any other: it is the default since.
 | Key | Does |
 |---|---|
 | letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones; a digit pressed while the space bar is still down goes in after the space |
-| ⇧ | next letter capital; double tap locks; on at a sentence start where the field asks, if turned on in the settings (off by default) |
+| ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
-| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; hold: the settings (the layout, tones, the capital at a sentence start, how the tail is shown) |
-| space | names what the keyboard writes (diafon, or the language's code); goes in on release; after a sign, the letters come back; two spaces after a word: a full stop and a space |
+| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; no hold |
+| space | on a language's keyboard, the language's code; bare on the Diafon keyboard; goes in on release; after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
 
@@ -128,7 +128,6 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
     Keyboard/StripView.swift          the digit row, or a word's emoji, or convert selection
-    Keyboard/SettingsPanel.swift      layout, capitals, tones, tail mode (no join: other apps' fonts misplace the marks around the joiner)
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif
@@ -158,8 +157,11 @@ Info.plist that names what it writes (`DiafonOutput`: `script` or
 alone, not a copy of the keyboard. A new one is a line under `targets` in
 project.yml, and its name in the scheme and in the app's dependencies.
 
-Without full access the keyboards share no storage, so each keeps its own
-settings (the layout, tones, the capital, the tail).
+The keyboards have no settings panel and nothing to set: what one writes is
+which keyboard it is, and the rest stands at its default (the QWERTY layout,
+tones written, no capital at a sentence start, the tail as plain text
+rewritten in place). Without full access a keyboard shares no storage with
+the app, so a setting made in the app could not reach it.
 
 ## Build
 
@@ -167,7 +169,7 @@ settings (the layout, tones, the capital, the tail).
     brew install xcodegen               # once
     make project TEAM=<your team id>    # Diafon.xcodeproj
     make sim                           # simulator build
-    make uitest                        # type on the keyboard in a simulator, both tail modes
+    make uitest                        # type on the keyboard in a simulator
     make open                          # Xcode: pick a device, run the Diafon scheme
 
 Running on your own device needs only a free Apple ID as the team, but the

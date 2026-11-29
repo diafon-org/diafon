@@ -13,8 +13,6 @@ enum Key: Equatable {
 
 final class KeyboardView: UIView {
     var onKey: ((Key) -> Void)?
-    /// A long press on the logo key: the settings.
-    var onLogoHold: ((CGPoint) -> Void)?
 
     var layoutCode = "qwerty" { didSet { if layoutCode != oldValue { rebuild() } } }
     var showsGlobe = false { didSet { if showsGlobe != oldValue { rebuild() } } }
@@ -48,11 +46,10 @@ final class KeyboardView: UIView {
     private var down: [ObjectIdentifier: Key] = [:]          // touch → the key it is on
     private var repeatTimer: Timer?
     /// The logo's hold and the space bar's, each its own: one key's touch never ends the other's wait.
-    private var logoTimer: Timer?
     /// The logo touch: where it started (letters or signs), whether it slid off the
     /// key, whether its hold opened the menu.
     private var logoTouch: ObjectIdentifier?
-    private var logoFromLetters = false, logoSlid = false, logoHeld = false
+    private var logoFromLetters = false, logoSlid = false
     /// The space touch: space goes in on release, unless a hold opened the modes.
     private var spaceTouch: ObjectIdentifier?
     private let gap: CGFloat = 6
@@ -284,19 +281,11 @@ final class KeyboardView: UIView {
             switch key {
             case .logo:
                 // as the system's 123 key: the signs come up at once, so a slide can
-                // pick one; a hold that stays on the key opens the settings instead
+                // pick one
                 logoTouch = ObjectIdentifier(t)
                 logoFromLetters = !symbolsPage
-                logoSlid = false; logoHeld = false
+                logoSlid = false
                 if logoFromLetters { symbolsPage = true }
-                let at = t.location(in: self)
-                logoTimer?.invalidate()
-                logoTimer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self] _ in
-                    guard let self, !self.logoSlid else { return }
-                    self.logoHeld = true
-                    if self.logoFromLetters { self.symbolsPage = false }
-                    self.onLogoHold?(at)
-                }
             case .space:
                 spaceTouch = ObjectIdentifier(t)
             case .backspace:
@@ -314,10 +303,9 @@ final class KeyboardView: UIView {
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let t = touches.first(where: { ObjectIdentifier($0) == logoTouch }) else { return }
         let p = t.location(in: self)
-        if logoHeld { return }
         guard let i = slot(at: p) else { return }
         let key = slots[i].key
-        if key != .logo { logoSlid = true; logoTimer?.invalidate(); logoTimer = nil }
+        if key != .logo { logoSlid = true }
         if down[ObjectIdentifier(t)] != key { down[ObjectIdentifier(t)] = key; setNeedsDisplay() }
     }
 
@@ -330,8 +318,6 @@ final class KeyboardView: UIView {
             guard let key = down.removeValue(forKey: id) else { continue }
             if id == logoTouch {
                 logoTouch = nil
-                logoTimer?.invalidate(); logoTimer = nil
-                if logoHeld { continue }
                 if logoSlid {
                     // a slide from the logo: the key let go on, once, then back where it started
                     if logoFromLetters { symbolsPage = false }

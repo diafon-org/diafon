@@ -51,7 +51,6 @@ final class KeyboardViewController: UIInputViewController {
     }()
     private let keys = KeyboardView()
     private let strip = StripView()
-    private let panel = SettingsPanel()
     private var height: NSLayoutConstraint?
     private var shifted = false, capsLock = false
     private var lastShiftTap = Date.distantPast, lastSpaceAt = Date.distantPast
@@ -72,7 +71,7 @@ final class KeyboardViewController: UIInputViewController {
         // the fonts of the apps the keyboard types into it misplaces the marks
         if prefs.join { prefs.join = false }
         view.backgroundColor = .clear                 // the system's own keyboard backdrop shows through
-        for v in [strip, keys, panel] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(v) }
+        for v in [strip, keys] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(v) }
         NSLayoutConstraint.activate([
             strip.topAnchor.constraint(equalTo: view.topAnchor),
             strip.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -82,22 +81,15 @@ final class KeyboardViewController: UIInputViewController {
             keys.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             keys.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             keys.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            panel.topAnchor.constraint(equalTo: view.topAnchor),
-            panel.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            panel.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            panel.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
-        panel.isHidden = true
 
         keys.onKey = { [weak self] in self?.key($0) }
-        keys.onLogoHold = { [weak self] _ in self?.showSettings(true) }
         keys.globeButton.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
         // a digit pressed while the space bar is still down came after the space
         strip.onDigit = { [weak self] d in self?.keys.settleSpace(); self?.key(.char(d)) }
         strip.onSwitch = { [weak self] in guard let self else { return }; self.prefs.stripDigits.toggle(); self.refresh() }
         strip.onEmoji = { [weak self] e in self?.pickEmoji(e) }
         strip.onConvert = { [weak self] in self?.convertSelection() }
-        panel.onDone = { [weak self] in self?.showSettings(false) }
         observer = NotificationCenter.default.addObserver(forName: Prefs.changed, object: nil, queue: .main) { [weak self] _ in
             self?.prefsChanged()
         }
@@ -304,15 +296,6 @@ final class KeyboardViewController: UIInputViewController {
         let target = prefs.output
         let source = Diafon.shared.sourceFor(text, target: target, prefer: prefs.preferredSources)
         textDocumentProxy.insertText(Diafon.shared.convert(text, source, target, tones: prefs.tones, join: prefs.join))
-        refresh()
-    }
-
-    // MARK: the settings
-
-    private func showSettings(_ on: Bool) {
-        session.flush()
-        if on { panel.refresh() }
-        panel.isHidden = !on
         refresh()
     }
 
