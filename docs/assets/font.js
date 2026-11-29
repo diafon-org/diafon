@@ -39,11 +39,23 @@ const label = side => side === 'script' ? 'Diafon' : side === 'auto' ? 'detect' 
 // in both, the chosen one first, and the words that differ are marked
 const ACCENTS = ['stage:en-gb', 'stage:en'];
 let shown = '';                                    // the result as plain text (the chosen accent's), for copy, swap and the font try-out
-function both(a, b, la, lb){
+const WORDS = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
+// the words of a text the dictionary of a spelling does not read, one flag per run between spaces
+const unread = (text, side) => text.split(/(\s+)/).map(run =>
+  (run.match(WORDS) || []).some(w => core.readWord(w, side.slice(6)).how === 'fallback'));
+function both(text, sa, a, sb, b){
   const ta = a.split(/(\s+)/), tb = b.split(/(\s+)/), same = ta.length === tb.length;
-  const line = (mine, other, name) => `<p class="cv-acc"><span class="cv-lab">${esc(name)}</span>` +
-    mine.map((w, i) => same && i % 2 === 0 && w !== other[i] ? `<mark>${esc(w)}</mark>` : esc(w)).join('') + '</p>';
-  return line(ta, tb, la) + line(tb, ta, lb);
+  let lost = 0;
+  const line = (mine, other, side) => {
+    const no = unread(text, side), fits = no.length === mine.length;
+    // a word the dictionary lacks has no reading: it stays as spelled, dimmed, and is no difference
+    const word = (w, i) => {
+      if (fits && no[i]) { if (side === sa) lost++; return `<span class="cv-unread" title="not in the dictionary">${esc(w)}</span>`; }
+      return same && i % 2 === 0 && w !== other[i] && !(fits && unread(text, side === sa ? sb : sa)[i]) ? `<mark>${esc(w)}</mark>` : esc(w);
+    };
+    return `<p class="cv-acc"><span class="cv-lab">${esc(label(side))}</span>${mine.map(word).join('')}</p>`;
+  };
+  return [line(ta, tb, sa) + line(tb, ta, sb), lost];
 }
 
 let turn = 0;
@@ -64,10 +76,12 @@ function convert(){
     try { out = core.convert(text, from, $to.value); }
     catch (e) { $note.textContent = 'This text could not be converted: ' + e.message; return; }
     shown = out;
-    if (other) $out.innerHTML = both(out, core.convert(text, other, 'script'), label(from), label(other));
+    let lost = 0;
+    if (other) [$out.innerHTML, lost] = both(text, from, out, other, core.convert(text, other, 'script'));
     else $out.textContent = out;
     $out.classList.toggle('ug', $to.value === 'script');
-    $note.textContent = ($from.value === 'auto' ? 'read as ' + label(from) + ' · ' : '') + text.trim().split(/\s+/).length + ' words';
+    $note.textContent = ($from.value === 'auto' ? 'read as ' + label(from) + ' · ' : '') + text.trim().split(/\s+/).length + ' words' +
+      (lost ? ' · ' + lost + ' not in the ' + label(from) + ' dictionary' : '');
   }).catch(e => { if (mine === turn) $note.textContent = 'The dictionary did not load: ' + e.message; });
 }
 let timer = null;

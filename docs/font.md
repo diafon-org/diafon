@@ -30,7 +30,7 @@ Other fonts show Diafon too, but place the marks less exactly.
     </select></label>
     <label>size <input type="range" id="tf-size" min="14" max="72" value="30"></label>
   </div>
-  <div class="tf-text" id="tf-text" contenteditable="true" spellcheck="false">Ḍë Nórṭ Wind ënd ḍë San wr̈ dispjútiṇ wic̦ wáz ḍạ stróṇr̈. Hüva̋ päiva̋, kítos. Niˇ ḳawˇ, c̦uṇˉkuoˊ. Boṃ veṃ blaṃ.</div>
+  <div class="tf-text" id="tf-text" contenteditable="true" spellcheck="false">Ḍë Nórṭ Wind ënd ḍë San wr̈ dispjútiṇ wic̦ wáz ḍë stróṇr̈. Hüva̋ päiva̋, kítos. Niˇ ḳawˇ, c̦uṇˉkuoˊ. Boṃ veṃ blaṃ.</div>
   <p class="tryout-help">Edit the text, or paste your own from the converter below.</p>
 </div>
 
@@ -62,8 +62,8 @@ Mandarin spelling does not show the sound, so each of them has a
 dictionary. English has two, because its two standard accents differ in
 many words: *car* is <span class="ug">ká</span> in English and <span class="ug">kár</span> in American. An English text
 converted to Diafon is shown in both, with the words that differ marked.
-The English dictionary is the smaller one, and a word it lacks is read
-letter by letter. Hungarian has rules, and a dictionary for the words the
+The English dictionary is the smaller one. A word it lacks has no reading
+and stays as it is spelled, shown dimmed. Hungarian has rules, and a dictionary for the words the
 rules get wrong.
 
 <div class="dicts" id="dicts" markdown="0"></div>
