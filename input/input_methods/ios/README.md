@@ -131,8 +131,10 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif
-    App/DiafonApp.swift               the app: setup, try, convert, how-to
-    App/Learn.swift                   the Learn tab: the Input page's lessons (lessons.json), a language's sounds step by step, a practice any keyboard can type, what is done kept on the phone
+    App/DiafonApp.swift               the app's four tabs, and Setup: turning the keyboards on, a field to try them in
+    App/Story.swift                   the Diafon tab: the alphabet in short, as the site's home page tells it, and a link to the site
+    App/Learn.swift                   the Learn tab: the Input page's lessons (lessons.json), a language's sounds step by step; a step is done when its reader marks it, the practice (any keyboard can type it) is optional; what is done is kept on the phone
+    App/Letters.swift                 the Letters tab: every letter with its keys; a tap shows its sounds and their languages
     App/Assets.xcassets               the icon (copied from docs/logo/png by `make icon`)
     check/SessionCheck.swift          the Mac check of Session, driven by tests/test_ios_session.py
     UITests/KeyboardTests.swift       the keyboard in a simulator: keys tapped by accessibility id, the field read back

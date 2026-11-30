@@ -24,6 +24,7 @@ final class KeyboardTests: XCTestCase {
     private func start() {
         app = XCUIApplication()
         app.launch()
+        app.tabBars.buttons["Setup"].firstMatch.tap()        // the Try field is on the Setup tab
         XCTAssertTrue(field.waitForExistence(timeout: 10))
         field.tap()
         for _ in 0..<4 {

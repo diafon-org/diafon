@@ -1,5 +1,7 @@
-// The container app: how to turn the keyboard on, a field to try it in, a
-// converter for text in any spelling, and the how-to. The keyboards have no
+// The container app, four tabs: Diafon (the alphabet in short, Story.swift),
+// Learn (the lessons, Learn.swift), Letters (every letter and its keys,
+// Letters.swift) and Setup (turning the keyboards on, a field to try them in).
+// A converter for long texts is on the site. The keyboards have no
 // settings: what one writes is which keyboard it is. Without full access the
 // app shares no storage with them, and Diafon asks for none.
 import SwiftUI
@@ -12,10 +14,10 @@ struct DiafonApp: App {
 struct ContentView: View {
     var body: some View {
         TabView {
+            StoryView().tabItem { Label("Diafon", systemImage: "character.book.closed") }
             LearnView().tabItem { Label("Learn", systemImage: "graduationcap") }
+            LettersView().tabItem { Label("Letters", systemImage: "square.grid.3x3") }
             SetupView().tabItem { Label("Setup", systemImage: "keyboard") }
-            ConvertView().tabItem { Label("Convert", systemImage: "arrow.left.arrow.right") }
-            HowToView().tabItem { Label("How to", systemImage: "questionmark.circle") }
         }
         .tint(Color(red: 0x0E / 255, green: 0x7C / 255, blue: 0x86 / 255))
     }
@@ -43,7 +45,11 @@ struct SetupView: View {
                         .textInputAutocapitalization(.never)
                         .accessibilityIdentifier("trial")
                 }
-                Section("Each language's spelling, from the same keys") {
+                Section {
+                    Text("Diafon and each language's spelling are keyboards of their own. Switch between them with the globe, as between any keyboards. A language's keyboard has its code on the space bar.")
+                    Text("Select text in any spelling and the strip above the keys offers to convert it.")
+                }
+                Section("The keyboards: the same keys, each language's spelling") {
                     ForEach(Prefs.languages, id: \.0) { code, name in
                         if let st = Diafon.shared.stages[code], !st.sample.isEmpty {
                             VStack(alignment: .leading, spacing: 2) {
@@ -55,59 +61,7 @@ struct SetupView: View {
                     }
                 }
             }
-            .navigationTitle("Diafon")
-        }
-    }
-}
-
-struct ConvertView: View {
-    @State private var text = ""
-    @State private var source = "auto"
-    @State private var target = "script"
-    private var outputs: [(String, String)] { [("script", "Diafon")] + Prefs.languages.map { ("stage:" + $0.0, $0.1) } }
-    private var detected: String { Diafon.shared.sourceFor(text, target: target, prefer: Prefs.shared.preferredSources) }
-    private var result: String { text.isEmpty ? "" : Diafon.shared.convert(text, source == "auto" ? detected : source, target) }
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Text, in any spelling") {
-                    TextField("paste or type", text: $text, axis: .vertical).lineLimit(3...10)
-                }
-                Section {
-                    Picker("From", selection: $source) {
-                        Text(text.isEmpty ? "Detect" : "Detect (\(label(detected)))").tag("auto")
-                        ForEach(outputs, id: \.0) { Text($0.1).tag($0.0) }
-                    }
-                    Picker("To", selection: $target) {
-                        ForEach(outputs, id: \.0) { Text($0.1).tag($0.0) }
-                    }
-                }
-                Section("Result") {
-                    Text(result).font(.custom("DiafonSerif-Regular", size: 20)).textSelection(.enabled)
-                    Button("Copy") { UIPasteboard.general.string = result }.disabled(result.isEmpty)
-                }
-            }
-            .navigationTitle("Convert")
-        }
-    }
-
-    private func label(_ out: String) -> String { outputs.first { $0.0 == out }?.1 ?? out }
-}
-
-struct HowToView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                Text("Twenty-four keys are Diafon's letters. The other two, y and q, are not letters: typed after a letter, they put its mark on. sy → ș, tq → ṭ, uy → ü, aq → á.")
-                Text("After a consonant y is the anchor and q the dot. After a vowel y is the double dot, q makes it long, yq is both, and qy is the dot below.")
-                Text("A doubled consonant is the long one. For a plain y or q after a letter, type it twice.")
-                Text("The letter being typed stays provisional until the next key settles it.")
-                Text("Diafon and each language's spelling are keyboards of their own: switch between them with the globe, as between any keyboards. A language's keyboard has its code on the space bar.")
-                Text("A digit after a syllable is its tone, which the Diafon fonts draw above it.")
-                Text("Select text in any spelling and the strip offers to convert it to the spelling in use.")
-            }
-            .navigationTitle("How to")
+            .navigationTitle("Setup")
         }
     }
 }

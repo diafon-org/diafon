@@ -141,7 +141,7 @@ struct LearnView: View {
 
     private func intro(_ l: LessonLanguage) -> String {
         let n = store.steps.count
-        return "\(n) steps cover the typing of \(l.name)." + (l.words ? " Each one adds a few letters and practises them in real words."
+        return "\(n) steps cover the typing of \(l.name)." + (l.words ? " Each one adds a few letters and shows them in real words, with a practice for whoever wants it."
                                                                : " There are no example words for \(l.name) yet: the lessons show its letters.")
             + (l.review == "reviewed" ? "" : " Its sounds have not been reviewed yet and may change.")
     }
@@ -171,6 +171,7 @@ struct Practice: Hashable { let title: String; let items: [DrillItem]; let key: 
 struct LessonView: View {
     let key: String
     @ObservedObject private var store = Lessons.shared
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let l = store.lesson(key), items = store.items(key)
@@ -196,11 +197,12 @@ struct LessonView: View {
                 }
             }
             Section {
-                if items.isEmpty {
-                    Button(store.isDone(key) ? "Read" : "Mark as read") { store.setDone(key) }.disabled(store.isDone(key))
-                } else {
-                    NavigationLink("Practise these", value: Practice(title: Lessons.title[key] ?? key, items: items, key: key)).bold()
+                // the practice is there for whoever wants it; a step is done when its reader says so
+                if !items.isEmpty {
+                    NavigationLink("Practise these", value: Practice(title: Lessons.title[key] ?? key, items: items, key: key))
                 }
+                Button(store.isDone(key) ? "Done" : "Mark as done") { store.setDone(key); dismiss() }
+                    .bold().disabled(store.isDone(key))
             }
         }
         .navigationTitle(Lessons.title[key] ?? key)
