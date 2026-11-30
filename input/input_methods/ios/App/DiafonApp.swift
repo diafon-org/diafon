@@ -12,6 +12,7 @@ struct DiafonApp: App {
 struct ContentView: View {
     var body: some View {
         TabView {
+            LearnView().tabItem { Label("Learn", systemImage: "graduationcap") }
             SetupView().tabItem { Label("Setup", systemImage: "keyboard") }
             ConvertView().tabItem { Label("Convert", systemImage: "arrow.left.arrow.right") }
             HowToView().tabItem { Label("How to", systemImage: "questionmark.circle") }

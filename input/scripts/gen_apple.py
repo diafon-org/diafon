@@ -10,6 +10,7 @@ input_methods/apple/Resources/ (not committed, made by the builds).
   diafon-core.js    the alphabet in JavaScript, as the site runs it
   diafon-keys.js    the typing in JavaScript, as the Input page runs it
   diafon-glue.js    what the apps ask of the two (apple/Core)
+  lessons.json      the lessons of the Input page (web/lessons-data.js); the iOS app's Learn tab
   emoji.json        the word -> emoji choices (data/emoji.json); the iOS keyboard's
   DiafonSerif-Regular.ttf   the font the iOS screens show Diafon in
 
@@ -46,6 +47,11 @@ def main():
     shutil.copyfile(os.path.join(ROOT, 'web', 'diafon-keys.js'), os.path.join(OUT, 'diafon-keys.js'))
     shutil.copyfile(os.path.join(ROOT, 'input_methods', 'apple', 'Core', 'diafon-glue.js'), os.path.join(OUT, 'diafon-glue.js'))
     shutil.copyfile(os.path.join(ROOT, 'data', 'emoji.json'), os.path.join(OUT, 'emoji.json'))
+    # the lessons, as the Input page has them (web/lessons-data.js, scripts/gen_lessons.py): the app's Learn tab
+    js = open(os.path.join(ROOT, 'web', 'lessons-data.js'), encoding='utf-8').read()
+    lessons = json.loads(js[js.index('{'):js.rindex('}') + 1])
+    with open(os.path.join(OUT, 'lessons.json'), 'w', encoding='utf-8') as f:
+        json.dump(lessons, f, ensure_ascii=False, separators=(',', ':'))
     shutil.copyfile(os.path.join(REPO, 'fonts', 'DiafonSerif-Regular.ttf'), os.path.join(OUT, 'DiafonSerif-Regular.ttf'))
     size = sum(os.path.getsize(os.path.join(OUT, n)) for n in os.listdir(OUT)) // 1024
     print(f'input_methods/apple/Resources: alphabet {spec["version"]}, typing {profile["id"]}, {size} KB')
