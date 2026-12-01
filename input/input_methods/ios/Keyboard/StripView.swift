@@ -34,6 +34,9 @@ final class StripView: UIView {
         super.init(frame: frame)
         digits.onDigit = { [weak self] d in UIDevice.current.playInputClick(); self?.onDigit?(d) }
         scroll.showsHorizontalScrollIndicator = false
+        if #available(iOS 26.0, *) {                  // no blur over the content at the edges
+            for e in [scroll.topEdgeEffect, scroll.bottomEdgeEffect, scroll.leftEdgeEffect, scroll.rightEdgeEffect] { e.isHidden = true }
+        }
         row.axis = .horizontal
         row.spacing = 6
         row.alignment = .center
@@ -96,13 +99,9 @@ final class StripView: UIView {
     }
 
     private func emojiChip(_ e: String, tap: @escaping () -> Void) -> UIView {
-        var cfg = UIButton.Configuration.plain()
-        cfg.attributedTitle = AttributedString(e, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 26)]))
-        cfg.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8)
-        let b = UIButton(configuration: cfg)
-        b.accessibilityLabel = e
-        b.addAction(UIAction { _ in tap() }, for: .touchUpInside)
-        return b
+        let c = EmojiChip(e)
+        c.addAction(UIAction { _ in tap() }, for: .touchUpInside)
+        return c
     }
 
     private func chip(_ big: String, _ small: String, tap: @escaping () -> Void) -> UIView {
@@ -120,6 +119,35 @@ final class StripView: UIView {
         b.accessibilityLabel = "\(big), \(small)"
         b.addAction(UIAction { _ in tap() }, for: .touchUpInside)
         return b
+    }
+}
+
+/// An emoji of the strip: a label and nothing else. A system button draws its title
+/// through effects of its own, and on a phone they left the emoji blurred.
+final class EmojiChip: UIControl {
+    private let label = UILabel()
+
+    init(_ e: String) {
+        super.init(frame: .zero)
+        label.text = e
+        label.font = .systemFont(ofSize: 26)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(label)
+        layer.cornerRadius = 6
+        NSLayoutConstraint.activate([
+            label.centerYAnchor.constraint(equalTo: centerYAnchor),
+            label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
+            label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
+            heightAnchor.constraint(equalToConstant: 38),
+        ])
+        isAccessibilityElement = true
+        accessibilityLabel = e
+        accessibilityTraits = .button
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    override var isHighlighted: Bool {
+        didSet { backgroundColor = isHighlighted ? Theme.pressed : .clear }
     }
 }
 

@@ -244,8 +244,11 @@ final class KeyboardViewController: UIInputViewController {
             // the word as typed for Diafon, then as usually spelled (read by the person's own
             // spellings): with conversion on, laza or cool typed as written finds its emoji too
             let spellings = prefs.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
-            let plain = Emoji.plain(session.word, spellings: spellings)
-            emoji = prefs.enabled ? Array(NSOrderedSet(array: Emoji.choices(Diafon.shared.render(session.word, tones: false)) + plain).array.prefix(16)) as! [String] : plain
+            // the keyboard's own language names its emoji first; the Diafon keyboard has none,
+            // the phone's languages stand in
+            let own = prefs.universal ? Locale.preferredLanguages.map { String($0.prefix(2)).lowercased() } : [prefs.language]
+            let plain = Emoji.plain(session.word, spellings: spellings, languages: own)
+            emoji = prefs.enabled ? Array(NSOrderedSet(array: Emoji.choices(Diafon.shared.render(session.word, tones: false), languages: own) + plain).array.prefix(16)) as! [String] : plain
         }
         Trace.log("strip word \(Trace.q(session.word)) run \(Trace.q(session.run)) pending \(Trace.q(session.pending)) -> \(emoji.prefix(4).joined())")
         strip.show(emoji.isEmpty ? .digits(nil) : prefs.stripDigits ? .digits(emoji[0]) : .emoji(emoji))

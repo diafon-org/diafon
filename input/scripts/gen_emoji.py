@@ -19,16 +19,25 @@ conversion off the keyboard reads the word typed by the person's own
 spellings into Diafon and matches it on the bare letters alone (Emoji.swift,
 plain), so the table needs no spelled keys.
 
-The set is curated, not every emoji (2026-11-18): Unicode's 2019 frequency
-ranking, its first TOP with gender variants merged into the neutral one (as
-Unicode itself counts them), then ADD (the 2024-25 rankings' top emoji that
-2019 could not rank, and hand picks), then every country's flag.
+  data/emoji_words.yaml
+      everyday words CLDR does not name an emoji by, per language, by hand;
+      a word's emoji from there are offered before the others
 
-  {"rank": [emoji, most used first, then ADD, then the flags in CLDR order],
-   "words": {Diafon word, lower case, no tones: [indices into rank, most used first]}}
+The set is every emoji CLDR names (2026-12-01; skin tones and gendered
+variants left to the system's picker): Unicode's 2019 frequency ranking with
+gender variants merged into the neutral one (as Unicode itself counts them),
+then ADD (the 2024-25 rankings' top emoji that 2019 could not rank, and hand
+picks), then the rest in CLDR's order, then every country's flag.
 
-The keyboard offers a word's own emoji first, then from the third letter
-those of the words it begins (Emoji.swift).
+  {"rank": [emoji, most used first, then ADD, the rest, the flags in CLDR order],
+   "langs": [language codes; a language's bit is its place here],
+   "words": {Diafon word, lower case, no tones: [index into rank * 256 + bits, most used first]}}
+
+A pair's bits say which languages name the emoji by the word (bit i: langs[i])
+and whether it is a hand pick (bit 7, HAND). The keyboard offers the emoji of
+its own language's words first, hand picks foremost, then the other
+languages'; a word's own emoji, then from the third letter those of the words
+it begins (Emoji.swift).
 
 Usage: gen_emoji.py   (sources missing: the committed file is kept)
 """
@@ -38,6 +47,8 @@ import re
 import sys
 import unicodedata as ud
 
+import yaml
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import alphabet_ref           # noqa: E402  (puts the alphabet's scripts on the path)
@@ -46,13 +57,14 @@ import script                 # noqa: E402
 import stages                 # noqa: E402
 
 SRC = os.path.join(alphabet_ref.PATH, 'data', 'lexicon', 'sources', 'emoji')     # CLDR, beside the alphabet's other sources
-OUT = os.path.join(ROOT, 'data', 'emoji.json')       # beside the lexicons, not one of them
-LANGS = ['en', 'hu', 'cs', 'pl', 'fi', 'tr', 'sw']
-TOP = 400               # the most used, from freq.txt (gender variants merged)
+OUT = os.path.join(ROOT, 'data', 'emoji.json')
+EXTRA = os.path.join(ROOT, 'data', 'emoji_words.yaml')    # the hand picks
+LANGS = ['en', 'hu', 'cs', 'pl', 'fi', 'tr', 'sw']       # at most 7: a pair's low bits, the 8th is HAND
+HAND = 128
 # the 2024-25 rankings' top emoji newer than 2019's (Gboard 2025, Meltwater 2024,
 # Brandwatch 2025, NYT), then hand picks
 ADD = ['🥰', '🫰', '🗿', '🐌']
-PER_KEY = 12            # emoji per word, most used first
+PER_KEY = 12            # emoji per word and language, most used first
 CROWD = 30              # a word of longer names naming more emoji than this is too vague
 WORD = re.compile(r"^[^\W\d_]+$")
 TONE = re.compile('[\U0001F3FB-\U0001F3FF]')       # skin tones: left to the system's own picker
@@ -66,7 +78,9 @@ def is_emoji(e):
     """A pictograph, not one of the symbols CLDR also names (braces, arrows, math)."""
     if TONE.search(e):
         return False
-    return '\ufe0f' in e or any(0x1F000 <= ord(c) <= 0x1FAFF or 0x2600 <= ord(c) <= 0x27BF for c in e)
+    # the watches and hourglasses (⌚ ⏰ ⏳) and the stars and circles (⭐ ⭕) lie outside the main blocks
+    return '\ufe0f' in e or any(0x1F000 <= ord(c) <= 0x1FAFF or 0x2600 <= ord(c) <= 0x27BF
+                                or 0x231A <= ord(c) <= 0x23FF or 0x2B00 <= ord(c) <= 0x2BFF for c in e)
 
 
 def names(code):
@@ -103,7 +117,7 @@ def is_flag(e):
 
 
 def order():
-    """The set, most used first: freq.txt's first TOP (gender merged), ADD, the flags."""
+    """The set, most used first: freq.txt (gender merged), ADD, the rest of CLDR, the flags."""
     known = []
     for f in ('annotations-en.json', 'derived-en.json'):
         d = json.load(open(os.path.join(SRC, f), encoding='utf-8'))
@@ -115,13 +129,14 @@ def order():
         if e not in seen and is_emoji(e):
             seen.add(e); rank.append(e)
     for e in open(os.path.join(SRC, 'freq.txt'), encoding='utf-8').read().split('\n'):
-        if e and len(rank) < TOP:
+        if e and not is_flag(bare(e)):
             put(neutral(bare(e), have))
     for e in ADD:
         put(bare(e))
-    for e in known:
-        if is_flag(e):
-            put(e)
+    for flags in (False, True):
+        for e in known:
+            if is_flag(e) == flags and neutral(e, have) == e:
+                put(e)
     return rank
 
 
@@ -155,8 +170,9 @@ def main():
     at = {e: i for i, e in enumerate(rank)}
     # the emoji systems show with their variation selector keep it
     shown = {bare(e): e for e in open(os.path.join(SRC, 'freq.txt'), encoding='utf-8').read().split('\n') if e}
-    words = {}
-    for code in LANGS:
+    extra = yaml.safe_load(open(EXTRA, encoding='utf-8')) or {}
+    words = {}              # Diafon word -> {index into rank: bits}
+    for bit, code in enumerate(LANGS):
         if not os.path.exists(os.path.join(SRC, f'annotations-{code}.json')):
             print(f'  {code}: no CLDR annotations, skipped')
             continue
@@ -170,22 +186,35 @@ def main():
         for e in rank:
             for w in named.get(e, ([], []))[1]:
                 crowd[w] = crowd.get(w, 0) + 1
-        n = 0
+        mine = {}           # this language's pairs: word -> {index: hand}
+        for w, picks in (extra.get(code) or {}).items():
+            k = form(ud.normalize('NFC', str(w).lower()))
+            if not k:
+                sys.exit(f'{EXTRA}: {code} {w}: cannot be read')
+            for e in picks:
+                if bare(e) not in at:
+                    sys.exit(f'{EXTRA}: {code} {w}: {e} is not in the set')
+                mine.setdefault(k, {})[at[bare(e)]] = True
         for e in rank:
             whole, parts = named.get(e, ([], []))
             for w in whole + [p for p in parts if crowd[p] <= CROWD]:
                 k = form(w)
                 if k:
-                    lst = words.setdefault(k, set())
-                    if at[e] not in lst:
-                        lst.add(at[e]); n += 1
+                    mine.setdefault(k, {}).setdefault(at[e], False)
+        n = 0
+        for k, lst in mine.items():
+            # hand picks first, then the most used
+            for i in sorted(lst, key=lambda i: (not lst[i], i))[:PER_KEY]:
+                into = words.setdefault(k, {})
+                into[i] = into.get(i, 0) | 1 << bit | (HAND if lst[i] else 0)
+                n += 1
         print(f'  {code}: {n} word-emoji pairs')
     def look(e):            # a lone symbol drawn as text by default gets the emoji selector
         if e in shown:
             return shown[e]
         return e + '\ufe0f' if len(e) == 1 and 0x2600 <= ord(e) <= 0x27BF else e
-    out = {'rank': [look(e) for e in rank],
-           'words': {k: sorted(v)[:PER_KEY] for k, v in sorted(words.items())}}
+    out = {'rank': [look(e) for e in rank], 'langs': LANGS,
+           'words': {k: [i * 256 + v[i] for i in sorted(v)] for k, v in sorted(words.items())}}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{OUT}: {len(rank)} emoji, {len(words)} words · {os.path.getsize(OUT) // 1024} KB')
 

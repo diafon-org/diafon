@@ -1,14 +1,42 @@
 // Emoji as word choices (data/emoji.json, from scripts/gen_emoji.py): a word
 // in Diafon letters -> the emoji its names give, in any language, most used
 // first; from the third letter, also those of the words it begins; failing
-// both, those of its longest stem (kuțával: kuța). Offered like a syllable's
-// characters; nothing changes in the text unless one is picked. Loaded once,
-// lazily: from $DIAFON_EMOJI (the check) or the bundle.
+// both, those of its longest stem (kuțával: kuța). The table knows which
+// languages name an emoji by a word: the emoji of the keyboard's own
+// language come first (the hand picks of data/emoji_words.yaml foremost),
+// the other languages' after them. Offered like a syllable's characters;
+// nothing changes in the text unless one is picked. Loaded once, lazily:
+// from $DIAFON_EMOJI (the check) or the bundle.
 import Foundation
 
 enum Emoji {
+    /// A word's pairs: the emoji's place in `rank` * 256 + the bits of the languages that
+    /// name it so (bit i: langs[i]) and the hand pick's (`hand`), by place.
     private struct Index { let words: [String: [Int]]; let keys: [String] }
-    private struct Table { let rank: [String]; let exact: Index; let base: Index }
+    private struct Table { let rank: [String]; let langs: [String]; let exact: Index; let base: Index }
+    private static let hand = 128
+
+    /// The bits of the languages whose words come first.
+    private static func bits(_ languages: [String], _ t: Table) -> Int {
+        languages.reduce(0) { $0 | (t.langs.firstIndex(of: $1).map { 1 << $0 } ?? 0) }
+    }
+
+    /// Pairs of one emoji joined: one pair, with the bits of all.
+    private static func joined(_ pairs: [Int]) -> [Int: Int] {
+        var out: [Int: Int] = [:]
+        for p in pairs { out[p >> 8, default: 0] |= p & 255 }
+        return out
+    }
+
+    /// Places in `rank`, the wanted languages' first (their hand picks foremost) when
+    /// `own` is true, the others' when false; each part most used first.
+    private static func part(_ pairs: [Int: Int], _ want: Int, own: Bool) -> [Int] {
+        let mine = pairs.filter { ($0.value & want != 0) == own }
+        return mine.keys.sorted { a, b in
+            let ha = own && mine[a]! & hand != 0, hb = own && mine[b]! & hand != 0
+            return ha != hb ? ha : a < b
+        }
+    }
 
     /// A Diafon word on its bare letters alone: no marks, no tone signs, as a word
     /// typed without accents reads (szemuveg for szemüveg).
@@ -38,27 +66,28 @@ enum Emoji {
             guard let data = try? Data(contentsOf: url),
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { continue }
             let words = json["words"] as? [String: [Int]] ?? [:]
-            var based: [String: Set<Int>] = [:]
-            for (k, v) in words { based[base(k), default: []].formUnion(v) }
-            let b = based.mapValues { Array($0.sorted().prefix(12)) }
-            return Table(rank: json["rank"] as? [String] ?? [], exact: Index(words: words, keys: words.keys.sorted()),
-                         base: Index(words: b, keys: b.keys.sorted()))
+            var based: [String: [Int]] = [:]
+            for (k, v) in words { based[base(k), default: []] += v }
+            let b = based.mapValues { v in joined(v).map { $0.key << 8 | $0.value }.sorted() }
+            return Table(rank: json["rank"] as? [String] ?? [], langs: json["langs"] as? [String] ?? [],
+                         exact: Index(words: words, keys: words.keys.sorted()), base: Index(words: b, keys: b.keys.sorted()))
         }
         return nil
     }()
 
     /// The emoji a typed word names, then (from `prefixFrom` letters) those of the
-    /// words it begins, each part most used first. The word is in Diafon letters; case
+    /// words it begins, each part most used first; those that `languages` (codes)
+    /// name so before the other languages'. The word is in Diafon letters; case
     /// and tones do not count.
-    static func choices(_ word: String, limit: Int = 16, prefixFrom: Int = 3) -> [String] {
+    static func choices(_ word: String, languages: [String] = [], limit: Int = 16, prefixFrom: Int = 3) -> [String] {
         guard let t = table, !word.isEmpty else { return [] }
-        return lookup([key(word)], t.exact, prefixFrom).prefix(limit).map { t.rank[$0] }
+        return lookup([key(word)], t.exact, prefixFrom, bits(languages, t)).prefix(limit).map { t.rank[$0] }
     }
 
     /// With conversion off: a word typed in a language's usual letters, likely
     /// without its accents (kutya, sziv, cool), read by each of `spellings`
     /// (stage codes, the person's own first) and matched on base letters.
-    static func plain(_ word: String, spellings: [String], limit: Int = 16, prefixFrom: Int = 3) -> [String] {
+    static func plain(_ word: String, spellings: [String], languages: [String] = [], limit: Int = 16, prefixFrom: Int = 3) -> [String] {
         guard let t = table, !word.isEmpty else { return [] }
         var forms: [String] = [], keys: [String] = []
         for code in spellings {
@@ -68,9 +97,10 @@ enum Emoji {
             if !k.isEmpty, !keys.contains(k) { keys.append(k) }
         }
         // the word read in full first (kutya: kuța), then on bare letters (accents left out)
-        let exact = forms.flatMap { t.exact.words[$0] ?? [] }
+        let want = bits(languages, t), exact = joined(forms.flatMap { t.exact.words[$0] ?? [] })
         var out: [Int] = []
-        for i in exact.sorted() + lookup(keys, t.base, prefixFrom) where !out.contains(i) { out.append(i) }
+        for i in part(exact, want, own: true) + part(exact, want, own: false) + lookup(keys, t.base, prefixFrom, want)
+        where !out.contains(i) { out.append(i) }
         return out.prefix(limit).map { t.rank[$0] }
     }
 
@@ -79,12 +109,11 @@ enum Emoji {
 
     /// The keys' own emoji, then (from `prefixFrom` letters) those of the keys they
     /// begin, each part most used first; with neither, those of the longest stem
-    /// a key begins with, so a word with a suffix finds its stem's.
-    private static func lookup(_ keys: [String], _ ix: Index, _ prefixFrom: Int) -> [Int] {
-        var out: [Int] = []
-        for k in keys { out += (ix.words[k] ?? []).filter { !out.contains($0) } }
-        out.sort()
-        var more = Set<Int>()
+    /// a key begins with, so a word with a suffix finds its stem's. In each case the
+    /// emoji of the wanted languages' words (`want`, their bits) come before the others'.
+    private static func lookup(_ keys: [String], _ ix: Index, _ prefixFrom: Int, _ want: Int) -> [Int] {
+        let own = joined(keys.flatMap { ix.words[$0] ?? [] })
+        var begun: [Int] = []
         for key in keys where key.count >= prefixFrom {
             // the keys are sorted: the ones that begin with the word are one run
             var lo = 0, hi = ix.keys.count
@@ -93,11 +122,12 @@ enum Emoji {
             // letter under a mark (man̦… for man) is passed over, not taken for the run's end
             let scalars = key.unicodeScalars
             while lo < ix.keys.count, ix.keys[lo].unicodeScalars.starts(with: scalars) {
-                if ix.keys[lo] != key, ix.keys[lo].hasPrefix(key) { more.formUnion(ix.words[ix.keys[lo]] ?? []) }
+                if ix.keys[lo] != key, ix.keys[lo].hasPrefix(key) { begun += ix.words[ix.keys[lo]] ?? [] }
                 lo += 1
             }
         }
-        if out.isEmpty, more.isEmpty {
+        let more = joined(begun)
+        if own.isEmpty, more.isEmpty {
             var best: (Int, [Int])? = nil
             for key in keys {
                 // cut by code point, marks apart, so a stem's final vowel is found under the
@@ -110,9 +140,15 @@ enum Emoji {
                     if let hit = ix.words[String(v).precomposedStringWithCanonicalMapping] { best = (n, hit); break }
                 }
             }
-            return best?.1 ?? []
+            let stem = joined(best?.1 ?? [])
+            return part(stem, want, own: true) + part(stem, want, own: false)
         }
-        return out + more.subtracting(out).sorted()
+        // the word's own emoji, then those of the words it begins; all of the wanted
+        // languages' before any of the others' (sír: 😭 before the pizza another language names so)
+        var out: [Int] = []
+        for i in part(own, want, own: true) + part(more, want, own: true) + part(own, want, own: false) + part(more, want, own: false)
+        where !out.contains(i) { out.append(i) }
+        return out
     }
 
     /// The classic emoticons, offered when what was typed since the last space is one
