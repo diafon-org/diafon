@@ -14,7 +14,9 @@ by the word come first, the other languages' after them (on the Diafon
 keyboard, the phone's languages stand first); everyday words the emoji names
 lack (`igen` 👍, `bocsi` 🙏) are added by hand in data/emoji_words.yaml,
 Hungarian for now, and lead their word's list. A classic emoticon typed after a space (`:)`
-`:D` `<3`) offers its emoji too, read from the keys themselves, not the field. A tap puts the emoji in place of the word or the emoticon. A word typed as
+`:D` `<3`) offers its emoji too, read from the keys themselves, not the field. A tap puts the emoji in place of the word or the emoticon. Right after an
+emoji the strip offers it again, first, so a tap repeats it (🐶🐶🐶); the rest of
+the list it was picked from follows. A word typed as
 usually spelled, with or without accents (`kutya`, `sziv`, `home`), is read
 by your own languages' spellings too, in any mode: in full first, then on its
 base letters, by the letters of those spellings alone (no dictionary: an

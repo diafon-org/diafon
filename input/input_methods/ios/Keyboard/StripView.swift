@@ -27,6 +27,8 @@ final class StripView: UIView {
     private let other = UIButton(type: .system)
     private var digitsEnd: NSLayoutConstraint!, scrollEnd: NSLayoutConstraint!
     private var shown: Content?
+    /// What the strip shows now.
+    var content: Content? { shown }
     static let height: CGFloat = 44
     private static let otherWidth: CGFloat = 44
 

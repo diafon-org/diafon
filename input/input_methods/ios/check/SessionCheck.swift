@@ -206,6 +206,13 @@ enum SessionCheck {
             expect(Emoji.plain("kutya", spellings: mine).prefix(2) == ["🐶", "🐕"], "plain kutya, read in full first: \(Emoji.plain("kutya", spellings: mine))")
             expect(Emoji.plain("napszemuveg", spellings: mine).contains("😎"), "plain napszemuveg (u for ü): \(Emoji.plain("napszemuveg", spellings: mine))")
         }
+        do {   // the emoji next to the cursor, offered again
+            expect(Emoji.last(of: "ok ❤️") == "❤️", "last of ok ❤️")
+            expect(Emoji.last(of: "🐶🐕") == "🐕", "last of 🐶🐕")
+            expect(Emoji.last(of: "🇭🇺") == "🇭🇺" && Emoji.last(of: "👨‍👩‍👧") == "👨‍👩‍👧" && Emoji.last(of: "1️⃣") == "1️⃣", "last: a flag, a family, a keycap")
+            expect(Emoji.last(of: "🐶 ") == nil && Emoji.last(of: "a1") == nil && Emoji.last(of: "#") == nil && Emoji.last(of: "©") == nil
+                   && Emoji.last(of: "") == nil && Emoji.last(of: nil) == nil, "last: none after a space, a letter, a digit, a sign")
+        }
         do {   // the emoji table: a word in Diafon letters, from any language, most used first, then its prefixes
             expect(Emoji.choices("hárt").first == "❤️", "emoji hárt: \(Emoji.choices("hárt"))")
             expect(Emoji.choices("Sív").first == "❤️", "emoji Sív (szív, any case): \(Emoji.choices("Sív"))")

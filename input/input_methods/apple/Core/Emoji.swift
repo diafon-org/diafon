@@ -151,6 +151,16 @@ enum Emoji {
         return out
     }
 
+    /// The emoji a text ends with, if it ends with one: the one next to the cursor,
+    /// offered again so that a tap repeats it. A digit or a sign that only may be
+    /// drawn as an emoji (1, #, ©) is one with its variation selector alone.
+    static func last(of text: String?) -> String? {
+        guard let c = text?.last, let first = c.unicodeScalars.first else { return nil }
+        let p = first.properties
+        guard p.isEmojiPresentation || (p.isEmoji && c.unicodeScalars.contains { $0.value == 0xFE0F }) else { return nil }
+        return String(c)
+    }
+
     /// The classic emoticons, offered when what was typed since the last space is one
     /// (Session.run, the keys themselves: the host's context lags behind them).
     static let emoticons: [String: [String]] = [

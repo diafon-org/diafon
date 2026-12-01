@@ -56,6 +56,10 @@ final class KeyboardViewController: UIInputViewController {
     private var lastShiftTap = Date.distantPast, lastSpaceAt = Date.distantPast
     /// The strip shows an emoticon's emoji (:D <3): a pick replaces what was typed since the space.
     private var emoticon = false
+    /// The emoji picked last and when, and the list it came from: it is offered again at
+    /// once, before the host's context has it, and the rest of its list stays after it.
+    private var picked: (emoji: String, at: Date)?
+    private var pickedFrom: [String] = []
     private var observer: NSObjectProtocol?
 
     /// Keys at the screen's edges answer at once, not after the system's edge gestures.
@@ -250,6 +254,13 @@ final class KeyboardViewController: UIInputViewController {
             let plain = Emoji.plain(session.word, spellings: spellings, languages: own)
             emoji = prefs.enabled ? Array(NSOrderedSet(array: Emoji.choices(Diafon.shared.render(session.word, tones: false), languages: own) + plain).array.prefix(16)) as! [String] : plain
         }
+        // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
+        // it; after it the rest of the list it was picked from
+        if emoji.isEmpty, session.word.isEmpty, session.pending.isEmpty {
+            var last = Emoji.last(of: textDocumentProxy.documentContextBeforeInput)
+            if last == nil, session.run.isEmpty, let p = picked, Date().timeIntervalSince(p.at) < Session.settle { last = p.emoji }
+            if let last { emoji = [last] + (pickedFrom.contains(last) ? pickedFrom.filter { $0 != last } : []) }
+        }
         Trace.log("strip word \(Trace.q(session.word)) run \(Trace.q(session.run)) pending \(Trace.q(session.pending)) -> \(emoji.prefix(4).joined())")
         strip.show(emoji.isEmpty ? .digits(nil) : prefs.stripDigits ? .digits(emoji[0]) : .emoji(emoji))
     }
@@ -257,6 +268,8 @@ final class KeyboardViewController: UIInputViewController {
     /// An emoji from the strip takes the place of the word or the emoticon it came from.
     private func pickEmoji(_ e: String) {
         Trace.log("pick \(e) word \(Trace.q(session.word)) ctx \(Trace.q(textDocumentProxy.documentContextBeforeInput))")
+        if case .emoji(let list)? = strip.content { pickedFrom = list }
+        picked = (e, Date())
         if emoticon {
             session.replaceRun(with: e)
         } else {
