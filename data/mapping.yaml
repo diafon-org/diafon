@@ -248,6 +248,14 @@ overrides:
     ɐ: a
   en:            # STRUT is an open vowel, the a area's (sun: san), so English has two short vowels
     ʌ: a         #   there and the front one, TRAP, is the split: ä (cat: kät), as in Finnish
+  en-gb:         # the British accent (languages/en-gb.yaml), written as its dictionary writes it
+    ʌ: a         #   STRUT and TRAP as in en
+    ɒ: o         #   LOT is the short o, as THOUGHT is the long one (hot: hot, caught: kót)
+    ɜː: ɤː       #   NURSE is the long schwa (bird: be̋d)
+    əʊ: [ɤ, w]   #   GOAT starts from the schwa (go: gëw)
+    ɪə: [i, ɤ]   #   NEAR, SQUARE and CURE end in the schwa (here: hië)
+    eə: [e, ɤ]
+    ʊə: [u, ɤ]
   ko:            # ㅐ ㅔ have merged for most speakers: one e (merges below)
     ɛ: e
   ja:            # the moraic nasal ん contrasts with n (kani ~ kan'i): the velar

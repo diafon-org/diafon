@@ -4,6 +4,7 @@
 code: en
 name: English
 native_name: English
+accent: American        # the name of this table beside its variant (en-gb.yaml, British): the Reference page
 speakers: {native: 380, total: 1500}   # millions, rough 2025
 consonants:
   p: M

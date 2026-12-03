@@ -11329,11 +11329,11 @@
    "sample": "wan kíbód, wan skript, meni längwix̦iz",
    "output": true,
    "sizes": {
-    "read": 15206,
-    "write": 15398
+    "read": 15219,
+    "write": 15411
    },
    "file": "data/lexicon/en-gb.json",
-   "sha256": "2bb1e514ee251130409af85029759b1a79cc7b5882638cd33b16403ae7e452c1"
+   "sha256": "7b679c8f2834c10a1b3edc545535ccf988f406d7a5b4a370f4c7eb8708c2dbdc"
   },
   "hu": {
    "name": "Hungarian",

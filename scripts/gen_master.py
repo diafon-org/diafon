@@ -56,7 +56,27 @@ def lang_name(d, tag='span'):
     return own if own == en else f'{own} <{tag} class="en-name">{en}</{tag}>'
 
 
+def table_name(d):
+    """The name of a language's table: an accent's own name where a language has two (American)."""
+    return d.get('accent') or d['name']
+
+
+def table_title(d, tag='span'):
+    return d['accent'] if d.get('accent') else lang_name(d, tag)
+
+
+def tables():
+    """The languages with a table, the most spoken first: a variant (British English) has its own,
+    just above its language's."""
+    langs = load_languages(variants=True)
+    base = lambda c: langs[langs[c].get('variant_of') or c]
+    order = sorted(langs, key=lambda c: (-base(c)['speakers']['native'], base(c)['code'], 'variant_of' not in langs[c]))
+    return {c: langs[c] for c in order}
+
+
 def plain_name(d):
+    if d.get('accent'):
+        return d['accent']
     own, en = d.get('native_name') or d['name'], d['name']
     return own if own == en else f'{own} · {en}'
 
@@ -85,7 +105,7 @@ def written_as():
     """{sound (NFD): {points: [language codes]}}: how each language writes each sound."""
     cons, vows, over, *_ = load_mapping()
     out = {}
-    for code, d in load_languages().items():
+    for code, d in tables().items():
         for sec, table in (('consonants', cons), ('vowels', vows)):
             for ipa, freq in d[sec].items():
                 if freq == 'X':
@@ -111,15 +131,15 @@ def rule_of(ipa):
 def also(ipa, pts, here=None):
     """'rule 1 · s̤ in Polish, Russian': the rule that gives this sound another letter elsewhere,
     and that letter with its languages, each a link to its own table at that row."""
-    langs = load_languages()
+    langs = tables()
     parts = []
     for other, codes in sorted(written_as().get(nfd(ipa), {}).items(), key=lambda kv: -len(kv[1])):
         codes = [c for c in codes if c != here]
         if other == pts or not codes:
             continue
         g = html.escape(glyph(other))
-        names = ', '.join(f'<a href="#table={c}&amp;letter={g}">{html.escape(langs[c]["name"])}</a>'
-                          for c in sorted(codes, key=lambda c: langs[c]['name']))
+        names = ', '.join(f'<a href="#table={c}&amp;letter={g}">{html.escape(table_name(langs[c]))}</a>'
+                          for c in sorted(codes, key=lambda c: table_name(langs[c])))
         parts.append(f'<span class="ug">{g}</span> in {names}')
     if not parts:
         return ''
@@ -236,15 +256,19 @@ def overview():
     """The languages at a glance, inside the Diafon view: a row opens that language."""
     review = load_mapping()[4]
     langs = load_languages()
+    every = tables()
     rows = []
-    for code in sorted(langs, key=lambda c: -langs[c]['speakers']['native']):
-        d = langs[code]
+    for code, d in every.items():
         n_c = sum(1 for v in d['consonants'].values() if v != 'X')
         n_v = sum(1 for v in d['vowels'].values() if v != 'X')
         tag = ' <span class="rev">reviewed</span>' if review.get(code) else ''
-        rows.append(f'<tr data-goto="{code}"><td><b>{lang_name(d)}</b>{tag}</td>'
-                    f'<td class="tt">{fmt(d["speakers"]["native"])}</td><td class="tt">{fmt(d["speakers"]["total"])}</td>'
-                    f'<td class="tt">{n_c}</td><td class="tt">{n_v}</td></tr>')
+        # a language with two accents: its figures on the first row, the second accent's row under it
+        sp = None if d.get('accent') else every[d.get('variant_of') or code]['speakers']
+        cls = '' if sp else ' class="accent"'
+        rows.append(f'<tr data-goto="{code}"{cls}><td><b>{table_title(d)}</b>{tag}</td>'
+                    + (f'<td class="tt">{fmt(sp["native"])}</td><td class="tt">{fmt(sp["total"])}</td>' if sp else
+                       '<td class="tt"></td><td class="tt"></td>')
+                    + f'<td class="tt">{n_c}</td><td class="tt">{n_v}</td></tr>')
     return ('<h2 id="languages">The languages</h2>\n'
             f'<p class="lede">{len(langs)} languages so far. Pick one for its own table. A mapping marked '
             '<span class="rev">reviewed</span> has been checked against the literature.</p>\n'
@@ -259,13 +283,15 @@ FREQ = {'L': 'frequent', 'M': 'ordinary', 'S': 'infrequent', 'X': 'marginal or i
 FREQ = {'L': 'frequent', 'M': 'ordinary', 'S': 'infrequent', 'X': 'marginal or in loans'}
 
 
+ACCENT = {'en-gb': 'English as spoken in Britain, in the standard southern accent.',
+          'en': 'English as spoken in America, in the General American accent.'}
+
+
 def language_tables():
     cons, vows, over, merges, review, _ = load_mapping()
-    langs = load_languages()
-    order = sorted(langs, key=lambda c: -langs[c]['speakers']['native'])
+    langs = tables()
     secs = []
-    for code in order:
-        d = langs[code]
+    for code, d in langs.items():
         by = {}
         for sec, table in (('consonants', cons), ('vowels', vows)):
             for ipa, freq in d[sec].items():
@@ -291,11 +317,17 @@ def language_tables():
                         f'<td class="tt">{FREQ.get(pairs[0][1], "")}</td></tr>')
         n_c = sum(1 for v in d['consonants'].values() if v != 'X')
         n_v = sum(1 for v in d['vowels'].values() if v != 'X')
+        # a language with two accents has a table for each: the speakers are the language's, and each names the other
+        other = d.get('variant_of') or next((c for c, o in langs.items() if o.get('variant_of') == code), None)
+        sp = langs[d.get('variant_of') or code]['speakers']
+        speakers = [(f'speakers of {langs[d.get("variant_of") or code]["name"]}' if other else 'speakers',
+                     [(fmt(sp['native']), 'native'), (fmt(sp['total']), 'overall')])]
+        accent = (f'<p class="lede">{ACCENT[code]} The other accent has its own table, '
+                  f'<a href="#table={other}">{html.escape(table_name(langs[other]))}</a>.</p>\n') if other else ''
         secs.append(
             f'<section id="sec-{code}" hidden data-name="{plain_name(d)}">'
-            f'<h2 id="{code}">{lang_name(d)}</h2>\n'
-            + facts([('speakers', [(fmt(d["speakers"]["native"]), 'native'), (fmt(d["speakers"]["total"]), 'overall')]),
-                     ('phonemes used', [(n_c, 'consonants'), (n_v, 'vowels')])]) + '\n'
+            f'<h2 id="{code}">{table_title(d)}</h2>\n'
+            + facts(speakers + [('phonemes used', [(n_c, 'consonants'), (n_v, 'vowels')])]) + '\n' + accent +
             '<div class="mt-wrap"><table class="mt">'
             '<tr><th>Diafon</th><th>kind</th><th>reading</th><th>how common</th></tr>'
             + ''.join(rows) + '</table></div></section>')

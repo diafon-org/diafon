@@ -1,0 +1,56 @@
+# British English (Received Pronunciation, also called Standard Southern
+# British): the second accent of English, beside en.yaml (American). A
+# variant, not a language of its own: it has a table on the Reference page
+# and is left out of every count, chart and list of languages. The inventory
+# is the one the British dictionary writes (data/lexicon/en-gb.yaml).
+code: en-gb
+variant_of: en
+name: English
+native_name: English
+consonants:
+  p: M
+  b: M
+  t: L
+  d: L
+  k: L
+  g: M
+  tʃ: M
+  dʒ: M
+  f: M
+  v: M
+  θ: S
+  ð: L
+  s: L
+  z: M
+  ʃ: M
+  ʒ: S
+  h: M
+  x: X
+  m: L
+  n: L
+  ŋ: M
+  l: L
+  ɹ: L          # only before a vowel: no r after one (car: ká)
+  j: M
+  w: M
+vowels:
+  iː: L
+  ɪ: L
+  ɛ: M
+  æ: M
+  ʌ: M
+  ɑː: M         # PALM, BATH, START
+  ɒ: M          # LOT
+  ɔː: M         # THOUGHT, NORTH
+  ʊ: S
+  uː: M
+  ə: L
+  ɜː: M         # NURSE
+  eɪ: M
+  aɪ: M
+  ɔɪ: S
+  aʊ: M
+  əʊ: M         # GOAT
+  ɪə: S         # NEAR
+  eə: S         # SQUARE
+  ʊə: S         # CURE
