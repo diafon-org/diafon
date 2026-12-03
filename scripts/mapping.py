@@ -62,11 +62,15 @@ def resplit(points, area, split):
     return (((letter, marks), long),) + points[1:]
 
 
-def load_languages():
+def load_languages(variants=False):
+    """The languages by code. A file with `variant_of` is a second accent of a language (British
+    English, en-gb): it is mapped and checked as any language and has its own table on the
+    Reference page, and is no language in any count, chart or list, so it is left out unless asked for."""
     langs = {}
     for path in sorted(glob.glob(os.path.join(ROOT, 'data', 'languages', '*.yaml'))):
         d = yaml.safe_load(open(path, encoding='utf-8'))
-        langs[d['code']] = d
+        if variants or not d.get('variant_of'):
+            langs[d['code']] = d
     return langs
 
 
@@ -126,7 +130,7 @@ def _areas(areas, vows, over, merges, shares):
             if areas[area]['split'][sf][0] == q and within(pts[0], area):   # the split's reference value (œ̃, written
                 primary(resplit(pts, area, sf), ipa)                         # in another area, names nothing here)
 
-    for code, d in load_languages().items():
+    for code, d in load_languages(variants=True).items():
         lang = over.setdefault(code, {})
         by = {}
         for ipa, freq in d['vowels'].items():
@@ -168,7 +172,7 @@ def _areas(areas, vows, over, merges, shares):
 def language_points(code):
     """-> {points: [(ipa, frequency), ...]} for one language (marginal sounds included)."""
     cons, vows, over, _, _, _ = load()
-    d = load_languages()[code]
+    d = load_languages(variants=True)[code]
     out = {}
     for sec, table in (('consonants', cons), ('vowels', vows)):
         for ipa, freq in d[sec].items():
@@ -194,8 +198,9 @@ def aggregate():
         return _AGG
     cons, vows, over, merges, _, shares = load()
     agg, errors = {}, []
-    for code, d in load_languages().items():
-        native = d['speakers']['native']
+    for code, d in load_languages(variants=True).items():
+        variant = bool(d.get('variant_of'))           # checked as a language, counted as none
+        native = 0 if variant else d['speakers']['native']
         taken = {}
         for sec, table in (('consonants', cons), ('vowels', vows)):
             for ipa, freq in d[sec].items():
@@ -212,6 +217,8 @@ def aggregate():
                         errors.append(f'{code}: {ipa} and {taken[pts]} both on {name(pts)}')
                         continue
                 taken[pts] = ipa
+                if variant:
+                    continue
                 e = agg.setdefault(pts, {}).setdefault(nfc(ipa), [0, 0.0, []])
                 e[0] += 1
                 e[1] += native

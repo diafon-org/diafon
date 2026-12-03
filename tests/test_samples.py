@@ -30,6 +30,7 @@ LEFTOVER = {
     'tr': [],
     'ig': [r'ch', r'sh', r'gh', r'ny', r'nw'],
     'en': [r"\w['’]\w", 'r\u0308[aeiou]'],            # an elision left over; r̈ before a vowel is ër
+    'en-gb': [r"\w['’]\w"],                         # an elision left over, as a word the smaller dictionary lacks would be
     'zh': [],
 }
 

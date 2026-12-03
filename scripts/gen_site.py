@@ -65,9 +65,10 @@ def hero():
     {''.join(rows)}
   </div>
   <div class="uses">{uses}</div>
-  <div class="hero-go">
-    <a class="md-button md-button--primary" href="reference/">Reference</a>
-  </div>
+  <a class="refcall" href="reference/">
+    <span class="refcall-h">Reference <span aria-hidden="true">→</span></span>
+    <span class="refcall-t"><span>Every language's letters</span><span>Spelling rules</span><span>Sample texts</span></span>
+  </a>
 </div>'''
 
 
@@ -338,7 +339,42 @@ def vowel_chart():
     ], cls='vt-key') + '</div>'
 
 
+# ---- the home page's first two figures: the twenty-four letters with their sounds, and the same
+# letters under each consonant mark
+ODD = 'cxj'          # read differently from what an English reader expects
+GRID = 'szcxtdnk'    # the letters every mark is shown on
+MARK_ROWS = [((), 'plain'), (('anchor',), 'anchor'), (('dot',), 'dot'), (('twodots',), 'double dot below')]
+
+
+def letters_figure():
+    base = {comp[0]: name for name, comp in script.POINTS.items() if not comp[1] and 'ː' not in name}
+
+    def tile(l):
+        return (f'<span class="abc-l{" odd" if l in ODD else ""}">{ug(l)}<i>/{esc(sound(base[l]))}/</i></span>')
+    rows = [('Vowels', 'aeiou'), ('Consonants', 'bcdfghjklmnprstvwxz')]
+    assert sum(len(ls) for _, ls in rows) == 24 and all(l in base for _, ls in rows for l in ls)
+    return '<div class="abc" markdown="0">' + ''.join(
+        f'<div class="abc-row"><span class="abc-k">{k}</span><div class="abc-ls">{"".join(tile(l) for l in ls)}</div></div>'
+        for k, ls in rows) + '</div>'
+
+
+def marks_grid():
+    by = {comp: name for name, comp in script.POINTS.items() if 'ː' not in name}
+    out = ['<div class="opswrap"><table class="ops marks mgrid">']
+    for marks, label in MARK_ROWS:
+        cells = []
+        for l in GRID:
+            name = by.get((l, marks))
+            cells.append(f'<td class="ex"><span class="pair">{ug(glyph(name))}<i>/{esc(sound(name))}/</i></span></td>'
+                         if name else '<td class="ex none"></td>')
+        out.append(f'<tr><th>{label}</th>{"".join(cells)}</tr>')
+    out.append('</table></div>')
+    return '\n'.join(out)
+
+
 def main():
+    write('letters.html', letters_figure())
+    write('marks-grid.html', marks_grid())
     write('sounds-consonants.html', consonant_chart())
     write('sounds-added.html', added_table())
     write('sounds-vowels.html', vowel_chart())

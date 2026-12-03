@@ -8,18 +8,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import stages
 TEXTS = [
-    ('en', 'English', 'The North Wind and the Sun (Aesop)',
+    ('en', 'American', 'The North Wind and the Sun (Aesop)',
      "The North Wind and the Sun were disputing which was the stronger, when a traveler came along wrapped in a warm "
      "cloak. They agreed that the one who first succeeded in making the traveler take his cloak off should be considered "
      "stronger than the other. Then the North Wind blew as hard as he could, but the more he blew the more closely did "
      "the traveler fold his cloak around him; and at last the North Wind gave up the attempt. Then the Sun shined out "
      "warmly, and immediately the traveler took off his cloak. And so the North Wind was obliged to confess that the Sun "
      "was the stronger of the two."),
-    ('en', 'English', 'Sonnet 18 (Shakespeare)',
+    ('en', 'American', 'Sonnet 18 (Shakespeare)',
      "Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling "
      "buds of May,\nAnd summer's lease hath all too short a date;\nSometime too hot the eye of heaven shines,\nAnd often is "
      "his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature's changing course untrimm'd."),
-    ('en', 'English', 'Universal Declaration of Human Rights, Article 1',
+    ('en', 'American', 'Universal Declaration of Human Rights, Article 1',
      "All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and "
      "should act towards one another in a spirit of brotherhood."),
     ('hu', 'Hungarian', 'National Song (Sándor Petőfi), first stanza',
@@ -57,6 +57,8 @@ TEXTS = [
      "ni3 hao3! ni3 jiao4 shen2me ming2zi?\nwo3 jiao4 Xiao3 Ming2. hen3 gao1xing4 ren4shi ni3.\n"
      "ni3 shi4 na3 guo2 ren2?\nwo3 shi4 Zhong1guo2 ren2."),
 ]
+# the English texts in both accents, each from its own dictionary: English is the British one
+TEXTS[3:3] = [('en-gb', 'English', title, text) for code, _, title, text in TEXTS[:3]]
 # English translations of the texts in other languages: the Declaration's own English text, and a plain
 # line-by-line rendering of Petőfi and of the Mandarin texts
 UDHR_EN = TEXTS[2][3]
@@ -101,11 +103,11 @@ def main():
     for code, lang, title, text in TEXTS:
         if code not in top or 'Human Rights' in title:
             top[code] = title           # the Declaration where there is one: the try-out starts with it,
-    top['en'] = 'Sonnet 18 (Shakespeare)'   # but English opens on a line that types cleanly (not hixuwmajn)
+    top['en'] = top['en-gb'] = 'Sonnet 18 (Shakespeare)'   # but English opens on a line that types cleanly (not hixuwmajn)
     outs = ['\n'.join(stages.convert(l, 'stage:' + c, 'script') for l in t.split('\n')) for c, _, _, t in TEXTS]
     for (code, lang, title, text), out in zip(TEXTS, outs):
         mark = ' data-top' if top[code] == title else ''
-        trans = '' if code == 'en' else (UDHR_EN if 'Human Rights' in title else TRANSLATION.get(title, ''))
+        trans = '' if code in ('en', 'en-gb') else (UDHR_EN if 'Human Rights' in title else TRANSLATION.get(title, ''))
         cards.append(f'<article class="sample" data-lang="{code}"{mark}{" hidden" if code != "en" else ""}>'
                      f'<header><span class="sample-lang">{html.escape(lang)}</span>'
                      f'<span class="sample-title">{html.escape(title)}</span></header>'

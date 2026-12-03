@@ -228,7 +228,8 @@ def gen_en_gb(cfg):
         w, n = line.split()
         freq.setdefault(w, int(n))
     read, write_cands = {}, {}
-    for n, line in enumerate(open(os.path.join(LEX, cfg['sources'][0]), encoding='utf-8')):
+    own = [f'{w}, {ph}' for w, ph in (cfg.get('pron') or {}).items()]     # en-gb.yaml's own words, ahead of the dictionary's
+    for n, line in enumerate(own + list(open(os.path.join(LEX, cfg['sources'][0]), encoding='utf-8'))):
         if not line.strip():
             continue
         word, phones = line.rstrip('\n').split(', ', 1)

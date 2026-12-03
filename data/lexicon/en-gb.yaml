@@ -18,6 +18,20 @@ sources:
 before_vowel:                # a word said otherwise before a vowel sound: the apple, to eat
   the: ḍi
   to: tu
+pron:                        # words the dictionary lacks: word -> its phones, in the dictionary's symbols
+  disputing: d ɪ s p j uː t ɪ ŋ      #   the sample texts' words (scripts/gen_samples.py)
+  summer's: s ɐ m ə z
+  temperate: t ɛ m p ə ɹ ə t
+  buds: b ɐ d z
+  hath: h æ θ
+  shines: ʃ aɪ n z
+  complexion: k ə m p l ɛ k ʃ ə n
+  dimmed: d ɪ m d
+  declines: d ɪ k l aɪ n z
+  nature's: n eɪ tʃ ə z
+  untrimmed: ɐ n t ɹ ɪ m d
+  endowed: ɪ n d aʊ d
+  brotherhood: b ɹ ɐ ð ə h ʊ d
 ipa:                         # the dictionary's symbols -> script text (stress marks stripped)
   ə: ë
   ɪ: i

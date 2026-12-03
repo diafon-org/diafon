@@ -46,6 +46,7 @@ BASE = {
  'e': 'close-mid front unrounded vowel', 'ø': 'close-mid front rounded vowel',
  'ɤ': 'close-mid back unrounded vowel', 'o': 'close-mid back rounded vowel',
  'ə': 'mid central vowel (schwa)',
+ 'ɜ': 'open-mid central unrounded vowel',
  'ɚ': 'rhotacized schwa', 'ɝ': 'rhotacized mid central vowel',
  'ɛ': 'open-mid front unrounded vowel', 'œ': 'open-mid front rounded vowel',
  'ʌ': 'open-mid back unrounded vowel', 'ɔ': 'open-mid back rounded vowel',
@@ -62,7 +63,7 @@ MODS = {
  '̃': 'nasalized', '̪': 'dental', '͈': 'fortis',
  '͡': '',  # tie bar: cosmetic
 }
-DIPH = {'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ', 'ɔʏ', 'ɛi', 'œy', 'ʌu'}
+DIPH = {'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ', 'ɔʏ', 'ɛi', 'œy', 'ʌu', 'əʊ', 'ɪə', 'eə', 'ʊə'}
 
 
 def name(sym):
