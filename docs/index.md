@@ -8,34 +8,29 @@ hide:
 
 ## The letters
 
-Diafon uses twenty-four of the Latin letters, all but q and y. Five are
-vowels, a e i o u, and nineteen are consonants. Each letter stands for one
-sound.
+Diafon has twenty-four letters, the Latin ones without q and y. Each
+letter stands for one sound.
 
-Most consonants sound as they do in English. Four do not.
+--8<-- "letters.html"
+
+The vowels sound as in Spanish or Italian. Most consonants have the sound
+an English reader expects, and always the same one: g is the g of *get*
+and s is the s of *sun*. Three are different.
 
 | Letter | Sound | Example |
 |---|---|---|
 | <span class="ug">c</span> | /t͡s/ | Czech *cena*, <span class="ug">cena</span> |
 | <span class="ug">x</span> | /d͡z/ | Polish *dzwon*, <span class="ug">xvon</span> |
 | <span class="ug">j</span> | /j/ | English *yes*, <span class="ug">jes</span> |
-| <span class="ug">w</span> | /w/ | English *wet*, <span class="ug">wet</span> |
 
 Most spellings waste c and x. c repeats k or s, and x is k followed by s.
-Diafon gives each of them a sound that has no other letter. j and w are the
-consonants that go with i and u.
+Diafon gives each of them a sound that has no other letter. j is the
+consonant that goes with i, as w goes with u.
 
 ## The marks
 
 A mark on a letter changes its sound. The same mark changes every letter in
 the same way, so a letter you have not met can still be read.
-
-Take the comma below, called the anchor. <span class="ug">s</span> is /s/ and <span class="ug">ș</span> is /ʃ/. The
-anchor does the same to z, c and x.
-
-| Plain | <span class="ug">s</span> /s/ | <span class="ug">z</span> /z/ | <span class="ug">c</span> /t͡s/ | <span class="ug">x</span> /d͡z/ |
-|---|---|---|---|---|
-| **With the anchor** | <span class="ug">ș</span> /ʃ/ | <span class="ug">z̦</span> /ʒ/ | <span class="ug">c̦</span> /t͡ʃ/ | <span class="ug">x̦</span> /d͡ʒ/ |
 
 There are three marks for consonants and three for vowels. A consonant takes
 one mark. A vowel takes at most one above and one below.
@@ -43,6 +38,11 @@ one mark. A vowel takes at most one above and one below.
 ### On consonants
 
 --8<-- "marks.html"
+
+Eight letters show the pattern. Each row is one mark, and a gap means no
+language needs that letter.
+
+--8<-- "marks-grid.html"
 
 On r the dot is the tap, <span class="ug">ṛ</span> /ɾ/.
 

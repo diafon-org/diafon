@@ -107,8 +107,25 @@
 .md-typeset code.flow-v{font-size:.95rem;background:none;padding:0;color:var(--accent)}
 .md-typeset .flow-step.main .flow-v{font-size:1.9rem}
 .md-typeset .flow-arrow{align-self:center;font-size:1.4rem;color:var(--muted)}
-.md-typeset .hero-go{margin:1.4rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap}
-.md-typeset .hero-go .md-button{margin:0}
+.md-typeset a.refcall{display:block;margin:1.6rem 0 0;max-width:46rem;box-sizing:border-box;text-align:center;background:var(--sunken);border:1px solid var(--accent);border-radius:14px;padding:1.2rem 1.2rem 1.3rem;color:inherit;transition:background .15s}
+.md-typeset a.refcall:hover,.md-typeset a.refcall:focus-visible{background:var(--card)}
+.md-typeset .refcall-h{display:block;font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--accent)}
+.md-typeset .refcall-t{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:.5rem 0 0;font-size:.85rem;color:var(--muted)}
+.md-typeset .refcall-t span+span::before{content:"·";margin:0 .6rem}
+/* home: the twenty-four letters, and the letters under each mark */
+.md-typeset .abc{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem 1rem}
+.md-typeset .abc-row{display:grid;grid-template-columns:6.5rem 1fr;align-items:center;gap:.6rem;padding:.6rem 0}
+.md-typeset .abc-row+.abc-row{border-top:1px solid var(--line)}
+.md-typeset .abc-k{font:600 .66rem/1.1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.md-typeset .abc-ls{display:flex;flex-wrap:wrap;gap:.35rem}
+.md-typeset .abc-l{display:inline-flex;flex-direction:column;align-items:center;gap:.3rem;width:2.7rem;padding:.35rem 0 .4rem;border:1px solid var(--line);border-radius:.6rem}
+.md-typeset .abc-l .ug{font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.md-typeset .abc-l i{font-size:.72rem;line-height:1;font-style:normal;color:var(--muted);white-space:nowrap}
+.md-typeset .abc-l.odd{border-color:var(--accent)} .md-typeset .abc-l.odd .ug{color:var(--accent)}
+.md-typeset .ops.mgrid th{vertical-align:middle;width:9rem;white-space:nowrap;border-top:1px solid var(--line)}
+.md-typeset .ops.mgrid tr:first-child th,.md-typeset .ops.mgrid tr:first-child td{border-top:none}
+.md-typeset .ops.mgrid td.ex{text-align:center;padding:.55rem .3rem}
+@media (max-width:480px){.md-typeset .abc-row{grid-template-columns:1fr}}
 @media (max-width:44em){
   .md-typeset .flow{grid-template-columns:1fr}
   .md-typeset .flow-arrow{transform:rotate(90deg);justify-self:center;line-height:1}
@@ -451,6 +468,7 @@ html[data-tones="after"] .md-typeset .tryout-out .wg{line-height:inherit}
 .md-typeset .rev{display:inline-block;font:600 .42rem/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);
   border:1px solid var(--accent);border-radius:1rem;padding:.1rem .3rem;margin-left:.35rem;vertical-align:.15em}
 .md-typeset table.mt.langs tr[data-goto]{cursor:pointer}
+.md-typeset table.mt.langs tr.accent td:first-child{padding-left:1.8rem}   /* a language's second accent, under it */
 .md-typeset table.mt.langs tr[data-goto]:hover td{background:var(--sunken)}
 .md-typeset table.mt.langs th[colspan],.md-typeset table.mt.langs th[rowspan]{text-align:left}
 
