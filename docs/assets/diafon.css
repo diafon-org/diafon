@@ -195,7 +195,10 @@
 .md-typeset .mt-bar input{width:12rem}
 @media (max-width:44em){.md-typeset .mt-bar{padding:.4rem .6rem;margin:.6rem 0}}   /* it floats on a phone too, a little slimmer */
 /* the tabs stay down to tablet width (the theme drops them below 76.25em, leaving only the menu button); a phone has the menu */
-@media screen and (min-width:45em) and (max-width:76.234375em){.md-tabs{display:block}}
+@media screen and (min-width:45em) and (max-width:76.234375em){.md-tabs{display:block}
+  /* the menu button comes only where the tabs go: while the tabs show, the logo stands in its place, as on a wide screen */
+  .md-header__button[for="__drawer"]{display:none}
+  .md-header__button.md-logo{display:inline-block}}
 @media screen and (min-width:45em){.md-typeset .mt-bar{top:4.8rem}}   /* below the header and the sticky tabs, which show from this width */
 /* scrolled down (Material shows the page title then), the header folds into one row: the tabs move
    up into the title's place, and what sticks below the header moves up with it. Mobile keeps its burger */
