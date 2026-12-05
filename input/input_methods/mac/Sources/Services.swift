@@ -1,18 +1,17 @@
 // Convert a selection, in any app, through the Services menu (also in the
 // context menu of a selection):
 //   Convert with Diafon         from the source detected in the text (the
-//                               mode in use preferred) to the mode in use
+//                               mode in use preferred) to Diafon
 //   Convert with Diafon…        a window: the source, detected and
-//                               changeable, the target, a preview
+//                               changeable, and a preview in Diafon
 import Cocoa
 
 @objc final class Services: NSObject {
     @objc func convertSelection(_ pboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         guard let text = selected(pboard, error) else { return }
         let p = Prefs.shared
-        let target = p.enabled ? p.output : "script"
-        let source = Diafon.shared.sourceFor(text, target: target, prefer: Prefs.shared.preferredSources)
-        write(pboard, Diafon.shared.convert(text, source, target, tones: p.tones, join: p.join))
+        let source = Diafon.shared.sourceFor(text, target: "script", prefer: p.preferredSources)
+        write(pboard, Diafon.shared.convert(text, source, "script", tones: p.tones, join: p.join))
     }
 
     @objc func convertSelectionChoosing(_ pboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
@@ -35,7 +34,7 @@ import Cocoa
     }
 }
 
-/// The names every screen gives the sources and targets.
+/// The names every screen gives the sources.
 enum Modes {
     static let all: [(String, String)] = [("script", "Diafon")]
         + Prefs.languages.map { code, name in ("stage:\(code)", "\(Locale(identifier: code).localizedString(forLanguageCode: code) ?? name) (\(code))") }

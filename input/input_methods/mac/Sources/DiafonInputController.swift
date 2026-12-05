@@ -198,9 +198,9 @@ public class DiafonInputController: IMKInputController {
         // the letters sit follows the Mac's own keyboard layout. Nothing is set here.
         let m = NSMenu()
         m.autoenablesItems = false
-        let p = prefs
-        // the selection in the app, converted in place: from the source detected, to the mode in use; or chosen
-        let conv = NSMenuItem(title: "Convert selection to \(p.enabled ? p.label() : "Diafon")", action: #selector(convertSelection(_:)), keyEquivalent: "")
+        // the selection in the app, converted in place: from the source detected, or chosen, always to Diafon
+        // (a language's spelling is a mode to type in, never a target: Diafon does not hold what it would need)
+        let conv = NSMenuItem(title: "Convert selection to Diafon", action: #selector(convertSelection(_:)), keyEquivalent: "")
         m.addItem(conv)
         m.addItem(NSMenuItem(title: "Convert selection…", action: #selector(convertSelectionChoosing(_:)), keyEquivalent: ""))
         return m
@@ -221,9 +221,8 @@ public class DiafonInputController: IMKInputController {
     @objc func convertSelection(_ sender: Any!) {
         guard let (client, range, text) = selection() else { return }
         let p = prefs
-        let target = p.enabled ? p.output : "script"
-        let source = Diafon.shared.sourceFor(text, target: target, prefer: p.preferredSources)
-        client.insertText(Diafon.shared.convert(text, source, target, tones: p.tones, join: p.join), replacementRange: range)
+        let source = Diafon.shared.sourceFor(text, target: "script", prefer: p.preferredSources)
+        client.insertText(Diafon.shared.convert(text, source, "script", tones: p.tones, join: p.join), replacementRange: range)
     }
 
     @objc func convertSelectionChoosing(_ sender: Any!) {

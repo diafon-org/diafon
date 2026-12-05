@@ -36,15 +36,14 @@ Other fonts show Diafon too, but place the marks less exactly.
 
 ## Convert a text
 
-Paste a text in a language's usual spelling to read it in Diafon, or the
-other way round. Long texts work too. A language's dictionary loads the
+Paste a text in a language's usual spelling to read it in Diafon. Long
+texts work too. Diafon is the only target: a usual spelling holds what
+Diafon does not write, so a Diafon text is never converted back. A language's dictionary loads the
 first time it is needed.
 
 <div class="convert" markdown="0">
   <div class="mt-bar fontbar">
     <label>from <select id="cv-from" autocomplete="off"></select></label>
-    <label>to <select id="cv-to" autocomplete="off"></select></label>
-    <button type="button" id="cv-swap" title="swap the two">⇄</button>
     <span class="mt-summary" id="cv-note"></span>
   </div>
   <div class="cv-panes">

@@ -24,8 +24,8 @@ English word in English spelling finds nothing). While
 a word's emoji show, a `123` key at the strip's end brings the digits back, so a
 tone can be typed; the digits then stay, with the word's first emoji on that key
 to switch back, and the side chosen last is kept. A number typed before a word
-is not part of it: a picked emoji leaves it. Select text in any
-spelling and the strip offers to convert it. The emoji table (data/emoji.json, 751 KB: every emoji but the skin tones and gendered variants, 1,718, under 28,606 words) is the
+is not part of it: a picked emoji leaves it. Select text in a
+language's spelling and the strip offers to convert it to Diafon, the one target. The emoji table (data/emoji.json, 751 KB: every emoji but the skin tones and gendered variants, 1,718, under 28,606 words) is the
 only word list the keyboard carries: no dictionary, no prediction, no
 network, no full access.
 
