@@ -4,7 +4,9 @@
 # correctly in the script and in every other stage too.
 #
 # Losses are one-way and stated here: ly is etymological (folyó, lyuk), the
-# phonemic stream cannot tell it from j, so j is written throughout.
+# phonemic stream cannot tell it from j, so Hungarian text is read with j
+# throughout. The other way, l̦ is spelled ly: the sound ly once had, and
+# what a writer who types ly gets (fol̦ó: folyó).
 code: hu
 name: Hungarian
 state: draft            # draft · reviewed · native
@@ -45,6 +47,7 @@ points:
   l: l
   r: r
   j: j
+  ʎ: ly            # not a sound of today's Hungarian; written by who types ly
   # vowels; length is its own spelling, so the long forms are listed
   a: a
   aː: á
