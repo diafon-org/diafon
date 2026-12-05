@@ -57,7 +57,7 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   are not carried. Hungarian is written by its letters: every /j/ is j, and a loan is
   spelled as it sounds.
 - **The status menu**, under the input source in the menu bar: Convert
-  selection to … and Convert selection…, and nothing else: there is nothing
+  selection to Diafon and Convert selection…, and nothing else: there is nothing
   to set. Which languages are keyboards is the system's business (Input
   Sources), and so is where the letters sit (below). Flat by
   necessity: the menu is shown by a system process that returns only
@@ -67,12 +67,14 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   places the 26 letters as the Latin layout used last does, so a Hungarian
   or German keyboard gives QWERTZ and a French one AZERTY, with the digits
   (the tones) unshifted on the top row. No setting.
-- **Convert selection.** Text in any app, any spelling: select it, then in
-  the Diafon menu **Convert selection to …** converts it in place, from the
-  source detected in the text (your own languages preferred when the text
-  reads in several) to the mode in use; **Convert selection…** opens a
-  window first: the source, detected and changeable, the target, a
-  preview. The same two are text Services, **Convert with Diafon** and
+- **Convert selection.** Text in any app, in a language's spelling: select
+  it, then in the Diafon menu **Convert selection to Diafon** converts it in
+  place, from the source detected in the text (your own languages preferred
+  when the text reads in several); **Convert selection…** opens a window
+  first: the source, detected and changeable, and a preview. Diafon is the
+  one target: a text is never converted to a language's spelling, which
+  holds what Diafon does not write (the Hungarian ly is j). A language's
+  spelling is a keyboard to type in, where the writer chooses the letters. The same two are text Services, **Convert with Diafon** and
   **Convert with Diafon…**, in the selection's right-click menu under
   Services and in the app menu's Services submenu, which work with any
   input source selected; no key combination, those are taken or shadowed
@@ -87,9 +89,9 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
    `aq` → á; the last sound stays underlined until the next key settles it.
 3. Switch between Diafon and your language keyboards as between any
    keyboards; for plain letters, switch to another keyboard.
-4. Text in any spelling: select it, then Diafon menu → Convert selection
-   (or right-click → Services → Convert with Diafon); the … variants let
-   you set the source and the target first.
+4. Text in a language's spelling: select it, then Diafon menu → Convert
+   selection to Diafon (or right-click → Services → Convert with Diafon);
+   the … variants let you set the source first.
 
 ## Layout of this project
 

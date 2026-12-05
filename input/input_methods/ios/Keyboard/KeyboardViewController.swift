@@ -233,7 +233,7 @@ final class KeyboardViewController: UIInputViewController {
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
-            strip.show(.convert(prefs.label()))
+            strip.show(.convert("Diafon"))
             return
         }
         // inside a word, its suggestions take the digits' place, or wait behind the key at
@@ -305,13 +305,12 @@ final class KeyboardViewController: UIInputViewController {
         }
     }
 
-    /// The selection, in any spelling, read back from the source detected (the
-    /// person's own languages preferred) and written in the mode in use.
+    /// The selection, in a language's spelling, read from the source detected (the
+    /// person's own languages preferred) and written in Diafon, the one target.
     private func convertSelection() {
         guard let text = textDocumentProxy.selectedText, !text.isEmpty else { return }
-        let target = prefs.output
-        let source = Diafon.shared.sourceFor(text, target: target, prefer: prefs.preferredSources)
-        textDocumentProxy.insertText(Diafon.shared.convert(text, source, target, tones: prefs.tones, join: prefs.join))
+        let source = Diafon.shared.sourceFor(text, target: "script", prefer: prefs.preferredSources)
+        textDocumentProxy.insertText(Diafon.shared.convert(text, source, "script", tones: prefs.tones, join: prefs.join))
         refresh()
     }
 

@@ -1,6 +1,6 @@
 // The conversion window, for "Convert with Diafon…": the selected text, the
-// source it was detected in (changeable), the target (the mode in use by
-// default), and a live preview. Modal: the service waits for Convert or
+// source it was detected in (changeable), and a live preview of it in
+// Diafon, the one target. Modal: the service waits for Convert or
 // Cancel. SwiftUI, hosted in a window.
 import Cocoa
 import CoreText
@@ -10,16 +10,12 @@ final class ConvertModel: ObservableObject {
     let text: String
     let detected: [(String, Double)]
     @Published var source: String
-    @Published var target: String
     init(_ text: String) {
         self.text = text
-        let p = Prefs.shared
-        let current = p.enabled ? p.output : "script"
         detected = Diafon.shared.detect(text, prefer: Prefs.shared.preferredSources)
-        source = Diafon.shared.sourceFor(text, target: current, prefer: Prefs.shared.preferredSources)
-        target = current
+        source = Diafon.shared.sourceFor(text, target: "script", prefer: Prefs.shared.preferredSources)
     }
-    var result: String { Diafon.shared.convert(text, source, target, tones: Prefs.shared.tones, join: Prefs.shared.join) }
+    var result: String { Diafon.shared.convert(text, source, "script", tones: Prefs.shared.tones, join: Prefs.shared.join) }
     var confidence: String {
         guard let top = detected.first else { return "" }
         let pct = Int((top.1 * 100).rounded())
@@ -37,7 +33,6 @@ struct ConvertView: View {
                 picker("From", $model.source)
                 Text(model.confidence).font(.caption).foregroundStyle(.secondary)
             }
-            picker("To", $model.target)
             Divider()
             ScrollView {
                 Text(model.result)
@@ -54,7 +49,7 @@ struct ConvertView: View {
                 Spacer()
                 Button("Cancel") { done(false) }.keyboardShortcut(.cancelAction)
                 Button("Convert") { done(true) }.keyboardShortcut(.defaultAction)
-                    .disabled(model.source == model.target)
+                    .disabled(model.source == "script")
             }
         }
         .padding(20)

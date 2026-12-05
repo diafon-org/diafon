@@ -1,7 +1,7 @@
 // Convert a selection: text typed with any keyboard, selected in any app,
 // converted in place from the text selection menu (Android's process-text
-// action). A small sheet shows the selection in every spelling; tapping one
-// replaces the selection with it. Read-only text gets a copy instead.
+// action). A small sheet shows the selection in Diafon, the one target;
+// tapping it replaces the selection. Read-only text gets a copy instead.
 package io.diafon.ime
 
 import android.app.Activity
@@ -34,7 +34,7 @@ class ConvertActivity : Activity() {
             setPadding(dp(12), dp(8), dp(12), dp(4))
             alpha = 0.7f
         })
-        for ((value, label) in prefs.choices()) {
+        for ((value, label) in prefs.choices().filter { it.first == "script" }) {
             val out = prefs.renderer(value)(text)
             if (out == text) continue                                   // nothing to convert to
             root.addView(row(label, out) {

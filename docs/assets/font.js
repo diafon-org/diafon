@@ -23,7 +23,7 @@ $tfSize.addEventListener('input', tryFont);
 tryFont();
 
 // ---- the converter
-const $from = $('cv-from'), $to = $('cv-to'), $in = $('cv-in'), $out = $('cv-out'), $note = $('cv-note');
+const $from = $('cv-from'), $in = $('cv-in'), $out = $('cv-out'), $note = $('cv-note');
 let spec = null, core = null;
 const loaded = {}, loading = {};
 
@@ -38,7 +38,7 @@ const label = side => side === 'script' ? 'Diafon' : side === 'auto' ? 'detect' 
 // English has two accents, each with its dictionary: an English text converted to Diafon is shown
 // in both, the chosen one first, and the words that differ are marked
 const ACCENTS = ['stage:en-gb', 'stage:en'];
-let shown = '';                                    // the result as plain text (the chosen accent's), for copy, swap and the font try-out
+let shown = '';                                    // the result as plain text (the chosen accent's), for copy and the font try-out
 const WORDS = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
 // the words of a text the dictionary of a spelling does not read, one flag per run between spaces
 const unread = (text, side) => text.split(/(\s+)/).map(run =>
@@ -61,26 +61,25 @@ function both(text, sa, a, sb, b){
 let turn = 0;
 function convert(){
   const mine = ++turn, text = $in.value;
-  store.set('from', $from.value); store.set('to', $to.value);
+  store.set('from', $from.value);
   if (!text.trim()){ $out.textContent = ''; shown = ''; $note.textContent = ''; return; }
   let from = $from.value;
   if (from === 'auto'){
-    try { from = core.detect(text.slice(0, 4000))[0][0]; } catch (e) { from = 'script'; }      // the best-covered reading
+    try { from = core.detect(text.slice(0, 4000))[0][0]; } catch (e) { from = 'script'; }      // the best-covered reading; a text already in Diafon stays as it is
   }
-  const other = $to.value === 'script' && ACCENTS.includes(from) ? ACCENTS.find(a => a !== from) : null;
-  const need = [...new Set([...lexiconsFor(from), ...lexiconsFor($to.value), ...(other ? lexiconsFor(other) : [])])].filter(c => !loaded[c]);
+  const other = ACCENTS.includes(from) ? ACCENTS.find(a => a !== from) : null;
+  const need = [...new Set([...lexiconsFor(from), ...(other ? lexiconsFor(other) : [])])].filter(c => !loaded[c]);
   if (need.length) $note.textContent = 'loading the dictionary…';
   Promise.all(need.map(load)).then(() => {
     if (mine !== turn) return;
     let out;
-    try { out = core.convert(text, from, $to.value); }
+    try { out = core.convert(text, from, 'script'); }               // Diafon is the one target
     catch (e) { $note.textContent = 'This text could not be converted: ' + e.message; return; }
     shown = out;
     let lost = 0;
     if (other) [$out.innerHTML, lost] = both(text, from, out, other, core.convert(text, other, 'script'));
     else $out.textContent = out;
-    $out.classList.toggle('ug', $to.value === 'script');
-    $note.textContent = ($from.value === 'auto' ? 'read as ' + label(from) + ' · ' : '') + text.trim().split(/\s+/).length + ' words' +
+    $note.textContent = (from === 'script' ? 'already in Diafon · ' : $from.value === 'auto' ? 'read as ' + label(from) + ' · ' : '') + text.trim().split(/\s+/).length + ' words' +
       (lost ? ' · ' + lost + ' not in the ' + label(from) + ' dictionary' : '');
   }).catch(e => { if (mine === turn) $note.textContent = 'The dictionary did not load: ' + e.message; });
 }
@@ -90,20 +89,12 @@ const soon = () => { clearTimeout(timer); timer = setTimeout(convert, 200); };
 function sides(){
   const stages = Object.keys(spec.stages).sort((a, b) => spec.stages[a].name.localeCompare(spec.stages[b].name)).map(c => 'stage:' + c);
   const opt = s => `<option value="${s}">${esc(label(s))}</option>`;
-  $from.innerHTML = opt('auto') + opt('script') + stages.map(opt).join('');
-  $to.innerHTML = opt('script') + stages.map(opt).join('');
-  const f = store.get('from'), t = store.get('to');
+  $from.innerHTML = opt('auto') + stages.map(opt).join('');
+  const f = store.get('from');
   const mine = 'stage:' + (navigator.language || '').slice(0, 2).toLowerCase();      // the reader's own language, else English
   $from.value = [f, mine, 'stage:en'].find(v => v && [...$from.options].some(o => o.value === v));
-  if (t && [...$to.options].some(o => o.value === t)) $to.value = t;
 }
 
-$('cv-swap').addEventListener('click', () => {
-  const f = $from.value === 'auto' ? 'script' : $from.value, t = $to.value, out = shown;
-  $from.value = t; $to.value = f;
-  if (out) $in.value = out;
-  convert();
-});
 $('cv-copy').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(shown); });
 $('cv-show').addEventListener('click', () => {
   if (!shown) return;
@@ -111,7 +102,6 @@ $('cv-show').addEventListener('click', () => {
   $tfText.scrollIntoView({block: 'center', behavior: 'smooth'});
 });
 $from.addEventListener('change', convert);
-$to.addEventListener('change', convert);
 $in.addEventListener('input', soon);
 
 // ---- the dictionaries
