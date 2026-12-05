@@ -10882,6 +10882,7 @@
     "l": "l",
     "r": "r",
     "j": "j",
+    "ʎ": "ly",
     "a": "a",
     "aː": "á",
     "e": "e",
@@ -19657,6 +19658,36 @@
     ],
     [
      [
+      "ʎ"
+     ],
+     "ly"
+    ],
+    [
+     [
+      {
+       "p": "ʎ",
+       "caps": true
+      }
+     ],
+     "Ly"
+    ],
+    [
+     [
+      "ʎː"
+     ],
+     "lly"
+    ],
+    [
+     [
+      {
+       "p": "ʎː",
+       "caps": true
+      }
+     ],
+     "Lly"
+    ],
+    [
+     [
       "a"
      ],
      "a"
@@ -20140,7 +20171,7 @@
        "caps": true
       }
      ],
-     "k̤ h̤ g̈ l̦ r̦ f̦ v̦ L̦ R̦"
+     "k̤ h̤ g̈ ly r̦ f̦ v̦ Ly R̦"
     ],
     [
      [
@@ -27228,7 +27259,7 @@
      ]
     ],
     [
-     "k̤ h̤ g̈ l̦ r̦ f̦ v̦ L̦ R̦",
+     "k̤ h̤ g̈ ly r̦ f̦ v̦ Ly R̦",
      [
       "q",
       {
@@ -27242,7 +27273,7 @@
       {
        "raw": " "
       },
-      "ʎ",
+      "j",
       {
        "raw": " "
       },
@@ -27259,7 +27290,7 @@
        "raw": " "
       },
       {
-       "p": "ʎ",
+       "p": "j",
        "caps": true
       },
       {
@@ -31272,7 +31303,7 @@
    "detect": [
     [
      "Sok szép nyár. Folyó, gally, hely; helyes.",
-     "script"
+     "stage:hu"
     ],
     [
      "Meeting, like, house, taxi, ad hoc, team, tagja, Facebook.",
