@@ -233,7 +233,7 @@ final class KeyboardViewController: UIInputViewController {
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
-            strip.show(.convert("Diafon"))
+            strip.show(.convert)
             return
         }
         // inside a word, its suggestions take the digits' place, or wait behind the key at
