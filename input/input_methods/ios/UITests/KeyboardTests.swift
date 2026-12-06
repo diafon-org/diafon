@@ -87,6 +87,27 @@ final class KeyboardTests: XCTestCase {
         XCTAssertEqual(value, "ok. ", "\(mode): double space")
     }
 
+    /// With a word selected the digits stay, and the key at the strip's end converts it.
+    func testSelection() {
+        start()
+        type("ok haz")
+        field.doubleTap()                                 // selects the last word
+        let convert = app.buttons["strip:convert"].firstMatch
+        XCTAssertTrue(convert.waitForExistence(timeout: 5), "no convert key with a selection")
+        shot("selection")
+        key("5").tap()
+        XCTAssertEqual(value, "ok 5", "a digit takes the selection's place")
+        XCTAssertFalse(convert.exists, "the convert key stayed with nothing selected")
+
+        start()
+        type("ok haz")
+        field.doubleTap()
+        XCTAssertTrue(convert.waitForExistence(timeout: 5), "no convert key with a selection")
+        convert.tap()
+        XCTAssertEqual(value, "ok haz", "the selection, converted")
+        XCTAssertFalse(convert.waitForExistence(timeout: 2), "the convert key stayed after converting")
+    }
+
     func testTyping() {
         cases("replace")
     }

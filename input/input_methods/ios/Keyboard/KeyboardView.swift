@@ -202,7 +202,7 @@ final class KeyboardView: UIView {
     }
 
     /// The Diafon mark (docs/logo/mark.svg): two dots and the stroke below them.
-    private func drawMark(in r: CGRect, color: UIColor) {
+    static func drawMark(in r: CGRect, color: UIColor) {
         let box = CGRect(x: 222, y: 94, width: 476, height: 712)   // the mark's own bounds
         let s = min(r.width / box.width, r.height / box.height)
         let ox = r.midX - box.midX * s, oy = r.midY - box.midY * s
@@ -238,7 +238,7 @@ final class KeyboardView: UIView {
             if s.key == .logo {
                 // on the signs the key is lit: a tap brings the letters back
                 if symbolsPage { Theme.accent.setFill(); UIBezierPath(roundedRect: s.rect, cornerRadius: 5).fill() }
-                drawMark(in: s.rect.insetBy(dx: 8, dy: 9), color: symbolsPage ? Theme.onAccent : enabledMode ? Theme.accent : Theme.muted)
+                Self.drawMark(in: s.rect.insetBy(dx: 8, dy: 9), color: symbolsPage ? Theme.onAccent : enabledMode ? Theme.accent : Theme.muted)
                 continue
             }
             var color = on ? Theme.onAccent : Theme.ink

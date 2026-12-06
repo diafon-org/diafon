@@ -133,7 +133,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode, the space bar's label
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
-    Keyboard/StripView.swift          the digit row, or a word's emoji, or convert selection
+    Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif

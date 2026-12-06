@@ -3,7 +3,8 @@
 // suggestions take the digits' place, and a tap puts one in the word's place.
 // A key at the strip's end then switches between the two (123, or the first
 // emoji), so a tone can always be typed; the side chosen last stays.
-// With text selected in the app, a chip that converts the selection.
+// With text selected in the app the digits stay, and the key at the end
+// converts the selection to Diafon.
 import UIKit
 
 final class StripView: UIView {
@@ -12,13 +13,14 @@ final class StripView: UIView {
         case digits(String?)
         /// A word's emoji, and the key at the end that brings the digits back.
         case emoji([String])
-        case convert(String)
+        /// The digit row, and the key at the end that converts the selection.
+        case convert
     }
 
     var onDigit: ((Character) -> Void)?
     var onEmoji: ((String) -> Void)?
     var onConvert: (() -> Void)?
-    /// The key at the strip's end: the other side (digits, emoji).
+    /// The key at the strip's end: the other side (digits, emoji), or the conversion.
     var onSwitch: (() -> Void)?
 
     private let digits = DigitRow()
@@ -44,7 +46,11 @@ final class StripView: UIView {
         row.alignment = .center
         other.tintColor = Theme.ink
         other.accessibilityIdentifier = "strip:switch"
-        other.addAction(UIAction { [weak self] _ in UIDevice.current.playInputClick(); self?.onSwitch?() }, for: .touchDown)
+        other.addAction(UIAction { [weak self] _ in
+            guard let self else { return }
+            UIDevice.current.playInputClick()
+            if self.shown == .convert { self.onConvert?() } else { self.onSwitch?() }
+        }, for: .touchDown)
         for v in [digits, scroll, other] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
         digitsEnd = digits.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3)
         scrollEnd = scroll.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6)
@@ -79,23 +85,29 @@ final class StripView: UIView {
         var onDigits = false, switchTo: String? = nil
         if case .digits(let e) = content { onDigits = true; switchTo = e }
         if case .emoji = content { switchTo = "123" }
+        let converts = content == .convert
+        if converts { onDigits = true }
         digits.isHidden = !onDigits
         scroll.isHidden = onDigits
-        other.isHidden = switchTo == nil
-        if let switchTo {
-            other.setTitle(switchTo, for: .normal)
+        let end = switchTo != nil || converts
+        other.isHidden = !end
+        other.setTitle(switchTo, for: .normal)
+        other.setImage(converts ? Self.convertImage : nil, for: .normal)
+        other.tintColor = converts ? Theme.accent : Theme.ink
+        other.accessibilityIdentifier = converts ? "strip:convert" : "strip:switch"
+        if converts {
+            other.accessibilityLabel = "convert the selection to Diafon"
+        } else if switchTo != nil {
             other.titleLabel?.font = .systemFont(ofSize: onDigits ? 24 : 15)
             other.accessibilityLabel = onDigits ? "emoji" : "digits"
         }
-        digitsEnd.constant = switchTo == nil ? -3 : -(3 + Self.otherWidth)
-        scrollEnd.constant = switchTo == nil ? -6 : -(3 + Self.otherWidth)
+        digitsEnd.constant = end ? -(3 + Self.otherWidth) : -3
+        scrollEnd.constant = end ? -(3 + Self.otherWidth) : -6
         row.arrangedSubviews.forEach { $0.removeFromSuperview() }
         switch content {
-        case .digits: break
+        case .digits, .convert: break
         case .emoji(let list):
             for e in list { row.addArrangedSubview(emojiChip(e) { [weak self] in self?.onEmoji?(e) }) }
-        case .convert(let target):
-            row.addArrangedSubview(chip("Convert selection", "to " + target) { [weak self] in self?.onConvert?() })
         }
         scroll.contentOffset = .zero
     }
@@ -106,22 +118,17 @@ final class StripView: UIView {
         return c
     }
 
-    private func chip(_ big: String, _ small: String, tap: @escaping () -> Void) -> UIView {
-        var cfg = UIButton.Configuration.plain()
-        cfg.attributedTitle = AttributedString(big, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 16), .foregroundColor: Theme.accent]))
-        cfg.attributedSubtitle = AttributedString(small, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 9), .foregroundColor: Theme.muted]))
-        cfg.titleAlignment = .center
-        cfg.titlePadding = 0
-        cfg.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 10, bottom: 2, trailing: 10)
-        cfg.background.backgroundColor = Theme.key
-        cfg.background.cornerRadius = 8
-        cfg.background.strokeColor = Theme.accent
-        cfg.background.strokeWidth = 2
-        let b = UIButton(configuration: cfg)
-        b.accessibilityLabel = "\(big), \(small)"
-        b.addAction(UIAction { _ in tap() }, for: .touchUpInside)
-        return b
-    }
+    /// An arrow and the Diafon mark: the selection, to Diafon. A template, tinted by the key.
+    private static let convertImage: UIImage = {
+        let size = CGSize(width: 38, height: 24)
+        return UIGraphicsImageRenderer(size: size).image { _ in
+            let cfg = UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
+            if let arrow = UIImage(systemName: "arrow.right", withConfiguration: cfg)?.withTintColor(.black, renderingMode: .alwaysOriginal) {
+                arrow.draw(at: CGPoint(x: 0, y: (size.height - arrow.size.height) / 2))
+            }
+            KeyboardView.drawMark(in: CGRect(x: 20, y: 0, width: 18, height: size.height), color: .black)
+        }.withRenderingMode(.alwaysTemplate)
+    }()
 }
 
 /// An emoji of the strip: a label and nothing else. A system button draws its title
