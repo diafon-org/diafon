@@ -12,7 +12,7 @@
 // over the key table; a doubled consonant key is the long letter (both keys
 // in capitals: both letters capitals), and an operator after it applies to both; a doubled operator, or one with nothing
 // to apply to, is the plain letter; a digit after a letter is its tone, a
-// doubled digit the plain digit; a 0 after a letter leaves the letter as its
+// doubled digit the plain digit, and two digits a number as typed (M61); a 0 after a letter leaves the letter as its
 // keys (x0 is the key's x in every output, where x alone is the alphabet's x).
 (function (root) {
   'use strict';
@@ -45,9 +45,10 @@
           i = j + 1; continue;
         }
         let tone = '';
-        while (tones && escaped === null && j < n && isDigit(chars[j])) {
-          if (j + 1 < n && chars[j + 1] === chars[j]) { escaped = chars[j]; break; }
-          tone += chars[j]; j++;
+        // one digit is the tone; doubled it is the plain digit; before another digit it starts a number (M61)
+        if (tones && escaped === null && j < n && isDigit(chars[j])) {
+          if (j + 1 < n && chars[j + 1] === chars[j]) escaped = chars[j];
+          else if (!(j + 1 < n && isDigit(chars[j + 1]))) { tone = chars[j]; j++; }
         }
         out.push({ typed: chars.slice(i, j).join(''), key, long: keys[key].long || double, caps: isUpper(chars[i]), all: double && isUpper(chars[i]) && isUpper(chars[i + 1]), tones: tone });
         if (escaped !== null) { out.push({ typed: chars.slice(j, j + 2).join(''), raw: escaped }); j += 2; }

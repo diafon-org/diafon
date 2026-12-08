@@ -3062,7 +3062,7 @@
    ],
    [
     "h2o abc123 x9 2x",
-    "hˊo abcˉˊˇ x9 2x"
+    "hˊo abc123 x9 2x"
    ],
    [
     "Syok syeqp nyaqr, hossuq alma",
@@ -3117,6 +3117,10 @@
     "h2o abc123 x9 ni3 maˇ a233"
    ],
    [
+    "M61 M6 M661 ni34 a10 b12a c7 d123",
+    "M61 Mˍ M61 ni34 a10 b12a c˜ d123"
+   ],
+   [
     "bomq vemq blamq, simq",
     "boṃ veṃ blaṃ, siṃ"
    ],
@@ -3138,7 +3142,7 @@
    ],
    [
     "tax0i X0eqnia sy0 ss0 h00 a10 x0",
-    "taxi Xénia sy ss h0 aˉ0 x"
+    "taxi Xénia sy ss h0 a10 x"
    ]
   ],
   "joined": [
@@ -4882,12 +4886,12 @@
     ],
     [
      "a10",
-     "",
-     "a10"
+     "a10",
+     ""
     ],
     [
-     "a10 ",
-     "aˉ0 ",
+     " ",
+     " ",
      ""
     ],
     [

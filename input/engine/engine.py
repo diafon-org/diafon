@@ -156,7 +156,8 @@ class KeyEngine:
     is cut by longest match over the key table. A doubled consonant key is
     the long point, and an operator after it applies to both; a doubled
     operator, or one with nothing to apply to, is the plain letter; a digit
-    after a point is its tone, a doubled digit the plain digit; a 0 after a
+    after a point is its tone, a doubled digit the plain digit, two digits a
+    number as typed (M61); a 0 after a
     point's keys leaves them as typed. A segment commits when the next one starts."""
 
     def __init__(self, compiled):
@@ -199,12 +200,12 @@ class KeyEngine:
                 i = j + 1
                 continue
             tones = ''
-            while self.tones and not escaped and j < n and text[j].isdigit():
+            if self.tones and not escaped and j < n and text[j].isdigit():
                 if j + 1 < n and text[j + 1] == text[j]:   # a doubled digit: the plain digit
                     escaped = text[j]
-                    break
-                tones += text[j]
-                j += 1
+                elif not (j + 1 < n and text[j + 1].isdigit()):   # before another digit it starts a number (M61)
+                    tones = text[j]
+                    j += 1
             comp, long = self.keys[key]
             caps = text[i].isupper() and (alphabet.ALL if double and text[i + 1].isupper() else True)   # KK: both capitals
             out.append((text[i:j], [Tok(comp, long or double, caps, tones, src=text[i:j])], True))
