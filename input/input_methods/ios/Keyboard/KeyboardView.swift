@@ -2,8 +2,9 @@
 // pages of signs behind the Diafon logo key, and the few functional keys; the
 // digits are on the strip above (StripView). Drawn in one view,
 // not one view per key, so a touch between keys still lands on the nearest.
-// Characters are emitted on touch down, as on Android: the layout has no
-// slide corrections to wait for, and fast typists overlap their taps. The
+// Characters and the space are emitted on touch down, as on Android: the layout
+// has no slide corrections to wait for, fast typists overlap their taps, and a
+// touch the system cancels has written its key already. The
 // globe is a real UIButton, since the system's input-mode list needs one.
 import UIKit
 
@@ -45,13 +46,10 @@ final class KeyboardView: UIView {
     private var slots: [Slot] = []
     private var down: [ObjectIdentifier: Key] = [:]          // touch → the key it is on
     private var repeatTimer: Timer?
-    /// The logo's hold and the space bar's, each its own: one key's touch never ends the other's wait.
     /// The logo touch: where it started (letters or signs), whether it slid off the
     /// key, whether its hold opened the menu.
     private var logoTouch: ObjectIdentifier?
     private var logoFromLetters = false, logoSlid = false
-    /// The space touch: space goes in on release, unless a hold opened the modes.
-    private var spaceTouch: ObjectIdentifier?
     private let gap: CGFloat = 6
 
     override init(frame: CGRect) {
@@ -268,7 +266,10 @@ final class KeyboardView: UIView {
     private func slot(at p: CGPoint) -> Int? {
         layoutIfNeeded()
         if let i = slots.firstIndex(where: { $0.rect.insetBy(dx: -gap / 2, dy: -gap / 2).contains(p) }) { return i }
-        let row = slots.indices.filter { abs(slots[$0].rect.midY - p.y) <= rowHeight / 2 }
+        // the row is the nearest one, so the strips above the first row and below the last are no dead ground
+        let r = min(max(Int((p.y - gap / 2) / rowHeight), 0), Self.rowCount - 1)
+        let midY = CGFloat(r) * rowHeight + gap + (rowHeight - gap) / 2
+        let row = slots.indices.filter { abs(slots[$0].rect.midY - midY) < 1 }
         return row.min { abs(slots[$0].rect.midX - p.x) < abs(slots[$1].rect.midX - p.x) }
     }
 
@@ -276,7 +277,6 @@ final class KeyboardView: UIView {
         for t in touches {
             guard let i = slot(at: t.location(in: self)) else { continue }
             let key = slots[i].key
-            settleSpace()
             down[ObjectIdentifier(t)] = key
             switch key {
             case .logo:
@@ -286,8 +286,6 @@ final class KeyboardView: UIView {
                 logoFromLetters = !symbolsPage
                 logoSlid = false
                 if logoFromLetters { symbolsPage = true }
-            case .space:
-                spaceTouch = ObjectIdentifier(t)
             case .backspace:
                 emit(key)
                 repeatTimer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self] _ in
@@ -313,6 +311,7 @@ final class KeyboardView: UIView {
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { release(touches, fire: false) }
 
     private func release(_ touches: Set<UITouch>, fire: Bool) {
+        if !fire { Trace.log("touches cancelled: \(touches.compactMap { down[ObjectIdentifier($0)] })") }
         for t in touches {
             let id = ObjectIdentifier(t)
             guard let key = down.removeValue(forKey: id) else { continue }
@@ -331,24 +330,8 @@ final class KeyboardView: UIView {
                 }
                 continue
             }
-            if id == spaceTouch {
-                spaceTouch = nil
-                if fire { emit(.space) }
-                continue
-            }
             if key == .backspace { repeatTimer?.invalidate(); repeatTimer = nil }
         }
-        setNeedsDisplay()
-    }
-
-    /// The space bar writes its space when the finger lifts. A key pressed while that finger is still down, here or on the strip's
-    /// digit row, came after the space: the space goes in now, first, so two thumbs
-    /// typing fast keep their order.
-    func settleSpace() {
-        guard let st = spaceTouch else { return }
-        spaceTouch = nil
-        down.removeValue(forKey: st)
-        emit(.space)
         setNeedsDisplay()
     }
 

@@ -27,6 +27,12 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   over it), so the app's own autocompletion, search and spell check see the
   word as it grows. Before rewriting, the tail is read back from before the
   caret; if it is not there (the caret was moved), what was typed is final.
+  An app may answer from a copy of its text that is a moment behind (Chromium,
+  so Chrome and every Electron app: a rewrite reaches the copy only when the
+  page reports back): for a second after a rewrite, the tail as it stood before
+  it is taken for the app being behind, and the tail is where it was written.
+  Without this a quick second `y` of `cityy` found t where ț stood and wrote
+  cițy.
   An app that cannot give its text back (Terminal, iTerm, any found so
   while typing) gets the tail as underlined marked text, and
   `defaults write org.diafon.inputmethod.Diafon underline -bool true` does
@@ -117,6 +123,15 @@ The files in ../apple/Core are pure Swift with no AppKit dependency; that is
 deliberate: they compile on their own, so the engine is verified against the
 spec vectors before the app is built (`make app` runs the check first), and
 the iOS keyboard (../ios) compiles the same files.
+
+## A trace, for a report
+
+    defaults write org.diafon.inputmethod.Diafon trace -bool true
+
+writes every key and edit, with what the app said was before the caret, to
+`~/Library/Caches/DiafonIM-trace.log` (the last 400 lines, code points for
+anything not ASCII). It holds what was typed: turn it off again with
+`defaults delete org.diafon.inputmethod.Diafon trace`.
 
 ## Known limits
 

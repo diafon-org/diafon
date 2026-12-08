@@ -89,8 +89,7 @@ final class KeyboardViewController: UIInputViewController {
 
         keys.onKey = { [weak self] in self?.key($0) }
         keys.globeButton.addTarget(self, action: #selector(handleInputModeList(from:with:)), for: .allTouchEvents)
-        // a digit pressed while the space bar is still down came after the space
-        strip.onDigit = { [weak self] d in self?.keys.settleSpace(); self?.key(.char(d)) }
+        strip.onDigit = { [weak self] d in self?.key(.char(d)) }
         strip.onSwitch = { [weak self] in guard let self else { return }; self.prefs.stripDigits.toggle(); self.refresh() }
         strip.onEmoji = { [weak self] e in self?.pickEmoji(e) }
         strip.onConvert = { [weak self] in self?.convertSelection() }
