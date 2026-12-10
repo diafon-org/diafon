@@ -86,9 +86,8 @@ To check on a device, per app (Notes, Messages, Safari textarea and
 contenteditable, Mail, WhatsApp, Telegram, a search field), in both modes:
 
 1. `sy cy aq` streams to `ș c̦ á`; nothing is doubled or dropped.
-2. Fast typing (overlapping taps) loses no letter and keeps the order: the space
-   bar writes on release, but a key pressed while it is still down sends the
-   space first.
+2. Fast typing (overlapping taps) loses no letter and keeps the order: every
+   key, the space bar too, writes when it is touched.
 3. Backspace after `ny` + `a` leaves `n̦`; one more removes the whole `n̦`
    (one `deleteBackward` must take a letter with its combining mark).
 4. Whether `documentContextBeforeInput` includes marked text. If it doesn't,
@@ -113,11 +112,11 @@ the tail as plain text, saved like any other: it is the default since.
 
 | Key | Does |
 |---|---|
-| letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones; a digit pressed while the space bar is still down goes in after the space |
+| letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones |
 | ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
 | logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; no hold |
-| space | on a language's keyboard, the language's code; bare on the Diafon keyboard; goes in on release; after a sign, the letters come back; two spaces after a word: a full stop and a space |
+| space | on a language's keyboard, the language's code; bare on the Diafon keyboard; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
 

@@ -15,6 +15,13 @@ public class DiafonInputController: IMKInputController {
     private var pending = ""                 // the typed tail still composing, as typed
     private var shown = ""                   // the tail as it stands in the app's text, before the caret; "" while it is marked text
     private var direct = true                // this tail is written as ordinary text (decided where a tail starts)
+    /// The tail as it stood before each of the last rewrites, and where it ended: an app that
+    /// answers from a copy of its text (Chromium, so every Electron app) still shows one of
+    /// these for a moment after a rewrite. `caret` is where the tail ends now, by our own count.
+    private var earlier: [(caret: Int, shown: String)] = []
+    private var caret = 0
+    private var editedAt = Date.distantPast
+    private static let lag: TimeInterval = 1
     /// Apps that take the tail as marked text: they cannot give back the text before the caret.
     private static var markedOnly: Set<String> = ["com.apple.Terminal", "com.googlecode.iterm2"]
     private let anyRange = NSRange(location: NSNotFound, length: NSNotFound)
@@ -101,6 +108,7 @@ public class DiafonInputController: IMKInputController {
     /// One character in: the streaming rule decides what is final.
     private func type(_ client: IMKTextInput, _ ch: Character) {
         if pending.isEmpty { direct = writesDirect(client) }
+        trace("key \(Self.q(String(ch)))", client)
         guard direct else {
             let (committed, tail) = prefs.stream(pending + String(ch))
             if !committed.isEmpty { insert(client, committed) }
@@ -110,7 +118,12 @@ public class DiafonInputController: IMKInputController {
         }
         var caret = 0
         if !pending.isEmpty {
-            if let c = tailEnd(client) { caret = c } else { pending = ""; shown = "" }      // the caret has moved: what was typed is final
+            if let c = tailEnd(client) { caret = c } else { trace("tail lost before \(ch)", client); pending = ""; shown = "" }      // the caret has moved: what was typed is final
+        }
+        if pending.isEmpty {                                   // a new tail starts where the caret (or the selection it replaces) is
+            let sel = client.selectedRange()
+            caret = sel.location == NSNotFound ? 0 : sel.location
+            earlier = []
         }
         let (committed, tail) = prefs.stream(pending + String(ch))
         pending = tail
@@ -138,7 +151,42 @@ public class DiafonInputController: IMKInputController {
             if let id = client.bundleIdentifier() { Self.markedOnly.insert(id) }
             return nil
         }
-        return got == shown ? sel.location : nil
+        if got == shown { return sel.location }
+        // The app may be behind: Chromium answers from a copy of its text that a rewrite does
+        // not touch until the page reports back, so a key typed right after one (the second y
+        // of tyy) finds the tail as it was. Then the tail is where we put it.
+        guard Date().timeIntervalSince(editedAt) < Self.lag else { return nil }
+        for old in earlier where !old.shown.isEmpty && sel.location == old.caret {
+            let m = (old.shown as NSString).length
+            if old.caret >= m, client.attributedSubstring(from: NSRange(location: old.caret - m, length: m))?.string == old.shown {
+                trace("app behind: shows \(Self.q(old.shown)) for \(Self.q(shown))", client)
+                return caret
+            }
+        }
+        return nil
+    }
+
+    // MARK: a trace of the edits, for a report: defaults write org.diafon.inputmethod.Diafon trace -bool true
+    // (~/Library/Caches/DiafonIM-trace.log, the last 400 lines; it holds what was typed, so it is off unless asked for)
+
+    private static var lines: [String] = []
+    private static let traceURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("DiafonIM-trace.log")
+    private static let traceFormat: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm:ss.SSS"; return f }()
+    private static func q(_ t: String?) -> String {
+        guard let t else { return "nil" }
+        return "\"" + t.unicodeScalars.map { $0.isASCII && $0.value >= 32 ? String($0) : String(format: "<%04X>", $0.value) }.joined() + "\""
+    }
+    private func trace(_ what: @autoclosure () -> String, _ client: IMKTextInput) {
+        guard UserDefaults.standard.bool(forKey: "trace") else { return }
+        let sel = client.selectedRange()
+        var before: String? = nil
+        if sel.location != NSNotFound, sel.location > 0 {
+            let n = min(sel.location, 8)
+            before = client.attributedSubstring(from: NSRange(location: sel.location - n, length: n))?.string
+        }
+        Self.lines.append("\(Self.traceFormat.string(from: Date())) \(client.bundleIdentifier() ?? "?") \(direct ? "direct" : "marked") pending \(Self.q(pending)) shown \(Self.q(shown)) sel \(sel.location == NSNotFound ? "none" : "\(sel.location)+\(sel.length)") before \(Self.q(before)): \(what())")
+        if Self.lines.count > 400 { Self.lines.removeFirst(Self.lines.count - 400) }
+        if let url = Self.traceURL { try? Self.lines.joined(separator: "\n").write(to: url, atomically: false, encoding: .utf8) }
     }
 
     /// The tail standing before the caret becomes `text`: only what differs is touched, by
@@ -150,6 +198,11 @@ public class DiafonInputController: IMKInputController {
         if keep > 0, keep == text.count, keep < shown.count { keep -= 1 }
         let gone = (String(shown.dropFirst(keep)) as NSString).length
         let new = String(text.dropFirst(keep))
+        trace("rewrite to \(Self.q(text)): \(gone) back, \(Self.q(new)) in", client)
+        earlier.append((caret, shown))
+        if earlier.count > 4 { earlier.removeFirst() }
+        self.caret = caret - gone + (new as NSString).length
+        editedAt = Date()
         if gone == 0 {
             if !new.isEmpty { client.insertText(new, replacementRange: anyRange) }
         } else {

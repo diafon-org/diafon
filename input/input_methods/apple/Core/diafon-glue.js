@@ -89,7 +89,8 @@
     var out = '', letter = false;
     // a digit in a Diafon text is a plain digit (a tone is its sign): the first one after a letter is doubled
     script.split(/([0-9]+)/).forEach(function (part, n) {
-      if (n % 2) { out += (letter ? part[0] : '') + part; letter = false; return; }
+      // (a number of two digits or more is typed as it is, unless it starts with a doubled one)
+      if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; return; }
       core.read(part).forEach(function (t) {
         if (t.raw !== undefined && t.raw !== null) {
           out += letter && ops.indexOf(t.raw.toLowerCase()) >= 0 ? t.raw + t.raw : t.raw;
