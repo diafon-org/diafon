@@ -101,7 +101,10 @@ final class KeyboardView: UIView {
             var x = (bounds.width - total * unit) / 2
             let top = CGFloat(r) * rowHeight
             for (key, w) in row {
-                slots.append(Slot(key: key, rect: CGRect(x: x + gap / 2, y: top + gap, width: w * unit - gap, height: rowHeight - gap)))
+                // the bottom row reaches down into the margin under it: the space bar ends where the
+                // system keyboard's does, which is where the thumb looks for it
+                let h = r == rows.count - 1 ? rowHeight - 1 : rowHeight - gap
+                slots.append(Slot(key: key, rect: CGRect(x: x + gap / 2, y: top + gap, width: w * unit - gap, height: h)))
                 x += w * unit
             }
         }
@@ -269,7 +272,7 @@ final class KeyboardView: UIView {
         // the row is the nearest one, so the strips above the first row and below the last are no dead ground
         let r = min(max(Int((p.y - gap / 2) / rowHeight), 0), Self.rowCount - 1)
         let midY = CGFloat(r) * rowHeight + gap + (rowHeight - gap) / 2
-        let row = slots.indices.filter { abs(slots[$0].rect.midY - midY) < 1 }
+        let row = slots.indices.filter { abs(slots[$0].rect.midY - midY) < gap }
         return row.min { abs(slots[$0].rect.midX - p.x) < abs(slots[$1].rect.midX - p.x) }
     }
 

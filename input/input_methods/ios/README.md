@@ -3,6 +3,8 @@
 A custom keyboard for iOS 16 and later, with the app that carries it. It shows
 four rows: the strip on top, the 26 letters on the base layout of your
 choice, and a bottom row of three keys: the Diafon logo, space and return.
+The bottom row is a little taller than the letter rows and ends where the
+system keyboard's space bar ends, so the thumb finds it in the same place.
 It converts by the streaming rule and writes the result into whatever field
 has focus. The strip is the digit row between words; inside a word that
 names something in any of seven languages (English, Hungarian, Czech,
