@@ -86,6 +86,10 @@ enum Emoji {
         return nil
     }()
 
+    /// The table's languages: all of them wanted is none preferred (the hand picks of
+    /// each foremost, then the most used).
+    static var languages: [String] { table?.langs ?? [] }
+
     /// The emoji a typed word names, then (from `prefixFrom` letters) those of the
     /// words it begins, each part most used first; those that `languages` (codes)
     /// name so before the other languages'. The word is in Diafon letters; case
@@ -101,7 +105,8 @@ enum Emoji {
     /// no reading by rule, the table carries its words as spelled); and by the table's
     /// other languages, which count only where the whole word is one of theirs (bocs on
     /// a keyboard that is not Hungarian). The word read in full comes first, then the
-    /// English one, then the own spellings' bare letters and prefixes, then the others'.
+    /// English one, then the own spellings' bare letters and prefixes, then the others';
+    /// with every language wanted, the English one and the others' stand together.
     static func plain(_ word: String, spellings: [String], languages: [String] = [], limit: Int = 16, prefixFrom: Int = 3) -> [String] {
         guard let t = table, !word.isEmpty else { return [] }
         let typed = word.lowercased().precomposedStringWithCanonicalMapping
@@ -122,11 +127,14 @@ enum Emoji {
             for p in (t.exact.words[f] ?? []) + (t.base.words[base(f)] ?? []) where p & (1 << i) != 0 { others.append(p) }
         }
         let other = joined(others)
+        // with no language preferred (all wanted: the Diafon keyboard) English stands with
+        // the other languages, not before them (sir: the Hungarian 😭 and the English 🫡)
+        let none = want & (1 << t.langs.count) - 1 == (1 << t.langs.count) - 1
         var out: [Int] = []
         for i in part(exact, want, own: true) + part(exact, want, own: false)
-            + picksFirst(english)
+            + (none ? picksFirst(english.merging(other) { $0 | $1 }) : picksFirst(english))
             + lookup(keys, t.base, prefixFrom, want)
-            + picksFirst(other)
+            + (none ? [] : picksFirst(other))
         where !out.contains(i) { out.append(i) }
         return out.prefix(limit).map { t.rank[$0] }
     }

@@ -12,8 +12,8 @@ Polish, Finnish, Turkish, Swahili), its emoji take the digits' place: the
 word's own first, then from the third letter those of the words it begins
 (`haw` ❤️, `kutja` 🐶, `dowg` 🐶), and failing both those of its longest stem
 (`kutjawval` 🐶, `tqigawt` 🐌). The emoji the keyboard's own language names
-by the word come first, the other languages' after them (on the Diafon
-keyboard, the phone's languages stand first); everyday words the emoji names
+by the word come first, the other languages' after them (the Diafon
+keyboard prefers no language: the most used come first); everyday words the emoji names
 lack (`igen` 👍, `bocsi` 🙏, `what` 🤔) are added by hand in data/emoji_words.yaml,
 Hungarian and English for now, and lead their word's list. A word typed as
 usually spelled finds its emoji too, on every keyboard: read by the person's

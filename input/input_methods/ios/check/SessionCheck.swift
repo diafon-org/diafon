@@ -205,6 +205,13 @@ enum SessionCheck {
             expect(Emoji.plain("napszem", spellings: mine).contains("😎"), "plain napszem: \(Emoji.plain("napszem", spellings: mine))")
             expect(Emoji.plain("kutya", spellings: mine).prefix(2) == ["🐶", "🐕"], "plain kutya, read in full first: \(Emoji.plain("kutya", spellings: mine))")
             expect(Emoji.plain("napszemuveg", spellings: mine).contains("😎"), "plain napszemuveg (u for ü): \(Emoji.plain("napszemuveg", spellings: mine))")
+            // no language preferred (the Diafon keyboard): every language's hand picks lead
+            expect(Emoji.choices("boc̦", languages: Emoji.languages).first == "🙏" && Emoji.choices("wat", languages: Emoji.languages).first == "🤔",
+                   "none preferred: \(Emoji.choices("boc̦", languages: Emoji.languages)) \(Emoji.choices("wat", languages: Emoji.languages))")
+            do {   // sir: as typed for Diafon 🫡 leads; the Hungarian 😭 stands before the English word's others only with none preferred
+                let none = Emoji.plain("sir", spellings: ["en"], languages: Emoji.languages), en = Emoji.plain("sir", spellings: ["en"], languages: ["en"])
+                expect(none.prefix(2) == ["🫡", "😭"] && en.first == "🫡" && (en.firstIndex(of: "💁") ?? 99) < (en.firstIndex(of: "😭") ?? 0), "plain sir, none preferred and English: \(none) \(en)")
+            }
             // English as spelled: from the table's own spellings, whatever the person's languages
             for sp in [["en"], ["hu"], ["cs", "fi"]] {
                 expect(Emoji.plain("what", spellings: sp).first == "🤔", "plain what \(sp): \(Emoji.plain("what", spellings: sp))")
