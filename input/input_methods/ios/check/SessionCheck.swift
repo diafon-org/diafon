@@ -205,6 +205,18 @@ enum SessionCheck {
             expect(Emoji.plain("napszem", spellings: mine).contains("😎"), "plain napszem: \(Emoji.plain("napszem", spellings: mine))")
             expect(Emoji.plain("kutya", spellings: mine).prefix(2) == ["🐶", "🐕"], "plain kutya, read in full first: \(Emoji.plain("kutya", spellings: mine))")
             expect(Emoji.plain("napszemuveg", spellings: mine).contains("😎"), "plain napszemuveg (u for ü): \(Emoji.plain("napszemuveg", spellings: mine))")
+            // English as spelled: from the table's own spellings, whatever the person's languages
+            for sp in [["en"], ["hu"], ["cs", "fi"]] {
+                expect(Emoji.plain("what", spellings: sp).first == "🤔", "plain what \(sp): \(Emoji.plain("what", spellings: sp))")
+                expect(Emoji.plain("Sorry", spellings: sp).first == "🙏", "plain Sorry \(sp): \(Emoji.plain("Sorry", spellings: sp))")
+                expect(Emoji.plain("why", spellings: sp).contains("❓"), "plain why \(sp): \(Emoji.plain("why", spellings: sp))")
+                expect(Emoji.plain("the", spellings: sp).isEmpty, "plain the \(sp): \(Emoji.plain("the", spellings: sp))")
+                // another language's whole word, with no spelling of it set
+                expect(Emoji.plain("bocs", spellings: sp).first == "🙏", "plain bocs \(sp): \(Emoji.plain("bocs", spellings: sp))")
+                expect(Emoji.plain("bocsika", spellings: sp).first == "🙏", "plain bocsika \(sp): \(Emoji.plain("bocsika", spellings: sp))")
+                expect(Emoji.plain("miert", spellings: sp).contains("🥺"), "plain miert \(sp): \(Emoji.plain("miert", spellings: sp))")
+                expect(Emoji.plain("kutya", spellings: sp).contains("🐶"), "plain kutya \(sp): \(Emoji.plain("kutya", spellings: sp))")
+            }
         }
         do {   // the emoji next to the cursor, offered again
             expect(Emoji.last(of: "ok ❤️") == "❤️", "last of ok ❤️")

@@ -14,8 +14,12 @@ word's own first, then from the third letter those of the words it begins
 (`kutjawval` 🐶, `tqigawt` 🐌). The emoji the keyboard's own language names
 by the word come first, the other languages' after them (on the Diafon
 keyboard, the phone's languages stand first); everyday words the emoji names
-lack (`igen` 👍, `bocsi` 🙏) are added by hand in data/emoji_words.yaml,
-Hungarian for now, and lead their word's list. A classic emoticon typed after a space (`:)`
+lack (`igen` 👍, `bocsi` 🙏, `what` 🤔) are added by hand in data/emoji_words.yaml,
+Hungarian and English for now, and lead their word's list. A word typed as
+usually spelled finds its emoji too, on every keyboard: read by the person's
+own spellings (accents may be left out: `sziv` ❤️), as an English word (`what`,
+`sorry`: the table carries its English words as spelled), and as a whole word
+of any other of the seven languages (`bocs` on a keyboard that is not Hungarian). A classic emoticon typed after a space (`:)`
 `:D` `<3`) offers its emoji too, read from the keys themselves, not the field. A tap puts the emoji in place of the word or the emoticon. Right after an
 emoji the strip offers it again, first, so a tap repeats it (🐶🐶🐶); the rest of
 the list it was picked from follows. A word typed as
@@ -27,7 +31,7 @@ a word's emoji show, a `123` key at the strip's end brings the digits back, so a
 tone can be typed; the digits then stay, with the word's first emoji on that key
 to switch back, and the side chosen last is kept. A number typed before a word
 is not part of it: a picked emoji leaves it. Select text in a
-language's spelling and the strip offers to convert it to Diafon, the one target. The emoji table (data/emoji.json, 751 KB: every emoji but the skin tones and gendered variants, 1,718, under 28,606 words) is the
+language's spelling and the strip offers to convert it to Diafon, the one target. The emoji table (data/emoji.json, 817 KB: every emoji but the skin tones and gendered variants, 1,718, under 28,619 words, with 3,428 English spellings) is the
 only word list the keyboard carries: no dictionary, no prediction, no
 network, no full access.
 
