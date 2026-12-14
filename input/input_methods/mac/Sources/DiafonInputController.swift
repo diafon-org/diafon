@@ -28,6 +28,7 @@ public class DiafonInputController: IMKInputController {
     private var wordKeys = ""
     private var wordHead = ""
     private var quiet = false
+    private var wordRect: NSRect?            // where the bar stands for this word
     /// Apps that take the tail as marked text: they cannot give back the text before the caret.
     private static var markedOnly: Set<String> = ["com.apple.Terminal", "com.googlecode.iterm2"]
     private let anyRange = NSRange(location: NSNotFound, length: NSNotFound)
@@ -84,23 +85,22 @@ public class DiafonInputController: IMKInputController {
         guard event.type == .keyDown else { return false }
         if !prefs.enabled { return false }                     // a plain keyboard: touch nothing
 
-        // the emoji bar: the down arrow steps in; inside, arrows move and Return picks.
-        // Any other key leaves it and is typed as ever
+        // the emoji bar: the down or the right arrow steps in; inside, left and right move,
+        // Return or the space picks, Esc and the up and down arrows step out. Any other key
+        // leaves it and is typed as ever
         let bar = EmojiBar.shared
         if bar.shows(for: self), event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
             if bar.active {
                 switch event.keyCode {
                 case 123: bar.move(-1); return true
                 case 124: bar.move(1); return true
-                case 126: bar.stepOut(); return true
-                case 125: return true
-                case 53: quiet = true; bar.hide(); return true
-                case 36, 76:
+                case 125, 126, 53: bar.stepOut(); return true
+                case 36, 76, 49:
                     if let e = bar.chosen { pick(e, client) }
                     return true
                 default: bar.stepOut()
                 }
-            } else if event.keyCode == 125 {
+            } else if event.keyCode == 125 || event.keyCode == 124 {
                 bar.stepIn(); return true
             } else if event.keyCode == 53 {
                 quiet = true; bar.hide()
@@ -172,7 +172,7 @@ public class DiafonInputController: IMKInputController {
     // MARK: the word's emoji (EmojiBar), when turned on in the menu
 
     private func endWord() {
-        wordKeys = ""; wordHead = ""; quiet = false
+        wordKeys = ""; wordHead = ""; quiet = false; wordRect = nil
         if EmojiBar.shared.owner === self { EmojiBar.shared.hide() }
     }
 
@@ -189,12 +189,17 @@ public class DiafonInputController: IMKInputController {
         var list = Emoji.choices(Diafon.shared.render(wordKeys, tones: false), languages: own, limit: EmojiBar.most)
         for e in Emoji.plain(wordKeys, spellings: spellings, languages: own, limit: EmojiBar.most) where !list.contains(e) { list.append(e) }
         // where the word starts on the screen; an app that does not say gets the bar at the bottom
-        var rect = NSRect.zero
-        let n = ((wordHead + shown) as NSString).length
-        let at = max(caret - n, 0)
-        client.attributes(forCharacterIndex: at, lineHeightRectangle: &rect)
-        let known = rect.height > 0 && !(rect.origin.x == 0 && rect.origin.y == 0)
-        EmojiBar.shared.show(list, under: known ? rect : nil, owner: self) { [weak self] e in
+        // asked once per word, at the caret as the app itself reports it, and kept: the bar
+        // stays put while the word grows, and an app that answers for the caret alone
+        // (Chromium gives its window's corner for any other place) is asked nothing else
+        if wordRect == nil {
+            var rect = NSRect.zero
+            let sel = client.selectedRange()
+            client.attributes(forCharacterIndex: sel.location == NSNotFound ? 0 : sel.location, lineHeightRectangle: &rect)
+            if rect.height > 0, !(rect.origin.x == 0 && rect.origin.y == 0) { wordRect = rect }
+            trace("emoji bar at \(rect)", client)
+        }
+        EmojiBar.shared.show(list, under: wordRect, owner: self) { [weak self] e in
             guard let self, let client = self.client() else { return }
             self.pick(e, client)
         }

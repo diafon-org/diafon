@@ -1,8 +1,8 @@
 // The emoji a word names, in a small bar under the word while it is typed
 // (../apple/Core/Emoji.swift, as on the iOS keyboard's strip). Off unless
 // turned on in the Diafon menu. The bar changes nothing by itself: the down
-// arrow steps into it, the left and right arrows move, Return puts the emoji
-// in place of the word; a click does the same. Non-activating: focus stays
+// or the right arrow steps into it, the left and right arrows move, Return
+// or the space puts the emoji in place of the word; a click does the same. Non-activating: focus stays
 // in the app.
 import Cocoa
 
