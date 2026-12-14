@@ -4,7 +4,9 @@
 // both, those of its longest stem (kuțával: kuța). The table knows which
 // languages name an emoji by a word: the emoji of the keyboard's own
 // language come first (the hand picks of data/emoji_words.yaml foremost),
-// the other languages' after them. Offered like a syllable's characters;
+// the other languages' after them. A word typed as usually spelled is read
+// too (plain): by the person's own spellings, as an English word of the
+// table, and by the table's other languages. Offered like a syllable's characters;
 // nothing changes in the text unless one is picked. Loaded once, lazily:
 // from $DIAFON_EMOJI (the check) or the bundle.
 import Foundation
@@ -13,7 +15,7 @@ enum Emoji {
     /// A word's pairs: the emoji's place in `rank` * 256 + the bits of the languages that
     /// name it so (bit i: langs[i]) and the hand pick's (`hand`), by place.
     private struct Index { let words: [String: [Int]]; let keys: [String] }
-    private struct Table { let rank: [String]; let langs: [String]; let exact: Index; let base: Index }
+    private struct Table { let rank: [String]; let langs: [String]; let spell: [String: String]; let exact: Index; let base: Index }
     private static let hand = 128
 
     /// The bits of the languages whose words come first.
@@ -34,6 +36,15 @@ enum Emoji {
         let mine = pairs.filter { ($0.value & want != 0) == own }
         return mine.keys.sorted { a, b in
             let ha = own && mine[a]! & hand != 0, hb = own && mine[b]! & hand != 0
+            return ha != hb ? ha : a < b
+        }
+    }
+
+    /// Places in `rank`, the hand picks first, each part most used first: for a word
+    /// found as spelled, whose language is known by the spelling.
+    private static func picksFirst(_ pairs: [Int: Int]) -> [Int] {
+        pairs.keys.sorted { a, b in
+            let ha = pairs[a]! & hand != 0, hb = pairs[b]! & hand != 0
             return ha != hb ? ha : a < b
         }
     }
@@ -69,11 +80,15 @@ enum Emoji {
             var based: [String: [Int]] = [:]
             for (k, v) in words { based[base(k), default: []] += v }
             let b = based.mapValues { v in joined(v).map { $0.key << 8 | $0.value }.sorted() }
-            return Table(rank: json["rank"] as? [String] ?? [], langs: json["langs"] as? [String] ?? [],
+            return Table(rank: json["rank"] as? [String] ?? [], langs: json["langs"] as? [String] ?? [], spell: json["spell"] as? [String: String] ?? [:],
                          exact: Index(words: words, keys: words.keys.sorted()), base: Index(words: b, keys: b.keys.sorted()))
         }
         return nil
     }()
+
+    /// The table's languages: all of them wanted is none preferred (the hand picks of
+    /// each foremost, then the most used).
+    static var languages: [String] { table?.langs ?? [] }
 
     /// The emoji a typed word names, then (from `prefixFrom` letters) those of the
     /// words it begins, each part most used first; those that `languages` (codes)
@@ -84,22 +99,42 @@ enum Emoji {
         return lookup([key(word)], t.exact, prefixFrom, bits(languages, t)).prefix(limit).map { t.rank[$0] }
     }
 
-    /// With conversion off: a word typed in a language's usual letters, likely
-    /// without its accents (kutya, sziv, cool), read by each of `spellings`
-    /// (stage codes, the person's own first) and matched on base letters.
+    /// A word typed in a language's usual letters, likely without its accents (kutya,
+    /// sziv, cool). Read by each of `spellings` (stage codes, the person's own first),
+    /// in full and on base letters; as an English word of the table (what: English has
+    /// no reading by rule, the table carries its words as spelled); and by the table's
+    /// other languages, which count only where the whole word is one of theirs (bocs on
+    /// a keyboard that is not Hungarian). The word read in full comes first, then the
+    /// English one, then the own spellings' bare letters and prefixes, then the others';
+    /// with every language wanted, the English one and the others' stand together.
     static func plain(_ word: String, spellings: [String], languages: [String] = [], limit: Int = 16, prefixFrom: Int = 3) -> [String] {
         guard let t = table, !word.isEmpty else { return [] }
+        let typed = word.lowercased().precomposedStringWithCanonicalMapping
+        func read(_ code: String) -> String { key(Diafon.shared.convert(typed, "stage:" + code, "script")) }
         var forms: [String] = [], keys: [String] = []
         for code in spellings {
-            let f = key(Diafon.shared.convert(word.lowercased(), "stage:" + code, "script"))
-            let k = base(f)
+            let f = read(code), k = base(f)
             if !f.isEmpty, !forms.contains(f) { forms.append(f) }
             if !k.isEmpty, !keys.contains(k) { keys.append(k) }
         }
-        // the word read in full first (kutya: kuța), then on bare letters (accents left out)
         let want = bits(languages, t), exact = joined(forms.flatMap { t.exact.words[$0] ?? [] })
+        let english = joined(t.spell[typed].flatMap { t.exact.words[$0] } ?? [])
+        // the other languages: the whole word, with or without its accents, where that
+        // language itself names an emoji by it
+        var others: [Int] = []
+        for (i, code) in t.langs.enumerated() where !spellings.contains(code) && Prefs.spelled(code) {
+            let f = read(code)
+            for p in (t.exact.words[f] ?? []) + (t.base.words[base(f)] ?? []) where p & (1 << i) != 0 { others.append(p) }
+        }
+        let other = joined(others)
+        // with no language preferred (all wanted: the Diafon keyboard) English stands with
+        // the other languages, not before them (sir: the Hungarian 😭 and the English 🫡)
+        let none = want & (1 << t.langs.count) - 1 == (1 << t.langs.count) - 1
         var out: [Int] = []
-        for i in part(exact, want, own: true) + part(exact, want, own: false) + lookup(keys, t.base, prefixFrom, want)
+        for i in part(exact, want, own: true) + part(exact, want, own: false)
+            + (none ? picksFirst(english.merging(other) { $0 | $1 }) : picksFirst(english))
+            + lookup(keys, t.base, prefixFrom, want)
+            + (none ? [] : picksFirst(other))
         where !out.contains(i) { out.append(i) }
         return out.prefix(limit).map { t.rank[$0] }
     }

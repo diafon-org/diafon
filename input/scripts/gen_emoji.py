@@ -14,10 +14,12 @@ Every keyword and name, and each word of a longer one (red heart: red, heart;
 a word naming too many emoji is dropped there), is read into Diafon letters
 by the language's own reading (English: the dictionary; the others: their
 spelling). A Diafon word reads the same in every language, so the words of
-all the languages share one table: kuța and dóg both find the dog. With
-conversion off the keyboard reads the word typed by the person's own
-spellings into Diafon and matches it on the bare letters alone (Emoji.swift,
-plain), so the table needs no spelled keys.
+all the languages share one table: kuța and dóg both find the dog. A word
+typed in a language's usual letters is read into Diafon by the keyboard
+(Emoji.swift, plain: the person's own spellings, also on the bare letters
+alone, then the other languages of the table), so those need no spelled
+keys. English has no reading by rule: the table's English words go with it
+as spelled ("spell": what -> wat).
 
   data/emoji_words.yaml
       everyday words CLDR does not name an emoji by, per language, by hand;
@@ -31,6 +33,7 @@ picks), then the rest in CLDR's order, then every country's flag.
 
   {"rank": [emoji, most used first, then ADD, the rest, the flags in CLDR order],
    "langs": [language codes; a language's bit is its place here],
+   "spell": {English word as spelled: its Diafon word in "words"},
    "words": {Diafon word, lower case, no tones: [index into rank * 256 + bits, most used first]}}
 
 A pair's bits say which languages name the emoji by the word (bit i: langs[i])
@@ -66,6 +69,8 @@ HAND = 128
 ADD = ['🥰', '🫰', '🗿', '🐌']
 PER_KEY = 12            # emoji per word and language, most used first
 CROWD = 30              # a word of longer names naming more emoji than this is too vague
+# English words of longer names that say nothing of the emoji: not found as spelled
+SMALL = {'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'is', 'of', 'on', 'or', 'the', 'to', 'with'}
 WORD = re.compile(r"^[^\W\d_]+$")
 TONE = re.compile('[\U0001F3FB-\U0001F3FF]')       # skin tones: left to the system's own picker
 
@@ -172,6 +177,7 @@ def main():
     shown = {bare(e): e for e in open(os.path.join(SRC, 'freq.txt'), encoding='utf-8').read().split('\n') if e}
     extra = yaml.safe_load(open(EXTRA, encoding='utf-8')) or {}
     words = {}              # Diafon word -> {index into rank: bits}
+    spell = {}              # English spelling -> Diafon word, for the words of the table
     for bit, code in enumerate(LANGS):
         if not os.path.exists(os.path.join(SRC, f'annotations-{code}.json')):
             print(f'  {code}: no CLDR annotations, skipped')
@@ -208,15 +214,19 @@ def main():
                 into = words.setdefault(k, {})
                 into[i] = into.get(i, 0) | 1 << bit | (HAND if lst[i] else 0)
                 n += 1
+        if code == 'en':
+            # English is read from the dictionary, which the keyboard does not carry: the
+            # table's own English words go with it as spelled (what: wat)
+            spell = {w: k for w, k in sorted(cache.items()) if k in mine and w != k and w not in SMALL}
         print(f'  {code}: {n} word-emoji pairs')
     def look(e):            # a lone symbol drawn as text by default gets the emoji selector
         if e in shown:
             return shown[e]
         return e + '\ufe0f' if len(e) == 1 and 0x2600 <= ord(e) <= 0x27BF else e
-    out = {'rank': [look(e) for e in rank], 'langs': LANGS,
+    out = {'rank': [look(e) for e in rank], 'langs': LANGS, 'spell': spell,
            'words': {k: [i * 256 + v[i] for i in sorted(v)] for k, v in sorted(words.items())}}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print(f'{OUT}: {len(rank)} emoji, {len(words)} words · {os.path.getsize(OUT) // 1024} KB')
+    print(f'{OUT}: {len(rank)} emoji, {len(words)} words, {len(spell)} English spellings · {os.path.getsize(OUT) // 1024} KB')
 
 
 if __name__ == '__main__':
