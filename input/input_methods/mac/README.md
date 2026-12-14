@@ -63,11 +63,21 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   are not carried. Hungarian is written by its letters: every /j/ is j, and a loan is
   spelled as it sounds.
 - **The status menu**, under the input source in the menu bar: Convert
-  selection to Diafon and Convert selection…, and nothing else: there is nothing
-  to set. Which languages are keyboards is the system's business (Input
+  selection to Diafon and Convert selection…, and one thing to set, Emoji
+  suggestions (below). Which languages are keyboards is the system's business (Input
   Sources), and so is where the letters sit (below). Flat by
   necessity: the menu is shown by a system process that returns only
   top-level clicks, so a submenu cannot be picked from.
+- **Emoji suggestions**, off unless turned on in the status menu: while a
+  word is typed, the emoji it names show in a small bar under it (the
+  table and the lookup of the iOS keyboard: a word as typed for Diafon or
+  as usually spelled, `kuța`, `kutya`, `what`; the Diafon keyboard prefers
+  no language, a language's keyboard its own). The bar changes nothing by
+  itself. The down arrow steps into it, the left and right arrows move,
+  Return puts the emoji in place of the word, the up arrow steps out; a
+  click picks too. Esc hides it for the word; a space or any other key
+  types on. With the bar showing, the down arrow is the bar's and does not
+  reach the app. No bar where the tail is underlined marked text.
 - **The letters' placement** follows the Mac's own keyboard: Diafon types on
   the plain layout (ABC, ABC – QWERTZ, ABC – AZERTY, Dvorak, Colemak) that
   places the 26 letters as the Latin layout used last does, so a Hungarian
@@ -108,6 +118,7 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
     Sources/DiafonInputController.swift  IMKInputController: keystrokes in, streaming rule, insertText / setMarkedText out; the status menu
     Sources/ConvertWindow.swift        the From / To window of Convert with Diafon…
     Sources/Hud.swift                  a small label shown for a moment (nothing selected to convert)
+    Sources/EmojiBar.swift             the bar of a word's emoji (../apple/Core/Emoji.swift, data/emoji.json)
     Sources/Keyboards.swift            the keyboards: the system's input sources read, switched on and off, selected
     tools/modes.py                     the Info.plist with one input mode per output
     Sources/Services.swift             the text service

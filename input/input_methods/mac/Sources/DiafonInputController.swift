@@ -22,6 +22,12 @@ public class DiafonInputController: IMKInputController {
     private var caret = 0
     private var editedAt = Date.distantPast
     private static let lag: TimeInterval = 1
+    /// The word being typed, for its emoji (EmojiBar, when turned on): its keys since the
+    /// space, and what of it stands in the text before the tail. `quiet`: Esc hid the bar
+    /// for this word.
+    private var wordKeys = ""
+    private var wordHead = ""
+    private var quiet = false
     /// Apps that take the tail as marked text: they cannot give back the text before the caret.
     private static var markedOnly: Set<String> = ["com.apple.Terminal", "com.googlecode.iterm2"]
     private let anyRange = NSRange(location: NSNotFound, length: NSNotFound)
@@ -57,6 +63,8 @@ public class DiafonInputController: IMKInputController {
     public override func activateServer(_ sender: Any!) {
         pending = ""
         shown = ""
+        endWord()
+        if EmojiBar.on { DispatchQueue.global(qos: .utility).async { _ = Emoji.languages } }     // the table is read ahead of the first word
         if let out = Keyboards.current { use(out, sender) }
         if let client = sender as? IMKTextInput { applyLayout(client) }
     }
@@ -76,6 +84,29 @@ public class DiafonInputController: IMKInputController {
         guard event.type == .keyDown else { return false }
         if !prefs.enabled { return false }                     // a plain keyboard: touch nothing
 
+        // the emoji bar: the down arrow steps in; inside, arrows move and Return picks.
+        // Any other key leaves it and is typed as ever
+        let bar = EmojiBar.shared
+        if bar.shows(for: self), event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
+            if bar.active {
+                switch event.keyCode {
+                case 123: bar.move(-1); return true
+                case 124: bar.move(1); return true
+                case 126: bar.stepOut(); return true
+                case 125: return true
+                case 53: quiet = true; bar.hide(); return true
+                case 36, 76:
+                    if let e = bar.chosen { pick(e, client) }
+                    return true
+                default: bar.stepOut()
+                }
+            } else if event.keyCode == 125 {
+                bar.stepIn(); return true
+            } else if event.keyCode == 53 {
+                quiet = true; bar.hide()
+            }
+        }
+
         // shortcuts and navigation: make the tail final, let the app have the key
         if !event.modifierFlags.intersection([.command, .control, .option]).isEmpty { flush(client); return false }
         switch event.keyCode {
@@ -83,15 +114,17 @@ public class DiafonInputController: IMKInputController {
             if pending.isEmpty { return false }
             if !direct { pending.removeLast(); mark(client); return true }
             // a tail of one key is one plain letter: the app deletes it itself
-            guard pending.count > 1, let caret = tailEnd(client) else { pending = ""; shown = ""; return false }
+            guard pending.count > 1, let caret = tailEnd(client) else { pending = ""; shown = ""; endWord(); return false }
             pending.removeLast()
             rewrite(client, caret, render()(pending))
+            if !wordKeys.isEmpty { wordKeys.removeLast() }
+            suggest(client)
             return true
         case 53:                                               // escape: the tail goes in as typed
             if pending.isEmpty { return false }
             if !direct { insert(client, pending); pending = ""; mark(client); return true }
             if let caret = tailEnd(client) { rewrite(client, caret, pending) }
-            pending = ""; shown = ""
+            pending = ""; shown = ""; endWord()
             return true
         case 36, 76, 48, 123, 124, 125, 126:                   // return, enter, tab, arrows
             flush(client); return false
@@ -118,7 +151,7 @@ public class DiafonInputController: IMKInputController {
         }
         var caret = 0
         if !pending.isEmpty {
-            if let c = tailEnd(client) { caret = c } else { trace("tail lost before \(ch)", client); pending = ""; shown = "" }      // the caret has moved: what was typed is final
+            if let c = tailEnd(client) { caret = c } else { trace("tail lost before \(ch)", client); pending = ""; shown = ""; endWord() }      // the caret has moved: what was typed is final
         }
         if pending.isEmpty {                                   // a new tail starts where the caret (or the selection it replaces) is
             let sel = client.selectedRange()
@@ -129,6 +162,58 @@ public class DiafonInputController: IMKInputController {
         pending = tail
         rewrite(client, caret, committed + (tail.isEmpty ? "" : render()(tail)))
         shown = tail.isEmpty ? "" : render()(tail)
+        // the word, for its emoji: letters, and the digits after them (tones)
+        if ch.isLetter || (ch.isNumber && !wordKeys.isEmpty) {
+            wordKeys.append(ch); wordHead += committed
+            suggest(client)
+        } else { endWord() }
+    }
+
+    // MARK: the word's emoji (EmojiBar), when turned on in the menu
+
+    private func endWord() {
+        wordKeys = ""; wordHead = ""; quiet = false
+        if EmojiBar.shared.owner === self { EmojiBar.shared.hide() }
+    }
+
+    /// The bar under the word being typed, with the emoji it names: as typed for Diafon,
+    /// then as usually spelled. The Diafon keyboard prefers no language, a language's its own.
+    private func suggest(_ client: IMKTextInput) {
+        guard EmojiBar.on, direct, !quiet, !wordKeys.isEmpty else {
+            if EmojiBar.shared.owner === self { EmojiBar.shared.hide() }
+            return
+        }
+        let p = prefs
+        let own = p.universal ? Emoji.languages : [p.language]
+        let spellings = p.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
+        var list = Emoji.choices(Diafon.shared.render(wordKeys, tones: false), languages: own, limit: EmojiBar.most)
+        for e in Emoji.plain(wordKeys, spellings: spellings, languages: own, limit: EmojiBar.most) where !list.contains(e) { list.append(e) }
+        // where the word starts on the screen; an app that does not say gets the bar at the bottom
+        var rect = NSRect.zero
+        let n = ((wordHead + shown) as NSString).length
+        let at = max(caret - n, 0)
+        client.attributes(forCharacterIndex: at, lineHeightRectangle: &rect)
+        let known = rect.height > 0 && !(rect.origin.x == 0 && rect.origin.y == 0)
+        EmojiBar.shared.show(list, under: known ? rect : nil, owner: self) { [weak self] e in
+            guard let self, let client = self.client() else { return }
+            self.pick(e, client)
+        }
+    }
+
+    /// The emoji takes the word's place, where the word still stands before the caret as it
+    /// was written; otherwise it goes in at the caret and nothing is removed.
+    private func pick(_ emoji: String, _ client: IMKTextInput) {
+        let word = wordHead + shown, n = (word as NSString).length
+        let sel = client.selectedRange()
+        var range = anyRange
+        if n > 0, sel.location != NSNotFound, sel.length == 0, sel.location >= n,
+           client.attributedSubstring(from: NSRange(location: sel.location - n, length: n))?.string == word {
+            range = NSRange(location: sel.location - n, length: n)
+        }
+        trace("emoji \(emoji) over \(Self.q(word)): \(range.location == NSNotFound ? "at the caret" : "in its place")", client)
+        client.insertText(emoji, replacementRange: range)
+        pending = ""; shown = ""; earlier = []
+        endWord()
     }
 
     // MARK: the tail as ordinary text
@@ -226,6 +311,7 @@ public class DiafonInputController: IMKInputController {
 
     /// Make the composing tail final as it stands.
     private func flush(_ client: IMKTextInput) {
+        endWord()
         guard !pending.isEmpty else { return }
         if direct { pending = ""; shown = ""; return }       // it stands in the text already, as it would be made final
         insert(client, render()(pending))
@@ -248,7 +334,7 @@ public class DiafonInputController: IMKInputController {
         // submenu's never arrive) and greys every item unless enabling is by
         // hand. So: flat and short, and only the conversions. What is written
         // (Diafon, a language's spelling) is an input mode, picked like any keyboard; where
-        // the letters sit follows the Mac's own keyboard layout. Nothing is set here.
+        // the letters sit follows the Mac's own keyboard layout.
         let m = NSMenu()
         m.autoenablesItems = false
         // the selection in the app, converted in place: from the source detected, or chosen, always to Diafon
@@ -256,7 +342,17 @@ public class DiafonInputController: IMKInputController {
         let conv = NSMenuItem(title: "Convert selection to Diafon", action: #selector(convertSelection(_:)), keyEquivalent: "")
         m.addItem(conv)
         m.addItem(NSMenuItem(title: "Convert selection…", action: #selector(convertSelectionChoosing(_:)), keyEquivalent: ""))
+        // the one thing set here: a word's emoji in a bar under it (EmojiBar), off unless asked for
+        m.addItem(.separator())
+        let emoji = NSMenuItem(title: "Emoji suggestions", action: #selector(toggleEmoji(_:)), keyEquivalent: "")
+        emoji.state = EmojiBar.on ? .on : .off
+        m.addItem(emoji)
         return m
+    }
+
+    @objc func toggleEmoji(_ sender: Any!) {
+        EmojiBar.on.toggle()
+        if !EmojiBar.on { EmojiBar.shared.hide() }
     }
 
     /// The app's selection, through the input-method connection.

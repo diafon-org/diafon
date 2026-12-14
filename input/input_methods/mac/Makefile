@@ -8,9 +8,9 @@ ROOT  := ../..
 BUILD := build
 APP   := DiafonIM
 SWIFTC := xcrun swiftc -swift-version 5 -O
-CORE  := $(ROOT)/input_methods/apple/Core/Diafon.swift $(ROOT)/input_methods/apple/Core/Prefs.swift $(ROOT)/input_methods/apple/Core/Layouts.swift
+CORE  := $(ROOT)/input_methods/apple/Core/Diafon.swift $(ROOT)/input_methods/apple/Core/Prefs.swift $(ROOT)/input_methods/apple/Core/Layouts.swift $(ROOT)/input_methods/apple/Core/Emoji.swift
 RES   := $(ROOT)/input_methods/apple/Resources
-APPSRC := Sources/Keyboards.swift Sources/main.swift Sources/Services.swift Sources/ConvertWindow.swift Sources/Hud.swift Sources/DiafonInputController.swift
+APPSRC := Sources/Keyboards.swift Sources/main.swift Sources/Services.swift Sources/ConvertWindow.swift Sources/Hud.swift Sources/EmojiBar.swift Sources/DiafonInputController.swift
 
 .PHONY: data check app install enable clean
 
@@ -24,7 +24,7 @@ app: check
 	@mkdir -p $(BUILD)/$(APP).app/Contents/MacOS $(BUILD)/$(APP).app/Contents/Resources
 	$(SWIFTC) $(CORE) $(APPSRC) -framework Cocoa -framework InputMethodKit -framework JavaScriptCore \
 		-o $(BUILD)/$(APP).app/Contents/MacOS/$(APP)
-	cp $(RES)/alphabet.json $(RES)/typing.json $(RES)/lexicons.json $(RES)/diafon-core.js $(RES)/diafon-keys.js $(RES)/diafon-glue.js $(BUILD)/$(APP).app/Contents/Resources/
+	cp $(RES)/alphabet.json $(RES)/typing.json $(RES)/lexicons.json $(RES)/diafon-core.js $(RES)/diafon-keys.js $(RES)/diafon-glue.js $(RES)/emoji.json $(BUILD)/$(APP).app/Contents/Resources/
 	python3 tools/modes.py Info.plist $(BUILD)/$(APP).app/Contents      # Info.plist with one input mode per output, and each mode's icon (tools/badge.swift)
 	cp $(ROOT)/../docs/logo/Diafon.icns $(BUILD)/$(APP).app/Contents/Resources/Diafon.icns
 	mkdir -p $(BUILD)/$(APP).app/Contents/Resources/Fonts && cp $(ROOT)/../fonts/Diafon*-Regular.ttf $(BUILD)/$(APP).app/Contents/Resources/Fonts/
