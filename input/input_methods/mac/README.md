@@ -77,7 +77,9 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   word names the emoji, how it was found, whose word it is: `offer` in
   Emoji.swift), so `viz` shows 💧 and not what another language's longer
   word names; everyday words find something too (`nagyon`, `gyere`,
-  `always`), also with an ending (`penzt`, `minutes`). The bar
+  `always`), also with an ending (`penzt`, `minutes`). A word that
+  found only look-alikes is offered nothing: the error list,
+  data/emoji_not.yaml (`legyen` is not the fly). The bar
   changes nothing by itself. The down or the right arrow steps into it,
   the left and right arrows move, Return or the space puts the emoji in
   place of the word; a click picks too. Esc and the up and down arrows

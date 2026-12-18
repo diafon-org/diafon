@@ -240,6 +240,11 @@ enum SessionCheck {
             }
             expect(offer("penzt").contains("💰") && offer("napot").first == "☀️" && offer("minutes").first == "⏱️", "offer, a word with an ending: \(offer("penzt")) \(offer("napot")) \(offer("minutes"))")
             expect(offer("bele").isEmpty && offer("akkor").isEmpty, "offer, no stem of another language: \(offer("bele")) \(offer("akkor"))")
+            // the error list (data/emoji_not.yaml): a look-alike's word is offered nothing, to a person who writes that language
+            expect(offer("legyen").isEmpty && offer("volt").isEmpty && offer("have").isEmpty, "offer, the error list: \(offer("legyen")) \(offer("volt")) \(offer("have"))")
+            expect(!Emoji.offer("legy", diafon: true, spellings: ["hu"], languages: all).isEmpty, "offer légy: the fly stays")
+            expect(offer("say").first == "🗣️" && offer("jol").prefix(2).contains("👍"), "offer, own emoji put the look-alikes out: \(offer("say")) \(offer("jol"))")
+            expect(offer("high").first == "🔝" && offer("sit").first == "🪑" && offer("peace").first == "✌️", "offer, an English word before the one it sounds like: \(offer("high")) \(offer("sit")) \(offer("peace"))")
             expect(Emoji.offer("kutya", diafon: false, spellings: ["hu"], languages: ["hu"]).prefix(2).contains("🐶"), "offer kutya, conversion off")
         }
         do {   // the emoji next to the cursor, offered again
