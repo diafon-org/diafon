@@ -72,9 +72,12 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   word is typed, the emoji it names show in a small bar under it (the
   table and the lookup of the iOS keyboard: a word as typed for Diafon or
   as usually spelled, `kuța`, `kutya`, `what`; the Diafon keyboard prefers
-  no language, a language's keyboard its own). The word's own emoji come
-  first, those of the longer words it begins after them (`viz`: 💧), and
-  the plainest words find something too (`nagyon`, `always`). The bar
+  no language, a language's keyboard its own). From the third letter on;
+  the best fitting come first and the weak hits are left out (how the
+  word names the emoji, how it was found, whose word it is: `offer` in
+  Emoji.swift), so `viz` shows 💧 and not what another language's longer
+  word names; everyday words find something too (`nagyon`, `gyere`,
+  `always`), also with an ending (`penzt`, `minutes`). The bar
   changes nothing by itself. The down or the right arrow steps into it,
   the left and right arrows move, Return or the space puts the emoji in
   place of the word; a click picks too. Esc and the up and down arrows

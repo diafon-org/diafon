@@ -8,13 +8,16 @@ system keyboard's space bar ends, so the thumb finds it in the same place.
 It converts by the streaming rule and writes the result into whatever field
 has focus. The strip is the digit row between words; inside a word that
 names something in any of seven languages (English, Hungarian, Czech,
-Polish, Finnish, Turkish, Swahili), its emoji take the digits' place: the
-word's own first, then from the third letter those of the words it begins
+Polish, Finnish, Turkish, Swahili), its emoji take the digits' place, from
+the third letter on: the word's own, those of the words it begins
 (`haw` ❤️, `kutja` 🐶, `dowg` 🐶), and failing both those of its longest stem
-(`kutjawval` 🐶, `tqigawt` 🐌). The emoji the keyboard's own language names
-by the word come first, the other languages' after them (the Diafon
-keyboard prefers no language: the most used come first); everyday words the emoji names
-lack (`igen` 👍, `bocsi` 🙏, `what` 🤔) are added by hand in data/emoji_words.yaml,
+(`kutjawval` 🐶, `tqigawt` 🐌). They stand by how well they fit (`offer` in
+../apple/Core/Emoji.swift: the emoji's own name before a keyword before a
+word of a longer name; the whole word before one typed without accents
+before a word merely begun; the person's languages, or the keyboard's own,
+before the others), the most used first among equals, and what fits
+much worse than the best is left out; everyday words the emoji names
+lack (`igen` 👍, `bocsi` 🙏, `what` 🤔, `gyere`, `always`) are added by hand in data/emoji_words.yaml,
 Hungarian and English for now, and lead their word's list. A word typed as
 usually spelled finds its emoji too, on every keyboard: read by the person's
 own spellings (accents may be left out: `sziv` ❤️), as an English word (`what`,
