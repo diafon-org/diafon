@@ -139,6 +139,32 @@ enum Emoji {
         return out.prefix(limit).map { t.rank[$0] }
     }
 
+    /// What a keyboard offers for the word being typed (`typed`: its keys). The word itself
+    /// comes first, however it was meant: as Diafon keys (`diafon`), as spelled in the
+    /// person's own languages, as an English word of the table; then the same on bare
+    /// letters (viz for víz). Only after these the words it begins and the rest, as
+    /// `choices` and `plain` give them: a short word's own emoji are not pushed out of
+    /// sight by those of longer words that start alike.
+    static func offer(_ typed: String, diafon: Bool, spellings: [String], languages: [String] = [], limit: Int = 16) -> [String] {
+        guard let t = table, !typed.isEmpty else { return [] }
+        let want = bits(languages, t), word = typed.lowercased().precomposedStringWithCanonicalMapping
+        let written = diafon ? Diafon.shared.render(typed, tones: false) : nil
+        var full = written.flatMap { t.exact.words[key($0)] } ?? [], bare: [Int] = []
+        for code in spellings {
+            let f = key(Diafon.shared.convert(word, "stage:" + code, "script"))
+            full += t.exact.words[f] ?? []
+            bare += t.base.words[base(f)] ?? []
+        }
+        full += t.spell[word].flatMap { t.exact.words[$0] } ?? []
+        let a = joined(full), b = joined(bare)
+        var out: [String] = []
+        for e in (part(a, want, own: true) + part(a, want, own: false) + part(b, want, own: true) + part(b, want, own: false)).map({ t.rank[$0] })
+            + (written.map { choices($0, languages: languages, limit: limit) } ?? [])
+            + plain(typed, spellings: spellings, languages: languages, limit: limit)
+        where !out.contains(e) { out.append(e) }
+        return Array(out.prefix(limit))
+    }
+
     /// A stem is at least this long: shorter ones match too much (kuțát: kuța, not kut).
     static let stemFrom = 4
 

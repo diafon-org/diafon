@@ -225,6 +225,17 @@ enum SessionCheck {
                 expect(Emoji.plain("kutya", spellings: sp).contains("🐶"), "plain kutya \(sp): \(Emoji.plain("kutya", spellings: sp))")
             }
         }
+        do {   // what a keyboard offers: the word's own emoji before those of longer words, the plainest words too
+            let all = Emoji.languages
+            func offer(_ w: String) -> [String] { Emoji.offer(w, diafon: true, spellings: ["hu", "en"], languages: all, limit: 6) }
+            expect(offer("viz").prefix(3).contains("💧"), "offer viz (víz, before the words viz begins): \(offer("viz"))")
+            expect(offer("haz").first == "🏠", "offer haz: \(offer("haz"))")
+            expect(offer("dog").first == "🐶", "offer dog: \(offer("dog"))")
+            for w in ["nagyon", "mindig", "holnap", "tegnap", "valami", "semmi", "most", "egyszeru", "today", "always", "never", "something", "need", "want"] {
+                expect(!offer(w).isEmpty, "offer \(w): nothing")
+            }
+            expect(Emoji.offer("kutya", diafon: false, spellings: ["hu"], languages: ["hu"]).prefix(2) == ["🐶", "🐕"], "offer kutya, conversion off")
+        }
         do {   // the emoji next to the cursor, offered again
             expect(Emoji.last(of: "ok ❤️") == "❤️", "last of ok ❤️")
             expect(Emoji.last(of: "🐶🐕") == "🐕", "last of 🐶🐕")

@@ -250,8 +250,7 @@ final class KeyboardViewController: UIInputViewController {
             // the keyboard's own language names its emoji first; the Diafon keyboard has none
             // and prefers none: every language's hand picks, then the most used
             let own = prefs.universal ? Emoji.languages : [prefs.language]
-            let plain = Emoji.plain(session.word, spellings: spellings, languages: own)
-            emoji = prefs.enabled ? Array(NSOrderedSet(array: Emoji.choices(Diafon.shared.render(session.word, tones: false), languages: own) + plain).array.prefix(16)) as! [String] : plain
+            emoji = Emoji.offer(session.word, diafon: prefs.enabled, spellings: spellings, languages: own)
         }
         // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
         // it; after it the rest of the list it was picked from

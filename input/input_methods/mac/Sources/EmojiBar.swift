@@ -2,8 +2,9 @@
 // (../apple/Core/Emoji.swift, as on the iOS keyboard's strip). Off unless
 // turned on in the Diafon menu. The bar changes nothing by itself: the down
 // or the right arrow steps into it, the left and right arrows move, Return
-// or the space puts the emoji in place of the word; a click does the same. Non-activating: focus stays
-// in the app.
+// or the space puts the emoji in place of the word; a click does the same.
+// The up arrow or Esc puts it away for the word, where it stands over the
+// app's own list. Non-activating: focus stays in the app.
 import Cocoa
 
 final class EmojiBar {
