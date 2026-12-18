@@ -225,6 +225,28 @@ enum SessionCheck {
                 expect(Emoji.plain("kutya", spellings: sp).contains("🐶"), "plain kutya \(sp): \(Emoji.plain("kutya", spellings: sp))")
             }
         }
+        do {   // what a keyboard offers: the best fitting first, the weak hits left out, nothing under three letters
+            let all = Emoji.languages
+            func offer(_ w: String) -> [String] { Emoji.offer(w, diafon: true, spellings: ["hu", "en"], languages: all, limit: 6) }
+            expect(offer("viz").prefix(3).contains("💧"), "offer viz (víz, before the words viz begins): \(offer("viz"))")
+            expect(offer("haz").first == "🏠", "offer haz: \(offer("haz"))")
+            expect(offer("dog").prefix(2).contains("🐶") && offer("dog").first == "🐕", "offer dog, the emoji named dog first: \(offer("dog"))")
+            expect(offer("haj").first == "💇", "offer haj, the Hungarian word before the English hi: \(offer("haj"))")
+            expect(!offer("house").contains("🐛") && !offer("very").contains("🩸") && !offer("sok").contains("🧃"), "offer: another language's look-alike left out")
+            expect(offer("jo").isEmpty && offer("ok").isEmpty && offer("no").isEmpty, "offer: nothing for two letters")
+            for w in ["nagyon", "mindig", "holnap", "tegnap", "valami", "semmi", "most", "egyszeru", "soha", "faj", "mind", "gyere", "laza", "varj", "ido", "stb",
+                      "today", "always", "never", "something", "need", "want", "take", "shop"] {
+                expect(!offer(w).isEmpty, "offer \(w): nothing")
+            }
+            expect(offer("penzt").contains("💰") && offer("napot").first == "☀️" && offer("minutes").first == "⏱️", "offer, a word with an ending: \(offer("penzt")) \(offer("napot")) \(offer("minutes"))")
+            expect(offer("bele").isEmpty && offer("akkor").isEmpty, "offer, no stem of another language: \(offer("bele")) \(offer("akkor"))")
+            // the error list (data/emoji_not.yaml): a look-alike's word is offered nothing, to a person who writes that language
+            expect(offer("legyen").isEmpty && offer("volt").isEmpty && offer("have").isEmpty, "offer, the error list: \(offer("legyen")) \(offer("volt")) \(offer("have"))")
+            expect(!Emoji.offer("legy", diafon: true, spellings: ["hu"], languages: all).isEmpty, "offer légy: the fly stays")
+            expect(offer("say").first == "🗣️" && offer("jol").prefix(2).contains("👍"), "offer, own emoji put the look-alikes out: \(offer("say")) \(offer("jol"))")
+            expect(offer("high").first == "🔝" && offer("sit").first == "🪑" && offer("peace").first == "✌️", "offer, an English word before the one it sounds like: \(offer("high")) \(offer("sit")) \(offer("peace"))")
+            expect(Emoji.offer("kutya", diafon: false, spellings: ["hu"], languages: ["hu"]).prefix(2).contains("🐶"), "offer kutya, conversion off")
+        }
         do {   // the emoji next to the cursor, offered again
             expect(Emoji.last(of: "ok ❤️") == "❤️", "last of ok ❤️")
             expect(Emoji.last(of: "🐶🐕") == "🐕", "last of 🐶🐕")

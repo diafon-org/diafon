@@ -72,13 +72,23 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   word is typed, the emoji it names show in a small bar under it (the
   table and the lookup of the iOS keyboard: a word as typed for Diafon or
   as usually spelled, `kuța`, `kutya`, `what`; the Diafon keyboard prefers
-  no language, a language's keyboard its own). The bar changes nothing by
-  itself. The down or the right arrow steps into it, the left and right
-  arrows move, Return or the space puts the emoji in place of the word; a
-  click picks too. Esc and the up and down arrows step out again, and Esc
-  outside it hides it for the word; any other key types on. With the bar
-  showing, the down and right arrows are the bar's and do not reach the
-  app. No bar where the tail is underlined marked text.
+  no language, a language's keyboard its own). From the third letter on;
+  the best fitting come first and the weak hits are left out (how the
+  word names the emoji, how it was found, whose word it is: `offer` in
+  Emoji.swift), so `viz` shows 💧 and not what another language's longer
+  word names; everyday words find something too (`nagyon`, `gyere`,
+  `always`), also with an ending (`penzt`, `minutes`). A word that
+  found only look-alikes is offered nothing: the error list,
+  data/emoji_not.yaml (`legyen` is not the fly). The bar
+  changes nothing by itself. The down or the right arrow steps into it,
+  the left and right arrows move, Return or the space puts the emoji in
+  place of the word; a click picks too. Esc and the up and down arrows
+  step out again. Outside it the up arrow or Esc puts the bar away for the
+  word and does nothing else: the text stays, and so does the app's own
+  list under the caret, which the next keys reach. Any other key types
+  on. With the bar showing, the down, right and up arrows and Esc are the
+  bar's and do not reach the app. No bar where the tail is underlined
+  marked text.
 - **The letters' placement** follows the Mac's own keyboard: Diafon types on
   the plain layout (ABC, ABC – QWERTZ, ABC – AZERTY, Dvorak, Colemak) that
   places the 26 letters as the Latin layout used last does, so a Hungarian

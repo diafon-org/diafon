@@ -86,8 +86,10 @@ public class DiafonInputController: IMKInputController {
         if !prefs.enabled { return false }                     // a plain keyboard: touch nothing
 
         // the emoji bar: the down or the right arrow steps in; inside, left and right move,
-        // Return or the space picks, Esc and the up and down arrows step out. Any other key
-        // leaves it and is typed as ever
+        // Return or the space picks, Esc and the up and down arrows step out. Outside it the
+        // up arrow or Esc puts the bar away for this word and does nothing else (the app's
+        // own list under the caret stays, and so does the text). Any other key leaves it
+        // and is typed as ever
         let bar = EmojiBar.shared
         if bar.shows(for: self), event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
             if bar.active {
@@ -102,8 +104,8 @@ public class DiafonInputController: IMKInputController {
                 }
             } else if event.keyCode == 125 || event.keyCode == 124 {
                 bar.stepIn(); return true
-            } else if event.keyCode == 53 {
-                quiet = true; bar.hide()
+            } else if event.keyCode == 126 || event.keyCode == 53 {
+                quiet = true; bar.hide(); return true
             }
         }
 
@@ -186,8 +188,7 @@ public class DiafonInputController: IMKInputController {
         let p = prefs
         let own = p.universal ? Emoji.languages : [p.language]
         let spellings = p.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
-        var list = Emoji.choices(Diafon.shared.render(wordKeys, tones: false), languages: own, limit: EmojiBar.most)
-        for e in Emoji.plain(wordKeys, spellings: spellings, languages: own, limit: EmojiBar.most) where !list.contains(e) { list.append(e) }
+        let list = Emoji.offer(wordKeys, diafon: true, spellings: spellings, languages: own, limit: EmojiBar.most)
         // where the word starts on the screen; an app that does not say gets the bar at the bottom
         // asked once per word, at the caret as the app itself reports it, and kept: the bar
         // stays put while the word grows, and an app that answers for the caret alone

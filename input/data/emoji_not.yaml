@@ -1,0 +1,20 @@
+# The error list: words that found an emoji by mistake and are offered none
+# (scripts/gen_emoji.py -> data/emoji.json, "not"; Emoji.swift, offer). A
+# word stands here where what it found was a look-alike: another word's stem
+# (legyen: légy, the fly), a word of another language that sounds the same
+# (say: saj...), a name. Per language, as typed without accents; a list
+# counts for a person who writes that language. A word that should find
+# something else goes to emoji_words.yaml instead: a hand pick there puts
+# the look-alikes out by itself.
+hu: [azt, volt, lesz, sem, igy, maga, neked, oket, nos, tul, aztan, ugye, mas, akarsz, legyen, legyek, legyel, rola, tessek, magam, sajat, alatt,
+     micsoda, elott, elotte, fogok, fogja, fogom, fogsz, fogod, fogd, rad, egyet, ideje, sokkal, sincs, azon, eves, tenni, ment, mentem, mentek, mehet,
+     eve, mesz, folyik, erte, tole, tolem, toled, tett, valo, tudjak, tudjatok, tudott, szol, szolt, mast, tart, tartok, tartom, jar, elo, elol,
+     maradt, kapcsolatban, keresztul, keresel, fele, ala, hiszi, szamara, resze, resz, reszt, tesz, kit, bent, szent, tied, mai, beken, vajon,
+     halt, hatra, hatha, kik, bizony, ejt, egyes, reg, holgyem, ver, kap, kapsz, nyomas, masok, szet, olte, ele, ker, kertem, soran, felre, max, hidd,
+     veszi, tok, birom, nemi, oran, jok, ertek, min, papa, szemely, fasz, ide, lassuk, igenis, vagyok, vagyis,
+     jack, james, mary, sarah, ray, tom, sam, kim, joe, ben, don, david, and]
+en: [and, for, have, was, wasn, were, had, has, hasn, don, can, but, get, getting, got, gotta, wanna, gone, way, over, mean, means, "off", any, into,
+     must, won, lot, may, own, same, saw, real, without, both, heard, bit, case, says, part, under, far, knows, taking, mine, side, behind, almost,
+     met, half, telling, line, order, pick, sort, lives, past, jack, hang, felt, sign, less, beat, state, ones, act, law, class, kept, sell, land,
+     round, floor, force, ground, scene, major, personal, public, service, handle, middle, cover, mark, pass, caught, fell, keep, out, let, set, front,
+     tom, sam, ray, kim, joe, ben, david, mary, james, sarah]

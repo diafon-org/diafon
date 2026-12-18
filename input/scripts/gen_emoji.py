@@ -25,6 +25,10 @@ as spelled ("spell": what -> wat).
       everyday words CLDR does not name an emoji by, per language, by hand;
       a word's emoji from there are offered before the others
 
+  data/emoji_not.yaml
+      the error list: words that found an emoji by mistake, per language, as
+      typed without accents; a person who writes the language is offered none
+
 The set is every emoji CLDR names (2026-12-01; skin tones and gendered
 variants left to the system's picker): Unicode's 2019 frequency ranking with
 gender variants merged into the neutral one (as Unicode itself counts them),
@@ -34,10 +38,15 @@ picks), then the rest in CLDR's order, then every country's flag.
   {"rank": [emoji, most used first, then ADD, the rest, the flags in CLDR order],
    "langs": [language codes; a language's bit is its place here],
    "spell": {English word as spelled: its Diafon word in "words"},
-   "words": {Diafon word, lower case, no tones: [index into rank * 256 + bits, most used first]}}
+   "not": {language code: [words offered nothing, lower case, no accents]},
+   "picked": {English word as spelled: [its own hand picks, indices into rank]},
+   "words": {Diafon word, lower case, no tones: [index into rank * 1024 + how * 256 + bits, most used first]}}
 
 A pair's bits say which languages name the emoji by the word (bit i: langs[i])
-and whether it is a hand pick (bit 7, HAND). The keyboard offers the emoji of
+and whether it is a hand pick (bit 7, HAND). `how` says how well the word names
+the emoji, the best of its languages: 3 a hand pick, 2 the emoji's own one-word
+name (dog 🐕), 1 one of its keywords, 0 a word of a longer name or keyword (face
+of dog face). The keyboard orders by it and drops the weak ones (Emoji.swift, offer). The keyboard offers the emoji of
 its own language's words first, hand picks foremost, then the other
 languages'; a word's own emoji, then from the third letter those of the words
 it begins (Emoji.swift).
@@ -62,6 +71,7 @@ import stages                 # noqa: E402
 SRC = os.path.join(alphabet_ref.PATH, 'data', 'lexicon', 'sources', 'emoji')     # CLDR, beside the alphabet's other sources
 OUT = os.path.join(ROOT, 'data', 'emoji.json')
 EXTRA = os.path.join(ROOT, 'data', 'emoji_words.yaml')    # the hand picks
+NOT = os.path.join(ROOT, 'data', 'emoji_not.yaml')        # the error list
 LANGS = ['en', 'hu', 'cs', 'pl', 'fi', 'tr', 'sw']       # at most 7: a pair's low bits, the 8th is HAND
 HAND = 128
 # the 2024-25 rankings' top emoji newer than 2019's (Gboard 2025, Meltwater 2024,
@@ -89,19 +99,21 @@ def is_emoji(e):
 
 
 def names(code):
-    """-> {emoji without variation selectors: ([whole one-word names], [words of longer ones])}"""
+    """-> {emoji without variation selectors: ([whole one-word names and keywords], [words of longer ones], [the one-word names])}"""
     out = {}
     for f in (f'annotations-{code}.json', f'derived-{code}.json'):
         d = json.load(open(os.path.join(SRC, f), encoding='utf-8'))
         table = d.get('annotations', d.get('annotationsDerived', {}))
         table = table.get('annotations', table)
         for e, a in table.items():
-            whole, parts = out.setdefault(bare(e), ([], []))
+            whole, parts, own = out.setdefault(bare(e), ([], [], []))
             for w in a.get('default', []) + a.get('tts', []):
                 w = ud.normalize('NFC', w.strip().lower())
                 if WORD.match(w):
                     if len(w) > 1 and w not in whole:
                         whole.append(w)
+                    if len(w) > 1 and w in [ud.normalize('NFC', x.strip().lower()) for x in a.get('tts', [])] and w not in own:
+                        own.append(w)
                     continue
                 for p in re.split(r"[\s\-:,.()’'“”]+", w):
                     if len(p) > 2 and WORD.match(p) and p not in parts:
@@ -190,9 +202,9 @@ def main():
             return cache[w]
         crowd = {}
         for e in rank:
-            for w in named.get(e, ([], []))[1]:
+            for w in named.get(e, ([], [], []))[1]:
                 crowd[w] = crowd.get(w, 0) + 1
-        mine = {}           # this language's pairs: word -> {index: hand}
+        mine = {}           # this language's pairs: word -> {index: how (3 hand, 2 name, 1 keyword, 0 part)}
         for w, picks in (extra.get(code) or {}).items():
             k = form(ud.normalize('NFC', str(w).lower()))
             if not k:
@@ -200,19 +212,22 @@ def main():
             for e in picks:
                 if bare(e) not in at:
                     sys.exit(f'{EXTRA}: {code} {w}: {e} is not in the set')
-                mine.setdefault(k, {})[at[bare(e)]] = True
+                mine.setdefault(k, {})[at[bare(e)]] = 3
         for e in rank:
-            whole, parts = named.get(e, ([], []))
-            for w in whole + [p for p in parts if crowd[p] <= CROWD]:
+            whole, parts, own = named.get(e, ([], [], []))
+            for w in whole + [p for p in parts if crowd[p] <= CROWD and p not in whole]:
                 k = form(w)
                 if k:
-                    mine.setdefault(k, {}).setdefault(at[e], False)
+                    how = 2 if w in own else 1 if w in whole else 0
+                    lst = mine.setdefault(k, {})
+                    lst[at[e]] = max(lst.get(at[e], 0), how)
         n = 0
         for k, lst in mine.items():
-            # hand picks first, then the most used
-            for i in sorted(lst, key=lambda i: (not lst[i], i))[:PER_KEY]:
+            # hand picks first, then the better named, then the most used
+            for i in sorted(lst, key=lambda i: (-lst[i], i))[:PER_KEY]:
                 into = words.setdefault(k, {})
-                into[i] = into.get(i, 0) | 1 << bit | (HAND if lst[i] else 0)
+                bits, how = into.get(i, (0, 0))
+                into[i] = (bits | 1 << bit | (HAND if lst[i] == 3 else 0), max(how, lst[i]))
                 n += 1
         if code == 'en':
             # English is read from the dictionary, which the keyboard does not carry: the
@@ -223,8 +238,17 @@ def main():
         if e in shown:
             return shown[e]
         return e + '\ufe0f' if len(e) == 1 and 0x2600 <= ord(e) <= 0x27BF else e
-    out = {'rank': [look(e) for e in rank], 'langs': LANGS, 'spell': spell,
-           'words': {k: [i * 256 + v[i] for i in sorted(v)] for k, v in sorted(words.items())}}
+    def fold(w):
+        return ''.join(c for c in ud.normalize('NFD', str(w).lower()) if not ud.combining(c))
+    never = {code: sorted({fold(w) for w in ws}) for code, ws in (yaml.safe_load(open(NOT, encoding='utf-8')) or {}).items()}
+    for code, ws in never.items():      # a word cannot be both picked for and offered nothing
+        both = sorted(set(ws) & {fold(w) for w in (extra.get(code) or {})})
+        if both:
+            sys.exit(f'{NOT}: {code} {", ".join(both)}: also in {EXTRA}')
+    # an English word's own hand picks, apart from those of a word that sounds the same (high, hi)
+    picked = {ud.normalize('NFC', str(w).lower()): [at[bare(e)] for e in picks] for w, picks in sorted((extra.get('en') or {}).items())}
+    out = {'rank': [look(e) for e in rank], 'langs': LANGS, 'spell': spell, 'not': never, 'picked': picked,
+           'words': {k: [i * 1024 + v[i][1] * 256 + v[i][0] for i in sorted(v)] for k, v in sorted(words.items())}}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'{OUT}: {len(rank)} emoji, {len(words)} words, {len(spell)} English spellings · {os.path.getsize(OUT) // 1024} KB')
 
