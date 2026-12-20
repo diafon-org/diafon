@@ -65,4 +65,15 @@ extra_css:
 extra_javascript:
   - assets/site.js
 
-copyright: 'Diafon · working draft · code MIT, fonts OFL 1.1, text CC BY 4.0 · <a href="mailto:hello@diafon.io">hello@diafon.io</a>'
+copyright: 'Diafon · working draft · code MIT, fonts OFL 1.1, text CC BY 4.0 · <a href="mailto:hello@diafon.io">hello@diafon.io</a> · <a href="#__consent">cookies</a>'
+
+extra:
+  analytics:                 # Google Analytics counts page views, and only after a yes in the cookie bar
+    provider: google
+    property: G-11V2MD1D45
+  consent:
+    title: Cookies
+    description: Diafon counts visits with Google Analytics. Nothing is counted unless you accept.
+    actions:
+      - accept
+      - reject
