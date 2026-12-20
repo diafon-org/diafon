@@ -311,6 +311,8 @@ def language_tables():
             if len(pairs) > 1:
                 reading += '<span class="rname">one phoneme, merged</span>'
             reading += ''.join(also(i, pts, code) for i, freq in pairs if freq != 'X')
+            reading += ''.join(f'<span class="also">{html.escape(d["notes"][i])}</span>'
+                               for i, _ in pairs if i in d.get('notes', {}))
             rows.append(f'<tr data-letter="{html.escape(glyph(pts))}">{glyph_cell(pts)}'
                         f'<td class="tt">{kind(pts)}</td>'
                         f'<td>{reading}</td>'

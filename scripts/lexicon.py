@@ -5,8 +5,8 @@ word of Diafon is stored there as script text.
 
   lex(code)                 the lexicon, or None
   read_word(word, code)     spelling -> script text, or None
-  write_word(toks, code)    a word's points -> spelling; prefix lexicons (hu ly
-                            stems) return (stem spelling, the rest of the points)
+  write_word(toks, code)    a word's points -> spelling; prefix lexicons (hu
+                            loans) return (stem spelling, the rest of the points)
   choices(syllable, code)   the characters of a toned syllable (zh)
   recase(out, original)     the original's case laid on the script text
 """

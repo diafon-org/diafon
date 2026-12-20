@@ -32,6 +32,9 @@ consonants:
   l: L
   r: L
   j: M
+  ʎ: X                # the ly of the spelling: said j today, kept by a few dialects
+notes:                # a line under a sound's reading in the language's table
+  ʎ: Written ly in Hungarian spelling. Today it is said as j, and a few dialects keep the old sound. Words spelled with ly are written with this letter.
 vowels:
   i: L
   y: M

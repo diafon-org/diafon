@@ -5,7 +5,8 @@ data/lexicon/<code>.yaml (see data/lexicon/README.md).
   en  CMUdict -> read (word -> script text) and write (script text -> word, the
       commonest spelling of a homophone: no digits or apostrophes, shortest,
       then first in the dictionary)
-  hu  Magyar Ispell stems that carry ly -> write entries by prefix
+  hu  the hand entries (spoken words, loans) -> write entries by prefix; Magyar Ispell's
+      stems -> native, what tells a Hungarian word from a loan
   zh  the pinyin syllables of Unihan -> read/write by rule, and choices:
       script text + tone -> characters, most frequent first
   la  the hand table, copied
@@ -257,18 +258,7 @@ def gen_en_gb(cfg):
 def gen_hu(cfg):
     import stages
     hu = stages.load('hu')
-    LY, J = script.point('ʎ')[0], script.point('j')[0]
     stems = {}
-    for line in open(os.path.join(LEX, cfg['sources'][0]), encoding='utf-8'):
-        word = line.split('/')[0].split('\t')[0].strip()
-        if not word or not re.fullmatch(r'[a-záéíóöőúüű]+', word) or 'ly' not in word or len(word) < 4:   # a short stem (ly, oly) would prefix every j word: joga -> lyoga
-            continue
-        # the stem as who writes j for ly has it (ly reads l̦: fol̦ó; the list is for fojó)
-        t = script.write([script.Tok(J if x.point and x.comp == LY else x.comp, x.long, x.caps, x.tones) if x.point else x
-                          for x in stages.parse(word, 'stage:hu')])
-        if 'j' not in t:
-            continue
-        stems[t] = word
     spoken = {}                                    # the hand entries (spoken, names), in Hungarian spelling -> script text, by the letters alone
     for sp, said in list((cfg.get('spoken') or {}).items()) + list((cfg.get('names') or {}).items()):
         spoken[sp.lower()] = script.write(stages.read_letters(said, stages.table(hu)))

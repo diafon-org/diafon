@@ -66,7 +66,7 @@ right; then Android, Windows and Linux. The browser extension is removed.
 | 12 | Telegram inline bot; Slack and Discord commands | vectors through the bot's engine | open |
 | 13 | Licences, trademark policy, contributor CLA | checklist | licences done (LICENSE, LICENSE-docs, fonts/OFL.txt, NOTICE.md); trademark policy and CLA open |
 | 14 | /support line on every surface | checklist | open |
-| 17 | The lexicon layer: English both ways (CMUdict), Hungarian ly stems and loans in their own sounds (Magyar Ispell), Mandarin pinyin syllables and the character chooser (Unihan); one format, one loader, in Python, JS and Swift; the Mac input method's Mandarin mode | lexicon vectors in the spec; the three ports hold them; the extension reads loans on a Hungarian page | done (draft folding, native review open); Kotlin open |
+| 17 | The lexicon layer: English both ways (CMUdict), Hungarian loans in their own sounds (Magyar Ispell tells the native words), Mandarin pinyin syllables and the character chooser (Unihan); one format, one loader, in Python, JS and Swift; the Mac input method's Mandarin mode | lexicon vectors in the spec; the three ports hold them; the extension reads loans on a Hungarian page | done (draft folding, native review open); Kotlin open |
 | 16 | Reading back: parse, convert, detect in the engine, every source to every target, in every port | parse, convert and detect vectors in the spec; Python, JS and Swift hold them | done for Python, JS, Swift; Kotlin open |
 | 18 | iOS keyboard extension, input_methods/ios, on the shared Swift core (apple/Core) | tests/test_ios_session.py: Session over every stream trace in both tail modes, a seeded fuzz in every output, a UIKit typecheck; device pass of the README's text-path list | built on the old typing, asleep; rewrite and device pass open |
 | 15 | Spike: Keyman (one package for Windows, macOS, Linux, Android, iOS and web) or RIME as a single schema; adopted only if it auto-commits per the streaming rule | replays vectors | open |
@@ -99,4 +99,4 @@ Order: 1 3 5 13 14 (the launch), then 4 11 8, then 7 15 10 12.
   the data and the trademark move to it. The accountant confirms the
   Hungarian specifics before the first store listing; the Diafon assets
   stay separated in the Ltd's books meanwhile.
-- Review of data/stages/hu.yaml; ly is the one stated loss.
+- Review of data/stages/hu.yaml.

@@ -30,6 +30,8 @@ consonants:           # the phonemes the language contrasts, as IPA
   p: M                # value = coarse frequency, see below
 vowels:
   ɒ: L
+notes:                # only where a sound needs a word in the language's table
+  ʎ: Written ly …     # IPA -> a line shown under its reading
 ```
 
 ## Frequency sizes

@@ -6576,6 +6576,12 @@
      ],
      "frequency": "M"
     },
+    "ʎ": {
+     "points": [
+      "ʎ"
+     ],
+     "frequency": "X"
+    },
     "i": {
      "points": [
       "i"
@@ -11348,11 +11354,11 @@
    "output": true,
    "sizes": {
     "read": 3,
-    "write": 1890,
+    "write": 10,
     "native": 84834
    },
    "file": "data/lexicon/hu.json",
-   "sha256": "203065e4632990a0ba303afe8644edbdaf684a18466691c4710affbfc8a0cd4d"
+   "sha256": "c2ef19a3a9ce33d27ccc63b0d0d7ba4988d53db221218858a3e7f00082420a88"
   },
   "la": {
    "name": "Latin",
@@ -30811,20 +30817,28 @@
     [
      "hu",
      "fojók",
+     null
+    ],
+    [
+     "hu",
+     "fol̦ók",
+     null
+    ],
+    [
+     "hu",
+     "peh",
      [
-      "folyó",
-      "k"
+      "pech",
+      ""
      ]
     ],
     [
      "hu",
-     "gạjj",
-     null
-    ],
-    [
-     "hu",
-     "hẹjẹș",
-     null
+     "mítiṇen",
+     [
+      "meeting",
+      "en"
+     ]
     ],
     [
      "hu",
@@ -30833,8 +30847,11 @@
     ],
     [
      "hu",
-     "Hẹjẹs",
-     null
+     "Lajkol",
+     [
+      "Lájk",
+      "ol"
+     ]
     ],
     [
      "zh",

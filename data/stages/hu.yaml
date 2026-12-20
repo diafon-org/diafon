@@ -6,8 +6,8 @@
 # ly is l̦, both ways: the sound ly once had and a few dialects keep, where
 # today's Hungarian says j (folyó: fol̦ó, lyuk: l̦uk, gally: gal̦l̦). So a
 # Hungarian text read into the script keeps its ly words apart from its j
-# words (folyt: fol̦t, fojt: fojt). Who writes j for the sound is read as
-# well; the lexicon's ly stems then spell the word (fojó: folyó).
+# words (folyt: fol̦t, fojt: fojt) and comes back as it was spelled. Who
+# writes j for the sound gets j: no word list decides between the two.
 code: hu
 name: Hungarian
 state: draft            # draft · reviewed · native

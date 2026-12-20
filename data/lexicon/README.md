@@ -16,8 +16,8 @@ A lexicon has:
   English has two lexicons, one per accent: `en` (American, CMUdict) and
   `en-gb` (British, Britfone). The loan dictionary reads English from `en`.
 - `write`: script text → spelling, per word or, with `match: prefix`, per stem
-  (Hungarian: the ly stems, so a word written with j for its ly, fojó, is
-  spelled folyó). Consulted before the letters when rendering.
+  (Hungarian: its old spellings and the loans, so peh is spelled pech and
+  mítiṇen meetingen). Consulted before the letters when rendering.
 - `choices`: script text + tone sign → the characters to choose from (Mandarin:
   from Unihan, ordered by frequency).
 - `loans: true`: the host catches loans, through the one loan dictionary
