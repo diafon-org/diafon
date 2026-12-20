@@ -257,12 +257,15 @@ def gen_en_gb(cfg):
 def gen_hu(cfg):
     import stages
     hu = stages.load('hu')
+    LY, J = script.point('ʎ')[0], script.point('j')[0]
     stems = {}
     for line in open(os.path.join(LEX, cfg['sources'][0]), encoding='utf-8'):
         word = line.split('/')[0].split('\t')[0].strip()
         if not word or not re.fullmatch(r'[a-záéíóöőúüű]+', word) or 'ly' not in word or len(word) < 4:   # a short stem (ly, oly) would prefix every j word: joga -> lyoga
             continue
-        t = script.write(stages.parse(word, 'stage:hu'))            # ly -> j, lly -> jj
+        # the stem as who writes j for ly has it (ly reads l̦: fol̦ó; the list is for fojó)
+        t = script.write([script.Tok(J if x.point and x.comp == LY else x.comp, x.long, x.caps, x.tones) if x.point else x
+                          for x in stages.parse(word, 'stage:hu')])
         if 'j' not in t:
             continue
         stems[t] = word

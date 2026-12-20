@@ -1,8 +1,8 @@
-# Hungarian: the lexical part of the spelling. ly is etymological (folyó,
-# lyuk, hely): the letters write j for every /j/, so the stems that take ly
-# come from the dictionary (Magyar Ispell, sources/hu_HU.dic, LGPL/GPL/MPL)
-# as `write` entries matched by prefix: folyó + k -> folyók. Reading needs no
-# list (ly reads as j through the stage's read aliases).
+# Hungarian: the lexical part of the spelling. ly is the letter l̦ (the
+# stage reads and writes it: folyó is fol̦ó), and today it is said j. Who
+# writes the word with j (fojó) is spelled by the stems that take ly, from
+# the dictionary (Magyar Ispell, sources/hu_HU.dic, LGPL/GPL/MPL), as `write`
+# entries matched by prefix: fojó + k -> folyók. Reading needs no list.
 #
 # Loans: a word the Hungarian letters cannot read in full (x, w, sh, th, ee,
 # oo…) is looked up in the one loan dictionary (loans.json), and is written

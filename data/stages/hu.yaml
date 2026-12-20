@@ -3,23 +3,22 @@
 # shortcut ever claims a key, and a text typed for this stage reads
 # correctly in the script and in every other stage too.
 #
-# Losses are one-way and stated here: ly is etymological (folyó, lyuk), the
-# phonemic stream cannot tell it from j, so Hungarian text is read with j
-# throughout. The other way, l̦ is spelled ly: the sound ly once had, and
-# what a writer who types ly gets (fol̦ó: folyó).
+# ly is l̦, both ways: the sound ly once had and a few dialects keep, where
+# today's Hungarian says j (folyó: fol̦ó, lyuk: l̦uk, gally: gal̦l̦). So a
+# Hungarian text read into the script keeps its ly words apart from its j
+# words (folyt: fol̦t, fojt: fojt). Who writes j for the sound is read as
+# well; the lexicon's ly stems then spell the word (fojó: folyó).
 code: hu
 name: Hungarian
 state: draft            # draft · reviewed · native
 letters: a á b c cs d dz dzs e é f g gy h i í j k l ly m n ny o ó ö ő p r s sz t ty u ú ü ű v z zs
 long: first-letter      # a long consonant doubles the first letter of its spelling: tt, ssz, ccs, ggy
 sample: șok sép n̦ár, hossú alma      # sok szép nyár, hosszú alma
-read:                   # spellings read back but never written: the etymological ly is j
+read:                   # spellings read back but never written
   x: ks
   w: v
   q: kv
   y: i
-  ly: j
-  lly: jj
 points:
   # consonants
   p: p
@@ -47,7 +46,7 @@ points:
   l: l
   r: r
   j: j
-  ʎ: ly            # not a sound of today's Hungarian; written by who types ly
+  ʎ: ly            # today said j; kept as spelled (see above)
   # vowels; length is its own spelling, so the long forms are listed
   a: a
   aː: á

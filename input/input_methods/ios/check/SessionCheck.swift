@@ -204,6 +204,10 @@ enum SessionCheck {
             expect(Emoji.plain("sziv", spellings: mine).first == "❤️", "plain sziv: \(Emoji.plain("sziv", spellings: mine))")
             expect(Emoji.plain("napszem", spellings: mine).contains("😎"), "plain napszem: \(Emoji.plain("napszem", spellings: mine))")
             expect(Emoji.plain("kutya", spellings: mine).prefix(2) == ["🐶", "🐕"], "plain kutya, read in full first: \(Emoji.plain("kutya", spellings: mine))")
+            // ly is l̦: the word is found as spelled, as typed with l̦ and as typed with j
+            expect(Emoji.plain("hely", spellings: mine).contains("📍"), "plain hely: \(Emoji.plain("hely", spellings: mine))")
+            expect(Emoji.choices("hel̦", languages: mine).contains("📍"), "hel̦: \(Emoji.choices("hel̦", languages: mine))")
+            expect(Emoji.choices("hej", languages: mine).contains("📍"), "hej: \(Emoji.choices("hej", languages: mine))")
             expect(Emoji.plain("napszemuveg", spellings: mine).contains("😎"), "plain napszemuveg (u for ü): \(Emoji.plain("napszemuveg", spellings: mine))")
             // no language preferred (the Diafon keyboard): every language's hand picks lead
             expect(Emoji.choices("boc̦", languages: Emoji.languages).first == "🙏" && Emoji.choices("wat", languages: Emoji.languages).first == "🤔",

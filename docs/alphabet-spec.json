@@ -10904,9 +10904,7 @@
     "x": "ks",
     "w": "v",
     "q": "kv",
-    "y": "i",
-    "ly": "j",
-    "lly": "jj"
+    "y": "i"
    },
    "before_i": {},
    "i_softens": false,
@@ -27273,7 +27271,7 @@
       {
        "raw": " "
       },
-      "j",
+      "ʎ",
       {
        "raw": " "
       },
@@ -27290,7 +27288,7 @@
        "raw": " "
       },
       {
-       "p": "j",
+       "p": "ʎ",
        "caps": true
       },
       {
@@ -27504,18 +27502,6 @@
      "y",
      [
       "i"
-     ]
-    ],
-    [
-     "ly",
-     [
-      "j"
-     ]
-    ],
-    [
-     "lly",
-     [
-      "jː"
      ]
     ],
     [
@@ -31150,7 +31136,7 @@
     [
      "stage:hu",
      "Sok szép nyár. Folyó, gally, hely; helyes.",
-     "Șok sép n̦ár. Fojó, gajj, hej; hejeș."
+     "Șok sép n̦ár. Fol̦ó, gal̦l̦, hel̦; hel̦eș."
     ],
     [
      "stage:hu",
