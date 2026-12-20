@@ -16,6 +16,11 @@ words:
   pl: sources/pl_50k.txt
   tr: sources/tr_50k.txt
 
+# Marginal sounds taught all the same: the language's spelling has a letter for them,
+# so who writes the language types them (Hungarian ly is l̦: hely, ilyen).
+also:
+  hu: [ʎ]
+
 # Words never used as examples (slurs, profanity, names that slip through).
 avoid:
   en: [don]                  # a fragment of don't

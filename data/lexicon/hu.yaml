@@ -1,8 +1,6 @@
-# Hungarian: the lexical part of the spelling. ly is etymological (folyó,
-# lyuk, hely): the letters write j for every /j/, so the stems that take ly
-# come from the dictionary (Magyar Ispell, sources/hu_HU.dic, LGPL/GPL/MPL)
-# as `write` entries matched by prefix: folyó + k -> folyók. Reading needs no
-# list (ly reads as j through the stage's read aliases).
+# Hungarian: the lexical part of the spelling. The letters carry the whole
+# of it but the loans and a few old spellings (ly is a letter, l̦, read and
+# written by the stage; no word list decides between ly and j).
 #
 # Loans: a word the Hungarian letters cannot read in full (x, w, sh, th, ee,
 # oo…) is looked up in the one loan dictionary (loans.json), and is written
@@ -13,7 +11,7 @@ name: Hungarian
 kind: word
 match: prefix
 sources:
-  - sources/hu_HU.dic        # https://github.com/LibreOffice/dictionaries/tree/master/hu_HU
+  - sources/hu_HU.dic        # Magyar Ispell (LGPL/GPL/MPL): https://github.com/LibreOffice/dictionaries/tree/master/hu_HU
 loans: true                 # catches loans through the one loan dictionary (loans.json)
 native: sources/hu_HU.dic   # the stems: a word the dictionary knows is Hungarian, whatever English also has
 foreign: "ee|oo|ea|ou|w|x|q|sh|ch|th|ck|ph|(?<![gltn])y"   # letter shapes Hungarian never has: a word the

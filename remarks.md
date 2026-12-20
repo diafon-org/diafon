@@ -13,6 +13,14 @@ the current system. A superseded decision is deleted, not kept.
   (NNE), a long consonant (KUKKA, typed with both keys capital) and a loan (MEETING) each keep every
   capital, read and written. A capital has one flag per point, so a long capital alone or before small
   letters is Kk, and beside another capital KK: the neighbour decides, no new state. 2026-11-24.
+- Hungarian ly is the letter l̦, read and written as spelled (folyó: fol̦ó), though today it is said j.
+  The form keeps its one reading, ʎ: the sound ly had and a few dialects keep, so the word is written
+  as its conserving speakers say it and nothing is read two ways. Reasons: the spelling of ly and j
+  marks schooling in Hungarian, and a script that wrote j for both would make every writer look
+  unschooled; a Hungarian text comes back as it was spelled (folyt, fojt); the rule is by the letters,
+  no dictionary. A word written with j is as good, and no word list turns it into ly: a list cannot
+  decide (fojt, folyt). The ground is the dialects that keep the contrast, not the schooling: spellings
+  with no sound behind them (Czech y, Polish ó) get no letter. 2026-12-20.
 - The unit is named "point" (over unit, sign, diaphone): short, composes well
   (point set, point inventory, a point's band).
 - Russian's soft f and v ride the special (fxy vxy) with its s and z: only
@@ -273,7 +281,7 @@ the current system. A superseded decision is deleted, not kept.
   dictionary because the stages are validated injective and the script is
   one to one over the forms in use (the grammar as a whole is not: kx and
   kc both dot the k, so the forms in use decide). What a language keeps for
-  etymology and never writes (Hungarian ly, Czech y ý ů ě) enters as read
+  etymology and never writes (Czech y ý ů ě) enters as read
   aliases, read but never rendered, so the stage's one-way losses stay
   stated. Detection is coverage, the share of letters a source reads with
   its own spellings, the mode in use breaking ties; the Mac's plain
@@ -285,7 +293,7 @@ the current system. A superseded decision is deleted, not kept.
   the web.
 
 - **The lexicon: the fourth layer (2026-09-26).** The maintainer asked for English (its
-  own spelling, and as loans), Hungarian ly, and a pinyin chooser by tone,
+  own spelling, and as loans) and a pinyin chooser by tone,
   in one structure. They are one thing: knowledge the letters cannot carry,
   kept per word. So the system now has four layers: the points, the marks
   (the script), the letter stages, and the lexicon. A lexicon reads

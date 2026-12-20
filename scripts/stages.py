@@ -14,7 +14,7 @@ alphabet, and no two of the language's points share a spelling.
 
 Reading back: table(stage) inverts a stage (its spellings, long points,
 capitals, the `read` aliases for the spellings a language keeps for
-etymology, like Hungarian ly, and the script glyphs as fallback);
+etymology, like the Czech y, and the script glyphs as fallback);
 parse(text, source) reads a text in any source (script, or stage:<code>)
 into points (script.Tok); convert(text, source, target) re-renders it;
 detect(text) ranks the sources by how much of the text each one reads.

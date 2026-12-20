@@ -55,7 +55,7 @@ LEX_READ = {'en': ['the', 'quick', 'Shakespeare', 'meeting', 'facebook', 'nosuch
             'hu': ['jamaica', 'Bach', 'tea', 'Cudjoe', 'nosuchword']}
 LEX_WRITE = {'en': ['ḍë', 'kwịk', 'rid', 'rẹd', 'Șejkspir', 'zzz', 'san', 'kät'],
              'en-gb': ['ḍë', 'ká', 'hot', 'báṭ', 'gëw', 'ne̋s', 'kár'],
-             'hu': ['fojók', 'gạjj', 'hẹjẹș', 'fọt', 'Hẹjẹs'],
+             'hu': ['fojók', 'fol̦ók', 'peh', 'mítiṇen', 'fọt', 'Lajkol'],
              'zh': ['ni', 'ḳaw', 'c̤uṇ', 's̤ï', 'niˇ', 'ḳawˇ', 'liowˊ', 'kuejˋ', 'lüˋ', 'uoˇ', 'Ṣiˉ', 'r̈ˋ']}
 LEX_LOAN = {'hu': ['meeting', 'like', 'house', 'taxi', 'team', 'tagja', 'meetingen', 'Facebook', 'show', 'think', 'alma',
                    'hoc', 'sok', 'traumái', 'traumát', 'jamaicai', 'hazai', 'pizzát', 'Jamaicában', 'akinek', 'amiket',

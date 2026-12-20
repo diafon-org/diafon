@@ -179,6 +179,16 @@ def key(t):
     return ud.normalize('NFC', script.write([script.Tok(x.comp, x.long, False) for x in toks])).lower()
 
 
+# A language's words are found by a second form too, one point written as another:
+# Hungarian ly is l̦ as spelled and j as said, and a person writes either.
+ALSO = {'hu': ('ʎ', 'j')}
+
+
+def also(k, a, b):
+    a, b = script.point(a)[0], script.point(b)[0]
+    return ud.normalize('NFC', script.write([script.Tok(b if x.comp == a else x.comp, x.long) for x in script.read(k)]))
+
+
 def main():
     if not os.path.exists(os.path.join(SRC, 'freq.txt')):
         print(f'{OUT}: sources missing, kept as committed')
@@ -221,6 +231,12 @@ def main():
                     how = 2 if w in own else 1 if w in whole else 0
                     lst = mine.setdefault(k, {})
                     lst[at[e]] = max(lst.get(at[e], 0), how)
+        for k in [k for k in mine if code in ALSO]:     # hel̦ is found by hej too: who writes j for ly
+            j = also(k, *ALSO[code])
+            if j != k:
+                lst = mine.setdefault(j, {})
+                for i, how in mine[k].items():
+                    lst[i] = max(lst.get(i, 0), how)
         n = 0
         for k, lst in mine.items():
             # hand picks first, then the better named, then the most used
