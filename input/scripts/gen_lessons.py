@@ -83,11 +83,12 @@ def kind(pts):
     return 'letters' if not ops else 'op:' + ops if len(ops) == 1 else 'two'
 
 
-def language_letters(code):
-    """{points: {ipa: [...], freq}}: what the language writes, the marginal sounds left out."""
+def language_letters(code, also=()):
+    """{points: {ipa: [...], freq}}: what the language writes, the marginal sounds left out
+    but those of `also` (a sound the spelling has a letter for: Hungarian ly)."""
     out = {}
     for pts, reads in mapping.language_points(code).items():
-        reads = [(i, f) for i, f in reads if f != 'X']
+        reads = [(i, f) for i, f in reads if f != 'X' or nfc(i) in also]
         if reads:
             out[pts] = {'ipa': [nfc(i) for i, _ in reads], 'freq': min((f for _, f in reads), key=RANK.get)}
     return out
@@ -195,7 +196,7 @@ def main():
     review = mapping.load()[4] if len(mapping.load()) > 4 else {}
     out = {}
     for code, d in sorted(langs.items(), key=lambda kv: -kv[1]['speakers']['native']):
-        letters = language_letters(code)
+        letters = language_letters(code, {nfc(i) for i in (cfg.get('also') or {}).get(code) or []})
         groups = {}
         for pts in letters:
             groups.setdefault(kind(pts), []).append(pts)
