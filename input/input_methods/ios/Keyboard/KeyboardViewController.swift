@@ -51,7 +51,7 @@ final class KeyboardViewController: UIInputViewController {
     }()
     private let keys = KeyboardView()
     private let strip = StripView()
-    private var height: NSLayoutConstraint?
+    private var height: NSLayoutConstraint?, stripHeight: NSLayoutConstraint?
     private var shifted = false, capsLock = false
     private var lastShiftTap = Date.distantPast, lastSpaceAt = Date.distantPast
     /// The strip shows an emoticon's emoji (:D <3): a pick replaces what was typed since the space.
@@ -76,11 +76,13 @@ final class KeyboardViewController: UIInputViewController {
         if prefs.join { prefs.join = false }
         view.backgroundColor = .clear                 // the system's own keyboard backdrop shows through
         for v in [strip, keys] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(v) }
+        let stripHeight = strip.heightAnchor.constraint(equalToConstant: StripView.height)
+        self.stripHeight = stripHeight
         NSLayoutConstraint.activate([
             strip.topAnchor.constraint(equalTo: view.topAnchor),
             strip.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             strip.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            strip.heightAnchor.constraint(equalToConstant: StripView.height),
+            stripHeight,
             keys.topAnchor.constraint(equalTo: strip.bottomAnchor),
             keys.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             keys.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -110,9 +112,11 @@ final class KeyboardViewController: UIInputViewController {
     override func viewWillLayoutSubviews() {
         keys.showsGlobe = needsInputModeSwitchKey
         let landscape = view.bounds.width > (view.window?.screen.bounds.height ?? view.bounds.height)
-        let row = KeyboardView.rowHeight(for: traitCollection, landscape: landscape)
-        keys.rowHeight = row
-        let total = StripView.height + row * CGFloat(KeyboardView.rowCount) + 6
+        let metrics = KeyboardView.metrics(for: traitCollection, landscape: landscape)
+        keys.metrics = metrics
+        StripView.height = metrics.strip
+        stripHeight?.constant = metrics.strip
+        let total = metrics.strip + metrics.height
         if height == nil {
             height = view.heightAnchor.constraint(equalToConstant: total)
             height?.priority = .defaultHigh + 1
