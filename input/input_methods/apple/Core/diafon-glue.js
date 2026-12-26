@@ -26,6 +26,12 @@
     });
   };
 
+  // a key of a word: a letter, a digit, a letter key that is a sign (the apostrophe) and the separator
+  function wordKey(ch) {
+    var seg = keys.profile.segment;
+    return /^[A-Za-z0-9]$/.test(ch) || seg.bases.indexOf(ch) >= 0 || ch === seg.separator;
+  }
+
   function toneless(s) { return signs.reduce(function (t, g) { return t.split(g).join(''); }, s); }
 
   // script text written out: as it is, or in a language's spelling
@@ -56,12 +62,14 @@
     var head, tail;
     if (wordwise) {
       var chars = Array.from(buffer), i = chars.length;
-      while (i > 0 && /^[A-Za-z0-9]$/.test(chars[i - 1])) i--;
+      while (i > 0 && wordKey(chars[i - 1])) i--;
       head = chars.slice(0, i).join(''); tail = chars.slice(i).join('');
     } else {
-      var segs = keys.segments(buffer), open = segs.length > 0 && segs[segs.length - 1].letter;
-      head = (open ? segs.slice(0, -1) : segs).map(function (s) { return s.typed; }).join('');
-      tail = open ? segs[segs.length - 1].typed : '';
+      var st = keys.stream(buffer);               // the open letter, with a separator after it still undecided
+      tail = st[1];
+      head = buffer.slice(0, buffer.length - tail.length);
+      // a separator that closed the last final letter wrote nothing: the head is what the stream made final
+      if (keys.profile.segment.separator && target !== 'transport') return [st[0] ? out(st[0], target, tones) : '', tail];
     }
     return [head ? root.diafonRender(head, target, tones, join) : '', tail];
   };
@@ -75,37 +83,46 @@
     return tones ? r : toneless(r);
   };
 
-  /* The keys that type a Diafon text: what to press for it. A long consonant is its
-     key with the first letter doubled; a plain y, q or digit after a letter is doubled. */
+  /* The keys that type a Diafon text: what to press for it. A long letter is its
+     key with the first letter doubled; a plain operator key or digit after a letter is doubled;
+     two letters in a row that would read as one long letter have the separator between them. */
   var byGlyph = null, byLong = null, ops = null;
   root.diafonKeys = function (script) {
     if (!byGlyph) {
       byGlyph = {}; byLong = {}; ops = keys.profile.segment.operators;
       Object.keys(keys.profile.keys).forEach(function (k) {
         var v = keys.profile.keys[k], m = v.long ? byLong : byGlyph, g = v.long ? v.writes.long : v.writes.glyph;
+        if (v.alias) return;
         if (!(g in m) || k.length < m[g].length) m[g] = k;
       });
     }
-    var out = '', letter = false;
+    var out = '', letter = false, sep = keys.profile.segment.separator || '', single = '';
     // a digit in a Diafon text is a plain digit (a tone is its sign): the first one after a letter is doubled
     script.split(/([0-9]+)/).forEach(function (part, n) {
       // (a number of two digits or more is typed as it is, unless it starts with a doubled one)
-      if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; return; }
+      if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; single = ''; return; }
       core.read(part).forEach(function (t) {
         if (t.raw !== undefined && t.raw !== null) {
           out += letter && ops.indexOf(t.raw.toLowerCase()) >= 0 ? t.raw + t.raw : t.raw;
-          letter = false;
+          letter = false; single = '';
           return;
         }
         var one = function (long) { return core.write([{ c: t.c, long: long, caps: false, tones: '' }]); };
         var k = t.long && byLong[one(true)];
         var doubled = false;
-        if (!k) { k = byGlyph[one(false)]; if (k && t.long) { k = k[0] + k; doubled = true; } }
-        if (!k) { out += core.write([t]); letter = false; return; }
+        var isGlide = function (k) { return 'aeiou'.indexOf(k[0]) >= 0 && keys.profile.keys[k].to.indexOf('anchor') > 0; };
+        // a long letter: its first key doubled; a long glide is the glide twice (uyuy)
+        if (!k) { k = byGlyph[one(false)]; if (k && t.long) { if (isGlide(k)) k = k + k; else { k = k[0] + k; doubled = true; } } }
+        if (!k) { out += core.write([t]); letter = false; single = ''; return; }
+        // after a letter typed with its one key, the same key again would make it long: the separator
+        // keeps them apart (o;o), but for a glide after its own vowel (aay is a and a̦)
+        var glide = !doubled && isGlide(k.length > 1 && k.slice(0, k.length / 2) === k.slice(k.length / 2) ? k.slice(0, k.length / 2) : k);
+        if (sep && single === k[0] && !glide) out += sep;
         // a long capital written with both letters capitals (KK) is typed with both keys capitals
         var both = doubled && t.caps && t.src && t.src === t.src.toUpperCase();
         out += (t.caps ? k.slice(0, both ? 2 : 1).toUpperCase() + k.slice(both ? 2 : 1) : k) + (t.tones || '');
         letter = !t.tones;                              // after a tone digit, a y, q or digit is plain already
+        single = !t.tones && k.length === 1 ? k : '';
       });
     });
     return out;

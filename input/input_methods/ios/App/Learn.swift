@@ -65,7 +65,8 @@ final class Lessons: ObservableObject {
     /// The first step not done yet.
     var next: String? { steps.first { !isDone($0) } }
 
-    static let title = ["letters": "The plain letters", "op:y": "The key y", "op:q": "The key q", "two": "Two keys after a letter",
+    static let title = ["letters": "The plain letters", "long": "A letter typed twice", "op:y": "The key y", "op:q": "The key q",
+                        "op:w": "The key w", "two": "Two keys after a letter",
                         "seq": "Two letters for one sound", "tones": "Tones", "caps": "Capitals and plain text"]
 }
 
@@ -236,24 +237,32 @@ struct LessonView: View {
             out.append("\(l.forms.count) of \(name)'s sounds are one plain letter, typed as it is. The table gives \(name)'s own reading of each, and a letter reads the same in every word.")
             let odd = l.forms.filter { !$0.ipa.contains($0.f) }
             if !odd.isEmpty { out.append("Watch \(odd.map { "`\($0.f)`" }.joined(separator: ", ")). In Diafon \(odd.count > 1 ? "they read" : "it reads") as shown below.") }
-        case "op:y", "op:q":
+        case "long":
+            out.append("A letter typed twice is the long one.")
+            if let f = v.first { out.append("A long vowel is written with the acute: `\(f.f)` is [[\(f.g)]].") }
+            if let f = c.first { out.append("A long consonant is written twice: `\(f.f)` is [[\(f.g)]].") }
+            out.append("To keep two of the same letter apart, type `;` between them: `o;o` is [[\(Diafon.shared.render("o;o"))]].")
+        case "op:y", "op:q", "op:w":
             if lang.lessons.first(where: { $0.key.hasPrefix("op:") })?.key == key {
-                out.append("`y` and `q` are the two keys that are not letters of Diafon. Typed after a letter, they change it.")
+                out.append("`y`, `q` and `w` are the three keys that are not letters of Diafon. Typed after a letter, they change it.")
             }
+            let syl = c.filter { $0.k == "c" }, low = c.filter { $0.k != "c" }
             if key == "op:y" {
-                if c.contains(where: { !"rw".contains($0.f.prefix(1)) }) { out.append("After a consonant `y` adds the **anchor**, the comma-like stroke below the letter (above on g and p). It writes the hushed and the soft sounds.") }
-                if c.contains(where: { "rw".contains($0.f.prefix(1)) }) { out.append("After r and w it adds the double dot above: `ry` is [[r̈]], `wy` is [[ẅ]].") }
-                if !v.isEmpty { out.append("After a vowel `y` adds the **double dot**, which moves the vowel front or back. [[ü ö ä]] are front, [[ë ï]] are back, and [[ë]] is also the schwa.") }
+                if !c.isEmpty { out.append("After a consonant `y` adds the **anchor**, the comma-like stroke below the letter (above on g and p). It writes the soft sounds.") }
+                if let f = v.first { out.append("After a vowel `y` adds the anchor too, and the vowel becomes its glide: `\(f.f)` is [[\(f.g)]].") }
+            } else if key == "op:q" {
+                if !low.isEmpty { out.append("After a consonant `q` adds the **dot** below the letter (above on g). It writes a neighbouring sound.") }
+                if let f = syl.first { out.append("After r and l it adds the double dot above, for the letter that is a syllable's vowel: `\(f.f)` is [[\(f.g)]].") }
+                if !v.isEmpty { out.append("After a vowel `q` adds the **dot below**, for the more open vowel.") }
             } else {
-                if !c.isEmpty { out.append("After a consonant `q` adds the **dot** below the letter (above on g and p). It writes a neighbouring sound.") }
-                if !v.isEmpty { out.append("After a vowel `q` makes it **long**, written with the acute.") }
+                if !c.isEmpty { out.append("After a consonant `w` adds the **double dot below**, for a sound of \(name) made with the tongue pulled back.") }
+                if !v.isEmpty { out.append("After a vowel `w` adds the **double dot** above, which moves the vowel front or back. [[ü ö ä]] are front, [[ë ï]] are back, and [[ë]] is also the schwa.") }
+                if v.contains(where: { $0.f.count > 1 && $0.f.prefix(1) == $0.f.dropFirst().prefix(1) }) { out.append("A long vowel takes the key after both letters: `oow` is [[\(Diafon.shared.render("oow"))]].") }
             }
         case "two":
-            out.append("Some letters take two keys after them, and a few take three.")
-            if c.contains(where: { $0.k == "y" }) { out.append("After a consonant `yq` adds the **double dot below**, for a sound of \(name) made further back.") }
-            if c.contains(where: { $0.f == "ryq" }) { out.append("`ryq` is the soft [[r̦]], since `ry` is taken by [[r̈]].") }
-            if v.contains(where: { $0.f.hasSuffix("yq") && !$0.f.hasSuffix("qyq") }) { out.append("After a vowel `yq` is the double dot and length together: `oyq` is [[ő]].") }
-            if v.contains(where: { $0.f.hasSuffix("qy") || $0.f.hasSuffix("qyq") }) { out.append("After a vowel `qy` adds the **dot below**, for the more open vowel. One more `q` makes it long.") }
+            out.append("A few letters take two keys after them.")
+            if c.contains(where: { $0.f.hasSuffix("qw") }) { out.append("After m and n `qw` adds the double dot above, for the nasal that is a syllable: `nqw` is [[\(Diafon.shared.render("nqw"))]].") }
+            if v.contains(where: { $0.f.hasSuffix("wy") }) { out.append("After a vowel `wy` is the double dot and the anchor together: `uwy` is [[\(Diafon.shared.render("uwy"))]], the glide of [[ü]].") }
         case "seq":
             guard let l else { break }
             out.append("Some sounds are written with two letters in a row, each typed as itself.")
@@ -262,7 +271,7 @@ struct LessonView: View {
             if let a = asp.first { out.append("Aspiration is the letter followed by h: `\(a.f)` is [[\(a.g)]].") }
             if let n = nas.first { out.append("A nasal vowel is the vowel followed by the nasal letter [[ṃ]], typed `mq`: `\(n.f)` is [[\(n.g)]].") }
             if let d = dip.first { out.append("A diphthong is a vowel followed by a glide: `\(d.f)` is [[\(d.g)]].") }
-            if store.code == "en", !dip.isEmpty { out.append("In Diafon [[now]] is English *no* and [[awt]] is English *out*. w is always the glide.") }
+            if store.code == "en", !dip.isEmpty { out.append("In Diafon [[\(Diafon.shared.render("nouy"))]] is English *no* and [[\(Diafon.shared.render("auyt"))]] is English *out*.") }
         case "tones":
             let ts = lang.tones.sorted { $0.key < $1.key }
             let ex = lang.lessons.flatMap(\.words).first { $0.t.last?.isNumber == true }
@@ -270,14 +279,14 @@ struct LessonView: View {
                        + ts.map { "**\($0.key)** \($0.value)" }.joined(separator: ", ") + "." + (ex.map { " So `\($0.t)` is [[\($0.g)]]." } ?? ""))
             out.append("A doubled digit is the plain digit: `h22o` is [[\(Diafon.shared.render("h22o"))]].")
         case "caps":
-            let w = lang.lessons.flatMap(\.words).first { $0.t.range(of: "^[a-z][yq]", options: .regularExpression) != nil }
-            let f = lang.lessons.flatMap(\.forms).first { $0.f.range(of: "^[b-df-hj-np-tv-xz][yq]+$", options: .regularExpression) != nil }
-            out.append("A capital is the letter typed in upper case. The `y` and `q` after it work in either case. A long consonant capitalises only its first letter. A mark that floats above g or p goes below on the capital.")
+            let w = lang.lessons.flatMap(\.words).first { $0.t.range(of: "^[a-z][yqw]", options: .regularExpression) != nil }
+            let f = lang.lessons.flatMap(\.forms).first { $0.f.range(of: "^[b-df-hj-np-tvxz][yqw]+$", options: .regularExpression) != nil }
+            out.append("A capital is the letter typed in upper case. The `y`, `q` and `w` after it work in either case. A long letter capitalises only its first letter. A mark that floats above g or p goes below on the capital.")
             if let t = w?.t ?? f?.f {
                 let cap = t.prefix(1).uppercased() + t.dropFirst()
                 out.append("`\(cap)` is [[\(Diafon.shared.render(cap))]].")
             }
-            out.append("To type a plain y or q after a letter, type it twice: `cityy` is [[\(Diafon.shared.render("cityy"))]], `iraqq` is [[\(Diafon.shared.render("iraqq"))]]. Where there is no letter before it, it is plain already: `you`, `quick`.")
+            out.append("To type a plain y, q or w after a letter, type it twice: `cityy` is [[\(Diafon.shared.render("cityy"))]], `iraqq` is [[\(Diafon.shared.render("iraqq"))]], `noww` is [[\(Diafon.shared.render("noww"))]]. Where there is no letter before it, it is plain already: `you`, `quick`, `we`.")
         default: break
         }
         if let l, l.forms.contains(where: { $0.ipa.count > 1 }) {

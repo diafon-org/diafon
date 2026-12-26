@@ -18,7 +18,7 @@ from engine.engine import make
 def test_lessons():
     s = open(os.path.join(ROOT, 'web', 'lessons-data.js'), encoding='utf-8').read()
     data = json.loads(s[s.index('{'):s.rindex('}') + 1])
-    eng = make(profile.compiled('diafon-v1'))
+    eng = make(profile.compiled('diafon-v2'))
     assert sorted(data) == sorted(alphabet.SPEC['languages']), 'a language has no lessons'
     n = 0
     for code, L in data.items():

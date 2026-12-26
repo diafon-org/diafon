@@ -34,7 +34,7 @@ final class LetterTable {
             if let id = p["id"] as? String { points[id] = p["readings"] as? [String: [String]] ?? [:] }
         }
         var rows: [Bool: [String: [LetterKey]]] = [true: [:], false: [:]]
-        for (k, v) in keys {
+        for (k, v) in keys where v["alias"] as? Bool != true {
             let w = v["writes"] as? [String: String] ?? [:], long = v["long"] as? Bool ?? false
             let letter = String(k.prefix(1)), isVowel = vows.contains(letter)
             let point = (v["point"] as? String).map { long ? $0 + "ː" : $0 }
@@ -43,7 +43,7 @@ final class LetterTable {
                                 long: long || isVowel ? nil : w["long"], vowel: isVowel, isLong: long, readings: reads)
             rows[isVowel]![String(k.dropFirst()), default: []].append(key)
         }
-        let order = ["", "y", "q", "yq", "qy", "qyq"]
+        let order = ["", "y", "q", "w", "qw", "wy"]
         func sorted(_ d: [String: [LetterKey]], _ by: [String]) -> [(String, [LetterKey])] {
             d.keys.sorted { (order.firstIndex(of: $0) ?? 99, $0) < (order.firstIndex(of: $1) ?? 99, $1) }.map { op in
                 (op, d[op]!.sorted { (by.firstIndex(of: String($0.id.prefix(1))) ?? 99) < (by.firstIndex(of: String($1.id.prefix(1))) ?? 99) })
@@ -62,7 +62,7 @@ struct LettersView: View {
         NavigationStack {
             List {
                 Section {
-                    rich("Every letter with the keys that type it. `y` and `q` are not letters: typed after a letter, they put its mark on. Tap a letter for its sounds.")
+                    rich("Every letter with the keys that type it. `y`, `q` and `w` are not letters: typed after a letter, they put its mark on. Tap a letter for its sounds.")
                 }
                 group("Consonants", table.consonants)
                 group("Vowels", table.vowels)

@@ -15,7 +15,7 @@ Then, once: **System Settings → Keyboard → Input Sources → Edit… → +**
 search **Diafon** (listed under English) → Add; or `make enable`, which
 enables and selects it from the command line (and disables the old
 Diaphone input source if that is still installed). Pick it from the input menu
-in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
+in the menu bar and type `sy cq aa`: it streams out as `ș c̣ á`.
 
 ## What it does
 
@@ -50,11 +50,11 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
   field is entered. There is no "off": for plain letters, switch to another
   keyboard.
 - **The typing.** What the keys mean comes from the compiled profile
-  (`../../spec/diafon-v1.json`): `y` and `q` mark the letter before them
-  (`sy` ș, `cy` c̦, `oyq` ő), a doubled consonant is long (`ssy` șș), a
-  doubled `y` or `q` is the plain letter (`cityy` city), and a digit after a
-  letter is its tone (`ni3 kqaw3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). A `0` after a letter leaves the letter
-  as its key (`tax0i` taxi on a language's keyboard, where `x` alone is dz).
+  (`../../spec/diafon-v2.json`): `y`, `q` and `w` mark the letter before them
+  (`sy` ș, `cq` c̣, `sw` s̤), a doubled letter is long (`aa` á, `ssy` șș), a
+  doubled `y`, `q` or `w` is the plain letter (`cityy` city), and a digit after a
+  letter is its tone (`ni3 kqauy3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). `;` after a letter
+  closes it and writes nothing (`sato;oja` satooja); the apostrophe key is the letter ʼ.
 - **No dictionaries.** The input method carries no word list. A language
   is offered when its spelling is written by its letters alone; English,
   whose spelling is a dictionary, is not, and comes out in the script.
@@ -112,8 +112,8 @@ in the menu bar and type `sy cy aq`: it streams out as `ș c̦ á`.
 
 1. Pick Diafon in the input menu (or ⌃Space). The letters sit where your
    own keyboard has them (QWERTY, QWERTZ, AZERTY, Dvorak, Colemak).
-2. Type a letter, then `y` or `q` for its mark: `sy` → ș, `cy` → c̦,
-   `aq` → á; the last sound stays underlined until the next key settles it.
+2. Type a letter, then `y`, `q` or `w` for its mark: `sy` → ș, `cq` → c̣,
+   `aa` → á; the last sound stays underlined until the next key settles it.
 3. Switch between Diafon and your language keyboards as between any
    keyboards; for plain letters, switch to another keyboard.
 4. Text in a language's spelling: select it, then Diafon menu → Convert

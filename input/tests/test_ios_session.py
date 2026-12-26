@@ -35,7 +35,7 @@ def test_ios_session():
         res = subprocess.run(['xcrun', 'swiftc', '-swift-version', '5', '-O', '-parse-as-library', *files, '-o', exe], capture_output=True, text=True)
         assert res.returncode == 0, res.stderr
         env = dict(os.environ, DIAFON_RESOURCES=os.path.join(APPLE, 'Resources'), DIAFON_EMOJI=os.path.join(ROOT, 'data', 'emoji.json'))
-        res = subprocess.run([exe, os.path.join(ROOT, 'spec', 'diafon-v1.json')], capture_output=True, text=True, env=env)
+        res = subprocess.run([exe, os.path.join(ROOT, 'spec', 'diafon-v2.json')], capture_output=True, text=True, env=env)
     print(res.stdout.strip())
     assert res.returncode == 0, res.stdout + res.stderr
 

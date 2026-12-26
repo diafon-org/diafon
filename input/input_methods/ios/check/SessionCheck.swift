@@ -4,7 +4,7 @@
 // deleteBackward takes one grapheme). Prints "session holds N checks", or
 // each failure and exits 1.
 //
-//   stream    every stream trace of the typing (spec/diafon-v1.json), in both tail modes: after each key
+//   stream    every stream trace of the typing (spec/diafon-v2.json), in both tail modes: after each key
 //             the editor shows the trace's committed text so far plus the
 //             render of its pending tail, and the session's tail is the trace's
 //   fuzz      seeded random keys and backspaces in every output and both
@@ -68,7 +68,7 @@ enum SessionCheck {
 
         // fuzz: random keys in every output, both modes, against a model
         let outputs = ["script", "transport"] + D.stageOrder.filter { !(D.stages[$0]?.lexical ?? true) }.map { "stage:" + $0 }
-        let keys = Array("synzwaeouiqtkcxlrhy1234 ,.SYN") + ["⌫", "⌫"]
+        let keys = Array("synzwaeouiqtkcxlrhy1234 ,.;'SYN") + ["⌫", "⌫"]
         var rng = Rng(s: 0x5eed)
         for out in outputs {
             let render: (String) -> String = { D.render($0, output: out) }
@@ -137,17 +137,17 @@ enum SessionCheck {
                 for c in "ny" { s.type(c) }
                 ed.unmarkText(); ed.text += " x"    // the person tapped elsewhere and typed
                 s.editorChanged()
-                s.type("a"); s.type("q")
-                expect(ed.display == "n̦ x" + D.render("aq") && s.pending == "aq",
+                s.type("e"); s.type("q")
+                expect(ed.display == "n̦ x" + D.render("eq") && s.pending == "eq",
                        "orphaned tail \(mode): \(ed.display.debugDescription)")
             }
         }
         for mode in modes {   // emoji: the word typed is tracked, and a picked emoji takes its place
             let ed = StringEditor(), s = session(ed, mode)
-            for c in "ok haqrt" { s.type(c) }
-            expect(s.word == "haqrt", "word \(mode): \(s.word.debugDescription)")
+            for c in "ok haart" { s.type(c) }
+            expect(s.word == "haart", "word \(mode): \(s.word.debugDescription)")
             s.backspace()
-            expect(s.word == "haqr", "word after backspace \(mode): \(s.word.debugDescription)")
+            expect(s.word == "haar", "word after backspace \(mode): \(s.word.debugDescription)")
             s.type("t")
             s.pick("❤️")
             expect(ed.display == "ok ❤️" && ed.marked.isEmpty && s.pending.isEmpty && s.word.isEmpty,
@@ -210,8 +210,8 @@ enum SessionCheck {
             expect(Emoji.choices("hej", languages: mine).contains("📍"), "hej: \(Emoji.choices("hej", languages: mine))")
             expect(Emoji.plain("napszemuveg", spellings: mine).contains("😎"), "plain napszemuveg (u for ü): \(Emoji.plain("napszemuveg", spellings: mine))")
             // no language preferred (the Diafon keyboard): every language's hand picks lead
-            expect(Emoji.choices("boc̦", languages: Emoji.languages).first == "🙏" && Emoji.choices("wat", languages: Emoji.languages).first == "🤔",
-                   "none preferred: \(Emoji.choices("boc̦", languages: Emoji.languages)) \(Emoji.choices("wat", languages: Emoji.languages))")
+            expect(Emoji.choices("boc̣", languages: Emoji.languages).first == "🙏" && Emoji.choices("u̦at", languages: Emoji.languages).first == "🤔",
+                   "none preferred: \(Emoji.choices("boc̣", languages: Emoji.languages)) \(Emoji.choices("u̦at", languages: Emoji.languages))")
             do {   // sir: as typed for Diafon 🫡 leads; the Hungarian 😭 stands before the English word's others only with none preferred
                 let none = Emoji.plain("sir", spellings: ["en"], languages: Emoji.languages), en = Emoji.plain("sir", spellings: ["en"], languages: ["en"])
                 expect(none.prefix(2) == ["🫡", "😭"] && en.first == "🫡" && (en.firstIndex(of: "💁") ?? 99) < (en.firstIndex(of: "😭") ?? 0), "plain sir, none preferred and English: \(none) \(en)")
@@ -268,11 +268,11 @@ enum SessionCheck {
             expect(Emoji.choices("ha", prefixFrom: 3).allSatisfy { Emoji.choices("ha").contains($0) }, "emoji ha: exact only")
             expect(Emoji.choices("ẅẅẅẅ").isEmpty, "emoji ẅẅẅẅ: none")
             expect(Emoji.choices("kuțával").first == "🐶", "emoji kuțával, the stem kuța: \(Emoji.choices("kuțával"))")
-            expect(Emoji.choices("c̦igát").contains("🐌"), "emoji c̦igát, the stem c̦iga: \(Emoji.choices("c̦igát"))")
+            expect(Emoji.choices("c̣igát").contains("🐌"), "emoji c̣igát, the stem c̣iga: \(Emoji.choices("c̣igát"))")
             // the keyboard's own language first: its hand picks, its other words, then the rest
-            expect(Emoji.choices("șír", languages: ["hu"]).prefix(2) == ["😭", "😢"], "emoji șír, Hungarian first: \(Emoji.choices("șír", languages: ["hu"]))")
+            expect(Emoji.choices("ṣír", languages: ["hu"]).prefix(2) == ["😭", "😢"], "emoji ṣír, Hungarian first: \(Emoji.choices("ṣír", languages: ["hu"]))")
             expect(Emoji.choices("igen", languages: ["hu"]).prefix(2) == ["👍", "✅"], "emoji igen, the hand picks: \(Emoji.choices("igen", languages: ["hu"]))")
-            expect(Emoji.choices("boc̦i", languages: ["hu"]).first == "🙏", "emoji boc̦i: \(Emoji.choices("boc̦i", languages: ["hu"]))")
+            expect(Emoji.choices("boc̣i", languages: ["hu"]).first == "🙏", "emoji boc̣i: \(Emoji.choices("boc̣i", languages: ["hu"]))")
             expect(Emoji.choices("pók", languages: ["hu"]).first == "🕷️", "emoji pók, past the most used: \(Emoji.choices("pók", languages: ["hu"]))")
             expect(Emoji.choices("dóg", languages: ["hu"]).first == "🐶", "emoji dóg on a Hungarian keyboard: \(Emoji.choices("dóg", languages: ["hu"]))")
             expect(Emoji.plain("sajna", spellings: ["hu"], languages: ["hu"]).prefix(3) == ["😔", "😕", "🙁"], "plain sajna: \(Emoji.plain("sajna", spellings: ["hu"], languages: ["hu"]))")

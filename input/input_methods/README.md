@@ -16,8 +16,8 @@ How the typing reaches a text field on each platform.
 ## The machine
 
 1. **The keys.** What was typed is cut by the profile's key table
-   (`profiles/diafon-v1.yaml`): a letter, then y and q for its marks, a
-   doubled consonant for the long one, a digit for a tone. Anything else
+   (`profiles/diafon-v2.yaml`): a letter, then y, q and w for its marks, a
+   doubled letter for the long one, a digit for a tone, `;` to close a letter. Anything else
    passes through as typed.
 2. **The streaming rule.** After every key the text is cut again.
    Everything before the last letter is final and goes into the editor. The

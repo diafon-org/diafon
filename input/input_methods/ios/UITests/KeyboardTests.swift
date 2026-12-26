@@ -55,9 +55,9 @@ final class KeyboardTests: XCTestCase {
 
     private func cases(_ mode: String) {
         start()
-        type("sy cy aq")
-        shot("\(mode): sy cy aq")
-        XCTAssertEqual(value, "ș c̦ á", "\(mode): stream")
+        type("sy cq aa")
+        shot("\(mode): sy cq aa")
+        XCTAssertEqual(value, "ș c̣ á", "\(mode): stream")
 
         start()
         type("nyany")
@@ -70,15 +70,15 @@ final class KeyboardTests: XCTestCase {
         XCTAssertEqual(value, "", "\(mode): backspace takes the letter with its mark")
 
         start()
-        type("Zo1 Tyq")                                   // shift, a tone digit, two mark keys
-        shot("\(mode): Zo1 Tyq")
+        type("Zo1 Tw")                                    // shift, a tone digit, a mark key
+        shot("\(mode): Zo1 Tw")
         XCTAssertEqual(value, "Zoˉ T̤", "\(mode): capitals and tones")
 
         start()
-        type("ok haqrt")                                  // heart: its emoji offered on the strip
+        type("ok haart")                                  // heart: its emoji offered on the strip
         let heart = app.buttons["❤️"].firstMatch
-        XCTAssertTrue(heart.waitForExistence(timeout: 5), "\(mode): no ❤️ offered for haqrt")
-        shot("\(mode): emoji for haqrt")
+        XCTAssertTrue(heart.waitForExistence(timeout: 5), "\(mode): no ❤️ offered for haart")
+        shot("\(mode): emoji for haart")
         heart.tap()
         XCTAssertEqual(value, "ok ❤️", "\(mode): the emoji takes the word's place")
 

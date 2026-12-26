@@ -29,9 +29,9 @@ const $lang = $('ln-lang'), $note = $('ln-note'), $steps = $('ln-steps'), $lesso
 if (!$lang) return;
 const LEARN = DIAFON_LESSONS;
 const VOWEL = f => 'aeiou'.includes(f[0]);
-const TITLE = {letters: 'The plain letters', 'op:y': 'The key y', 'op:q': 'The key q', two: 'Two keys after a letter',
-               seq: 'Two letters for one sound', tones: 'Tones', caps: 'Capitals and plain text'};
-const NAME = {letters: 'plain letters', 'op:y': 'y', 'op:q': 'q', two: 'yq · qy', seq: 'two letters', tones: 'tones', caps: 'capitals'};
+const TITLE = {letters: 'The plain letters', long: 'A letter typed twice', 'op:y': 'The key y', 'op:q': 'The key q', 'op:w': 'The key w',
+               two: 'Two keys after a letter', seq: 'Two letters for one sound', tones: 'Tones', caps: 'Capitals and plain text'};
+const NAME = {letters: 'plain letters', long: 'long', 'op:y': 'y', 'op:q': 'q', 'op:w': 'w', two: 'qw · wy', seq: 'two letters', tones: 'tones', caps: 'capitals'};
 
 let L = null, steps = [], at = 0;
 
@@ -131,28 +131,39 @@ function body(k){
       (odd.length ? `<p>Watch ${odd.map(f => code(f.f)).join(', ')}. In Diafon ${odd.length > 1 ? 'they read' : 'it reads'} as shown below.</p>` : '') +
       groups(v, c), l];
   }
-  if (k === 'op:y' || k === 'op:q'){
+  if (k === 'long'){
+    const l = lessonOf(k), [v, c] = split(l);
+    let t = '<p>A letter typed twice is the long one.</p><ul>';
+    if (v.length) t += `<li>A long vowel is written with the acute: ${code(v[0].f)} is ${ug(v[0].g)}.</li>`;
+    if (c.length) t += `<li>A long consonant is written twice: ${code(c[0].f)} is ${ug(c[0].g)}.</li>`;
+    t += `<li>To keep two of the same letter apart, type ${code(';')} between them: ${code('o;o')} is ${ug(render('o;o'))}.</li>`;
+    return [t + '</ul>' + groups(v, c), l];
+  }
+  if (k.startsWith('op:')){
     const o = k.slice(3), l = lessonOf(k), [v, c] = split(l);
     const first = L.lessons.find(x => x.key.startsWith('op:')) === l;
-    let t = first ? `<p>${code('y')} and ${code('q')} are the two keys that are not letters of Diafon. Typed after a letter, they change it.</p>` : '';
+    const syl = c.filter(f => f.k === 'c'), low = c.filter(f => f.k !== 'c');
+    let t = first ? `<p>${code('y')}, ${code('q')} and ${code('w')} are the three keys that are not letters of Diafon. Typed after a letter, they change it.</p>` : '';
     t += '<ul>';
     if (o === 'y'){
-      if (c.some(f => !'rw'.includes(f.f[0]))) t += `<li>After a consonant ${code('y')} adds the <b>anchor</b>, the comma-like stroke below the letter (above on g and p). It writes the hushed and the soft sounds.</li>`;
-      if (c.some(f => 'rw'.includes(f.f[0]))) t += `<li>After r and w it adds the double dot above: ${code('ry')} is ${ug('r̈')}, ${code('wy')} is ${ug('ẅ')}.</li>`;
-      if (v.length) t += `<li>After a vowel ${code('y')} adds the <b>double dot</b>, which moves the vowel front or back. ${ug('ü ö ä')} are front, ${ug('ë ï')} are back, and ${ug('ë')} is also the schwa.</li>`;
+      if (c.length) t += `<li>After a consonant ${code('y')} adds the <b>anchor</b>, the comma-like stroke below the letter (above on g and p). It writes the soft sounds.</li>`;
+      if (v.length) t += `<li>After a vowel ${code('y')} adds the anchor too, and the vowel becomes its glide: ${code(v[0].f)} is ${ug(v[0].g)}.</li>`;
+    } else if (o === 'q'){
+      if (low.length) t += `<li>After a consonant ${code('q')} adds the <b>dot</b> below the letter (above on g). It writes a neighbouring sound.</li>`;
+      if (syl.length) t += `<li>After r and l it adds the double dot above, for the letter that is a syllable's vowel: ${code(syl[0].f)} is ${ug(syl[0].g)}.</li>`;
+      if (v.length) t += `<li>After a vowel ${code('q')} adds the <b>dot below</b>, for the more open vowel.</li>`;
     } else {
-      if (c.length) t += `<li>After a consonant ${code('q')} adds the <b>dot</b> below the letter (above on g and p). It writes a neighbouring sound.</li>`;
-      if (v.length) t += `<li>After a vowel ${code('q')} makes it <b>long</b>, written with the acute.</li>`;
+      if (c.length) t += `<li>After a consonant ${code('w')} adds the <b>double dot below</b>, for a sound of ${name} made with the tongue pulled back.</li>`;
+      if (v.length) t += `<li>After a vowel ${code('w')} adds the <b>double dot</b> above, which moves the vowel front or back. ${ug('ü ö ä')} are front, ${ug('ë ï')} are back, and ${ug('ë')} is also the schwa.</li>`;
+      if (v.some(f => f.f[0] === f.f[1])) t += `<li>A long vowel takes the key after both letters: ${code('oow')} is ${ug(render('oow'))}.</li>`;
     }
     return [t + '</ul>' + groups(v, c), l];
   }
   if (k === 'two'){
     const l = lessonOf(k), [v, c] = split(l);
-    let t = '<p>Some letters take two keys after them, and a few take three.</p><ul>';
-    if (c.some(f => f.k === 'y')) t += `<li>After a consonant ${code('yq')} adds the <b>double dot below</b>, for a sound of ${name} made further back.</li>`;
-    if (c.some(f => f.f === 'ryq')) t += `<li>${code('ryq')} is the soft ${ug('r̦')}, since ${code('ry')} is taken by ${ug('r̈')}.</li>`;
-    if (v.some(f => /yq$/.test(f.f) && !/qyq$/.test(f.f))) t += `<li>After a vowel ${code('yq')} is the double dot and length together: ${code('oyq')} is ${ug('ő')}.</li>`;
-    if (v.some(f => /qyq?$/.test(f.f))) t += `<li>After a vowel ${code('qy')} adds the <b>dot below</b>, for the more open vowel. One more ${code('q')} makes it long.</li>`;
+    let t = '<p>A few letters take two keys after them.</p><ul>';
+    if (c.some(f => /qw$/.test(f.f))) t += `<li>After m and n ${code('qw')} adds the double dot above, for the nasal that is a syllable: ${code('nqw')} is ${ug(render('nqw'))}.</li>`;
+    if (v.some(f => /wy$/.test(f.f))) t += `<li>After a vowel ${code('wy')} is the double dot and the anchor together: ${code('uwy')} is ${ug(render('uwy'))}, the glide of ${ug('ü')}.</li>`;
     return [t + '</ul>' + groups(v, c), l];
   }
   if (k === 'seq'){
@@ -165,7 +176,7 @@ function body(k){
     if (dip.length) t += `<li>A diphthong is a vowel followed by a glide: ${code(dip[0].f)} is ${ug(dip[0].g)}.</li>`;
     t += '</ul>';
     if ($lang.value === 'en' && dip.length)
-      t += `<p>In Diafon ${ug('now')} is English <i>no</i> and ${ug('awt')} is English <i>out</i>. w is always the glide.</p>`;
+      t += `<p>In Diafon ${ug(render('nouy'))} is English <i>no</i> and ${ug(render('auyt'))} is English <i>out</i>.</p>`;
     return [t + tiles(l.forms), l];
   }
   if (k === 'tones'){
@@ -176,18 +187,19 @@ function body(k){
       `<p>A doubled digit is the plain digit: ${code('h22o')} is ${ug(render('h22o'))}.</p>`, null];
   }
   if (k === 'caps'){
-    const w = L.lessons.flatMap(l => l.words).find(w => /^[a-z][yq]/.test(w.t));
-    const f = L.lessons.flatMap(l => l.forms).find(f => /^[b-df-hj-np-tv-xz][yq]+$/.test(f.f));
+    const w = L.lessons.flatMap(l => l.words).find(w => /^[a-z][yqw]/.test(w.t));
+    const f = L.lessons.flatMap(l => l.forms).find(f => /^[b-df-hj-np-tvxz][yqw]+$/.test(f.f));
     const t = w ? w.t : f ? f.f : '';
     let ex = '';
     if (t){
       const cap = t[0].toUpperCase() + t.slice(1);
       ex = `<p>${code(cap)} is ${ug(render(cap))}.</p>`;
     }
-    return [`<p>A capital is the letter typed in upper case. The ${code('y')} and ${code('q')} after it work in either case. A long
-      consonant capitalises only its first letter. A mark that floats above g or p goes below on the capital.</p>` + ex +
-      `<p>To type a plain y or q after a letter, type it twice: ${code('cityy')} is ${ug(render('cityy'))}, ${code('iraqq')} is
-      ${ug(render('iraqq'))}. Where there is no letter before it, it is plain already: ${code('you')}, ${code('quick')}.</p>`, null];
+    return [`<p>A capital is the letter typed in upper case. The ${code('y')}, ${code('q')} and ${code('w')} after it work in either case. A long
+      letter capitalises only its first letter. A mark that floats above g or p goes below on the capital.</p>` + ex +
+      `<p>To type a plain y, q or w after a letter, type it twice: ${code('cityy')} is ${ug(render('cityy'))}, ${code('iraqq')} is
+      ${ug(render('iraqq'))}, ${code('noww')} is ${ug(render('noww'))}. Where there is no letter before it, it is plain already: ${code('you')},
+      ${code('quick')}, ${code('we')}.</p>`, null];
   }
   return ['', null];
 }

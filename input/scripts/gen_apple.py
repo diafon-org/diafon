@@ -24,7 +24,7 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 OUT = os.path.join(ROOT, 'input_methods', 'apple', 'Resources')
-PROFILE = 'diafon-v1'
+PROFILE = 'diafon-v2'
 # A spelling made by rule that the alphabet keeps as a table: bundled, so it is a keyboard like the
 # lettered ones. Only the syllables: `choices` (the characters of each) stays out.
 TABLES = {'zh': ('name', 'kind', 'match', 'tones', 'read', 'write', 'sample')}

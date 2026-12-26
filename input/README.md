@@ -14,12 +14,12 @@ its history came along.
 ## Layout
 
 ```
-profiles/          the input profiles, as data: diafon-v1.yaml
+profiles/          the input profiles, as data: diafon-v2.yaml (diafon-v1: alphabet 1, kept)
 spec/              the compiled profiles, with their vectors
 engine/            the Python reference: alphabet.py (the script, from the
                    alphabet's spec), profile.py (compile), engine.py (segment,
                    letters, stream)
-input_methods/     macOS and iOS on diafon-v1, with the core they share; Android asleep (see below)
+input_methods/     macOS and iOS on diafon-v2, with the core they share; Android asleep (see below)
 legacy/            the typing from before the split and everything built on its
                    key strings; kept, not built
 web/               the site's Input page: the typing in JavaScript, the
@@ -30,37 +30,41 @@ tests/             the profiles, the JavaScript, the lessons, the Apple core,
                    the iOS keystroke logic
 ```
 
-## The typing: diafon-v1
+## The typing: diafon-v2
 
-Every letter of the alphabet on a plain keyboard, with two operator keys:
-`y` and `q`, the two letters the alphabet leaves out. It writes every
-language of the alphabet in full.
+Every letter of the alphabet on a plain keyboard, with three operator keys:
+`y`, `q` and `w`, the letters the alphabet leaves out. The apostrophe key
+is the letter ʼ. It writes every language of the alphabet in full.
 
-| | `y` | `q` | `yq` | `qy` | `qyq` |
-|---|---|---|---|---|---|
-| consonant | anchor: `sy` ș | dot: `tq` ṭ | double dot below: `tyq` t̤ | | |
-| vowel | double dot: `uy` ü | long: `aq` á | both: `oyq` ő | dot below: `eqy` ẹ | dot below, long: `oqyq` ọ́ |
+| | `y` | `q` | `w` |
+|---|---|---|---|
+| consonant | anchor: `sy` ș | dot: `sq` ṣ | double dot below: `sw` s̤ |
+| vowel | anchor, its glide: `uy` u̦ | dot below: `eq` ẹ | double dot above: `uw` ü |
 
-- On r and w the `y` is the double dot above: `ry` r̈, `wy` ẅ. The soft r̦ is `ryq`.
-- On m and n the double dot above is `qy`: `mqy` m̈, `nqy` n̈, the syllabic nasal before its own letter (`mqymaduqy` m̈madụ).
+- A doubled letter is the long one, a vowel too: `aa` á, `ss` ss. An
+  operator after it applies to both: `oow` ő, `ssy` șș. The anchor on a
+  doubled vowel takes the second letter only: `saayala` saa̦ala; the long
+  glide is the glide twice, `uyuy`.
+- The double dot above a consonant: `q` on r and l (`rq` r̈, `lq` l̈), `qw`
+  on m and n (`mqw` m̈, `nqw` n̈), where `nq` is ṇ and `mq` is ṃ.
 - A nasal vowel is the vowel and `mq`: `bomq` boṃ.
-- A doubled consonant is the long one, and an operator after it applies to
-  both: `ssy` șș.
 - A doubled operator is the plain letter: `cityy` city, `tqq` tq. An
-  operator with nothing to apply to is plain too: you, quick.
-- A digit after a letter is its tone: `ni3 kqaw3` niˇ ḳawˇ. Doubled, it is
-  the plain digit: `h22o` h2o. Two digits are a number, as typed: `M61` M61.
-- A `0` after a letter leaves the letter as its keys, in every output:
-  `tax0i` is taxi in a language's spelling, where `x` alone is the
-  alphabet's x (dz). The plain 0 after a letter is doubled: `h00` h0.
+  operator with nothing to apply to, or one the letter does not take, is
+  plain too: you, quick, we.
+- A digit after a letter is its tone: `ni3 kqauy3` niˇ ḳau̦ˇ. Doubled, it
+  is the plain digit: `h22o` h2o. Two digits are a number, as typed: `M61` M61.
+- The separator key `;` after a letter closes it and writes nothing when a
+  letter, an operator or a digit follows: `sato;oja` satooja, `ni;3` ni3,
+  `s;y` sy. Before anything else it is the semicolon.
 
-The profile is data (`profiles/diafon-v1.yaml`); compiled
-(`spec/diafon-v1.json`) it carries its key table, the languages it writes
-and its vectors, which a port must reproduce.
+The profile is data (`profiles/diafon-v2.yaml`); compiled
+(`spec/diafon-v2.json`) it carries its key table, the languages it writes
+and its vectors, which a port must reproduce. `diafon-v1`, the typing of
+alphabet 1, stays as it was released and is not built any more.
 
 ## The input methods
 
-The Mac input method and the iOS keyboard type `diafon-v1`. They port
+The Mac input method and the iOS keyboard type `diafon-v2`. They port
 nothing: they run the site's own JavaScript, `docs/assets/diafon-core.js`
 (the alphabet) and `web/diafon-keys.js` (the typing), in JavaScriptCore, on
 the alphabet's spec and the compiled profile

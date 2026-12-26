@@ -21,19 +21,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 APPLE = os.path.join(ROOT, 'input_methods', 'apple')
 FIELD, STEP, NL = '\x1e', '\x1f', '\x1d'
-TYPED = [('out:stage:hu', 'syok seqp nyaqr, hossuq alma', 'sok szép nyár, hosszú alma'),      # typed, in a spelling
-         ('out:stage:cs', 'dobriq den, pryqaqteleq', 'dobrí den, přátelé'),
-         ('out:stage:ig', 'nqynoqy, keduqy ka iqy mere', 'nnọ, kedụ ka ị mere'),
-         ('render', 'mqymaduqy nqyne mma', 'm̈madụ n̈ne mma'), ('convert:stage:ig|script', 'mmadụ nne', 'm̈madụ n̈ne'),
-         ('convert:stage:sw|script', 'mmoja mtu', 'm̈mod̦a mtu'), ('keys', 'm̈madụ', 'mqymaduqy'),
-         ('out:transport', 'sy tq', 'sy tq'), ('keys', 'Șok sép n̦ár, hossú alma', 'Syok seqp nyaqr, hossuq alma'),
+TYPED = [('out:stage:hu', 'sqok seep nyaar, hossuu alma', 'sok szép nyár, hosszú alma'),      # typed, in a spelling
+         ('out:stage:cs', 'dobrii den, pryaatelee', 'dobrí den, přátelé'),
+         ('out:stage:ig', 'nqwnoq, keduq ka iq mere', 'nnọ, kedụ ka ị mere'),
+         ('render', 'mqwmaduq nqwne mma', 'm̈madụ n̈ne mma'), ('convert:stage:ig|script', 'mmadụ nne', 'm̈madụ n̈ne'),
+         ('convert:stage:sw|script', 'mmoja mtu', 'm̈mod̦a mtu'), ('keys', 'm̈madụ', 'mqwmaduq'),
+         ('out:transport', 'sy tq', 'sy tq'), ('keys', 'Ṣok sép n̦ár, hossú alma', 'Sqok seep nyaar, hossuu alma'),
          ('keys', 'city niˇ h2o', 'cityy ni3 h22o'),
-         ('render', 'KUKKA Kukka HOSSYUQ', 'KUKKA Kukka HOȘȘÚ'), ('keys', 'KUKKA Kukka HOȘȘÚ', 'KUKKA Kukka HOSSyUq'),   # all in capitals
-         ('out:stage:zh', 'ni3 kqaw3, cyunq1kuo2', 'nǐ hǎo, zhōngguó'), ('convert:stage:zh|script', 'ni3 hao3, Xī\'ān', 'niˇ ḳawˇ, Ṣiˉanˉ'),   # pinyin, by its table
-         ('convert:script|stage:zh', 'Niˇ ḳawˇ, șïˋ c̣ieˋ', 'Nǐ hǎo, shì jiè'),
-         ('out:stage:hu', 'ADD HOSSUQ Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD'),
-         ('out:stage:hu', 'tax0i sex0 X0eqnia tex0tiqlia feksik w0c h00 boxa', 'taxi szex Xénia textília fekszik wc h0 bodza'),   # a 0 after a letter: the letter as its keys
-         ('render', 'tax0i h00', 'taxi h0'), ('out:stage:cs', 'tax0i', 'taxi'), ('out:stage:zh', 'ni3 x0', 'nǐ x')]
+         ('render', 'KUKKA Kukka HOSSYUU', 'KUKKA Kukka HOȘȘÚ'), ('keys', 'KUKKA Kukka HOȘȘÚ', 'KUKKA Kukka HOSSyUU'),   # all in capitals
+         ('out:stage:zh', 'ni3 kqauy3, cwunq1kuo2', 'nǐ hǎo, zhōngguó'), ('convert:stage:zh|script', 'ni3 hao3, Xī\'ān', 'niˇ ḳau̦ˇ, Șiˉanˉ'),   # pinyin, by its table
+         ('convert:script|stage:zh', 'Niˇ ḳau̦ˇ, s̤ïˋ c̦ieˋ', 'Nǐ hǎo, shì jiè'),
+         ('out:stage:hu', 'ADD HOSSUU Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD'),
+         # the separator: two letters kept apart, and the anchor on a doubled vowel on the second letter only
+         ('render', 'sato;oja saayala a; b', 'satooja saa̦ala a; b'), ('keys', 'satooja saa̦ala', 'sato;oja saayala'),
+         ('keys', "ʼAh̤mad au̦u̦al now", "'Ahwmad auyuyal noww"), ('out:stage:cs', 'sato;oja', 'satooja')]
 
 
 def build(out):
@@ -46,7 +47,7 @@ def test_vectors():
     if not shutil.which('xcrun'):
         print('  SKIP: no Swift compiler')
         return None
-    profile = json.load(open(os.path.join(ROOT, 'spec', 'diafon-v1.json'), encoding='utf-8'))
+    profile = json.load(open(os.path.join(ROOT, 'spec', 'diafon-v2.json'), encoding='utf-8'))
     spec = json.load(open(os.path.join(REPO, 'docs', 'alphabet-spec.json'), encoding='utf-8'))
     lettered = {'script'} | {f'stage:{c}' for c, st in spec['stages'].items() if st['state'] != 'lexical' and c not in spec['lexicons']}
     v = profile['vectors']
