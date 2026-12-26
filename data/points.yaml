@@ -26,18 +26,16 @@ ts:
   readings:
     ts: [cs, de, el, he, hu, it, ja, pl, ro, ru, uk, zh]
     tsʼ: [ka]
-tʃ:
+tɕ:
   letter: c
   marks: [anchor]
   long: false
   glyph: c̦
   capital: C̦
   readings:
-    tɕ: [ja, ko, ru, th, vi]
-    tʂ: [pl, zh]
-    tʃ: [bn, cs, de, en, es, fa, hi, hu, id, ig, it, ro, sw, ta, tr, uk]
-    tʃʼ: [ka]
-tʃː:
+    tsʲ: [uk]
+    tɕ: [ja, ko, pl, ru, th, vi, zh]
+tɕː:
   letter: c
   marks: [anchor]
   long: true
@@ -45,15 +43,23 @@ tʃː:
   capital: C̦c̦
   readings:
     t͈ɕ: [ko]
-tɕ:
+tʃ:
   letter: c
   marks: [dot]
   long: false
   glyph: c̣
   capital: C̣
   readings:
-    tsʲ: [uk]
-    tɕ: [pl, zh]
+    tʃ: [bn, cs, de, en, es, fa, hi, hu, id, ig, it, ro, sw, ta, tr, uk]
+    tʃʼ: [ka]
+tʂ:
+  letter: c
+  marks: [twodots]
+  long: false
+  glyph: c̤
+  capital: C̤
+  readings:
+    tʂ: [pl, zh]
 d:
   letter: d
   marks: []
@@ -132,14 +138,6 @@ gʲ:
   readings:
     ɣ: [el, ig, vi]
     ʁ: [ar, de, fr, he, ka, pt]
-ʕ:
-  letter: g
-  marks: [twodots]
-  long: false
-  glyph: g̈
-  capital: G̤
-  readings:
-    ʕ: [ar]
 h:
   letter: h
   marks: []
@@ -149,14 +147,6 @@ h:
   readings:
     h: [ar, bn, de, en, et, fa, fi, he, hi, hu, id, ja, ka, ko, la, nl, ro, sw, th, tr, vi]
     ɦ: [cs, ig, uk]
-ʔ:
-  letter: h
-  marks: [dot]
-  long: false
-  glyph: ḥ
-  capital: Ḥ
-  readings:
-    ʔ: [ar, fa, he, th, vi]
 ħ:
   letter: h
   marks: [twodots]
@@ -235,10 +225,10 @@ l:
     ʎ: [it, pt]
 ɭ:
   letter: l
-  marks: [dot]
+  marks: [twodots]
   long: false
-  glyph: ḷ
-  capital: Ḷ
+  glyph: l̤
+  capital: L̤
   readings:
     ɭ: [ta]
 m:
@@ -330,8 +320,17 @@ r:
   glyph: r
   capital: R
   readings:
-    r: [ar, bn, cs, el, es, et, fa, fi, hi, hu, id, it, ja, ka, la, nl, pl, ro, ru, sw, ta, th, uk]
+    r: [ar, bn, cs, el, et, fa, fi, hi, hu, id, it, ja, ka, la, nl, pl, ro, ru, sw, th, uk]
     ɹ: [en, ig]
+    ɾ: [es, pt, ta, tr]
+rː:
+  letter: r
+  marks: []
+  long: true
+  glyph: rr
+  capital: Rr
+  readings:
+    r: [es, ta]
 rʲ:
   letter: r
   marks: [anchor]
@@ -341,15 +340,15 @@ rʲ:
   readings:
     rʲ: [ru, uk]
     r̝: [cs]
-ɾ:
+ɽ:
   letter: r
-  marks: [dot]
+  marks: [twodots]
   long: false
-  glyph: ṛ
-  capital: Ṛ
+  glyph: r̤
+  capital: R̤
   readings:
+    ɻ: [ta]
     ɽ: [bn, hi]
-    ɾ: [es, pt, ta, tr]
 ɝ:
   letter: r
   marks: [flip]
@@ -359,7 +358,6 @@ rʲ:
   readings:
     ɚ: [zh]
     ɝ: [en]
-    ɻ: [ta]
 s:
   letter: s
   marks: []
@@ -376,34 +374,32 @@ sː:
   capital: Ss
   readings:
     s͈: [ko]
-ʃ:
+ɕ:
   letter: s
   marks: [anchor]
   long: false
   glyph: ș
   capital: Ș
   readings:
-    ɕ: [ja]
-    ʂ: [pl, ru, zh]
-    ʃ: [ar, bn, cs, de, en, fa, fr, he, hi, hu, ig, it, ka, pt, ro, sw, tr, uk]
-ɕ:
+    sʲ: [et, ru, uk]
+    ɕ: [ja, pl, zh]
+ɕː:
+  letter: s
+  marks: [anchor]
+  long: true
+  glyph: șș
+  capital: Șș
+  readings:
+    ɕː: [ru]
+ʃ:
   letter: s
   marks: [dot]
   long: false
   glyph: ṣ
   capital: Ṣ
   readings:
-    sʲ: [et, ru, uk]
-    ɕ: [pl, zh]
-ɕː:
-  letter: s
-  marks: [dot]
-  long: true
-  glyph: ṣṣ
-  capital: Ṣṣ
-  readings:
-    ɕː: [ru]
-sˤ:
+    ʃ: [ar, bn, cs, de, en, fa, fr, he, hi, hu, ig, it, ka, pt, ro, sw, tr, uk]
+ʂ:
   letter: s
   marks: [twodots]
   long: false
@@ -411,6 +407,7 @@ sˤ:
   capital: S̤
   readings:
     sˤ: [ar]
+    ʂ: [pl, ru, zh]
 t:
   letter: t
   marks: []
@@ -472,22 +469,6 @@ vʲ:
   capital: V̦
   readings:
     vʲ: [pl, ru]
-w:
-  letter: w
-  marks: []
-  long: false
-  glyph: w
-  capital: W
-  readings:
-    w: [ar, en, fr, id, ig, ja, ko, la, nl, pl, pt, ro, sw, th, vi]
-ɥ:
-  letter: w
-  marks: [flip]
-  long: false
-  glyph: ẅ
-  capital: Ẅ
-  readings:
-    ɥ: [fr]
 dz:
   letter: x
   marks: []
@@ -496,24 +477,30 @@ dz:
   capital: X
   readings:
     dz: [el, hu, it, ka, pl, uk]
-dʒ:
+dʑ:
   letter: x
   marks: [anchor]
   long: false
   glyph: x̦
   capital: X̦
   readings:
-    dʐ: [pl]
-    dʑ: [ja]
-    dʒ: [ar, bn, en, fa, hi, id, ig, it, ka, ro, tr, uk]
-dʑ:
+    dʑ: [ja, pl]
+dʒ:
   letter: x
   marks: [dot]
   long: false
   glyph: x̣
   capital: X̣
   readings:
-    dʑ: [pl]
+    dʒ: [ar, bn, en, fa, hi, id, ig, it, ka, ro, tr, uk]
+dʐ:
+  letter: x
+  marks: [twodots]
+  long: false
+  glyph: x̤
+  capital: X̤
+  readings:
+    dʐ: [pl]
 z:
   letter: z
   marks: []
@@ -522,25 +509,24 @@ z:
   capital: Z
   readings:
     z: [ar, cs, de, el, en, fa, fr, he, hu, ig, it, ja, ka, nl, pl, pt, ro, ru, sw, tr, uk, vi]
-ʒ:
+ʑ:
   letter: z
   marks: [anchor]
   long: false
   glyph: z̦
   capital: Z̦
   readings:
-    ʐ: [pl, ru, zh]
-    ʒ: [cs, en, fa, fr, hu, ka, pt, ro, tr, uk]
-ʑ:
+    zʲ: [ru, uk]
+    ʑ: [pl]
+ʒ:
   letter: z
   marks: [dot]
   long: false
   glyph: ẓ
   capital: Ẓ
   readings:
-    zʲ: [ru, uk]
-    ʑ: [pl]
-ðˤ:
+    ʒ: [cs, en, fa, fr, hu, ka, pt, ro, tr, uk]
+ʐ:
   letter: z
   marks: [twodots]
   long: false
@@ -548,6 +534,39 @@ z:
   capital: Z̤
   readings:
     ðˤ: [ar]
+    ʐ: [pl, ru, zh]
+ʔ:
+  letter: ʼ
+  marks: []
+  long: false
+  glyph: ʼ
+  capital: ʼ
+  readings:
+    ʔ: [ar, fa, he, th, vi]
+w:
+  letter: u
+  marks: [anchor]
+  long: false
+  glyph: u̦
+  capital: U̦
+  readings:
+    w: [ar, en, fr, id, ig, ja, ko, la, nl, pl, pt, ro, sw, th, vi]
+ɥ:
+  letter: u
+  marks: [flip, anchor]
+  long: false
+  glyph: ü̦
+  capital: Ü̦
+  readings:
+    ɥ: [fr]
+ʕ:
+  letter: a
+  marks: [anchor]
+  long: false
+  glyph: a̦
+  capital: A̦
+  readings:
+    ʕ: [ar]
 a:
   letter: a
   marks: []

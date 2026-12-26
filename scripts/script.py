@@ -10,14 +10,16 @@ letter for the pair (ș ṭ ä á) it appears, elsewhere the sequence stands
 - A consonant's mark sits below, floating above on the small letters that
   descend; no capital descends, so a capital wears its mark below (p̓ P̦).
 - A vowel wears the flip or the underdot; long, the acute (the
-  flip and the acute fuse into the double acute).
+  flip and the acute fuse into the double acute). With the anchor below it
+  is its glide (u̦ ü̦ a̦), which stands and doubles as a consonant does.
+- ʼ is a letter without marks and without a capital.
 - A long consonant doubles its letter. A capital one capitalizes the first
   (Șș), and both beside another capital, as in a word all in capitals
   (KUKKA); with join=True a zero width joiner sits between the two, which the
   Diafon fonts draw fused. Two equal consonant letters in a row are the long
-  point: the joiner marks a drawing, never a meaning. A nasal that is a
-  syllable before its own letter wears the double dot above (m̈ma, n̈ne), so
-  it is never read as the long one.
+  point: the joiner marks a drawing, never a meaning. A consonant that is
+  the syllable's vowel wears the two dots above (r̈, l̈, m̈ma, n̈ne), so a
+  nasal before its own letter is never read as the long one.
 - A tone is a sign after the syllable; the unmarked contour writes nothing.
 
 A text is a list of tokens (Tok): a point, with its length, case and tones,
@@ -41,6 +43,10 @@ DESC = set(_S['descenders'])
 MARKS = _S['marks']
 C_MARKS = ('anchor', 'dot', 'twodots')                 # a consonant wears one of these
 V_MARKS = ('flip', 'underdot')                         # a vowel one of these
+GLIDE = 'anchor'                                       # a vowel with the anchor: its glide
+GLIDES = {'u': ((), ('flip',)), 'a': ((),)}            # the vowels that have one, and the marks it keeps (i's is the letter j)
+SYLLABIC = 'rlmn'                                      # the consonants that can be a syllable's vowel (the flip above)
+CASELESS = {c for c in CONSONANTS | VOWELS if c.upper() == c}        # ʼ
 ZWJ = '‍'
 LONG = 'ː'
 
@@ -88,35 +94,51 @@ class Tok:
 
 def valid(comp):
     """Whether a letter and marks compose. A consonant wears at most one of
-    the anchor, the dot and the double dot below: no double dot on the thin stems l r f,
-    only the dot on j w. The flip stands on w r m n, alone (and on the
-    dotted r). A vowel wears the flip or the underdot, not both."""
+    the anchor, the dot and the double dot below: no double dot on the thin
+    stem f, only the dot on j, nothing on ʼ. The flip stands on r l m n,
+    alone. A vowel wears the flip or the underdot, not both; u, ü and a
+    take the anchor instead of the underdot and are then their glides."""
     letter, marks = comp
     if len(set(marks)) != len(marks):
         return False
     if letter in VOWELS:
+        if GLIDE in marks:
+            return tuple(m for m in marks if m != GLIDE) in GLIDES.get(letter, ())
         return all(m in V_MARKS for m in marks) and not ('flip' in marks and 'underdot' in marks)
     if letter not in CONSONANTS:
         return False
+    if letter in CASELESS:
+        return not marks
     rest = [m for m in marks if m != 'flip']
     if len(rest) > 1 or not all(m in C_MARKS for m in rest):
         return False
-    if 'twodots' in rest and letter in 'lrf':
+    if 'twodots' in rest and letter == 'f':
         return False
-    if rest and rest != ['dot'] and letter in 'jw':
+    if rest and rest != ['dot'] and letter == 'j':
         return False
     if 'flip' in marks:
-        return letter in 'wrmn' and (not rest or (letter == 'r' and rest == ['dot']))
+        return letter in SYLLABIC and not rest
     return True
 
 
+def glide(comp):
+    """Whether a composition is a vowel's glide (u̦ ü̦ a̦): a vowel with the anchor."""
+    return comp[0] in VOWELS and GLIDE in comp[1]
+
+
+def doubles(comp):
+    """Whether a composition is long by doubling: the consonants and the
+    glides. A vowel takes the acute."""
+    return comp[0] not in VOWELS or GLIDE in comp[1]
+
+
 def vocalic(comp):
-    """The vowels, and the points that stand with them: the glides on j and
-    w, the vocalic r (r̈) and the syllabic nasals (m̈ n̈). A spelling's rules
-    for consonants (a doubled letter when long, soft before a vowel) leave
-    these out."""
+    """The vowels, and the points that stand with them: the glides (j, u̦ ü̦
+    a̦), the vocalic r (r̈) and the syllabic l m n (l̈ m̈ n̈). A spelling's
+    rules for consonants (a doubled letter when long, soft before a vowel)
+    leave these out."""
     letter, marks = comp
-    return letter in VOWELS or letter in 'jw' or (letter in 'rmn' and 'flip' in marks)
+    return letter in VOWELS or letter == 'j' or (letter in SYLLABIC and 'flip' in marks)
 
 
 def point(name):
@@ -136,6 +158,8 @@ def compose(comp, long=False, caps=False):
             g += MARKS['underdot']['below']
         if long and 'flip' not in marks:
             g += MARKS['acute']['above']
+        if GLIDE in marks:
+            g += MARKS[GLIDE]['below']
     else:
         g = letter
         for m in marks:
@@ -155,7 +179,7 @@ def glyph(comp, long=False, caps=False, join=False, all_caps=False):
         if comp.endswith(LONG):
             comp, long = comp[:-1], True
         comp = POINTS[comp]
-    if long and comp[0] not in VOWELS:
+    if long and doubles(comp):
         first = compose(comp, caps=caps)             # the second letter is the first one, small: a capital's
         if caps and all_caps:
             return first + (ZWJ if join else '') + first
@@ -191,7 +215,7 @@ def compositions():
                 out.append((letter, m + flip))
     for letter in sorted(VOWELS):
         for bits in range(8):
-            out.append((letter, tuple(m for k, m in enumerate(V_MARKS) if bits >> k & 1)))
+            out.append((letter, tuple(m for k, m in enumerate(V_MARKS + (GLIDE,)) if bits >> k & 1)))
     seen = {}
     for c in out:
         if valid(c):
@@ -211,8 +235,8 @@ def table():
         t = {}
         for comp in compositions():
             for long in (False, True):
-                for caps in (False, True):
-                    for join in ((False, True) if long and comp[0] not in VOWELS else (False,)):
+                for caps in ((False,) if comp[0] in CASELESS else (False, True)):
+                    for join in ((False, True) if long and doubles(comp) else (False,)):
                         for g in {glyph(comp, long, caps, join), glyph(comp, long, caps, join, all_caps=True)}:
                             assert t.setdefault(g, (comp, long, caps)) == (comp, long, caps), (g, comp, t[g])
         _TABLE = t
@@ -269,7 +293,7 @@ def capital(text):
     mark that floated above sits below it), a long consonant's first letter."""
     toks = read(text)
     for t in toks:
-        if t.point:
+        if t.point and t.comp[0] not in CASELESS:       # ʼ has no capital: the next letter takes it (ʼAh̤mad)
             t.caps = True
             break
     return write(toks, join=ZWJ in text)
