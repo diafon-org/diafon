@@ -152,13 +152,18 @@ class Engine:
 
 
 class KeyEngine:
-    """The engine for the profile kind `key-table` (minimal-hu-v1): the text
-    is cut by longest match over the key table. A doubled consonant key is
-    the long point, and an operator after it applies to both; a doubled
-    operator, or one with nothing to apply to, is the plain letter; a digit
-    after a point is its tone, a doubled digit the plain digit, two digits a
-    number as typed (M61); a 0 after a
-    point's keys leaves them as typed. A segment commits when the next one starts."""
+    """The engine for the profile kind `key-table`: the text is cut by longest
+    match over the key table. A doubled letter key is the long point (the
+    consonants in diafon-v1, every letter in diafon-v2), and an operator
+    after it applies to both (the anchor on a doubled vowel takes the second
+    only: aay is a and a̦); a doubled operator, or one with nothing to
+    apply to, is the plain letter; a digit after a point is its tone, a
+    doubled digit the plain digit, two digits a number as typed (M61). In
+    diafon-v1 a 0 after a point's keys leaves them as typed. In diafon-v2
+    the separator key after a point closes it and writes nothing when a
+    letter, an operator or a digit follows (sato;oja, ni;3, s;y); before
+    anything else it is the key's own character. A segment commits when the
+    next one starts."""
 
     def __init__(self, compiled):
         self.profile = compiled
@@ -168,6 +173,8 @@ class KeyEngine:
         self.bases = set(seg['bases'])
         self.doubling = set(seg['doubling'])
         self.tones = compiled.get('tones', False)
+        self.sep = seg.get('separator')
+        self.zero = seg.get('zero', True)
         self.keys = {k: ((v['to'][0], tuple(v['to'][1:])), v['long']) for k, v in compiled['keys'].items()}
 
     def segments(self, text):
@@ -177,6 +184,19 @@ class KeyEngine:
         low = text.lower()
         while i < n:
             ch = low[i]
+            if self.sep and ch == self.sep and out and out[-1][2] is True:      # the separator, right after a point
+                nxt = low[i + 1] if i + 1 < n else None
+                if nxt is None:                            # nothing typed after it yet: it may still be either
+                    out.append((text[i], [Tok(raw=text[i])], 'separator'))
+                    i += 1
+                    continue
+                if nxt in self.bases or nxt in self.ops or nxt.isdigit():
+                    out.append((text[i], [], False))       # it closed the point; what follows starts anew
+                    i += 1
+                    if nxt not in self.bases:              # an operator or a digit with nothing to apply to
+                        out.append((text[i], [Tok(raw=text[i])], False))
+                        i += 1
+                    continue
             if ch not in self.bases:                       # an operator with nothing to apply to, a digit, anything else
                 out.append((text[i], [Tok(raw=text[i])], False))
                 i += 1
@@ -195,7 +215,7 @@ class KeyEngine:
                 key += low[j]
                 j += 1
             # a 0 after the letter's keys: the keys stand as typed (a doubled 0 is the plain digit)
-            if self.tones and not escaped and j < n and text[j] == '0' and not (j + 1 < n and text[j + 1] == '0'):
+            if self.tones and self.zero and not escaped and j < n and text[j] == '0' and not (j + 1 < n and text[j + 1] == '0'):
                 out.append((text[i:j + 1], [Tok(raw=c) for c in text[i:j]], True))
                 i = j + 1
                 continue
@@ -207,6 +227,12 @@ class KeyEngine:
                     tones = text[j]
                     j += 1
             comp, long = self.keys[key]
+            if double and ch in alphabet.VOWELS and 'anchor' in comp[1]:
+                # a glide after its own vowel (saa̦ala, huu̦a): the anchor takes the second letter only;
+                # the long glide is the glide twice (uyuy)
+                out.append((text[i], [Tok(self.keys[ch][0], False, text[i].isupper(), src=text[i])], True))
+                i += 1
+                double = False
             caps = text[i].isupper() and (alphabet.ALL if double and text[i + 1].isupper() else True)   # KK: both capitals
             out.append((text[i:j], [Tok(comp, long or double, caps, tones, src=text[i:j])], True))
             if escaped:
@@ -228,7 +254,9 @@ class KeyEngine:
         """-> (committed, pending): a last segment that is a point may still
         grow (a doubling, an operator, a tone), so it stays pending."""
         segs = self.segments(buffer)
-        if segs and segs[-1][2]:
+        if len(segs) > 1 and segs[-1][2] == 'separator':       # a point and the separator: both wait for the next key
+            head, tail = segs[:-2], segs[-2][0] + segs[-1][0]
+        elif segs and segs[-1][2]:
             head, tail = segs[:-1], segs[-1][0]
         else:
             head, tail = segs, ''

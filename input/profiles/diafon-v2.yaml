@@ -1,0 +1,129 @@
+# diafon-v2: the Diafon typing for version 2 of the alphabet (v2.md). Every
+# letter on a plain keyboard, with three operator keys: y, q and w, the
+# three letters the alphabet leaves out. One key, one mark, on every letter.
+#
+# The marks
+# - y is the anchor: ty ț, sy ș, ny n̦. On a vowel it makes the glide: uy u̦,
+#   uwy ü̦, ay a̦; iy is j, which has its own key too.
+# - q is the dot: tq ṭ, kq ḳ, sq ṣ, nq ṇ, mq ṃ; on a vowel eq ẹ, oq ọ.
+# - w is the two dots, below a consonant (tw t̤, sw s̤, kw k̤, hw h̤) and above
+#   a vowel (uw ü, ow ö, ew ë, iw ï).
+# - The two dots above a consonant, the syllable's vowel, are qw: nqw n̈,
+#   mqw m̈. Where q alone would write nothing it is enough: rq r̈, lq l̈
+#   (rqw and lqw write the same).
+# Length
+# - A letter typed twice is the long one, a vowel too: tt, aa á. An operator
+#   after it applies to both: ssq ṣṣ, oow ő, eeq ẹ́. The anchor on a doubled
+#   vowel takes the second only, the glide after its own vowel: saayala is
+#   saa̦ala, huuya huu̦a. The long glide is the glide twice: auyuyal au̦u̦al.
+# Everything else
+# - The apostrophe is the letter ʼ.
+# - A doubled operator is the plain letter: syy is sy. An operator with
+#   nothing to apply to, or one the letter does not take, is the plain
+#   letter too: you, quick, bq.
+# - The separator, the semicolon, after a letter closes it and writes
+#   nothing when a letter, an operator or a digit follows: sato;oja is
+#   satooja, hoo;oo hóó, ni;3 ni3, s;y sy. Before a space, a line's end or
+#   any other sign it is the semicolon.
+# - A digit after a letter is its tone (ni3); doubled, it is the plain
+#   digit (h22o is h2o). Two digits after a letter are a number, as typed
+#   (M61). A digit anywhere else is the digit.
+# - A letter commits when the next one starts.
+#
+# Immutable once released: a change to this file is then diafon-v3.
+id: diafon-v2
+name: Diafon
+alphabet: 2
+segment:
+  kind: key-table
+  operators: yqw
+  double: long              # a doubled letter key: the long letter
+  doubling: all             # vowels too (aa á)
+  escape: double            # a doubled operator: the plain letter
+  separator: ";"            # closes the letter before it, writes nothing
+  zero: false               # no 0 escape
+case: base
+commit: segment
+tones: digits             # a digit after a letter is its tone number
+
+keys:
+  p: p                        # p
+  py: pʲ                      # p̓
+  b: b                        # b
+  by: bʲ                      # b̦
+  t: t                        # t
+  ty: c                       # ț
+  tq: θ                       # ṭ
+  tw: ʈ                       # t̤
+  d: d                        # d
+  dy: ɟ                       # d̦
+  dq: ð                       # ḍ
+  dw: ɖ                       # d̤
+  k: k                        # k
+  ky: kʲ                      # k̦
+  kq: x                       # ḳ
+  kw: q                       # k̤
+  g: g                        # g
+  gy: gʲ                      # g̓
+  gq: ɣ                       # ġ
+  f: f                        # f
+  fy: fʲ                      # f̦
+  v: v                        # v
+  vy: vʲ                      # v̦
+  s: s                        # s
+  sy: ɕ                       # ș
+  sq: ʃ                       # ṣ
+  sw: ʂ                       # s̤
+  z: z                        # z
+  zy: ʑ                       # z̦
+  zq: ʒ                       # ẓ
+  zw: ʐ                       # z̤
+  c: ts                       # c
+  cy: tɕ                      # c̦
+  cq: tʃ                      # c̣
+  cw: tʂ                      # c̤
+  x: dz                       # x
+  xy: dʑ                      # x̦
+  xq: dʒ                      # x̣
+  xw: dʐ                      # x̤
+  h: h                        # h
+  hw: ħ                       # h̤
+  m: m                        # m
+  my: mʲ                      # m̦
+  mq: ⁿ                       # ṃ
+  mqw: m+flip                 # m̈
+  n: n                        # n
+  ny: ɲ                       # n̦
+  nq: ŋ                       # ṇ
+  nw: ɳ                       # n̤
+  nqw: n+flip                 # n̈
+  l: l                        # l
+  ly: ʎ                       # l̦
+  lw: ɭ                       # l̤
+  lq: l+flip                  # l̈
+  lqw: {to: l+flip, alias: true}
+  r: r                        # r
+  ry: rʲ                      # r̦
+  rw: ɽ                       # r̤
+  rq: ɝ                       # r̈
+  rqw: {to: ɝ, alias: true}
+  j: j                        # j
+  "'": ʔ                      # ʼ
+  a: a                        # a
+  ay: ʕ                       # a̦
+  aw: æ                       # ä
+  e: e                        # e
+  ew: ɤ                       # ë
+  eq: ɛ                       # ẹ
+  i: i                        # i
+  iy: {to: j, alias: true}    # j
+  iw: ɯ                       # ï
+  iq: ɪ                       # ị
+  o: o                        # o
+  ow: ø                       # ö
+  oq: ɔ                       # ọ
+  u: u                        # u
+  uy: w                       # u̦
+  uw: y                       # ü
+  uwy: ɥ                      # ü̦
+  uq: ʊ                       # ụ

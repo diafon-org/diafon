@@ -41,7 +41,16 @@ TEXTS = ['cyak a joq soq', 'ni3 kqaw3, syiy4 cqie4', 'anyy cityy boyy', 'the cit
          'tax0i X0eqnia sy0 ss0 h00 a10 x0']
 
 
+# diafon-v2: every mark, the glides, length on consonants and vowels, the apostrophe, the escapes
+TEXTS_OF = {'diafon-v2': ['cqak a joo soo', 'ni3 kqau3, syi4 cyie4', 'tqinqk dqis sqip uyi', 'sato;oja hoo;oo ni;3 s;y a;',
+                          'syy tqq oww', "'ahwmad sa'ala sa''al", 'brqd cqrqcq brqwd', 'nqwne mqwtu vlqk', 'kasya kaswa swajf',
+                          'miwl myil', 'sqoown peqgq eeq', 'uyud auyuyal saayala huuya', 'SQOK Ssq SSQ Aa AA', 'iy ja uwy uwi',
+                          'rw nw lw tw hw kw', 'you quick we bq', 'bomq vemq', 'h22o abc1123 x99 ni33 ma3 a2233',
+                          'M61 M6 M661 ni34 a10 b12a c7 d123', 'szo; es; a;b a;;b ;a']}
+
+
 def vectors(eng):
+    TEXTS = TEXTS_OF.get(eng.profile['id'], globals()['TEXTS'])
     inv = eng.inventory()
     texts = inv + [k[0].upper() + k[1:] for k in inv] + [k[0] * 2 + k[1:] for k in inv if k[0] in eng.doubling] \
         + [(k[0] * 2 + k[1:]).upper() for k in inv if k[0] in eng.doubling] + TEXTS    # KK: both capitals
@@ -62,6 +71,12 @@ def languages(c):
     return sorted(out)
 
 
+def current():
+    """The profiles of the alphabet's version as it is now: an older one stays as it was compiled."""
+    ids = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'profiles', '*.yaml')))
+    return [i for i in ids if profile.load(i)['alphabet'] == alphabet.MAJOR]
+
+
 def build(pid):
     c = profile.compile(pid)
     # what each key writes, so a port needs no other table: small and capital, and the long forms
@@ -76,7 +91,7 @@ def build(pid):
 
 
 def main():
-    ids = sys.argv[1:] or sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, 'profiles', '*.yaml')))
+    ids = sys.argv[1:] or current()
     for pid in ids:
         c = build(pid)
         with open(profile.path(pid), 'w', encoding='utf-8') as f:

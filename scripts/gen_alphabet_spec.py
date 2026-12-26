@@ -36,7 +36,7 @@ import script
 import stages
 from script import Tok
 
-VERSION = '1.0.0-pre.1'         # 1.0.0 once the split is done and the names are frozen (split.md)
+VERSION = '2.0.0-pre.1'         # 1.0.0 once the split is done and the names are frozen (split.md)
 OUT = os.path.join(ROOT, 'docs', 'alphabet-spec.json')
 
 CAPITALS = [('ig', 'NNE'), ('ig', 'NWANNE'), ('sw', 'MMOJA'), ('hu', 'SZÉP'),

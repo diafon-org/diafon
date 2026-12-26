@@ -1,6 +1,6 @@
 {
  "name": "Diafon alphabet",
- "version": "1.0.0-pre.1",
+ "version": "2.0.0-pre.1",
  "script": {
   "letters": {
    "consonants": [
@@ -20,9 +20,9 @@
     "s",
     "t",
     "v",
-    "w",
     "x",
-    "z"
+    "z",
+    "ʼ"
    ],
    "vowels": [
     "a",
@@ -197,7 +197,7 @@
    }
   },
   {
-   "id": "tʃ",
+   "id": "tɕ",
    "letter": "c",
    "marks": [
     "anchor"
@@ -206,17 +206,46 @@
    "glyph": "c̦",
    "capital": "C̦",
    "readings": {
+    "tsʲ": [
+     "uk"
+    ],
     "tɕ": [
      "ja",
      "ko",
+     "pl",
      "ru",
      "th",
-     "vi"
-    ],
-    "tʂ": [
-     "pl",
+     "vi",
      "zh"
-    ],
+    ]
+   }
+  },
+  {
+   "id": "tɕː",
+   "letter": "c",
+   "marks": [
+    "anchor"
+   ],
+   "long": true,
+   "glyph": "c̦c̦",
+   "capital": "C̦c̦",
+   "readings": {
+    "t͈ɕ": [
+     "ko"
+    ]
+   },
+   "joined": "c̦‍c̦"
+  },
+  {
+   "id": "tʃ",
+   "letter": "c",
+   "marks": [
+    "dot"
+   ],
+   "long": false,
+   "glyph": "c̣",
+   "capital": "C̣",
+   "readings": {
     "tʃ": [
      "bn",
      "cs",
@@ -241,35 +270,16 @@
    }
   },
   {
-   "id": "tʃː",
+   "id": "tʂ",
    "letter": "c",
    "marks": [
-    "anchor"
-   ],
-   "long": true,
-   "glyph": "c̦c̦",
-   "capital": "C̦c̦",
-   "readings": {
-    "t͈ɕ": [
-     "ko"
-    ]
-   },
-   "joined": "c̦‍c̦"
-  },
-  {
-   "id": "tɕ",
-   "letter": "c",
-   "marks": [
-    "dot"
+    "twodots"
    ],
    "long": false,
-   "glyph": "c̣",
-   "capital": "C̣",
+   "glyph": "c̤",
+   "capital": "C̤",
    "readings": {
-    "tsʲ": [
-     "uk"
-    ],
-    "tɕ": [
+    "tʂ": [
      "pl",
      "zh"
     ]
@@ -505,21 +515,6 @@
    }
   },
   {
-   "id": "ʕ",
-   "letter": "g",
-   "marks": [
-    "twodots"
-   ],
-   "long": false,
-   "glyph": "g̈",
-   "capital": "G̤",
-   "readings": {
-    "ʕ": [
-     "ar"
-    ]
-   }
-  },
-  {
    "id": "h",
    "letter": "h",
    "marks": [],
@@ -554,25 +549,6 @@
      "cs",
      "ig",
      "uk"
-    ]
-   }
-  },
-  {
-   "id": "ʔ",
-   "letter": "h",
-   "marks": [
-    "dot"
-   ],
-   "long": false,
-   "glyph": "ḥ",
-   "capital": "Ḥ",
-   "readings": {
-    "ʔ": [
-     "ar",
-     "fa",
-     "he",
-     "th",
-     "vi"
     ]
    }
   },
@@ -826,11 +802,11 @@
    "id": "ɭ",
    "letter": "l",
    "marks": [
-    "dot"
+    "twodots"
    ],
    "long": false,
-   "glyph": "ḷ",
-   "capital": "Ḷ",
+   "glyph": "l̤",
+   "capital": "L̤",
    "readings": {
     "ɭ": [
      "ta"
@@ -1118,7 +1094,6 @@
      "bn",
      "cs",
      "el",
-     "es",
      "et",
      "fa",
      "fi",
@@ -1134,15 +1109,35 @@
      "ro",
      "ru",
      "sw",
-     "ta",
      "th",
      "uk"
     ],
     "ɹ": [
      "en",
      "ig"
+    ],
+    "ɾ": [
+     "es",
+     "pt",
+     "ta",
+     "tr"
     ]
    }
+  },
+  {
+   "id": "rː",
+   "letter": "r",
+   "marks": [],
+   "long": true,
+   "glyph": "rr",
+   "capital": "Rr",
+   "readings": {
+    "r": [
+     "es",
+     "ta"
+    ]
+   },
+   "joined": "r‍r"
   },
   {
    "id": "rʲ",
@@ -1164,24 +1159,21 @@
    }
   },
   {
-   "id": "ɾ",
+   "id": "ɽ",
    "letter": "r",
    "marks": [
-    "dot"
+    "twodots"
    ],
    "long": false,
-   "glyph": "ṛ",
-   "capital": "Ṛ",
+   "glyph": "r̤",
+   "capital": "R̤",
    "readings": {
+    "ɻ": [
+     "ta"
+    ],
     "ɽ": [
      "bn",
      "hi"
-    ],
-    "ɾ": [
-     "es",
-     "pt",
-     "ta",
-     "tr"
     ]
    }
   },
@@ -1200,9 +1192,6 @@
     ],
     "ɝ": [
      "en"
-    ],
-    "ɻ": [
-     "ta"
     ]
    }
   },
@@ -1264,7 +1253,7 @@
    "joined": "s‍s"
   },
   {
-   "id": "ʃ",
+   "id": "ɕ",
    "letter": "s",
    "marks": [
     "anchor"
@@ -1273,14 +1262,44 @@
    "glyph": "ș",
    "capital": "Ș",
    "readings": {
-    "ɕ": [
-     "ja"
-    ],
-    "ʂ": [
-     "pl",
+    "sʲ": [
+     "et",
      "ru",
-     "zh"
+     "uk"
     ],
+    "ɕ": [
+     "ja",
+     "pl",
+     "zh"
+    ]
+   }
+  },
+  {
+   "id": "ɕː",
+   "letter": "s",
+   "marks": [
+    "anchor"
+   ],
+   "long": true,
+   "glyph": "șș",
+   "capital": "Șș",
+   "readings": {
+    "ɕː": [
+     "ru"
+    ]
+   },
+   "joined": "ș‍ș"
+  },
+  {
+   "id": "ʃ",
+   "letter": "s",
+   "marks": [
+    "dot"
+   ],
+   "long": false,
+   "glyph": "ṣ",
+   "capital": "Ṣ",
+   "readings": {
     "ʃ": [
      "ar",
      "bn",
@@ -1304,44 +1323,7 @@
    }
   },
   {
-   "id": "ɕ",
-   "letter": "s",
-   "marks": [
-    "dot"
-   ],
-   "long": false,
-   "glyph": "ṣ",
-   "capital": "Ṣ",
-   "readings": {
-    "sʲ": [
-     "et",
-     "ru",
-     "uk"
-    ],
-    "ɕ": [
-     "pl",
-     "zh"
-    ]
-   }
-  },
-  {
-   "id": "ɕː",
-   "letter": "s",
-   "marks": [
-    "dot"
-   ],
-   "long": true,
-   "glyph": "ṣṣ",
-   "capital": "Ṣṣ",
-   "readings": {
-    "ɕː": [
-     "ru"
-    ]
-   },
-   "joined": "ṣ‍ṣ"
-  },
-  {
-   "id": "sˤ",
+   "id": "ʂ",
    "letter": "s",
    "marks": [
     "twodots"
@@ -1352,6 +1334,11 @@
    "readings": {
     "sˤ": [
      "ar"
+    ],
+    "ʂ": [
+     "pl",
+     "ru",
+     "zh"
     ]
    }
   },
@@ -1532,48 +1519,6 @@
    }
   },
   {
-   "id": "w",
-   "letter": "w",
-   "marks": [],
-   "long": false,
-   "glyph": "w",
-   "capital": "W",
-   "readings": {
-    "w": [
-     "ar",
-     "en",
-     "fr",
-     "id",
-     "ig",
-     "ja",
-     "ko",
-     "la",
-     "nl",
-     "pl",
-     "pt",
-     "ro",
-     "sw",
-     "th",
-     "vi"
-    ]
-   }
-  },
-  {
-   "id": "ɥ",
-   "letter": "w",
-   "marks": [
-    "flip"
-   ],
-   "long": false,
-   "glyph": "ẅ",
-   "capital": "Ẅ",
-   "readings": {
-    "ɥ": [
-     "fr"
-    ]
-   }
-  },
-  {
    "id": "dz",
    "letter": "x",
    "marks": [],
@@ -1592,7 +1537,7 @@
    }
   },
   {
-   "id": "dʒ",
+   "id": "dʑ",
    "letter": "x",
    "marks": [
     "anchor"
@@ -1601,12 +1546,22 @@
    "glyph": "x̦",
    "capital": "X̦",
    "readings": {
-    "dʐ": [
-     "pl"
-    ],
     "dʑ": [
-     "ja"
-    ],
+     "ja",
+     "pl"
+    ]
+   }
+  },
+  {
+   "id": "dʒ",
+   "letter": "x",
+   "marks": [
+    "dot"
+   ],
+   "long": false,
+   "glyph": "x̣",
+   "capital": "X̣",
+   "readings": {
     "dʒ": [
      "ar",
      "bn",
@@ -1624,16 +1579,16 @@
    }
   },
   {
-   "id": "dʑ",
+   "id": "dʐ",
    "letter": "x",
    "marks": [
-    "dot"
+    "twodots"
    ],
    "long": false,
-   "glyph": "x̣",
-   "capital": "X̣",
+   "glyph": "x̤",
+   "capital": "X̤",
    "readings": {
-    "dʑ": [
+    "dʐ": [
      "pl"
     ]
    }
@@ -1673,7 +1628,7 @@
    }
   },
   {
-   "id": "ʒ",
+   "id": "ʑ",
    "letter": "z",
    "marks": [
     "anchor"
@@ -1682,11 +1637,25 @@
    "glyph": "z̦",
    "capital": "Z̦",
    "readings": {
-    "ʐ": [
-     "pl",
+    "zʲ": [
      "ru",
-     "zh"
+     "uk"
     ],
+    "ʑ": [
+     "pl"
+    ]
+   }
+  },
+  {
+   "id": "ʒ",
+   "letter": "z",
+   "marks": [
+    "dot"
+   ],
+   "long": false,
+   "glyph": "ẓ",
+   "capital": "Ẓ",
+   "readings": {
     "ʒ": [
      "cs",
      "en",
@@ -1702,26 +1671,7 @@
    }
   },
   {
-   "id": "ʑ",
-   "letter": "z",
-   "marks": [
-    "dot"
-   ],
-   "long": false,
-   "glyph": "ẓ",
-   "capital": "Ẓ",
-   "readings": {
-    "zʲ": [
-     "ru",
-     "uk"
-    ],
-    "ʑ": [
-     "pl"
-    ]
-   }
-  },
-  {
-   "id": "ðˤ",
+   "id": "ʐ",
    "letter": "z",
    "marks": [
     "twodots"
@@ -1731,6 +1681,88 @@
    "capital": "Z̤",
    "readings": {
     "ðˤ": [
+     "ar"
+    ],
+    "ʐ": [
+     "pl",
+     "ru",
+     "zh"
+    ]
+   }
+  },
+  {
+   "id": "ʔ",
+   "letter": "ʼ",
+   "marks": [],
+   "long": false,
+   "glyph": "ʼ",
+   "capital": "ʼ",
+   "readings": {
+    "ʔ": [
+     "ar",
+     "fa",
+     "he",
+     "th",
+     "vi"
+    ]
+   }
+  },
+  {
+   "id": "w",
+   "letter": "u",
+   "marks": [
+    "anchor"
+   ],
+   "long": false,
+   "glyph": "u̦",
+   "capital": "U̦",
+   "readings": {
+    "w": [
+     "ar",
+     "en",
+     "fr",
+     "id",
+     "ig",
+     "ja",
+     "ko",
+     "la",
+     "nl",
+     "pl",
+     "pt",
+     "ro",
+     "sw",
+     "th",
+     "vi"
+    ]
+   }
+  },
+  {
+   "id": "ɥ",
+   "letter": "u",
+   "marks": [
+    "flip",
+    "anchor"
+   ],
+   "long": false,
+   "glyph": "ü̦",
+   "capital": "Ü̦",
+   "readings": {
+    "ɥ": [
+     "fr"
+    ]
+   }
+  },
+  {
+   "id": "ʕ",
+   "letter": "a",
+   "marks": [
+    "anchor"
+   ],
+   "long": false,
+   "glyph": "a̦",
+   "capital": "A̦",
+   "readings": {
+    "ʕ": [
      "ar"
     ]
    }
@@ -2452,7 +2484,7 @@
    "marks": [
     "anchor"
    ],
-   "id": "tʃ",
+   "id": "tɕ",
    "glyph": "c̦",
    "capital": "C̦",
    "long": "c̦c̦",
@@ -2465,13 +2497,26 @@
    "marks": [
     "dot"
    ],
-   "id": "tɕ",
+   "id": "tʃ",
    "glyph": "c̣",
    "capital": "C̣",
    "long": "c̣c̣",
    "long_capital": "C̣c̣",
    "joined": "c̣‍c̣",
    "joined_capital": "C̣‍c̣"
+  },
+  {
+   "letter": "c",
+   "marks": [
+    "twodots"
+   ],
+   "id": "tʂ",
+   "glyph": "c̤",
+   "capital": "C̤",
+   "long": "c̤c̤",
+   "long_capital": "C̤c̤",
+   "joined": "c̤‍c̤",
+   "joined_capital": "C̤‍c̤"
   },
   {
    "letter": "d",
@@ -2585,19 +2630,6 @@
    "joined_capital": "G̣‍g̣"
   },
   {
-   "letter": "g",
-   "marks": [
-    "twodots"
-   ],
-   "id": "ʕ",
-   "glyph": "g̈",
-   "capital": "G̤",
-   "long": "g̈g̈",
-   "long_capital": "G̤g̤",
-   "joined": "g̈‍g̈",
-   "joined_capital": "G̤‍g̤"
-  },
-  {
    "letter": "h",
    "marks": [],
    "id": "h",
@@ -2607,19 +2639,6 @@
    "long_capital": "Hh",
    "joined": "h‍h",
    "joined_capital": "H‍h"
-  },
-  {
-   "letter": "h",
-   "marks": [
-    "dot"
-   ],
-   "id": "ʔ",
-   "glyph": "ḥ",
-   "capital": "Ḥ",
-   "long": "ḥḥ",
-   "long_capital": "Ḥḥ",
-   "joined": "ḥ‍ḥ",
-   "joined_capital": "Ḥ‍ḥ"
   },
   {
    "letter": "h",
@@ -2722,15 +2741,15 @@
   {
    "letter": "l",
    "marks": [
-    "dot"
+    "twodots"
    ],
    "id": "ɭ",
-   "glyph": "ḷ",
-   "capital": "Ḷ",
-   "long": "ḷḷ",
-   "long_capital": "Ḷḷ",
-   "joined": "ḷ‍ḷ",
-   "joined_capital": "Ḷ‍ḷ"
+   "glyph": "l̤",
+   "capital": "L̤",
+   "long": "l̤l̤",
+   "long_capital": "L̤l̤",
+   "joined": "l̤‍l̤",
+   "joined_capital": "L̤‍l̤"
   },
   {
    "letter": "m",
@@ -2870,15 +2889,15 @@
   {
    "letter": "r",
    "marks": [
-    "dot"
+    "twodots"
    ],
-   "id": "ɾ",
-   "glyph": "ṛ",
-   "capital": "Ṛ",
-   "long": "ṛṛ",
-   "long_capital": "Ṛṛ",
-   "joined": "ṛ‍ṛ",
-   "joined_capital": "Ṛ‍ṛ"
+   "id": "ɽ",
+   "glyph": "r̤",
+   "capital": "R̤",
+   "long": "r̤r̤",
+   "long_capital": "R̤r̤",
+   "joined": "r̤‍r̤",
+   "joined_capital": "R̤‍r̤"
   },
   {
    "letter": "r",
@@ -2909,7 +2928,7 @@
    "marks": [
     "anchor"
    ],
-   "id": "ʃ",
+   "id": "ɕ",
    "glyph": "ș",
    "capital": "Ș",
    "long": "șș",
@@ -2922,7 +2941,7 @@
    "marks": [
     "dot"
    ],
-   "id": "ɕ",
+   "id": "ʃ",
    "glyph": "ṣ",
    "capital": "Ṣ",
    "long": "ṣṣ",
@@ -2935,7 +2954,7 @@
    "marks": [
     "twodots"
    ],
-   "id": "sˤ",
+   "id": "ʂ",
    "glyph": "s̤",
    "capital": "S̤",
    "long": "s̤s̤",
@@ -3018,30 +3037,6 @@
    "joined_capital": "V̦‍v̦"
   },
   {
-   "letter": "w",
-   "marks": [],
-   "id": "w",
-   "glyph": "w",
-   "capital": "W",
-   "long": "ww",
-   "long_capital": "Ww",
-   "joined": "w‍w",
-   "joined_capital": "W‍w"
-  },
-  {
-   "letter": "w",
-   "marks": [
-    "flip"
-   ],
-   "id": "ɥ",
-   "glyph": "ẅ",
-   "capital": "Ẅ",
-   "long": "ẅẅ",
-   "long_capital": "Ẅẅ",
-   "joined": "ẅ‍ẅ",
-   "joined_capital": "Ẅ‍ẅ"
-  },
-  {
    "letter": "x",
    "marks": [],
    "id": "dz",
@@ -3057,7 +3052,7 @@
    "marks": [
     "anchor"
    ],
-   "id": "dʒ",
+   "id": "dʑ",
    "glyph": "x̦",
    "capital": "X̦",
    "long": "x̦x̦",
@@ -3070,13 +3065,26 @@
    "marks": [
     "dot"
    ],
-   "id": "dʑ",
+   "id": "dʒ",
    "glyph": "x̣",
    "capital": "X̣",
    "long": "x̣x̣",
    "long_capital": "X̣x̣",
    "joined": "x̣‍x̣",
    "joined_capital": "X̣‍x̣"
+  },
+  {
+   "letter": "x",
+   "marks": [
+    "twodots"
+   ],
+   "id": "dʐ",
+   "glyph": "x̤",
+   "capital": "X̤",
+   "long": "x̤x̤",
+   "long_capital": "X̤x̤",
+   "joined": "x̤‍x̤",
+   "joined_capital": "X̤‍x̤"
   },
   {
    "letter": "z",
@@ -3094,7 +3102,7 @@
    "marks": [
     "anchor"
    ],
-   "id": "ʒ",
+   "id": "ʑ",
    "glyph": "z̦",
    "capital": "Z̦",
    "long": "z̦z̦",
@@ -3107,7 +3115,7 @@
    "marks": [
     "dot"
    ],
-   "id": "ʑ",
+   "id": "ʒ",
    "glyph": "ẓ",
    "capital": "Ẓ",
    "long": "ẓẓ",
@@ -3120,13 +3128,64 @@
    "marks": [
     "twodots"
    ],
-   "id": "ðˤ",
+   "id": "ʐ",
    "glyph": "z̤",
    "capital": "Z̤",
    "long": "z̤z̤",
    "long_capital": "Z̤z̤",
    "joined": "z̤‍z̤",
    "joined_capital": "Z̤‍z̤"
+  },
+  {
+   "letter": "ʼ",
+   "marks": [],
+   "id": "ʔ",
+   "glyph": "ʼ",
+   "capital": "ʼ",
+   "long": "ʼʼ",
+   "long_capital": "ʼʼ",
+   "joined": "ʼ‍ʼ",
+   "joined_capital": "ʼ‍ʼ"
+  },
+  {
+   "letter": "u",
+   "marks": [
+    "anchor"
+   ],
+   "id": "w",
+   "glyph": "u̦",
+   "capital": "U̦",
+   "long": "u̦u̦",
+   "long_capital": "U̦u̦",
+   "joined": "u̦‍u̦",
+   "joined_capital": "U̦‍u̦"
+  },
+  {
+   "letter": "u",
+   "marks": [
+    "flip",
+    "anchor"
+   ],
+   "id": "ɥ",
+   "glyph": "ü̦",
+   "capital": "Ü̦",
+   "long": "ü̦ü̦",
+   "long_capital": "Ü̦ü̦",
+   "joined": "ü̦‍ü̦",
+   "joined_capital": "Ü̦‍ü̦"
+  },
+  {
+   "letter": "a",
+   "marks": [
+    "anchor"
+   ],
+   "id": "ʕ",
+   "glyph": "a̦",
+   "capital": "A̦",
+   "long": "a̦a̦",
+   "long_capital": "A̦a̦",
+   "joined": "a̦‍a̦",
+   "joined_capital": "A̦‍a̦"
   },
   {
    "letter": "a",
@@ -3299,19 +3358,6 @@
    "joined_capital": "B̤‍b̤"
   },
   {
-   "letter": "c",
-   "marks": [
-    "twodots"
-   ],
-   "id": null,
-   "glyph": "c̤",
-   "capital": "C̤",
-   "long": "c̤c̤",
-   "long_capital": "C̤c̤",
-   "joined": "c̤‍c̤",
-   "joined_capital": "C̤‍c̤"
-  },
-  {
    "letter": "f",
    "marks": [
     "dot"
@@ -3323,6 +3369,19 @@
    "long_capital": "F̣f̣",
    "joined": "f̣‍f̣",
    "joined_capital": "F̣‍f̣"
+  },
+  {
+   "letter": "g",
+   "marks": [
+    "twodots"
+   ],
+   "id": null,
+   "glyph": "g̈",
+   "capital": "G̤",
+   "long": "g̈g̈",
+   "long_capital": "G̤g̤",
+   "joined": "g̈‍g̈",
+   "joined_capital": "G̤‍g̤"
   },
   {
    "letter": "h",
@@ -3338,6 +3397,19 @@
    "joined_capital": "H̦‍h̦"
   },
   {
+   "letter": "h",
+   "marks": [
+    "dot"
+   ],
+   "id": null,
+   "glyph": "ḥ",
+   "capital": "Ḥ",
+   "long": "ḥḥ",
+   "long_capital": "Ḥḥ",
+   "joined": "ḥ‍ḥ",
+   "joined_capital": "Ḥ‍ḥ"
+  },
+  {
    "letter": "j",
    "marks": [
     "dot"
@@ -3349,6 +3421,32 @@
    "long_capital": "J̣j̣",
    "joined": "j̇‍j̇",
    "joined_capital": "J̣‍j̣"
+  },
+  {
+   "letter": "l",
+   "marks": [
+    "flip"
+   ],
+   "id": null,
+   "glyph": "l̈",
+   "capital": "L̈",
+   "long": "l̈l̈",
+   "long_capital": "L̈l̈",
+   "joined": "l̈‍l̈",
+   "joined_capital": "L̈‍l̈"
+  },
+  {
+   "letter": "l",
+   "marks": [
+    "dot"
+   ],
+   "id": null,
+   "glyph": "ḷ",
+   "capital": "Ḷ",
+   "long": "ḷḷ",
+   "long_capital": "Ḷḷ",
+   "joined": "ḷ‍ḷ",
+   "joined_capital": "Ḷ‍ḷ"
   },
   {
    "letter": "m",
@@ -3418,16 +3516,15 @@
   {
    "letter": "r",
    "marks": [
-    "dot",
-    "flip"
+    "dot"
    ],
    "id": null,
-   "glyph": "ṛ̈",
-   "capital": "Ṛ̈",
-   "long": "ṛ̈ṛ̈",
-   "long_capital": "Ṛ̈ṛ̈",
-   "joined": "ṛ̈‍ṛ̈",
-   "joined_capital": "Ṛ̈‍ṛ̈"
+   "glyph": "ṛ",
+   "capital": "Ṛ",
+   "long": "ṛṛ",
+   "long_capital": "Ṛṛ",
+   "joined": "ṛ‍ṛ",
+   "joined_capital": "Ṛ‍ṛ"
   },
   {
    "letter": "v",
@@ -3454,32 +3551,6 @@
    "long_capital": "V̤v̤",
    "joined": "v̤‍v̤",
    "joined_capital": "V̤‍v̤"
-  },
-  {
-   "letter": "w",
-   "marks": [
-    "dot"
-   ],
-   "id": null,
-   "glyph": "ẉ",
-   "capital": "Ẉ",
-   "long": "ẉẉ",
-   "long_capital": "Ẉẉ",
-   "joined": "ẉ‍ẉ",
-   "joined_capital": "Ẉ‍ẉ"
-  },
-  {
-   "letter": "x",
-   "marks": [
-    "twodots"
-   ],
-   "id": null,
-   "glyph": "x̤",
-   "capital": "X̤",
-   "long": "x̤x̤",
-   "long_capital": "X̤x̤",
-   "joined": "x̤‍x̤",
-   "joined_capital": "X̤‍x̤"
   },
   {
    "letter": "a",
@@ -3655,13 +3726,13 @@
     },
     "sˤ": {
      "points": [
-      "sˤ"
+      "ʂ"
      ],
      "frequency": "M"
     },
     "ðˤ": {
      "points": [
-      "ðˤ"
+      "ʐ"
      ],
      "frequency": "S"
     },
@@ -3816,7 +3887,7 @@
     },
     "ɽ": {
      "points": [
-      "ɾ"
+      "ɽ"
      ],
      "frequency": "M"
     },
@@ -5023,13 +5094,13 @@
     },
     "r": {
      "points": [
-      "r"
+      "rː"
      ],
      "frequency": "L"
     },
     "ɾ": {
      "points": [
-      "ɾ"
+      "r"
      ],
      "frequency": "M"
     },
@@ -6221,7 +6292,7 @@
     },
     "ɽ": {
      "points": [
-      "ɾ"
+      "ɽ"
      ],
      "frequency": "M"
     },
@@ -6303,7 +6374,7 @@
     },
     "ɽʱ": {
      "points": [
-      "ɾ",
+      "ɽ",
       "h"
      ],
      "frequency": "M"
@@ -7299,13 +7370,13 @@
     },
     "tɕ": {
      "points": [
-      "tʃ"
+      "tɕ"
      ],
      "frequency": "M"
     },
     "dʑ": {
      "points": [
-      "dʒ"
+      "dʑ"
      ],
      "frequency": "M"
     },
@@ -7323,7 +7394,7 @@
     },
     "ɕ": {
      "points": [
-      "ʃ"
+      "ɕ"
      ],
      "frequency": "M"
     },
@@ -7668,7 +7739,7 @@
     },
     "tɕ": {
      "points": [
-      "tʃ"
+      "tɕ"
      ],
      "frequency": "M"
     },
@@ -7692,7 +7763,7 @@
     },
     "t͈ɕ": {
      "points": [
-      "tʃː"
+      "tɕː"
      ],
      "frequency": "M"
     },
@@ -7773,7 +7844,7 @@
     },
     "tɕʰ": {
      "points": [
-      "tʃ",
+      "tɕ",
       "h"
      ],
      "frequency": "M"
@@ -8290,13 +8361,13 @@
     },
     "tʂ": {
      "points": [
-      "tʃ"
+      "tʂ"
      ],
      "frequency": "M"
     },
     "dʐ": {
      "points": [
-      "dʒ"
+      "dʐ"
      ],
      "frequency": "M"
     },
@@ -8338,13 +8409,13 @@
     },
     "ʂ": {
      "points": [
-      "ʃ"
+      "ʂ"
      ],
      "frequency": "M"
     },
     "ʐ": {
      "points": [
-      "ʒ"
+      "ʐ"
      ],
      "frequency": "M"
     },
@@ -8615,7 +8686,7 @@
     },
     "ɾ": {
      "points": [
-      "ɾ"
+      "r"
      ],
      "frequency": "L"
     },
@@ -8942,7 +9013,7 @@
     },
     "tɕ": {
      "points": [
-      "tʃ"
+      "tɕ"
      ],
      "frequency": "M"
     },
@@ -8972,13 +9043,13 @@
     },
     "ʂ": {
      "points": [
-      "ʃ"
+      "ʂ"
      ],
      "frequency": "M"
     },
     "ʐ": {
      "points": [
-      "ʒ"
+      "ʐ"
      ],
      "frequency": "M"
     },
@@ -9390,13 +9461,13 @@
     },
     "r": {
      "points": [
-      "r"
+      "rː"
      ],
      "frequency": "L"
     },
     "ɾ": {
      "points": [
-      "ɾ"
+      "r"
      ],
      "frequency": "M"
     },
@@ -9414,7 +9485,7 @@
     },
     "ɻ": {
      "points": [
-      "ɝ"
+      "ɽ"
      ],
      "frequency": "M"
     },
@@ -9432,7 +9503,7 @@
     },
     "ʂ": {
      "points": [
-      "ʃ"
+      "ʂ"
      ],
      "frequency": "X"
     },
@@ -9557,7 +9628,7 @@
     },
     "tɕ": {
      "points": [
-      "tʃ"
+      "tɕ"
      ],
      "frequency": "M"
     },
@@ -9644,7 +9715,7 @@
     },
     "tɕʰ": {
      "points": [
-      "tʃ",
+      "tɕ",
       "h"
      ],
      "frequency": "M"
@@ -9872,7 +9943,7 @@
     },
     "ɾ": {
      "points": [
-      "ɾ"
+      "r"
      ],
      "frequency": "L"
     },
@@ -10194,7 +10265,7 @@
     },
     "tɕ": {
      "points": [
-      "tʃ"
+      "tɕ"
      ],
      "frequency": "M"
     },
@@ -10398,7 +10469,7 @@
     },
     "tʂ": {
      "points": [
-      "tʃ"
+      "tʂ"
      ],
      "frequency": "M"
     },
@@ -10416,7 +10487,7 @@
     },
     "ʂ": {
      "points": [
-      "ʃ"
+      "ʂ"
      ],
      "frequency": "L"
     },
@@ -10428,7 +10499,7 @@
     },
     "ʐ": {
      "points": [
-      "ʒ"
+      "ʐ"
      ],
      "frequency": "M"
     },
@@ -10486,7 +10557,7 @@
     },
     "tʂʰ": {
      "points": [
-      "tʃ",
+      "tʂ",
       "h"
      ],
      "frequency": "M"
@@ -10905,7 +10976,7 @@
     "yː": "ű"
    },
    "caps": {},
-   "sample": "șok sép n̦ár, hossú alma",
+   "sample": "ṣok sép n̦ár, hossú alma",
    "read": {
     "x": "ks",
     "w": "v",
@@ -11000,7 +11071,7 @@
    "i_softens": false,
    "before_vowel": {},
    "pairs": {
-    "ṇw": "nw",
+    "ṇu̦": "nw",
     "m̈m": "mm",
     "n̈n": "nn"
    },
@@ -11063,14 +11134,14 @@
     "z": "z",
     "ɕ": "ś",
     "ʑ": "ź",
-    "ʃ": "sz",
-    "ʒ": "ż",
+    "ʂ": "sz",
+    "ʐ": "ż",
     "ts": "c",
     "dz": "dz",
     "tɕ": "ć",
     "dʑ": "dź",
-    "tʃ": "cz",
-    "dʒ": "dż",
+    "tʂ": "cz",
+    "dʐ": "dż",
     "ɲ": "ń",
     "x": "ch",
     "m": "m",
@@ -11093,7 +11164,7 @@
     "q": "kv",
     "v": "v",
     "ó": "u",
-    "rz": "z̦",
+    "rz": "z̤",
     "h": "ḳ"
    },
    "before_i": {
@@ -11258,7 +11329,7 @@
     "m": "m",
     "n": "n",
     "l": "l",
-    "ɾ": "r",
+    "r": "r",
     "j": "y",
     "a": "a",
     "aː": "â",
@@ -11271,7 +11342,7 @@
     "ɯ": "ı"
    },
    "caps": {},
-   "sample": "güneșli biṛ gün, iji günleṛ",
+   "sample": "güneṣli bir gün, iji günler",
    "read": {
     "x": "ks",
     "w": "v",
@@ -11459,39 +11530,9 @@
    ],
    [
     [
-     "tʃ"
-    ],
-    "c̦"
-   ],
-   [
-    [
-     {
-      "p": "tʃ",
-      "caps": true
-     }
-    ],
-    "C̦"
-   ],
-   [
-    [
-     "tʃː"
-    ],
-    "c̦c̦"
-   ],
-   [
-    [
-     {
-      "p": "tʃː",
-      "caps": true
-     }
-    ],
-    "C̦c̦"
-   ],
-   [
-    [
      "tɕ"
     ],
-    "c̣"
+    "c̦"
    ],
    [
     [
@@ -11500,7 +11541,52 @@
       "caps": true
      }
     ],
+    "C̦"
+   ],
+   [
+    [
+     "tɕː"
+    ],
+    "c̦c̦"
+   ],
+   [
+    [
+     {
+      "p": "tɕː",
+      "caps": true
+     }
+    ],
+    "C̦c̦"
+   ],
+   [
+    [
+     "tʃ"
+    ],
+    "c̣"
+   ],
+   [
+    [
+     {
+      "p": "tʃ",
+      "caps": true
+     }
+    ],
     "C̣"
+   ],
+   [
+    [
+     "tʂ"
+    ],
+    "c̤"
+   ],
+   [
+    [
+     {
+      "p": "tʂ",
+      "caps": true
+     }
+    ],
+    "C̤"
    ],
    [
     [
@@ -11639,21 +11725,6 @@
    ],
    [
     [
-     "ʕ"
-    ],
-    "g̈"
-   ],
-   [
-    [
-     {
-      "p": "ʕ",
-      "caps": true
-     }
-    ],
-    "G̤"
-   ],
-   [
-    [
      "h"
     ],
     "h"
@@ -11666,21 +11737,6 @@
      }
     ],
     "H"
-   ],
-   [
-    [
-     "ʔ"
-    ],
-    "ḥ"
-   ],
-   [
-    [
-     {
-      "p": "ʔ",
-      "caps": true
-     }
-    ],
-    "Ḥ"
    ],
    [
     [
@@ -11821,7 +11877,7 @@
     [
      "ɭ"
     ],
-    "ḷ"
+    "l̤"
    ],
    [
     [
@@ -11830,7 +11886,7 @@
       "caps": true
      }
     ],
-    "Ḷ"
+    "L̤"
    ],
    [
     [
@@ -11999,6 +12055,21 @@
    ],
    [
     [
+     "rː"
+    ],
+    "rr"
+   ],
+   [
+    [
+     {
+      "p": "rː",
+      "caps": true
+     }
+    ],
+    "Rr"
+   ],
+   [
+    [
      "rʲ"
     ],
     "r̦"
@@ -12014,18 +12085,18 @@
    ],
    [
     [
-     "ɾ"
+     "ɽ"
     ],
-    "ṛ"
+    "r̤"
    ],
    [
     [
      {
-      "p": "ɾ",
+      "p": "ɽ",
       "caps": true
      }
     ],
-    "Ṛ"
+    "R̤"
    ],
    [
     [
@@ -12074,24 +12145,9 @@
    ],
    [
     [
-     "ʃ"
-    ],
-    "ș"
-   ],
-   [
-    [
-     {
-      "p": "ʃ",
-      "caps": true
-     }
-    ],
-    "Ș"
-   ],
-   [
-    [
      "ɕ"
     ],
-    "ṣ"
+    "ș"
    ],
    [
     [
@@ -12100,13 +12156,13 @@
       "caps": true
      }
     ],
-    "Ṣ"
+    "Ș"
    ],
    [
     [
      "ɕː"
     ],
-    "ṣṣ"
+    "șș"
    ],
    [
     [
@@ -12115,18 +12171,33 @@
       "caps": true
      }
     ],
-    "Ṣṣ"
+    "Șș"
    ],
    [
     [
-     "sˤ"
+     "ʃ"
+    ],
+    "ṣ"
+   ],
+   [
+    [
+     {
+      "p": "ʃ",
+      "caps": true
+     }
+    ],
+    "Ṣ"
+   ],
+   [
+    [
+     "ʂ"
     ],
     "s̤"
    ],
    [
     [
      {
-      "p": "sˤ",
+      "p": "ʂ",
       "caps": true
      }
     ],
@@ -12239,36 +12310,6 @@
    ],
    [
     [
-     "w"
-    ],
-    "w"
-   ],
-   [
-    [
-     {
-      "p": "w",
-      "caps": true
-     }
-    ],
-    "W"
-   ],
-   [
-    [
-     "ɥ"
-    ],
-    "ẅ"
-   ],
-   [
-    [
-     {
-      "p": "ɥ",
-      "caps": true
-     }
-    ],
-    "Ẅ"
-   ],
-   [
-    [
      "dz"
     ],
     "x"
@@ -12284,24 +12325,9 @@
    ],
    [
     [
-     "dʒ"
-    ],
-    "x̦"
-   ],
-   [
-    [
-     {
-      "p": "dʒ",
-      "caps": true
-     }
-    ],
-    "X̦"
-   ],
-   [
-    [
      "dʑ"
     ],
-    "x̣"
+    "x̦"
    ],
    [
     [
@@ -12310,7 +12336,37 @@
       "caps": true
      }
     ],
+    "X̦"
+   ],
+   [
+    [
+     "dʒ"
+    ],
+    "x̣"
+   ],
+   [
+    [
+     {
+      "p": "dʒ",
+      "caps": true
+     }
+    ],
     "X̣"
+   ],
+   [
+    [
+     "dʐ"
+    ],
+    "x̤"
+   ],
+   [
+    [
+     {
+      "p": "dʐ",
+      "caps": true
+     }
+    ],
+    "X̤"
    ],
    [
     [
@@ -12329,24 +12385,9 @@
    ],
    [
     [
-     "ʒ"
-    ],
-    "z̦"
-   ],
-   [
-    [
-     {
-      "p": "ʒ",
-      "caps": true
-     }
-    ],
-    "Z̦"
-   ],
-   [
-    [
      "ʑ"
     ],
-    "ẓ"
+    "z̦"
    ],
    [
     [
@@ -12355,22 +12396,88 @@
       "caps": true
      }
     ],
+    "Z̦"
+   ],
+   [
+    [
+     "ʒ"
+    ],
+    "ẓ"
+   ],
+   [
+    [
+     {
+      "p": "ʒ",
+      "caps": true
+     }
+    ],
     "Ẓ"
    ],
    [
     [
-     "ðˤ"
+     "ʐ"
     ],
     "z̤"
    ],
    [
     [
      {
-      "p": "ðˤ",
+      "p": "ʐ",
       "caps": true
      }
     ],
     "Z̤"
+   ],
+   [
+    [
+     "ʔ"
+    ],
+    "ʼ"
+   ],
+   [
+    [
+     "w"
+    ],
+    "u̦"
+   ],
+   [
+    [
+     {
+      "p": "w",
+      "caps": true
+     }
+    ],
+    "U̦"
+   ],
+   [
+    [
+     "ɥ"
+    ],
+    "ü̦"
+   ],
+   [
+    [
+     {
+      "p": "ɥ",
+      "caps": true
+     }
+    ],
+    "Ü̦"
+   ],
+   [
+    [
+     "ʕ"
+    ],
+    "a̦"
+   ],
+   [
+    [
+     {
+      "p": "ʕ",
+      "caps": true
+     }
+    ],
+    "A̦"
    ],
    [
     [
@@ -12812,29 +12919,6 @@
     [
      {
       "c": [
-       "c",
-       "twodots"
-      ]
-     }
-    ],
-    "c̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "c",
-       "twodots"
-      ],
-      "caps": true
-     }
-    ],
-    "C̤"
-   ],
-   [
-    [
-     {
-      "c": [
        "f",
        "dot"
       ]
@@ -12853,6 +12937,29 @@
      }
     ],
     "F̣"
+   ],
+   [
+    [
+     {
+      "c": [
+       "g",
+       "twodots"
+      ]
+     }
+    ],
+    "g̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "g",
+       "twodots"
+      ],
+      "caps": true
+     }
+    ],
+    "G̤"
    ],
    [
     [
@@ -12881,6 +12988,29 @@
     [
      {
       "c": [
+       "h",
+       "dot"
+      ]
+     }
+    ],
+    "ḥ"
+   ],
+   [
+    [
+     {
+      "c": [
+       "h",
+       "dot"
+      ],
+      "caps": true
+     }
+    ],
+    "Ḥ"
+   ],
+   [
+    [
+     {
+      "c": [
        "j",
        "dot"
       ]
@@ -12899,6 +13029,52 @@
      }
     ],
     "J̣"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "flip"
+      ]
+     }
+    ],
+    "l̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "flip"
+      ],
+      "caps": true
+     }
+    ],
+    "L̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "dot"
+      ]
+     }
+    ],
+    "ḷ"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "dot"
+      ],
+      "caps": true
+     }
+    ],
+    "Ḷ"
    ],
    [
     [
@@ -13020,25 +13196,23 @@
      {
       "c": [
        "r",
-       "dot",
-       "flip"
+       "dot"
       ]
      }
     ],
-    "ṛ̈"
+    "ṛ"
    ],
    [
     [
      {
       "c": [
        "r",
-       "dot",
-       "flip"
+       "dot"
       ],
       "caps": true
      }
     ],
-    "Ṛ̈"
+    "Ṛ"
    ],
    [
     [
@@ -13090,52 +13264,6 @@
     [
      {
       "c": [
-       "w",
-       "dot"
-      ]
-     }
-    ],
-    "ẉ"
-   ],
-   [
-    [
-     {
-      "c": [
-       "w",
-       "dot"
-      ],
-      "caps": true
-     }
-    ],
-    "Ẉ"
-   ],
-   [
-    [
-     {
-      "c": [
-       "x",
-       "twodots"
-      ]
-     }
-    ],
-    "x̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "x",
-       "twodots"
-      ],
-      "caps": true
-     }
-    ],
-    "X̤"
-   ],
-   [
-    [
-     {
-      "c": [
        "a",
        "underdot"
       ]
@@ -13157,7 +13285,7 @@
    ],
    [
     [
-     "ʃ",
+     "ɕ",
      "o",
      "k",
      {
@@ -13178,7 +13306,7 @@
    [
     [
      {
-      "p": "ʃ",
+      "p": "ɕ",
       "caps": true
      },
      "a",
@@ -13192,7 +13320,7 @@
      {
       "raw": " "
      },
-     "ʃ",
+     "ɕ",
      "o",
      "k",
      {
@@ -13204,7 +13332,7 @@
    [
     [
      {
-      "p": "ʃ",
+      "p": "ɕ",
       "caps": true
      },
      {
@@ -13235,7 +13363,10 @@
       "raw": " "
      },
      {
-      "p": "ʕ",
+      "c": [
+       "g",
+       "twodots"
+      ],
       "caps": true
      },
      {
@@ -13256,17 +13387,14 @@
       "raw": " "
      },
      {
-      "p": "ʃː",
+      "p": "ɕː",
       "caps": true
      },
      {
       "raw": " "
      },
      {
-      "c": [
-       "c",
-       "twodots"
-      ],
+      "p": "tʂ",
       "caps": true
      },
      "h",
@@ -13332,7 +13460,7 @@
    ],
    [
     [
-     "tʃ",
+     "tɕ",
      {
       "p": "i",
       "tones": "3"
@@ -13340,7 +13468,7 @@
      {
       "raw": " "
      },
-     "ʃ",
+     "ɕ",
      {
       "p": "ɯ",
       "tones": "3"
@@ -13348,7 +13476,7 @@
      {
       "raw": " "
      },
-     "tʃ",
+     "tɕ",
      {
       "p": "ɯ",
       "tones": "1"
@@ -13381,7 +13509,9 @@
      {
       "raw": " "
      },
-     "w",
+     {
+      "raw": "w"
+     },
      {
       "raw": "."
      }
@@ -13398,7 +13528,12 @@
      {
       "raw": " "
      },
-     "ʕ",
+     {
+      "c": [
+       "g",
+       "twodots"
+      ]
+     },
      {
       "raw": " "
      },
@@ -13446,39 +13581,29 @@
      {
       "raw": " "
      },
-     "sˤ",
+     "ʂ",
      {
       "raw": " "
      },
-     "ðˤ",
+     "ʐ",
      {
       "raw": " "
      },
-     {
-      "c": [
-       "c",
-       "twodots"
-      ]
-     },
+     "tʂ",
      {
       "raw": " "
      },
-     {
-      "c": [
-       "x",
-       "twodots"
-      ]
-     }
+     "dʐ"
     ],
     "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
    ],
    [
     [
-     "tɕ",
+     "tʃ",
      {
       "raw": " "
      },
-     "dʑ"
+     "dʒ"
     ],
     "c̣ x̣"
    ],
@@ -13496,11 +13621,15 @@
      {
       "raw": " "
      },
-     "w",
+     {
+      "raw": "w"
+     },
      {
       "raw": " "
      },
-     "ɥ"
+     {
+      "raw": "ẅ"
+     }
     ],
     "r̈ r j w ẅ"
    ],
@@ -13553,7 +13682,12 @@
      {
       "raw": " "
      },
-     "ɾ",
+     {
+      "c": [
+       "r",
+       "dot"
+      ]
+     },
      "h",
      {
       "raw": " "
@@ -13622,24 +13756,9 @@
    ],
    [
     [
-     "tʃː"
-    ],
-    "c̦‍c̦"
-   ],
-   [
-    [
-     {
-      "p": "tʃː",
-      "caps": true
-     }
-    ],
-    "C̦‍c̦"
-   ],
-   [
-    [
      "tɕː"
     ],
-    "c̣‍c̣"
+    "c̦‍c̦"
    ],
    [
     [
@@ -13648,7 +13767,37 @@
       "caps": true
      }
     ],
+    "C̦‍c̦"
+   ],
+   [
+    [
+     "tʃː"
+    ],
+    "c̣‍c̣"
+   ],
+   [
+    [
+     {
+      "p": "tʃː",
+      "caps": true
+     }
+    ],
     "C̣‍c̣"
+   ],
+   [
+    [
+     "tʂː"
+    ],
+    "c̤‍c̤"
+   ],
+   [
+    [
+     {
+      "p": "tʂː",
+      "caps": true
+     }
+    ],
+    "C̤‍c̤"
    ],
    [
     [
@@ -13787,21 +13936,6 @@
    ],
    [
     [
-     "ʕː"
-    ],
-    "g̈‍g̈"
-   ],
-   [
-    [
-     {
-      "p": "ʕː",
-      "caps": true
-     }
-    ],
-    "G̤‍g̤"
-   ],
-   [
-    [
      "hː"
     ],
     "h‍h"
@@ -13814,21 +13948,6 @@
      }
     ],
     "H‍h"
-   ],
-   [
-    [
-     "ʔː"
-    ],
-    "ḥ‍ḥ"
-   ],
-   [
-    [
-     {
-      "p": "ʔː",
-      "caps": true
-     }
-    ],
-    "Ḥ‍ḥ"
    ],
    [
     [
@@ -13954,7 +14073,7 @@
     [
      "ɭː"
     ],
-    "ḷ‍ḷ"
+    "l̤‍l̤"
    ],
    [
     [
@@ -13963,7 +14082,7 @@
       "caps": true
      }
     ],
-    "Ḷ‍ḷ"
+    "L̤‍l̤"
    ],
    [
     [
@@ -14132,18 +14251,18 @@
    ],
    [
     [
-     "ɾː"
+     "ɽː"
     ],
-    "ṛ‍ṛ"
+    "r̤‍r̤"
    ],
    [
     [
      {
-      "p": "ɾː",
+      "p": "ɽː",
       "caps": true
      }
     ],
-    "Ṛ‍ṛ"
+    "R̤‍r̤"
    ],
    [
     [
@@ -14177,24 +14296,9 @@
    ],
    [
     [
-     "ʃː"
-    ],
-    "ș‍ș"
-   ],
-   [
-    [
-     {
-      "p": "ʃː",
-      "caps": true
-     }
-    ],
-    "Ș‍ș"
-   ],
-   [
-    [
      "ɕː"
     ],
-    "ṣ‍ṣ"
+    "ș‍ș"
    ],
    [
     [
@@ -14203,18 +14307,33 @@
       "caps": true
      }
     ],
+    "Ș‍ș"
+   ],
+   [
+    [
+     "ʃː"
+    ],
+    "ṣ‍ṣ"
+   ],
+   [
+    [
+     {
+      "p": "ʃː",
+      "caps": true
+     }
+    ],
     "Ṣ‍ṣ"
    ],
    [
     [
-     "sˤː"
+     "ʂː"
     ],
     "s̤‍s̤"
    ],
    [
     [
      {
-      "p": "sˤː",
+      "p": "ʂː",
       "caps": true
      }
     ],
@@ -14312,36 +14431,6 @@
    ],
    [
     [
-     "wː"
-    ],
-    "w‍w"
-   ],
-   [
-    [
-     {
-      "p": "wː",
-      "caps": true
-     }
-    ],
-    "W‍w"
-   ],
-   [
-    [
-     "ɥː"
-    ],
-    "ẅ‍ẅ"
-   ],
-   [
-    [
-     {
-      "p": "ɥː",
-      "caps": true
-     }
-    ],
-    "Ẅ‍ẅ"
-   ],
-   [
-    [
      "dzː"
     ],
     "x‍x"
@@ -14357,24 +14446,9 @@
    ],
    [
     [
-     "dʒː"
-    ],
-    "x̦‍x̦"
-   ],
-   [
-    [
-     {
-      "p": "dʒː",
-      "caps": true
-     }
-    ],
-    "X̦‍x̦"
-   ],
-   [
-    [
      "dʑː"
     ],
-    "x̣‍x̣"
+    "x̦‍x̦"
    ],
    [
     [
@@ -14383,7 +14457,37 @@
       "caps": true
      }
     ],
+    "X̦‍x̦"
+   ],
+   [
+    [
+     "dʒː"
+    ],
+    "x̣‍x̣"
+   ],
+   [
+    [
+     {
+      "p": "dʒː",
+      "caps": true
+     }
+    ],
     "X̣‍x̣"
+   ],
+   [
+    [
+     "dʐː"
+    ],
+    "x̤‍x̤"
+   ],
+   [
+    [
+     {
+      "p": "dʐː",
+      "caps": true
+     }
+    ],
+    "X̤‍x̤"
    ],
    [
     [
@@ -14402,24 +14506,9 @@
    ],
    [
     [
-     "ʒː"
-    ],
-    "z̦‍z̦"
-   ],
-   [
-    [
-     {
-      "p": "ʒː",
-      "caps": true
-     }
-    ],
-    "Z̦‍z̦"
-   ],
-   [
-    [
      "ʑː"
     ],
-    "ẓ‍ẓ"
+    "z̦‍z̦"
    ],
    [
     [
@@ -14428,22 +14517,88 @@
       "caps": true
      }
     ],
+    "Z̦‍z̦"
+   ],
+   [
+    [
+     "ʒː"
+    ],
+    "ẓ‍ẓ"
+   ],
+   [
+    [
+     {
+      "p": "ʒː",
+      "caps": true
+     }
+    ],
     "Ẓ‍ẓ"
    ],
    [
     [
-     "ðˤː"
+     "ʐː"
     ],
     "z̤‍z̤"
    ],
    [
     [
      {
-      "p": "ðˤː",
+      "p": "ʐː",
       "caps": true
      }
     ],
     "Z̤‍z̤"
+   ],
+   [
+    [
+     "ʔː"
+    ],
+    "ʼ‍ʼ"
+   ],
+   [
+    [
+     "wː"
+    ],
+    "u̦‍u̦"
+   ],
+   [
+    [
+     {
+      "p": "wː",
+      "caps": true
+     }
+    ],
+    "U̦‍u̦"
+   ],
+   [
+    [
+     "ɥː"
+    ],
+    "ü̦‍ü̦"
+   ],
+   [
+    [
+     {
+      "p": "ɥː",
+      "caps": true
+     }
+    ],
+    "Ü̦‍ü̦"
+   ],
+   [
+    [
+     "ʕː"
+    ],
+    "a̦‍a̦"
+   ],
+   [
+    [
+     {
+      "p": "ʕː",
+      "caps": true
+     }
+    ],
+    "A̦‍a̦"
    ],
    [
     [
@@ -14499,31 +14654,6 @@
     [
      {
       "c": [
-       "c",
-       "twodots"
-      ],
-      "long": true
-     }
-    ],
-    "c̤‍c̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "c",
-       "twodots"
-      ],
-      "long": true,
-      "caps": true
-     }
-    ],
-    "C̤‍c̤"
-   ],
-   [
-    [
-     {
-      "c": [
        "f",
        "dot"
       ],
@@ -14544,6 +14674,31 @@
      }
     ],
     "F̣‍f̣"
+   ],
+   [
+    [
+     {
+      "c": [
+       "g",
+       "twodots"
+      ],
+      "long": true
+     }
+    ],
+    "g̈‍g̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "g",
+       "twodots"
+      ],
+      "long": true,
+      "caps": true
+     }
+    ],
+    "G̤‍g̤"
    ],
    [
     [
@@ -14574,6 +14729,31 @@
     [
      {
       "c": [
+       "h",
+       "dot"
+      ],
+      "long": true
+     }
+    ],
+    "ḥ‍ḥ"
+   ],
+   [
+    [
+     {
+      "c": [
+       "h",
+       "dot"
+      ],
+      "long": true,
+      "caps": true
+     }
+    ],
+    "Ḥ‍ḥ"
+   ],
+   [
+    [
+     {
+      "c": [
        "j",
        "dot"
       ],
@@ -14594,6 +14774,56 @@
      }
     ],
     "J̣‍j̣"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "flip"
+      ],
+      "long": true
+     }
+    ],
+    "l̈‍l̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "flip"
+      ],
+      "long": true,
+      "caps": true
+     }
+    ],
+    "L̈‍l̈"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "dot"
+      ],
+      "long": true
+     }
+    ],
+    "ḷ‍ḷ"
+   ],
+   [
+    [
+     {
+      "c": [
+       "l",
+       "dot"
+      ],
+      "long": true,
+      "caps": true
+     }
+    ],
+    "Ḷ‍ḷ"
    ],
    [
     [
@@ -14725,27 +14955,25 @@
      {
       "c": [
        "r",
-       "dot",
-       "flip"
+       "dot"
       ],
       "long": true
      }
     ],
-    "ṛ̈‍ṛ̈"
+    "ṛ‍ṛ"
    ],
    [
     [
      {
       "c": [
        "r",
-       "dot",
-       "flip"
+       "dot"
       ],
       "long": true,
       "caps": true
      }
     ],
-    "Ṛ̈‍ṛ̈"
+    "Ṛ‍ṛ"
    ],
    [
     [
@@ -14796,63 +15024,13 @@
      }
     ],
     "V̤‍v̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "w",
-       "dot"
-      ],
-      "long": true
-     }
-    ],
-    "ẉ‍ẉ"
-   ],
-   [
-    [
-     {
-      "c": [
-       "w",
-       "dot"
-      ],
-      "long": true,
-      "caps": true
-     }
-    ],
-    "Ẉ‍ẉ"
-   ],
-   [
-    [
-     {
-      "c": [
-       "x",
-       "twodots"
-      ],
-      "long": true
-     }
-    ],
-    "x̤‍x̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "x",
-       "twodots"
-      ],
-      "long": true,
-      "caps": true
-     }
-    ],
-    "X̤‍x̤"
    ]
   ],
   "read": [
    [
     "șok sép n̦ár",
     [
-     "ʃ",
+     "ɕ",
      "o",
      "k",
      {
@@ -14873,7 +15051,7 @@
     "Șanˉ, șok!",
     [
      {
-      "p": "ʃ",
+      "p": "ɕ",
       "caps": true
      },
      "a",
@@ -14887,7 +15065,7 @@
      {
       "raw": " "
      },
-     "ʃ",
+     "ɕ",
      "o",
      "k",
      {
@@ -14899,7 +15077,7 @@
     "ȘAN",
     [
      {
-      "p": "ʃ",
+      "p": "ɕ",
       "caps": true
      },
      {
@@ -14930,7 +15108,10 @@
       "raw": " "
      },
      {
-      "p": "ʕ",
+      "c": [
+       "g",
+       "twodots"
+      ],
       "caps": true
      },
      {
@@ -14951,17 +15132,14 @@
       "raw": " "
      },
      {
-      "p": "ʃː",
+      "p": "ɕː",
       "caps": true
      },
      {
       "raw": " "
      },
      {
-      "c": [
-       "c",
-       "twodots"
-      ],
+      "p": "tʂ",
       "caps": true
      },
      "h",
@@ -15027,7 +15205,7 @@
    [
     "c̦iˇ șïˇ c̦ïˉ",
     [
-     "tʃ",
+     "tɕ",
      {
       "p": "i",
       "tones": "3"
@@ -15035,7 +15213,7 @@
      {
       "raw": " "
      },
-     "ʃ",
+     "ɕ",
      {
       "p": "ɯ",
       "tones": "3"
@@ -15043,7 +15221,7 @@
      {
       "raw": " "
      },
-     "tʃ",
+     "tɕ",
      {
       "p": "ɯ",
       "tones": "1"
@@ -15076,7 +15254,9 @@
      {
       "raw": " "
      },
-     "w",
+     {
+      "raw": "w"
+     },
      {
       "raw": "."
      }
@@ -15093,7 +15273,12 @@
      {
       "raw": " "
      },
-     "ʕ",
+     {
+      "c": [
+       "g",
+       "twodots"
+      ]
+     },
      {
       "raw": " "
      },
@@ -15141,39 +15326,29 @@
      {
       "raw": " "
      },
-     "sˤ",
+     "ʂ",
      {
       "raw": " "
      },
-     "ðˤ",
+     "ʐ",
      {
       "raw": " "
      },
-     {
-      "c": [
-       "c",
-       "twodots"
-      ]
-     },
+     "tʂ",
      {
       "raw": " "
      },
-     {
-      "c": [
-       "x",
-       "twodots"
-      ]
-     }
+     "dʐ"
     ]
    ],
    [
     "c̣ x̣",
     [
-     "tɕ",
+     "tʃ",
      {
       "raw": " "
      },
-     "dʑ"
+     "dʒ"
     ]
    ],
    [
@@ -15191,11 +15366,15 @@
      {
       "raw": " "
      },
-     "w",
+     {
+      "raw": "w"
+     },
      {
       "raw": " "
      },
-     "ɥ"
+     {
+      "raw": "ẅ"
+     }
     ]
    ],
    [
@@ -15248,7 +15427,12 @@
      {
       "raw": " "
      },
-     "ɾ",
+     {
+      "c": [
+       "r",
+       "dot"
+      ]
+     },
      "h",
      {
       "raw": " "
@@ -15297,7 +15481,7 @@
     "Șș",
     [
      {
-      "p": "ʃː",
+      "p": "ɕː",
       "caps": true
      }
     ]
@@ -15306,7 +15490,7 @@
     "Ș‍ș",
     [
      {
-      "p": "ʃː",
+      "p": "ɕː",
       "caps": true
      }
     ]
@@ -16316,7 +16500,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -16332,12 +16516,12 @@
       "aː",
       "r"
      ],
-     "šok sép ňár"
+     "șok sép ňár"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -16351,19 +16535,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Šan1, šok!"
+     "Șan1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -16375,7 +16559,7 @@
        "caps": true
       }
      ],
-     "ŠAN"
+     "ȘAN"
     ],
     [
      [
@@ -16394,7 +16578,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -16415,17 +16602,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -16437,7 +16621,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Šš C̤h Á"
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á"
     ],
     [
      [
@@ -16491,7 +16675,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -16499,7 +16683,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -16507,13 +16691,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "či3 šï3 čï1"
+     "c̦i3 șï3 c̦ï1"
     ],
     [
      [
@@ -16540,7 +16724,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -16557,7 +16743,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -16605,41 +16796,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "c̣ x̣"
+     "č dž"
     ],
     [
      [
@@ -16655,11 +16836,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r j w ẅ"
     ],
@@ -16712,7 +16897,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -16765,7 +16955,7 @@
    "en": [
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -16786,7 +16976,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -16800,7 +16990,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -16812,7 +17002,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -16843,7 +17033,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -16864,17 +17057,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -16940,7 +17130,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -16948,7 +17138,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -16956,7 +17146,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -16989,7 +17179,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -17006,7 +17198,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -17054,39 +17251,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
      "c̣ x̣"
     ],
@@ -17104,11 +17291,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "are r j w ẅ"
     ],
@@ -17161,7 +17352,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -17183,7 +17379,9 @@
     ],
     [
      [
-      "w",
+      {
+       "raw": "w"
+      },
       "a",
       "n",
       {
@@ -17201,7 +17399,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       "a",
       "n",
       {
@@ -17230,9 +17430,11 @@
       "æ",
       "n",
       "g",
-      "w",
+      {
+       "raw": "w"
+      },
       "ɤ",
-      "dʒ",
+      "dʑ",
       "ɤ",
       "z"
      ],
@@ -17242,7 +17444,7 @@
    "en-gb": [
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -17263,7 +17465,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -17277,7 +17479,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -17289,7 +17491,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -17320,7 +17522,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -17341,17 +17546,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -17417,7 +17619,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -17425,7 +17627,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -17433,7 +17635,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -17466,7 +17668,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -17483,7 +17687,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -17531,39 +17740,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
      "c̣ x̣"
     ],
@@ -17581,11 +17780,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r j w ẅ"
     ],
@@ -17638,7 +17841,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -17660,7 +17868,9 @@
     ],
     [
      [
-      "w",
+      {
+       "raw": "w"
+      },
       "a",
       "n",
       {
@@ -17677,7 +17887,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       "a",
       "n",
       {
@@ -17706,9 +17918,11 @@
       "æ",
       "n",
       "g",
-      "w",
+      {
+       "raw": "w"
+      },
       "i",
-      "dʒ",
+      "dʑ",
       "i",
       "z"
      ],
@@ -18468,7 +18682,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -18484,12 +18698,12 @@
       "aː",
       "r"
      ],
-     "šok seep n̦aar"
+     "șok seep n̦aar"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -18503,19 +18717,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Šan1, šok!"
+     "Șan1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -18527,7 +18741,7 @@
        "caps": true
       }
      ],
-     "ŠAN"
+     "ȘAN"
     ],
     [
      [
@@ -18546,7 +18760,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -18567,17 +18784,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -18589,7 +18803,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Y Šš C̤h Aa"
+     "G̦ P̦ G̤ T̤ Y Șș C̤h Aa"
     ],
     [
      [
@@ -18643,7 +18857,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -18651,7 +18865,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -18659,13 +18873,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "c̦i3 šï3 c̦ï1"
+     "c̦i3 șï3 c̦ï1"
     ],
     [
      [
@@ -18692,7 +18906,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -18709,7 +18925,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -18757,39 +18978,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
      "c̣ x̣"
     ],
@@ -18807,11 +19018,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r j w ẅ"
     ],
@@ -18864,7 +19079,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -19902,7 +20122,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -19918,12 +20138,12 @@
       "aː",
       "r"
      ],
-     "sok szép nyár"
+     "șok szép nyár"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -19937,19 +20157,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Shun1, sok!"
+     "Shun1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -19961,7 +20181,7 @@
        "caps": true
       }
      ],
-     "SAN"
+     "SHUN"
     ],
     [
      [
@@ -19980,7 +20200,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -20001,17 +20224,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -20023,7 +20243,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Ss C̤h Á"
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á"
     ],
     [
      [
@@ -20077,7 +20297,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -20085,7 +20305,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -20093,13 +20313,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "csi3 sï3 csï1"
+     "c̦i3 șï3 c̦ï1"
     ],
     [
      [
@@ -20126,7 +20346,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -20143,7 +20365,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -20191,41 +20418,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "c̣ x̣"
+     "cs dzs"
     ],
     [
      [
@@ -20241,11 +20458,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r j w ẅ"
     ],
@@ -20298,7 +20519,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -21139,7 +21365,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -21155,12 +21381,12 @@
       "aː",
       "r"
      ],
-     "shok sép nyár"
+     "șok sép nyár"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -21174,19 +21400,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Shan1, shok!"
+     "Șan1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -21198,7 +21424,7 @@
        "caps": true
       }
      ],
-     "SHAN"
+     "ȘAN"
     ],
     [
      [
@@ -21217,7 +21443,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -21238,17 +21467,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -21260,7 +21486,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Shsh C̤h Á"
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á"
     ],
     [
      [
@@ -21314,7 +21540,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -21322,7 +21548,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -21330,13 +21556,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "chi3 shï3 chï1"
+     "c̦i3 șï3 c̦ï1"
     ],
     [
      [
@@ -21363,7 +21589,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -21380,7 +21608,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -21428,41 +21661,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "c̣ x̣"
+     "ch j"
     ],
     [
      [
@@ -21478,11 +21701,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r y w ẅ"
     ],
@@ -21535,7 +21762,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -21958,14 +22190,14 @@
     ],
     [
      [
-      "ʃ"
+      "ʂ"
      ],
      "sz"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ʂ",
        "caps": true
       }
      ],
@@ -21973,14 +22205,14 @@
     ],
     [
      [
-      "ʃː"
+      "ʂː"
      ],
      "szsz"
     ],
     [
      [
       {
-       "p": "ʃː",
+       "p": "ʂː",
        "caps": true
       }
      ],
@@ -21988,14 +22220,14 @@
     ],
     [
      [
-      "ʒ"
+      "ʐ"
      ],
      "ż"
     ],
     [
      [
       {
-       "p": "ʒ",
+       "p": "ʐ",
        "caps": true
       }
      ],
@@ -22003,14 +22235,14 @@
     ],
     [
      [
-      "ʒː"
+      "ʐː"
      ],
      "żż"
     ],
     [
      [
       {
-       "p": "ʒː",
+       "p": "ʐː",
        "caps": true
       }
      ],
@@ -22138,14 +22370,14 @@
     ],
     [
      [
-      "tʃ"
+      "tʂ"
      ],
      "cz"
     ],
     [
      [
       {
-       "p": "tʃ",
+       "p": "tʂ",
        "caps": true
       }
      ],
@@ -22153,14 +22385,14 @@
     ],
     [
      [
-      "tʃː"
+      "tʂː"
      ],
      "czcz"
     ],
     [
      [
       {
-       "p": "tʃː",
+       "p": "tʂː",
        "caps": true
       }
      ],
@@ -22168,14 +22400,14 @@
     ],
     [
      [
-      "dʒ"
+      "dʐ"
      ],
      "dż"
     ],
     [
      [
       {
-       "p": "dʒ",
+       "p": "dʐ",
        "caps": true
       }
      ],
@@ -22183,14 +22415,14 @@
     ],
     [
      [
-      "dʒː"
+      "dʐː"
      ],
      "dżdż"
     ],
     [
      [
       {
-       "p": "dʒː",
+       "p": "dʐː",
        "caps": true
       }
      ],
@@ -22498,7 +22730,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -22514,12 +22746,12 @@
       "aː",
       "r"
      ],
-     "szok sép niár"
+     "siok sép niár"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -22533,19 +22765,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Szan1, szok!"
+     "Sian1, siok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -22557,7 +22789,7 @@
        "caps": true
       }
      ],
-     "SZAN"
+     "SIAN"
     ],
     [
      [
@@ -22576,7 +22808,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -22597,17 +22832,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -22619,7 +22851,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Szsz C̤h Á"
+     "G̦ P̦ G̤ T̤ Ü Śś Czh Á"
     ],
     [
      [
@@ -22673,7 +22905,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -22681,7 +22913,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -22689,13 +22921,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "czi3 szy3 czy1"
+     "ci3 siy3 ciy1"
     ],
     [
      [
@@ -22722,12 +22954,14 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
      ],
-     "Diafon: j i ł."
+     "Diafon: j i w."
     ],
     [
      [
@@ -22739,7 +22973,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -22787,41 +23026,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
-     "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
+     "t̤ d̤ n̤ sz ż cz dż"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "ć dź"
+     "c̣ x̣"
     ],
     [
      [
@@ -22837,13 +23066,17 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
-     "r̈ r j ł ẅ"
+     "r̈ r j w ẅ"
     ],
     [
      [
@@ -22894,7 +23127,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -23771,7 +24009,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -23787,12 +24025,12 @@
       "aː",
       "r"
      ],
-     "shok sép nyár"
+     "șok sép nyár"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -23806,19 +24044,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Shan1, shok!"
+     "Șan1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -23830,7 +24068,7 @@
        "caps": true
       }
      ],
-     "SHAN"
+     "ȘAN"
     ],
     [
      [
@@ -23849,7 +24087,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -23870,17 +24111,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -23892,7 +24130,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Shsh C̤h Á"
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á"
     ],
     [
      [
@@ -23946,7 +24184,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -23954,7 +24192,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -23962,13 +24200,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "chi3 shï3 chï1"
+     "c̦i3 șï3 c̦ï1"
     ],
     [
      [
@@ -23995,7 +24233,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -24012,7 +24252,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -24060,41 +24305,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "c̣ x̣"
+     "ch x̣"
     ],
     [
      [
@@ -24110,11 +24345,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r y w ẅ"
     ],
@@ -24167,7 +24406,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -24776,14 +25020,14 @@
     ],
     [
      [
-      "ɾ"
+      "r"
      ],
      "r"
     ],
     [
      [
       {
-       "p": "ɾ",
+       "p": "r",
        "caps": true
       }
      ],
@@ -24791,14 +25035,14 @@
     ],
     [
      [
-      "ɾː"
+      "rː"
      ],
      "rr"
     ],
     [
      [
       {
-       "p": "ɾː",
+       "p": "rː",
        "caps": true
       }
      ],
@@ -24956,7 +25200,7 @@
     ],
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -24972,12 +25216,12 @@
       "aː",
       "r"
      ],
-     "şok sép n̦âr"
+     "șok sép n̦âr"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -24991,19 +25235,19 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
        "raw": "!"
       }
      ],
-     "Şan1, şok!"
+     "Șan1, șok!"
     ],
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -25015,7 +25259,7 @@
        "caps": true
       }
      ],
-     "ŞAN"
+     "ȘAN"
     ],
     [
      [
@@ -25034,7 +25278,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -25055,17 +25302,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -25077,7 +25321,7 @@
        "caps": true
       }
      ],
-     "G̦ P̦ G̤ T̤ Ü Şş C̤h Â"
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Â"
     ],
     [
      [
@@ -25131,7 +25375,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -25139,7 +25383,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -25147,13 +25391,13 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
       }
      ],
-     "çi3 şı3 çı1"
+     "c̦i3 șı3 c̦ı1"
     ],
     [
      [
@@ -25180,7 +25424,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -25197,7 +25443,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -25245,41 +25496,31 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
-     "c̣ x̣"
+     "ç c"
     ],
     [
      [
@@ -25295,11 +25536,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "r̈ r y w ẅ"
     ],
@@ -25352,7 +25597,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -25370,7 +25620,7 @@
       "k",
       "h"
      ],
-     "t̤h d̤h rh pf th kh"
+     "t̤h d̤h ṛh pf th kh"
     ],
     [
      [
@@ -25386,7 +25636,7 @@
       },
       "b",
       "i",
-      "ɾ",
+      "r",
       {
        "raw": " "
       },
@@ -25410,7 +25660,7 @@
       "n",
       "l",
       "e",
-      "ɾ"
+      "r"
      ],
      "güneşli bir gün, iyi günler"
     ]
@@ -25418,7 +25668,7 @@
    "zh": [
     [
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -25439,7 +25689,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -25453,7 +25703,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -25465,7 +25715,7 @@
     [
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -25496,7 +25746,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -25517,17 +25770,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -25593,7 +25843,7 @@
     ],
     [
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -25601,7 +25851,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -25609,7 +25859,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -25642,7 +25892,9 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": "."
       }
@@ -25659,7 +25911,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -25707,39 +25964,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ],
      "t̤ d̤ n̤ s̤ z̤ c̤ x̤"
     ],
     [
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ],
      "c̣ x̣"
     ],
@@ -25757,11 +26004,15 @@
       {
        "raw": " "
       },
-      "w",
+      {
+       "raw": "w"
+      },
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ],
      "er r j w ẅ"
     ],
@@ -25814,7 +26065,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -25847,8 +26103,10 @@
       "x",
       "a",
       {
-       "p": "w",
-       "tones": "3"
+       "raw": "w"
+      },
+      {
+       "raw": "ˇ"
       },
       {
        "raw": ","
@@ -25856,7 +26114,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "4"
@@ -25864,23 +26122,23 @@
       {
        "raw": " "
       },
-      "tɕ",
+      "tʃ",
       "i",
       {
        "p": "e",
        "tones": "4"
       }
      ],
-     "nǐ hǎo, shì jiè"
+     "nǐ haoˇ, shì jiè"
     ]
    ]
   },
   "stage_read": {
    "cs": [
     [
-     "šok sép ňár",
+     "șok sép ňár",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -25898,10 +26156,10 @@
      ]
     ],
     [
-     "Šan1, šok!",
+     "Șan1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -25915,7 +26173,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -25924,10 +26182,10 @@
      ]
     ],
     [
-     "ŠAN",
+     "ȘAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -25941,7 +26199,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Šš C̤h Á",
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
      [
       {
        "p": "gʲ",
@@ -25958,7 +26216,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -25979,17 +26240,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -26053,9 +26311,9 @@
      ]
     ],
     [
-     "či3 šï3 čï1",
+     "c̦i3 șï3 c̦ï1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -26063,7 +26321,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -26071,7 +26329,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -26121,7 +26379,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -26169,39 +26432,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "c̣ x̣",
+     "č dž",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -26223,7 +26476,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -26276,7 +26531,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -26473,9 +26733,9 @@
    ],
    "fi": [
     [
-     "šok seep n̦aar",
+     "șok seep n̦aar",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -26493,10 +26753,10 @@
      ]
     ],
     [
-     "Šan1, šok!",
+     "Șan1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -26510,7 +26770,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -26519,10 +26779,10 @@
      ]
     ],
     [
-     "ŠAN",
+     "ȘAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -26536,7 +26796,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Y Šš C̤h Aa",
+     "G̦ P̦ G̤ T̤ Y Șș C̤h Aa",
      [
       {
        "p": "gʲ",
@@ -26553,7 +26813,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -26574,17 +26837,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -26648,9 +26908,9 @@
      ]
     ],
     [
-     "c̦i3 šï3 c̦ï1",
+     "c̦i3 șï3 c̦ï1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -26658,7 +26918,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -26666,7 +26926,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -26716,7 +26976,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -26764,39 +27029,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
      "c̣ x̣",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -26818,7 +27073,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -26871,7 +27128,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -27030,9 +27292,9 @@
    ],
    "hu": [
     [
-     "sok szép nyár",
+     "șok szép nyár",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -27050,10 +27312,10 @@
      ]
     ],
     [
-     "Shun1, sok!",
+     "Shun1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -27067,7 +27329,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -27076,10 +27338,10 @@
      ]
     ],
     [
-     "SAN",
+     "SHUN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -27093,7 +27355,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Ss C̤h Á",
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
      [
       {
        "p": "gʲ",
@@ -27110,7 +27372,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -27131,17 +27396,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -27205,9 +27467,9 @@
      ]
     ],
     [
-     "csi3 sï3 csï1",
+     "c̦i3 șï3 c̦ï1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -27215,7 +27477,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -27223,7 +27485,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -27273,7 +27535,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -27321,39 +27588,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "c̣ x̣",
+     "cs dzs",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -27375,7 +27632,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -27428,7 +27687,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -27585,9 +27849,9 @@
    ],
    "ig": [
     [
-     "shok sép nyár",
+     "șok sép nyár",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -27605,10 +27869,10 @@
      ]
     ],
     [
-     "Shan1, shok!",
+     "Șan1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -27622,7 +27886,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -27631,10 +27895,10 @@
      ]
     ],
     [
-     "SHAN",
+     "ȘAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -27648,7 +27912,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Shsh C̤h Á",
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
      [
       {
        "p": "gʲ",
@@ -27665,7 +27929,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -27686,17 +27953,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -27760,9 +28024,9 @@
      ]
     ],
     [
-     "chi3 shï3 chï1",
+     "c̦i3 șï3 c̦ï1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -27770,7 +28034,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -27778,7 +28042,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -27828,7 +28092,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -27876,39 +28145,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "c̣ x̣",
+     "ch j",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -27930,7 +28189,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -27983,7 +28244,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -28116,9 +28382,9 @@
    ],
    "pl": [
     [
-     "szok sép niár",
+     "siok sép niár",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -28137,10 +28403,10 @@
      ]
     ],
     [
-     "Szan1, szok!",
+     "Sian1, siok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -28154,7 +28420,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -28163,10 +28429,10 @@
      ]
     ],
     [
-     "SZAN",
+     "SIAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -28180,7 +28446,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Szsz C̤h Á",
+     "G̦ P̦ G̤ T̤ Ü Śś Czh Á",
      [
       {
        "p": "gʲ",
@@ -28197,7 +28463,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -28218,17 +28487,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "x",
@@ -28292,9 +28558,9 @@
      ]
     ],
     [
-     "czi3 szy3 czy1",
+     "ci3 siy3 ciy1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -28302,7 +28568,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -28310,7 +28576,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -28318,7 +28584,7 @@
      ]
     ],
     [
-     "Diafon: j i ł.",
+     "Diafon: j i w.",
      [
       {
        "p": "d",
@@ -28343,7 +28609,7 @@
       {
        "raw": " "
       },
-      "w",
+      "v",
       {
        "raw": "."
       }
@@ -28360,7 +28626,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -28394,7 +28665,7 @@
      ]
     ],
     [
-     "t̤ d̤ n̤ s̤ z̤ c̤ x̤",
+     "t̤ d̤ n̤ sz ż cz dż",
      [
       "ʈ",
       {
@@ -28408,43 +28679,33 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "ć dź",
+     "c̣ x̣",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
-     "r̈ r j ł ẅ",
+     "r̈ r j w ẅ",
      [
       "ɝ",
       {
@@ -28458,11 +28719,13 @@
       {
        "raw": " "
       },
-      "w",
+      "v",
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -28515,7 +28778,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "x",
       {
        "raw": " "
@@ -28591,7 +28859,7 @@
     [
      "rz",
      [
-      "ʒ"
+      "ʐ"
      ]
     ],
     [
@@ -28675,9 +28943,9 @@
    ],
    "sw": [
     [
-     "shok sép nyár",
+     "șok sép nyár",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -28695,10 +28963,10 @@
      ]
     ],
     [
-     "Shan1, shok!",
+     "Șan1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -28712,7 +28980,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -28721,10 +28989,10 @@
      ]
     ],
     [
-     "SHAN",
+     "ȘAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -28738,7 +29006,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Shsh C̤h Á",
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
      [
       {
        "p": "gʲ",
@@ -28755,7 +29023,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -28776,17 +29047,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -28850,9 +29118,9 @@
      ]
     ],
     [
-     "chi3 shï3 chï1",
+     "c̦i3 șï3 c̦ï1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -28860,7 +29128,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -28868,7 +29136,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -28918,7 +29186,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -28966,39 +29239,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "c̣ x̣",
+     "ch x̣",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -29020,7 +29283,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -29073,7 +29338,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -29224,9 +29494,9 @@
    ],
    "tr": [
     [
-     "şok sép n̦âr",
+     "șok sép n̦âr",
      [
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -29240,14 +29510,14 @@
       },
       "ɲ",
       "aː",
-      "ɾ"
+      "r"
      ]
     ],
     [
-     "Şan1, şok!",
+     "Șan1, șok!",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       "a",
@@ -29261,7 +29531,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       "o",
       "k",
       {
@@ -29270,10 +29540,10 @@
      ]
     ],
     [
-     "ŞAN",
+     "ȘAN",
      [
       {
-       "p": "ʃ",
+       "p": "ɕ",
        "caps": true
       },
       {
@@ -29287,7 +29557,7 @@
      ]
     ],
     [
-     "G̦ P̦ G̤ T̤ Ü Şş C̤h Â",
+     "G̦ P̦ G̤ T̤ Ü Șș C̤h Â",
      [
       {
        "p": "gʲ",
@@ -29304,7 +29574,10 @@
        "raw": " "
       },
       {
-       "p": "ʕ",
+       "c": [
+        "g",
+        "twodots"
+       ],
        "caps": true
       },
       {
@@ -29325,17 +29598,14 @@
        "raw": " "
       },
       {
-       "p": "ʃː",
+       "p": "ɕː",
        "caps": true
       },
       {
        "raw": " "
       },
       {
-       "c": [
-        "c",
-        "twodots"
-       ],
+       "p": "tʂ",
        "caps": true
       },
       "h",
@@ -29399,9 +29669,9 @@
      ]
     ],
     [
-     "çi3 şı3 çı1",
+     "c̦i3 șı3 c̦ı1",
      [
-      "tʃ",
+      "tɕ",
       {
        "p": "i",
        "tones": "3"
@@ -29409,7 +29679,7 @@
       {
        "raw": " "
       },
-      "ʃ",
+      "ɕ",
       {
        "p": "ɯ",
        "tones": "3"
@@ -29417,7 +29687,7 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       {
        "p": "ɯ",
        "tones": "1"
@@ -29467,7 +29737,12 @@
       {
        "raw": " "
       },
-      "ʕ",
+      {
+       "c": [
+        "g",
+        "twodots"
+       ]
+      },
       {
        "raw": " "
       },
@@ -29515,39 +29790,29 @@
       {
        "raw": " "
       },
-      "sˤ",
+      "ʂ",
       {
        "raw": " "
       },
-      "ðˤ",
+      "ʐ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "c",
-        "twodots"
-       ]
-      },
+      "tʂ",
       {
        "raw": " "
       },
-      {
-       "c": [
-        "x",
-        "twodots"
-       ]
-      }
+      "dʐ"
      ]
     ],
     [
-     "c̣ x̣",
+     "ç c",
      [
-      "tɕ",
+      "tʃ",
       {
        "raw": " "
       },
-      "dʑ"
+      "dʒ"
      ]
     ],
     [
@@ -29557,7 +29822,7 @@
       {
        "raw": " "
       },
-      "ɾ",
+      "r",
       {
        "raw": " "
       },
@@ -29569,7 +29834,9 @@
       {
        "raw": " "
       },
-      "ɥ"
+      {
+       "raw": "ẅ"
+      }
      ]
     ],
     [
@@ -29610,7 +29877,7 @@
      ]
     ],
     [
-     "t̤h d̤h rh pf th kh",
+     "t̤h d̤h ṛh pf th kh",
      [
       "ʈ",
       "h",
@@ -29622,7 +29889,12 @@
       {
        "raw": " "
       },
-      "ɾ",
+      {
+       "c": [
+        "r",
+        "dot"
+       ]
+      },
       "h",
       {
        "raw": " "
@@ -29656,7 +29928,7 @@
       },
       "b",
       "i",
-      "ɾ",
+      "r",
       {
        "raw": " "
       },
@@ -29680,7 +29952,7 @@
       "n",
       "l",
       "e",
-      "ɾ"
+      "r"
      ]
     ],
     [
@@ -29962,7 +30234,7 @@
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "script",
-    "șok sép n̦ár, hossú alma"
+    "ṣok sép n̦ár, hossú alma"
    ],
    [
     "sok szép nyár, hosszú alma",
@@ -29974,13 +30246,13 @@
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "stage:en",
-    "șok sép n̦ár, hossú alma"
+    "ṣok sép n̦ár, hossú alma"
    ],
    [
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "stage:en-gb",
-    "shock sép n̦ár, hossú alma"
+    "ṣok sép n̦ár, hossú alma"
    ],
    [
     "sok szép nyár, hosszú alma",
@@ -30004,7 +30276,7 @@
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "stage:pl",
-    "szok sép niár, hossú alma"
+    "ṣok sép niár, hossú alma"
    ],
    [
     "sok szép nyár, hosszú alma",
@@ -30022,7 +30294,7 @@
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "stage:zh",
-    "șok sép n̦ár, hossú alma"
+    "ṣok sép n̦ár, hossú alma"
    ],
    [
     "nnọ, kedụ ka ị mere",
@@ -30226,55 +30498,55 @@
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "script",
-    "güneșli biṛ gün, iji günleṛ"
+    "güneṣli bir gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:cs",
-    "günešli biṛ gün, iji günleṛ"
+    "günešli bir gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:en",
-    "güneșli biṛ gün, iji günleṛ"
+    "güneṣli beer gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:en-gb",
-    "güneșli biṛ gün, iji günleṛ"
+    "güneṣli bir gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:fi",
-    "gynešli biṛ gyn, iji gynleṛ"
+    "gynešli bir gyn, iji gynler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:hu",
-    "günesli biṛ gün, iji günleṛ"
+    "günesli beer gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:ig",
-    "güneshli biṛ gün, iyi günleṛ"
+    "güneshli bir gün, iyi günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:pl",
-    "güneszli biṛ gün, iji günleṛ"
+    "güneṣli bir gün, iji günler"
    ],
    [
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:sw",
-    "güneshli biṛ gün, iyi günleṛ"
+    "güneshli bir gün, iyi günler"
    ],
    [
     "güneşli bir gün, iyi günler",
@@ -30286,31 +30558,31 @@
     "güneşli bir gün, iyi günler",
     "stage:tr",
     "stage:zh",
-    "güneșli biṛ gün, iji günleṛ"
+    "güneṣli bir gün, iji günler"
    ],
    [
     "șok sép n̦ár",
     "script",
     "stage:hu",
-    "sok szép nyár"
+    "șok szép nyár"
    ],
    [
     "Șanˉ, șok!",
     "script",
     "stage:hu",
-    "Shun1, sok!"
+    "Shun1, șok!"
    ],
    [
     "ȘAN",
     "script",
     "stage:hu",
-    "SAN"
+    "SHUN"
    ],
    [
     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
     "script",
     "stage:hu",
-    "G̦ P̦ G̤ T̤ Ü Ss C̤h Á"
+    "G̦ P̦ G̤ T̤ Ü Șș C̤h Á"
    ],
    [
     "maˉ maˊ maˇ maˋ",
@@ -30340,10 +30612,10 @@
     "NWANNE",
     "stage:ig",
     "script",
-    "ṆWAN̈NE"
+    "ṆU̦AN̈NE"
    ],
    [
-    "ṆWAN̈NE",
+    "ṆU̦AN̈NE",
     "script",
     "stage:ig",
     "NWANNE"
@@ -30376,10 +30648,10 @@
     "DZIEŃ",
     "stage:pl",
     "script",
-    "X̣EN̦"
+    "X̦EN̦"
    ],
    [
-    "X̣EN̦",
+    "X̦EN̦",
     "script",
     "stage:pl",
     "DZIEŃ"
@@ -30388,10 +30660,10 @@
     "SIĘ",
     "stage:pl",
     "script",
-    "ṢIEṂ"
+    "ȘIEṂ"
    ],
    [
-    "ṢIEṂ",
+    "ȘIEṂ",
     "script",
     "stage:pl",
     "SIĘ"
@@ -30881,12 +31153,12 @@
     [
      "zh",
      "ḳawˇ",
-     "hǎo"
+     null
     ],
     [
      "zh",
      "liowˊ",
-     "liú"
+     null
     ],
     [
      "zh",
@@ -31153,7 +31425,7 @@
     [
      "stage:hu",
      "Sok szép nyár. Folyó, gally, hely; helyes.",
-     "Șok sép n̦ár. Fol̦ó, gal̦l̦, hel̦; hel̦eș."
+     "Ṣok sép n̦ár. Fol̦ó, gal̦l̦, hel̦; hel̦eṣ."
     ],
     [
      "stage:hu",
@@ -31178,7 +31450,7 @@
     [
      "stage:hu",
      "Míting és meeting; lájk, like, lájkol.",
-     "Mítiṇ éș mítiṇ; lajk, lajk, lajkol."
+     "Mítiṇ éṣ mítiṇ; lajk, lajk, lajkol."
     ],
     [
      "stage:en",
@@ -31203,7 +31475,7 @@
     [
      "stage:en-gb",
      "Water after the bath.",
-     "Wótë áftë ḍë báṭ."
+     "wÓtë áftë ḍë báṭ."
     ],
     [
      "stage:en-gb",
@@ -31280,7 +31552,7 @@
     [
      "stage:en-gb",
      "Water after the bath.",
-     "Water after the bath."
+     "wÓtë after the bath."
     ],
     [
      "stage:en-gb",
@@ -31290,7 +31562,7 @@
     [
      "stage:zh",
      "Ni3 hao3, shi4 jie4!",
-     "Nǐ hǎo, shì jiè!"
+     "Nǐ haoˇ, shì jiè!"
     ],
     [
      "stage:zh",
@@ -31300,7 +31572,7 @@
     [
      "stage:zh",
      "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ.",
-     "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ."
+     "Nǐ haoˇ, shìjiè! Xī'ān, Běijīng huānyíng nǐ."
     ]
    ],
    "detect": [
@@ -31334,7 +31606,7 @@
     ],
     [
      "Shakespeare wrote Hamlet; Diafon reads it.",
-     "script"
+     "stage:hu"
     ],
     [
      "The apple, the hour, the university, the earth; THE END. The, apple.",

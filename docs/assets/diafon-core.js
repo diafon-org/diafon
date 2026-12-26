@@ -102,10 +102,15 @@
 
     const hasMark = (comp, m) => comp.indexOf(m, 1) > 0;
 
-    /* The vowels, and the points that stand with them: the glides on j and w, the vocalic r, the syllabic nasals (m̈ n̈). */
+    /* The vowels, and the points that stand with them: the glides (j, u̦ ü̦ a̦), the vocalic r, the syllabic l m n (l̈ m̈ n̈). */
     function vocalic(comp) {
       const letter = comp[0];
-      return VOWELS.has(letter) || letter === 'j' || letter === 'w' || ((letter === 'r' || letter === 'm' || letter === 'n') && hasMark(comp, 'flip'));
+      return VOWELS.has(letter) || letter === 'j' || ('rlmn'.indexOf(letter) >= 0 && hasMark(comp, 'flip'));
+    }
+
+    /* Long by doubling: the consonants and the glides (a vowel with the anchor). A vowel takes the acute. */
+    function doubles(comp) {
+      return !VOWELS.has(comp[0]) || hasMark(comp, 'anchor');
     }
 
     /* A point by name -> [composition, long]. */
@@ -124,6 +129,7 @@
         if (hasMark(comp, 'flip')) g += MARKS[long ? 'double_acute' : 'flip'].above;
         if (hasMark(comp, 'underdot')) g += MARKS.underdot.below;
         if (long && !hasMark(comp, 'flip')) g += MARKS.acute.above;
+        if (hasMark(comp, 'anchor')) g += MARKS.anchor.below;
       } else {
         for (let k = 1; k < comp.length; k++) {
           if (comp[k] !== 'flip') g += MARKS[comp[k]][DESC.has(letter) && !caps ? 'above' : 'below'];
@@ -141,7 +147,7 @@
         comp = p[0];
         long = long || p[1];
       }
-      if (long && !VOWELS.has(comp[0])) {
+      if (long && doubles(comp)) {
         const first = compose(comp, false, caps);
         // beside another capital both letters are capitals (KUKKA); otherwise the first (Kk)
         return first + (join ? ZWJ : '') + (caps && allCaps ? first : nfc(lowFirst(first)));
@@ -217,7 +223,7 @@
         for (const comp of COMPS) {
           for (const long of [false, true]) {
             for (const caps of [false, true]) {
-              for (const join of (long && !VOWELS.has(comp[0]) ? [false, true] : [false])) {
+              for (const join of (long && doubles(comp) ? [false, true] : [false])) {
                 for (const g of [glyph(comp, long, caps, join), glyph(comp, long, caps, join, true)]) {
                   if (!t.has(g)) t.set(g, [[comp, long, caps]]);
                 }

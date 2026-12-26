@@ -73,7 +73,7 @@ for (const code of Object.keys(V.stage_write)) {
   for (const [sp, pts] of V.stage_read[code] || []) check('bare', ['stage_read', code, sp], () => bare.plains(bare.parse(sp, 'stage:' + code)), pts);
 }
 check('bare', 'a lexical stage without its lexicon falls to the letters', () => typeof bare.convert('The quick fox', 'stage:en', 'script'), 'string');
-check('bare', 'a host without its lexicon reads by its letters', () => bare.convert('sok szép nyár', 'stage:hu', 'script'), 'șok sép n̦ár');
+check('bare', 'a host without its lexicon reads by its letters', () => bare.convert('sok szép nyár', 'stage:hu', 'script'), 'ṣok sép n̦ár');
 
 // 2b. a plain <script>: no module, the global is defined
 const ctx = {};
