@@ -117,15 +117,15 @@ def written_as():
     return out
 
 
-RULE_HUSH = {nfd(s) for s in ('ɕ', 'ʑ', 'tɕ', 'dʑ', 'ʂ', 'ʐ', 'tʂ', 'dʐ', 'ʃ', 'ʒ', 'tʃ', 'dʒ')}
+RULE_TRILL = {nfd(s) for s in ('r',)}
 RULE_MERGED = {nfd(s) for s in ('ə',)}
 
 
 def rule_of(ipa):
-    """Which spelling rule (reference.md, below the tables) gives a sound two letters: 1 the hush
-    and the soft series, 3 one phoneme one letter, 2 the vowel areas' split."""
+    """Which spelling rule (reference.md, below the tables) gives a sound two letters: 5 the long
+    trill, 3 one phoneme one letter, 2 the vowel areas' split."""
     key = nfd(ipa)
-    return 1 if key in RULE_HUSH else 3 if key in RULE_MERGED else 2
+    return 5 if key in RULE_TRILL else 3 if key in RULE_MERGED else 2
 
 
 def also(ipa, pts, here=None):
