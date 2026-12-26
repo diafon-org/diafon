@@ -1,30 +1,33 @@
 # The script: the letters, the marks and the points they compose.
 #
+# Version 2 (v2.md). Three marks: the anchor, the dot, the two dots.
+#
 # A point is a letter and its marks. A consonant's mark sits below, and
 # floats above on the letters that descend (the float rule); no capital
 # descends, so a capital always wears its mark below. A vowel wears at most
 # one mark above and one below, and the acute when long (the flip and the
-# acute fuse into the double acute). A long consonant doubles its letter, and
-# a doubled letter is always the long one.
+# acute fuse into the double acute); with the anchor below it is its glide.
+# A long consonant doubles its letter, and a doubled letter is always the
+# long one. ʼ is a letter without marks and without a capital.
 # The combining marks are approximations until the Diafon fonts carry the
 # true attached anchor.
 
 letters:
-  consonants: [b, c, d, f, g, h, j, k, l, m, n, p, r, s, t, v, w, x, z]
+  consonants: [b, c, d, f, g, h, j, k, l, m, n, p, r, s, t, v, x, z, ʼ]
   vowels: [a, e, i, o, u]
 
 descenders: [g, j, p, y]
 
 marks:
-  anchor:        {below: "̦", above: "̓"}   # the anchor: the hush, the soft consonants
-  dot:           {below: "̣", above: "̇"}   # the fricative shift
-  twodots:       {below: "̤", above: "̈"}   # the double dot below: the tongue pulled back (retroflex, emphatic, pharyngeal)
-  underdot:      {below: "̣"}                    # on a vowel: the more open vowel of an area (ɪ ɛ ɔ)
+  anchor:        {below: "̦", above: "̓"}   # the tongue raised to the palate: the soft consonant; on a vowel, its glide (u̦ a̦)
+  dot:           {below: "̣", above: "̇"}   # the letter opened: a stop's fricative (ṭ ḳ), the nasal (ṇ ṃ); on s z c x the hush
+  twodots:       {below: "̤", above: "̈"}   # the tongue pulled back (retroflex, emphatic, uvular, pharyngeal)
+  underdot:      {below: "̣"}                    # on a vowel the dot: the more open vowel of an area (ɪ ɛ ɔ)
   acute:         {above: "́"}                    # a long vowel
   double_acute:  {above: "̋"}                    # the flip and the acute, fused
-  flip:          {above: "̈"}                    # front and back swapped: ü ö ä the front ones, ë ï the back ones;
-                                                 #   on w r, the rounded glide and the vocalic r; on m n, the nasal that is a
-                                                 #   syllable before its own letter (m̈ma, n̈ne: an open composition, no point name)
+  flip:          {above: "̈"}                    # the two dots above. On a vowel, front and back swapped: ü ö ä the front
+                                                 #   ones, ë ï the back ones. On r l m n, the consonant is the syllable's
+                                                 #   vowel (r̈ is a point; l̈ m̈ n̈ are open compositions, no point name)
 
 # The points, by name (the canonical IPA value, split.md): letter, then marks.
 # Every point has a long partner, named with ː: a vowel takes the acute, a
@@ -35,8 +38,9 @@ points:
   b: b
   bʲ: b anchor
   ts: c
-  tʃ: c anchor
-  tɕ: c dot
+  tɕ: c anchor
+  tʃ: c dot
+  tʂ: c twodots
   d: d
   ɟ: d anchor
   ð: d dot
@@ -46,18 +50,16 @@ points:
   g: g
   gʲ: g anchor
   ɣ: g dot
-  ʕ: g twodots
   h: h
-  ʔ: h dot
   ħ: h twodots
-  j: j
+  j: j              # the glide of i: the anchored i in the shape writing has for it
   k: k
   kʲ: k anchor
   x: k dot
   q: k twodots
   l: l
   ʎ: l anchor
-  ɭ: l dot
+  ɭ: l twodots
   m: m
   mʲ: m anchor
   ⁿ: m dot            # the nasal letter: after a vowel (and its glide) it makes the vowel nasal, as h aspirates
@@ -69,27 +71,31 @@ points:
   pʲ: p anchor
   r: r
   rʲ: r anchor
-  ɾ: r dot
+  ɽ: r twodots
   ɝ: r flip
   s: s
-  ʃ: s anchor
-  ɕ: s dot
-  sˤ: s twodots
+  ɕ: s anchor
+  ʃ: s dot
+  ʂ: s twodots
   t: t
   c: t anchor
   θ: t dot
   ʈ: t twodots
   v: v
   vʲ: v anchor
-  w: w
-  ɥ: w flip         # the glide of ü, on the consonant of the letter ü is drawn on (i j, u w, ü ẅ)
   dz: x
-  dʒ: x anchor
-  dʑ: x dot
+  dʑ: x anchor
+  dʒ: x dot
+  dʐ: x twodots
   z: z
-  ʒ: z anchor
-  ʑ: z dot
-  ðˤ: z twodots
+  ʑ: z anchor
+  ʒ: z dot
+  ʐ: z twodots
+  ʔ: ʼ
+  # glides: the vowel with the anchor
+  w: u anchor
+  ɥ: u flip anchor
+  ʕ: a anchor
   # vowels
   a: a
   æ: a flip
