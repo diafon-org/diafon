@@ -10,6 +10,7 @@
       <string>A_uni0300</string>
       <string>A_uni0301</string>
       <string>A_uni030B</string>
+      <string>A_uni0326</string>
       <string>Abreve</string>
       <string>Acircumflex</string>
       <string>Adieresis</string>
@@ -19,11 +20,9 @@
       <string>Atilde</string>
       <string>B</string>
       <string>B_uni0308</string>
-      <string>B_uni0316</string>
       <string>B_uni0326</string>
       <string>C</string>
       <string>C_uni0308</string>
-      <string>C_uni0316</string>
       <string>C_uni0326</string>
       <string>Cacute</string>
       <string>Ccaron</string>
@@ -31,7 +30,6 @@
       <string>Cdotaccent</string>
       <string>D</string>
       <string>D_uni0308</string>
-      <string>D_uni0316</string>
       <string>D_uni0326</string>
       <string>Dcaron</string>
       <string>Dcroat</string>
@@ -52,13 +50,11 @@
       <string>F_uni0326</string>
       <string>G</string>
       <string>G_uni0308</string>
-      <string>G_uni0316</string>
       <string>G_uni0326</string>
       <string>Gbreve</string>
       <string>Gdotaccent</string>
       <string>H</string>
       <string>H_uni0308</string>
-      <string>H_uni0316</string>
       <string>H_uni0326</string>
       <string>Hbar</string>
       <string>I</string>
@@ -72,11 +68,9 @@
       <string>Iogonek</string>
       <string>J</string>
       <string>J_uni0308</string>
-      <string>J_uni0316</string>
       <string>J_uni0326</string>
       <string>K</string>
       <string>K_uni0308</string>
-      <string>K_uni0316</string>
       <string>K_uni0326</string>
       <string>L</string>
       <string>L_uni0308</string>
@@ -86,11 +80,9 @@
       <string>Lslash</string>
       <string>M</string>
       <string>M_uni0308</string>
-      <string>M_uni0316</string>
       <string>M_uni0326</string>
       <string>N</string>
       <string>N_uni0308</string>
-      <string>N_uni0316</string>
       <string>N_uni0326</string>
       <string>Nacute</string>
       <string>Ncaron</string>
@@ -106,11 +98,9 @@
       <string>Otilde</string>
       <string>P</string>
       <string>P_uni0308</string>
-      <string>P_uni0316</string>
       <string>P_uni0326</string>
       <string>Q</string>
       <string>Q_uni0308</string>
-      <string>Q_uni0316</string>
       <string>Q_uni0326</string>
       <string>R</string>
       <string>R_uni0308</string>
@@ -119,14 +109,12 @@
       <string>Rcaron</string>
       <string>S</string>
       <string>S_uni0308</string>
-      <string>S_uni0316</string>
       <string>S_uni0326</string>
       <string>Sacute</string>
       <string>Scaron</string>
       <string>Scedilla</string>
       <string>T</string>
       <string>T_uni0308</string>
-      <string>T_uni0316</string>
       <string>T_uni0326</string>
       <string>Tcaron</string>
       <string>Thorn</string>
@@ -134,14 +122,15 @@
       <string>U_uni0300</string>
       <string>U_uni0301</string>
       <string>U_uni030B</string>
+      <string>U_uni0326</string>
       <string>Ucircumflex</string>
       <string>Udieresis</string>
+      <string>Udieresis_uni0326</string>
       <string>Umacron</string>
       <string>Uogonek</string>
       <string>Uring</string>
       <string>V</string>
       <string>V_uni0308</string>
-      <string>V_uni0316</string>
       <string>V_uni0326</string>
       <string>W</string>
       <string>Wacute</string>
@@ -150,10 +139,8 @@
       <string>Wgrave</string>
       <string>X</string>
       <string>X_uni0308</string>
-      <string>X_uni0316</string>
       <string>X_uni0326</string>
       <string>Y</string>
-      <string>Y_uni0316</string>
       <string>Y_uni0326</string>
       <string>Yacute</string>
       <string>Ycircumflex</string>
@@ -161,7 +148,6 @@
       <string>Ygrave</string>
       <string>Z</string>
       <string>Z_uni0308</string>
-      <string>Z_uni0316</string>
       <string>Z_uni0326</string>
       <string>Zacute</string>
       <string>Zcaron</string>
@@ -170,6 +156,7 @@
       <string>a_uni0300</string>
       <string>a_uni0301</string>
       <string>a_uni030B</string>
+      <string>a_uni0326</string>
       <string>abreve</string>
       <string>acircumflex</string>
       <string>acute</string>
@@ -187,7 +174,6 @@
       <string>atilde</string>
       <string>b</string>
       <string>b_uni0308</string>
-      <string>b_uni0316</string>
       <string>b_uni0326</string>
       <string>backslash</string>
       <string>bar</string>
@@ -199,7 +185,6 @@
       <string>bullet</string>
       <string>c</string>
       <string>c_uni0308</string>
-      <string>c_uni0316</string>
       <string>c_uni0326</string>
       <string>cacute</string>
       <string>caron</string>
@@ -214,7 +199,6 @@
       <string>copyright</string>
       <string>d</string>
       <string>d_uni0308</string>
-      <string>d_uni0316</string>
       <string>d_uni0326</string>
       <string>dcaron</string>
       <string>dcroat</string>
@@ -264,7 +248,6 @@
       <string>guilsinglright</string>
       <string>h</string>
       <string>h_uni0308</string>
-      <string>h_uni0316</string>
       <string>h_uni0326</string>
       <string>hbar</string>
       <string>hungarumlaut</string>
@@ -283,7 +266,6 @@
       <string>j_uni0314</string>
       <string>k</string>
       <string>k_uni0308</string>
-      <string>k_uni0316</string>
       <string>k_uni0326</string>
       <string>l</string>
       <string>l_uni0308</string>
@@ -294,14 +276,12 @@
       <string>lslash</string>
       <string>m</string>
       <string>m_uni0308</string>
-      <string>m_uni0316</string>
       <string>m_uni0326</string>
       <string>macronmod</string>
       <string>minus</string>
       <string>multiply</string>
       <string>n</string>
       <string>n_uni0308</string>
-      <string>n_uni0316</string>
       <string>n_uni0326</string>
       <string>nacute</string>
       <string>ncaron</string>
@@ -349,6 +329,7 @@
       <string>quotesingle</string>
       <string>r</string>
       <string>r_uni0308</string>
+      <string>r_uni0324</string>
       <string>r_uni0326</string>
       <string>racute</string>
       <string>rcaron</string>
@@ -356,7 +337,6 @@
       <string>ring</string>
       <string>s</string>
       <string>s_uni0308</string>
-      <string>s_uni0316</string>
       <string>s_uni0326</string>
       <string>sacute</string>
       <string>scaron</string>
@@ -370,7 +350,6 @@
       <string>sterling</string>
       <string>t</string>
       <string>t_uni0308</string>
-      <string>t_uni0316</string>
       <string>t_uni0326</string>
       <string>tcaron</string>
       <string>thorn</string>
@@ -391,8 +370,10 @@
       <string>u_uni0300</string>
       <string>u_uni0301</string>
       <string>u_uni030B</string>
+      <string>u_uni0326</string>
       <string>ucircumflex</string>
       <string>udieresis</string>
+      <string>udieresis_uni0326</string>
       <string>umacron</string>
       <string>underscore</string>
       <string>uni00A0</string>
@@ -405,6 +386,7 @@
       <string>uni0145</string>
       <string>uni0146</string>
       <string>uni0237</string>
+      <string>uni02BC</string>
       <string>uni02C0</string>
       <string>uni02CA</string>
       <string>uni02CB</string>
@@ -419,7 +401,6 @@
       <string>uni030C</string>
       <string>uni0313</string>
       <string>uni0314</string>
-      <string>uni0316</string>
       <string>uni0324</string>
       <string>uni0326</string>
       <string>uni0327</string>
@@ -488,7 +469,6 @@
       <string>uring</string>
       <string>v</string>
       <string>v_uni0308</string>
-      <string>v_uni0316</string>
       <string>v_uni0326</string>
       <string>w</string>
       <string>wacute</string>
@@ -497,7 +477,6 @@
       <string>wgrave</string>
       <string>x</string>
       <string>x_uni0308</string>
-      <string>x_uni0316</string>
       <string>x_uni0326</string>
       <string>y</string>
       <string>y_uni0313</string>
@@ -509,7 +488,6 @@
       <string>ygrave</string>
       <string>z</string>
       <string>z_uni0308</string>
-      <string>z_uni0316</string>
       <string>z_uni0326</string>
       <string>zacute</string>
       <string>zcaron</string>
@@ -530,6 +508,8 @@
       <string>base</string>
       <key>A_uni030B</key>
       <string>base</string>
+      <key>A_uni0326</key>
+      <string>base</string>
       <key>Abreve</key>
       <string>base</string>
       <key>Acircumflex</key>
@@ -548,15 +528,11 @@
       <string>base</string>
       <key>B_uni0308</key>
       <string>base</string>
-      <key>B_uni0316</key>
-      <string>base</string>
       <key>B_uni0326</key>
       <string>base</string>
       <key>C</key>
       <string>base</string>
       <key>C_uni0308</key>
-      <string>base</string>
-      <key>C_uni0316</key>
       <string>base</string>
       <key>C_uni0326</key>
       <string>base</string>
@@ -571,8 +547,6 @@
       <key>D</key>
       <string>base</string>
       <key>D_uni0308</key>
-      <string>base</string>
-      <key>D_uni0316</key>
       <string>base</string>
       <key>D_uni0326</key>
       <string>base</string>
@@ -614,8 +588,6 @@
       <string>base</string>
       <key>G_uni0308</key>
       <string>base</string>
-      <key>G_uni0316</key>
-      <string>base</string>
       <key>G_uni0326</key>
       <string>base</string>
       <key>Gbreve</key>
@@ -625,8 +597,6 @@
       <key>H</key>
       <string>base</string>
       <key>H_uni0308</key>
-      <string>base</string>
-      <key>H_uni0316</key>
       <string>base</string>
       <key>H_uni0326</key>
       <string>base</string>
@@ -654,15 +624,11 @@
       <string>base</string>
       <key>J_uni0308</key>
       <string>base</string>
-      <key>J_uni0316</key>
-      <string>base</string>
       <key>J_uni0326</key>
       <string>base</string>
       <key>K</key>
       <string>base</string>
       <key>K_uni0308</key>
-      <string>base</string>
-      <key>K_uni0316</key>
       <string>base</string>
       <key>K_uni0326</key>
       <string>base</string>
@@ -682,15 +648,11 @@
       <string>base</string>
       <key>M_uni0308</key>
       <string>base</string>
-      <key>M_uni0316</key>
-      <string>base</string>
       <key>M_uni0326</key>
       <string>base</string>
       <key>N</key>
       <string>base</string>
       <key>N_uni0308</key>
-      <string>base</string>
-      <key>N_uni0316</key>
       <string>base</string>
       <key>N_uni0326</key>
       <string>base</string>
@@ -722,15 +684,11 @@
       <string>base</string>
       <key>P_uni0308</key>
       <string>base</string>
-      <key>P_uni0316</key>
-      <string>base</string>
       <key>P_uni0326</key>
       <string>base</string>
       <key>Q</key>
       <string>base</string>
       <key>Q_uni0308</key>
-      <string>base</string>
-      <key>Q_uni0316</key>
       <string>base</string>
       <key>Q_uni0326</key>
       <string>base</string>
@@ -748,8 +706,6 @@
       <string>base</string>
       <key>S_uni0308</key>
       <string>base</string>
-      <key>S_uni0316</key>
-      <string>base</string>
       <key>S_uni0326</key>
       <string>base</string>
       <key>Sacute</key>
@@ -761,8 +717,6 @@
       <key>T</key>
       <string>base</string>
       <key>T_uni0308</key>
-      <string>base</string>
-      <key>T_uni0316</key>
       <string>base</string>
       <key>T_uni0326</key>
       <string>base</string>
@@ -778,9 +732,13 @@
       <string>base</string>
       <key>U_uni030B</key>
       <string>base</string>
+      <key>U_uni0326</key>
+      <string>base</string>
       <key>Ucircumflex</key>
       <string>base</string>
       <key>Udieresis</key>
+      <string>base</string>
+      <key>Udieresis_uni0326</key>
       <string>base</string>
       <key>Umacron</key>
       <string>base</string>
@@ -791,8 +749,6 @@
       <key>V</key>
       <string>base</string>
       <key>V_uni0308</key>
-      <string>base</string>
-      <key>V_uni0316</key>
       <string>base</string>
       <key>V_uni0326</key>
       <string>base</string>
@@ -810,13 +766,9 @@
       <string>base</string>
       <key>X_uni0308</key>
       <string>base</string>
-      <key>X_uni0316</key>
-      <string>base</string>
       <key>X_uni0326</key>
       <string>base</string>
       <key>Y</key>
-      <string>base</string>
-      <key>Y_uni0316</key>
       <string>base</string>
       <key>Y_uni0326</key>
       <string>base</string>
@@ -831,8 +783,6 @@
       <key>Z</key>
       <string>base</string>
       <key>Z_uni0308</key>
-      <string>base</string>
-      <key>Z_uni0316</key>
       <string>base</string>
       <key>Z_uni0326</key>
       <string>base</string>
@@ -849,6 +799,8 @@
       <key>a_uni0301</key>
       <string>base</string>
       <key>a_uni030B</key>
+      <string>base</string>
+      <key>a_uni0326</key>
       <string>base</string>
       <key>abreve</key>
       <string>base</string>
@@ -884,8 +836,6 @@
       <string>base</string>
       <key>b_uni0308</key>
       <string>base</string>
-      <key>b_uni0316</key>
-      <string>base</string>
       <key>b_uni0326</key>
       <string>base</string>
       <key>backslash</key>
@@ -907,8 +857,6 @@
       <key>c</key>
       <string>base</string>
       <key>c_uni0308</key>
-      <string>base</string>
-      <key>c_uni0316</key>
       <string>base</string>
       <key>c_uni0326</key>
       <string>base</string>
@@ -937,8 +885,6 @@
       <key>d</key>
       <string>base</string>
       <key>d_uni0308</key>
-      <string>base</string>
-      <key>d_uni0316</key>
       <string>base</string>
       <key>d_uni0326</key>
       <string>base</string>
@@ -1038,8 +984,6 @@
       <string>base</string>
       <key>h_uni0308</key>
       <string>base</string>
-      <key>h_uni0316</key>
-      <string>base</string>
       <key>h_uni0326</key>
       <string>base</string>
       <key>hbar</key>
@@ -1076,8 +1020,6 @@
       <string>base</string>
       <key>k_uni0308</key>
       <string>base</string>
-      <key>k_uni0316</key>
-      <string>base</string>
       <key>k_uni0326</key>
       <string>base</string>
       <key>l</key>
@@ -1098,8 +1040,6 @@
       <string>base</string>
       <key>m_uni0308</key>
       <string>base</string>
-      <key>m_uni0316</key>
-      <string>base</string>
       <key>m_uni0326</key>
       <string>base</string>
       <key>macronmod</key>
@@ -1111,8 +1051,6 @@
       <key>n</key>
       <string>base</string>
       <key>n_uni0308</key>
-      <string>base</string>
-      <key>n_uni0316</key>
       <string>base</string>
       <key>n_uni0326</key>
       <string>base</string>
@@ -1208,6 +1146,8 @@
       <string>base</string>
       <key>r_uni0308</key>
       <string>base</string>
+      <key>r_uni0324</key>
+      <string>base</string>
       <key>r_uni0326</key>
       <string>base</string>
       <key>racute</key>
@@ -1221,8 +1161,6 @@
       <key>s</key>
       <string>base</string>
       <key>s_uni0308</key>
-      <string>base</string>
-      <key>s_uni0316</key>
       <string>base</string>
       <key>s_uni0326</key>
       <string>base</string>
@@ -1249,8 +1187,6 @@
       <key>t</key>
       <string>base</string>
       <key>t_uni0308</key>
-      <string>base</string>
-      <key>t_uni0316</key>
       <string>base</string>
       <key>t_uni0326</key>
       <string>base</string>
@@ -1292,9 +1228,13 @@
       <string>base</string>
       <key>u_uni030B</key>
       <string>base</string>
+      <key>u_uni0326</key>
+      <string>base</string>
       <key>ucircumflex</key>
       <string>base</string>
       <key>udieresis</key>
+      <string>base</string>
+      <key>udieresis_uni0326</key>
       <string>base</string>
       <key>umacron</key>
       <string>base</string>
@@ -1319,6 +1259,8 @@
       <key>uni0146</key>
       <string>base</string>
       <key>uni0237</key>
+      <string>base</string>
+      <key>uni02BC</key>
       <string>base</string>
       <key>uni02C0</key>
       <string>base</string>
@@ -1347,8 +1289,6 @@
       <key>uni0313</key>
       <string>mark</string>
       <key>uni0314</key>
-      <string>mark</string>
-      <key>uni0316</key>
       <string>mark</string>
       <key>uni0324</key>
       <string>mark</string>
@@ -1486,8 +1426,6 @@
       <string>base</string>
       <key>v_uni0308</key>
       <string>base</string>
-      <key>v_uni0316</key>
-      <string>base</string>
       <key>v_uni0326</key>
       <string>base</string>
       <key>w</key>
@@ -1503,8 +1441,6 @@
       <key>x</key>
       <string>base</string>
       <key>x_uni0308</key>
-      <string>base</string>
-      <key>x_uni0316</key>
       <string>base</string>
       <key>x_uni0326</key>
       <string>base</string>
@@ -1528,8 +1464,6 @@
       <string>base</string>
       <key>z_uni0308</key>
       <string>base</string>
-      <key>z_uni0316</key>
-      <string>base</string>
       <key>z_uni0326</key>
       <string>base</string>
       <key>zacute</key>
@@ -1542,7 +1476,7 @@
       <string>base</string>
     </dict>
     <key>public.openTypeHeadModified</key>
-    <string>2026/10/31 22:45:28</string>
+    <string>2026/12/26 15:22:21</string>
     <key>public.openTypeMeta</key>
     <dict>
       <key>dlng</key>

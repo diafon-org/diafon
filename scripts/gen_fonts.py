@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import mapping
 import script
 
-C_LETTERS = list('ptkbdgfvszmnlrhcxqjw')
+C_LETTERS = list('ptkbdgfvszmnlrhcxqjʼ')
 V_LETTERS = list('aeiou')
 
 # (marks, long, label, the letters the fonts draw it on: all that take it, when None)
@@ -25,7 +25,7 @@ C_ROWS = [
     ((),          False, 'plain',   None),
     (('anchor',), False, 'anchor',  None),
     (('dot',),    False, 'dot',     'ptkbdgfvszmnlrhcx'),
-    (('twodots',), False, 'double dot below', 'tdnkghsz'),
+    (('twodots',), False, 'double dot below', 'tdnlrszcxkh'),
     (('flip',),   False, 'flip',    None),
 ]
 V_ROWS = [
@@ -35,6 +35,8 @@ V_ROWS = [
     ((),                    True,  'long',                 None),
     (('flip',),             True,  'long flip',            None),
     (('underdot',),         True,  'long underdot',        None),
+    (('anchor',),           False, 'anchor: the glide',    None),
+    (('flip', 'anchor'),    False, 'flip anchor: the glide', None),
 ]
 
 

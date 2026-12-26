@@ -14,6 +14,8 @@
     <string>A__uni0301.glif</string>
     <key>A_uni030B</key>
     <string>A__uni030B_.glif</string>
+    <key>A_uni0326</key>
+    <string>A__uni0326.glif</string>
     <key>Abreve</key>
     <string>A_breve.glif</string>
     <key>Acircumflex</key>
@@ -32,16 +34,12 @@
     <string>B_.glif</string>
     <key>B_uni0308</key>
     <string>B__uni0308.glif</string>
-    <key>B_uni0316</key>
-    <string>B__uni0316.glif</string>
     <key>B_uni0326</key>
     <string>B__uni0326.glif</string>
     <key>C</key>
     <string>C_.glif</string>
     <key>C_uni0308</key>
     <string>C__uni0308.glif</string>
-    <key>C_uni0316</key>
-    <string>C__uni0316.glif</string>
     <key>C_uni0326</key>
     <string>C__uni0326.glif</string>
     <key>Cacute</key>
@@ -56,8 +54,6 @@
     <string>D_.glif</string>
     <key>D_uni0308</key>
     <string>D__uni0308.glif</string>
-    <key>D_uni0316</key>
-    <string>D__uni0316.glif</string>
     <key>D_uni0326</key>
     <string>D__uni0326.glif</string>
     <key>Dcaron</key>
@@ -98,8 +94,6 @@
     <string>G_.glif</string>
     <key>G_uni0308</key>
     <string>G__uni0308.glif</string>
-    <key>G_uni0316</key>
-    <string>G__uni0316.glif</string>
     <key>G_uni0326</key>
     <string>G__uni0326.glif</string>
     <key>Gbreve</key>
@@ -110,8 +104,6 @@
     <string>H_.glif</string>
     <key>H_uni0308</key>
     <string>H__uni0308.glif</string>
-    <key>H_uni0316</key>
-    <string>H__uni0316.glif</string>
     <key>H_uni0326</key>
     <string>H__uni0326.glif</string>
     <key>Hbar</key>
@@ -138,16 +130,12 @@
     <string>J_.glif</string>
     <key>J_uni0308</key>
     <string>J__uni0308.glif</string>
-    <key>J_uni0316</key>
-    <string>J__uni0316.glif</string>
     <key>J_uni0326</key>
     <string>J__uni0326.glif</string>
     <key>K</key>
     <string>K_.glif</string>
     <key>K_uni0308</key>
     <string>K__uni0308.glif</string>
-    <key>K_uni0316</key>
-    <string>K__uni0316.glif</string>
     <key>K_uni0326</key>
     <string>K__uni0326.glif</string>
     <key>L</key>
@@ -166,16 +154,12 @@
     <string>M_.glif</string>
     <key>M_uni0308</key>
     <string>M__uni0308.glif</string>
-    <key>M_uni0316</key>
-    <string>M__uni0316.glif</string>
     <key>M_uni0326</key>
     <string>M__uni0326.glif</string>
     <key>N</key>
     <string>N_.glif</string>
     <key>N_uni0308</key>
     <string>N__uni0308.glif</string>
-    <key>N_uni0316</key>
-    <string>N__uni0316.glif</string>
     <key>N_uni0326</key>
     <string>N__uni0326.glif</string>
     <key>Nacute</key>
@@ -206,16 +190,12 @@
     <string>P_.glif</string>
     <key>P_uni0308</key>
     <string>P__uni0308.glif</string>
-    <key>P_uni0316</key>
-    <string>P__uni0316.glif</string>
     <key>P_uni0326</key>
     <string>P__uni0326.glif</string>
     <key>Q</key>
     <string>Q_.glif</string>
     <key>Q_uni0308</key>
     <string>Q__uni0308.glif</string>
-    <key>Q_uni0316</key>
-    <string>Q__uni0316.glif</string>
     <key>Q_uni0326</key>
     <string>Q__uni0326.glif</string>
     <key>R</key>
@@ -232,8 +212,6 @@
     <string>S_.glif</string>
     <key>S_uni0308</key>
     <string>S__uni0308.glif</string>
-    <key>S_uni0316</key>
-    <string>S__uni0316.glif</string>
     <key>S_uni0326</key>
     <string>S__uni0326.glif</string>
     <key>Sacute</key>
@@ -246,8 +224,6 @@
     <string>T_.glif</string>
     <key>T_uni0308</key>
     <string>T__uni0308.glif</string>
-    <key>T_uni0316</key>
-    <string>T__uni0316.glif</string>
     <key>T_uni0326</key>
     <string>T__uni0326.glif</string>
     <key>Tcaron</key>
@@ -262,10 +238,14 @@
     <string>U__uni0301.glif</string>
     <key>U_uni030B</key>
     <string>U__uni030B_.glif</string>
+    <key>U_uni0326</key>
+    <string>U__uni0326.glif</string>
     <key>Ucircumflex</key>
     <string>U_circumflex.glif</string>
     <key>Udieresis</key>
     <string>U_dieresis.glif</string>
+    <key>Udieresis_uni0326</key>
+    <string>U_dieresis_uni0326.glif</string>
     <key>Umacron</key>
     <string>U_macron.glif</string>
     <key>Uogonek</key>
@@ -276,8 +256,6 @@
     <string>V_.glif</string>
     <key>V_uni0308</key>
     <string>V__uni0308.glif</string>
-    <key>V_uni0316</key>
-    <string>V__uni0316.glif</string>
     <key>V_uni0326</key>
     <string>V__uni0326.glif</string>
     <key>W</key>
@@ -294,14 +272,10 @@
     <string>X_.glif</string>
     <key>X_uni0308</key>
     <string>X__uni0308.glif</string>
-    <key>X_uni0316</key>
-    <string>X__uni0316.glif</string>
     <key>X_uni0326</key>
     <string>X__uni0326.glif</string>
     <key>Y</key>
     <string>Y_.glif</string>
-    <key>Y_uni0316</key>
-    <string>Y__uni0316.glif</string>
     <key>Y_uni0326</key>
     <string>Y__uni0326.glif</string>
     <key>Yacute</key>
@@ -316,8 +290,6 @@
     <string>Z_.glif</string>
     <key>Z_uni0308</key>
     <string>Z__uni0308.glif</string>
-    <key>Z_uni0316</key>
-    <string>Z__uni0316.glif</string>
     <key>Z_uni0326</key>
     <string>Z__uni0326.glif</string>
     <key>Zacute</key>
@@ -334,6 +306,8 @@
     <string>a_uni0301.glif</string>
     <key>a_uni030B</key>
     <string>a_uni030B_.glif</string>
+    <key>a_uni0326</key>
+    <string>a_uni0326.glif</string>
     <key>abreve</key>
     <string>abreve.glif</string>
     <key>acircumflex</key>
@@ -370,8 +344,6 @@
     <string>b.glif</string>
     <key>b_uni0308</key>
     <string>b_uni0308.glif</string>
-    <key>b_uni0316</key>
-    <string>b_uni0316.glif</string>
     <key>b_uni0326</key>
     <string>b_uni0326.glif</string>
     <key>backslash</key>
@@ -394,8 +366,6 @@
     <string>c.glif</string>
     <key>c_uni0308</key>
     <string>c_uni0308.glif</string>
-    <key>c_uni0316</key>
-    <string>c_uni0316.glif</string>
     <key>c_uni0326</key>
     <string>c_uni0326.glif</string>
     <key>cacute</key>
@@ -424,8 +394,6 @@
     <string>d.glif</string>
     <key>d_uni0308</key>
     <string>d_uni0308.glif</string>
-    <key>d_uni0316</key>
-    <string>d_uni0316.glif</string>
     <key>d_uni0326</key>
     <string>d_uni0326.glif</string>
     <key>dcaron</key>
@@ -536,8 +504,6 @@
     <string>h.glif</string>
     <key>h_uni0308</key>
     <string>h_uni0308.glif</string>
-    <key>h_uni0316</key>
-    <string>h_uni0316.glif</string>
     <key>h_uni0326</key>
     <string>h_uni0326.glif</string>
     <key>hbar</key>
@@ -574,8 +540,6 @@
     <string>k.glif</string>
     <key>k_uni0308</key>
     <string>k_uni0308.glif</string>
-    <key>k_uni0316</key>
-    <string>k_uni0316.glif</string>
     <key>k_uni0326</key>
     <string>k_uni0326.glif</string>
     <key>l</key>
@@ -596,8 +560,6 @@
     <string>m.glif</string>
     <key>m_uni0308</key>
     <string>m_uni0308.glif</string>
-    <key>m_uni0316</key>
-    <string>m_uni0316.glif</string>
     <key>m_uni0326</key>
     <string>m_uni0326.glif</string>
     <key>macronmod</key>
@@ -610,8 +572,6 @@
     <string>n.glif</string>
     <key>n_uni0308</key>
     <string>n_uni0308.glif</string>
-    <key>n_uni0316</key>
-    <string>n_uni0316.glif</string>
     <key>n_uni0326</key>
     <string>n_uni0326.glif</string>
     <key>nacute</key>
@@ -706,6 +666,8 @@
     <string>r.glif</string>
     <key>r_uni0308</key>
     <string>r_uni0308.glif</string>
+    <key>r_uni0324</key>
+    <string>r_uni0324.glif</string>
     <key>r_uni0326</key>
     <string>r_uni0326.glif</string>
     <key>racute</key>
@@ -720,8 +682,6 @@
     <string>s.glif</string>
     <key>s_uni0308</key>
     <string>s_uni0308.glif</string>
-    <key>s_uni0316</key>
-    <string>s_uni0316.glif</string>
     <key>s_uni0326</key>
     <string>s_uni0326.glif</string>
     <key>sacute</key>
@@ -748,8 +708,6 @@
     <string>t.glif</string>
     <key>t_uni0308</key>
     <string>t_uni0308.glif</string>
-    <key>t_uni0316</key>
-    <string>t_uni0316.glif</string>
     <key>t_uni0326</key>
     <string>t_uni0326.glif</string>
     <key>tcaron</key>
@@ -798,10 +756,14 @@
     <string>u_uni0301.glif</string>
     <key>u_uni030B</key>
     <string>u_uni030B_.glif</string>
+    <key>u_uni0326</key>
+    <string>u_uni0326.glif</string>
     <key>ucircumflex</key>
     <string>ucircumflex.glif</string>
     <key>udieresis</key>
     <string>udieresis.glif</string>
+    <key>udieresis_uni0326</key>
+    <string>udieresis_uni0326.glif</string>
     <key>umacron</key>
     <string>umacron.glif</string>
     <key>underscore</key>
@@ -826,6 +788,8 @@
     <string>uni0146.glif</string>
     <key>uni0237</key>
     <string>uni0237.glif</string>
+    <key>uni02BC</key>
+    <string>uni02B_C_.glif</string>
     <key>uni02C0</key>
     <string>uni02C_0.glif</string>
     <key>uni02CD</key>
@@ -850,8 +814,6 @@
     <string>uni0313.glif</string>
     <key>uni0314</key>
     <string>uni0314.glif</string>
-    <key>uni0316</key>
-    <string>uni0316.glif</string>
     <key>uni0324</key>
     <string>uni0324.glif</string>
     <key>uni0326</key>
@@ -988,8 +950,6 @@
     <string>v.glif</string>
     <key>v_uni0308</key>
     <string>v_uni0308.glif</string>
-    <key>v_uni0316</key>
-    <string>v_uni0316.glif</string>
     <key>v_uni0326</key>
     <string>v_uni0326.glif</string>
     <key>w</key>
@@ -1006,8 +966,6 @@
     <string>x.glif</string>
     <key>x_uni0308</key>
     <string>x_uni0308.glif</string>
-    <key>x_uni0316</key>
-    <string>x_uni0316.glif</string>
     <key>x_uni0326</key>
     <string>x_uni0326.glif</string>
     <key>y</key>
@@ -1030,8 +988,6 @@
     <string>z.glif</string>
     <key>z_uni0308</key>
     <string>z_uni0308.glif</string>
-    <key>z_uni0316</key>
-    <string>z_uni0316.glif</string>
     <key>z_uni0326</key>
     <string>z_uni0326.glif</string>
     <key>zacute</key>

@@ -14,6 +14,7 @@ regenerate that first), then apply the glyph surgery:
   FOOT, the same terminal the font's own descenders wear;
 - the comma above (U+0313) and NEW its mirror (U+0314), upright acutes;
 - NEW the double dot below (U+0324): two copies of the font's dot below;
+- the glides (u̦ a̦ ü̦): the anchor baked on the vowel, as on the consonants;
 - NEW precomposed ḷ ṃ ṿ, composed like their existing siblings;
 - NEW the tones above the syllable (tone<d>.w1 .w2 .w1n): the pinyin
   shapes, one letter or two wide, high over the marks;
@@ -265,6 +266,8 @@ def _anchor_pairs():
         pairs.update((ch, m) for m in marks)
         pairs.update((ch.upper(), m) for m in (0x0326, 0x0316))  # caps never float
     for ch in 'lrf':
+        pairs.update(((ch, 0x0326), (ch.upper(), 0x0326)))
+    for ch in 'auü':    # the glides: the anchor on a vowel (u̦ a̦ ü̦), below, capitals too
         pairs.update(((ch, 0x0326), (ch.upper(), 0x0326)))
     return sorted(pairs)
 
@@ -627,7 +630,7 @@ def _bake_strokes(font, gs, cmap, P, xh):
     liga = {}
     for base, mark in _anchor_pairs():
         bname = cmap.get(ord(base))
-        if bname is None:
+        if bname is None or (mark == 0x0316 and mark not in cmap):
             continue
         mname = cmap.get(mark) or f'uni{mark:04X}'
         rec, _, _, bymax = _outline(gs, bname)
@@ -723,13 +726,17 @@ def _bake_strokes(font, gs, cmap, P, xh):
     for seed_name, mark, letters in (
             (cmap.get(0x0308), 0x0308, CONS + CONS.upper()),   # r̈ p̈ j̈ … centred on
             #   the upper part (j: the stem, not the tail); i j lose their tittle
+            ('uni0324', 0x0324, 'r'),      # r̤: the two dots under the stem, clear of what follows
             ('hungarumlaut', 0x030B, VOWELS),
             (cmap.get(0x0301), 0x0301, VOWELS + DOTTED),
             (cmap.get(0x0300), 0x0300, VOWELS + DOTTED)):
         if seed_name not in gsl:
             continue
-        s_rec, s_cx, _, _ = _outline(gsl, seed_name)
+        s_rec, s_cx, _, s_ymax = _outline(gsl, seed_name)
         above = mark in (0x030B, 0x0301, 0x0300, 0x0308)
+        # the two dots above never climb over the capitals' own (Ü): on the
+        # ascenders (l̈) they sit closer to the letter
+        cap_dy = (_outline(gsl, cmap[0xDC])[3] - s_ymax) if mark == 0x0308 and 0xDC in cmap else None
         feet_at = da_at if mark == 0x030B else (ag_at if mark in (0x0301, 0x0300) else None)
         if above and feet_at is not None:
             # the gap between the two strokes where they start, at their feet
@@ -771,6 +778,8 @@ def _bake_strokes(font, gs, cmap, P, xh):
             else:
                 rec.replay(pen)
             dy = max(0, bymax - xh) if above else 0
+            if cap_dy is not None:
+                dy = min(dy, cap_dy)
             if above and feet_at is not None:
                 part = [p for p in pts if p[1] >= xh * 0.6] or pts
                 pxmin, pxmax = min(p[0] for p in part), max(p[0] for p in part)
@@ -887,7 +896,8 @@ def _anchor_glyphs(font, skip_0324=False):
         return name
 
     put(0x0326, stroke(0x0326), 0x0326)                    # the anchor, serifed
-    put(0x0316, stroke(0x0316, mirror=True), 0x0316)       # reverse anchor, serifed
+    if 0x0316 in cmap:      # the reverse anchor: retired from the script, built only where it still is
+        put(0x0316, stroke(0x0316, mirror=True), 0x0316)
     if P['mode'] == 'stroke':   # bare above marks: the vowels' long acute,
         # moved into the frame of the mark's own attachment point so it
         # lands where the acute would (the mark keeps 0313's GPOS records)
