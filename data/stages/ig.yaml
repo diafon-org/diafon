@@ -13,7 +13,7 @@ state: draft
 long: double
 letters: a b ch d e f g gb gh gw h i ị j k kp kw l m n ṅ nw ny o ọ p r s sh t u ụ v w y z
 sample: n̈nọ, kedụ ka ị mere      # nnọ, kedụ ka ị mere
-pairs: {ṇw: nw, m̈m: mm, n̈n: nn}
+pairs: {ṇu̦: nw, m̈m: mm, n̈n: nn}
 points:
   p: p
   b: b

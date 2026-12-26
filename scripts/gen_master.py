@@ -84,7 +84,7 @@ def plain_name(d):
 def kind(pts):
     """consonant, vowel or glide: the kind of sound, in plain words."""
     letter, marks = pts[0][0]
-    if letter in 'jw':
+    if letter == 'j' or script.glide(pts[0][0]):
         return 'glide'
     return 'vowel' if script.vocalic(pts[0][0]) else 'consonant'
 
@@ -94,8 +94,8 @@ def glyph(pts, caps=False):
     return script.write([Tok(c, long, caps and k == 0) for k, (c, long) in enumerate(pts)])
 
 
-MESSY = ('<b>Where it gets messy.</b> The double dot below marks a language\'s own further-back variant of a '
-         'sound, and only languages that have both sounds write it: Hindi /t/ and /ʈ/ are '
+MESSY = ('<b>Where it gets messy.</b> The double dot below marks the further-back variant of a '
+         'sound, retroflex in one language and emphatic in another: Hindi /t/ and /ʈ/ are '
          '<span class="ug">t</span> and <span class="ug">t̤</span>, Arabic /s/ and /sˤ/ are '
          '<span class="ug">s</span> and <span class="ug">s̤</span>.')
 
@@ -158,16 +158,18 @@ def note_row(pts, state, cols):
 # the groups of a table, in order: what kind of letter, and the mark it wears
 GROUPS = [
     ((False, ()), 'consonants', 'plain letters'),
-    ((False, ('anchor',)), 'consonants', 'the anchor: hushed or soft'),
-    ((False, ('dot',)), 'consonants', 'the dot: a fixed nearby sound; on s z c x, the soft one'),
-    ((False, ('twodots',)), 'consonants', "the double dot below: the language's own variant, further back"),
-    ((False, ('flip',)), 'consonants', 'the double dot: the rounded glide, the vocalic r, the syllabic nasal before its own letter'),
+    ((False, ('anchor',)), 'consonants', 'the anchor: the soft one'),
+    ((False, ('dot',)), 'consonants', 'the dot: the letter opened, a fricative or the nasal; on s z c x, the hush'),
+    ((False, ('twodots',)), 'consonants', 'the double dot below: the tongue pulled back'),
+    ((False, ('flip',)), 'consonants', "the double dot above: the consonant is the syllable's vowel"),
+    ((True, ('anchor',)), 'consonants', 'the anchor on a vowel: its glide'),
     ((True, ()), 'vowels', 'plain letters'),
     ((True, ('flip',)), 'vowels', 'the double dot: lip rounding swapped; on a, the front a'),
     ((True, ('underdot',)), 'vowels', 'the dot below: more open, only in languages with both; on a, the schwa'),
 ]
 _GROUP = {k: i for i, (k, _, _) in enumerate(GROUPS)}
-_LETTERS = 'ptkbdgfvszcxqmnlrhjw' + 'aeiou'
+_GROUP[True, ('flip', 'anchor')] = _GROUP[True, ('anchor',)]      # ü̦ beside u̦
+_LETTERS = 'ptkbdgfvszcxqmnlrhjʼ' + 'aeiou'
 SEQUENCES = len(GROUPS)
 
 

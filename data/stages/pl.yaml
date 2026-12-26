@@ -21,7 +21,7 @@ read:                   # spellings read back but never written: ó and u, rz an
   q: kv
   v: v
   ó: u
-  rz: z̦
+  rz: z̤
   h: ḳ
 pairs:                  # a nasal vowel, two letters of the script, is one letter of Polish
   eṃ: ę
@@ -39,14 +39,14 @@ points:
   z: z
   ɕ: ś
   ʑ: ź
-  ʃ: sz
-  ʒ: ż
+  ʂ: sz
+  ʐ: ż
   ts: c
   dz: dz
   tɕ: ć
   dʑ: dź
-  tʃ: cz
-  dʒ: dż
+  tʂ: cz
+  dʐ: dż
   ɲ: ń
   x: ch
   m: m

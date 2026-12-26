@@ -54,8 +54,8 @@ def test_one_reading():
     glyphs = {}
     for comp in script.compositions():
         for long in (False, True):
-            for caps in (False, True):
-                for join in ((False, True) if long and comp[0] not in script.VOWELS else (False,)):
+            for caps in ((False,) if comp[0] in script.CASELESS else (False, True)):       # ʼ has no capital
+                for join in ((False, True) if long and script.doubles(comp) else (False,)):
                     g = script.glyph(comp, long, caps, join)
                     assert glyphs.setdefault(g, (comp, long, caps)) == (comp, long, caps), g
                     t = script.read(g)

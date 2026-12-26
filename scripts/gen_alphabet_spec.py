@@ -104,6 +104,11 @@ def plains(toks):
     return [plain(t) for t in toks]
 
 
+def cases(comp):
+    """The cases a composition has: small and capital; ʼ has no capital."""
+    return (False,) if comp[0] in script.CASELESS else (False, True)
+
+
 def point_name(k):
     return script.NAME[k[0]] + (script.LONG if k[1] else '')
 
@@ -115,7 +120,7 @@ def build():
     for name, p in pts.items():
         e = {'id': name, 'letter': p['letter'], 'marks': p['marks'], 'long': p['long'],
              'glyph': p['glyph'], 'capital': p['capital'], 'readings': p['readings']}
-        if p['long'] and p['letter'] not in script.VOWELS:
+        if p['long'] and script.doubles((p['letter'], tuple(p['marks']))):
             e['joined'] = script.glyph(name, join=True)
         points.append(e)
     comps = []
@@ -123,7 +128,7 @@ def build():
         e = {'letter': c[0], 'marks': list(c[1]), 'id': script.NAME.get(c),
              'glyph': script.compose(c), 'capital': script.compose(c, caps=True),
              'long': script.glyph(c, True), 'long_capital': script.glyph(c, True, caps=True)}
-        if c[0] not in script.VOWELS:
+        if script.doubles(c):
             e['joined'] = script.glyph(c, True, join=True)
             e['joined_capital'] = script.glyph(c, True, caps=True, join=True)
         comps.append(e)
@@ -152,7 +157,7 @@ def build():
         vec = []
         for k in st['spell']:
             for long in ((k[1],) if k[1] or script.vocalic(k[0]) else (False, True)):
-                for caps in (False, True):
+                for caps in cases(k[0]):
                     t = Tok(k[0], long, caps)
                     vec.append([plains([t]), stages.render([t], st)])
         vec += [[plains(script.read(s)), stages.render(s, st)] for s in SENTENCES + [st['sample']]]
@@ -163,12 +168,12 @@ def build():
             stage_read[code] = [[t, plains(stages.parse(t, f'stage:{code}'))] for t in texts]
 
     write_vec = [[plains([Tok(*script.point(n), caps=caps)]), script.glyph(n, caps=caps)]
-                 for n in pts for caps in (False, True)]
+                 for n in pts for caps in cases(script.point(n)[0])]
     write_vec += [[plains([Tok(c, caps=caps)]), script.compose(c, caps=caps)]
-                  for c in script.compositions() if c not in script.NAME for caps in (False, True)]
+                  for c in script.compositions() if c not in script.NAME for caps in cases(c)]
     write_vec += [[plains(script.read(s)), s] for s in SENTENCES]
     joined_vec = [[plains([Tok(c, True, caps)]), script.glyph(c, True, caps, join=True)]
-                  for c in script.compositions() if c[0] not in script.VOWELS for caps in (False, True)]
+                  for c in script.compositions() if script.doubles(c) for caps in cases(c)]
     read_vec = [[s, plains(script.read(s))] for s in SENTENCES + READ_ONLY]
 
     targets = ['script'] + [f'stage:{c}' for c in stages.codes()]
