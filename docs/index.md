@@ -8,24 +8,26 @@ hide:
 
 ## The letters
 
-Diafon has twenty-four letters, the Latin ones without q and y. Each
-letter stands for one sound.
+Diafon has twenty-four letters: twenty-three of the Latin ones, without q,
+w and y, and <span class="ug">ʼ</span>. Each letter stands for one sound.
 
 --8<-- "letters.html"
 
 The vowels sound as in Spanish or Italian. Most consonants have the sound
 an English reader expects, and always the same one: g is the g of *get*
-and s is the s of *sun*. Three are different.
+and s is the s of *sun*. Four are different.
 
 | Letter | Sound | Example |
 |---|---|---|
 | <span class="ug">c</span> | /t͡s/ | Czech *cena*, <span class="ug">cena</span> |
 | <span class="ug">x</span> | /d͡z/ | Polish *dzwon*, <span class="ug">xvon</span> |
 | <span class="ug">j</span> | /j/ | English *yes*, <span class="ug">jes</span> |
+| <span class="ug">ʼ</span> | /ʔ/ | Arabic *Qurʼān*, <span class="ug">K̤urʼán</span> |
 
 Most spellings waste c and x. c repeats k or s, and x is k followed by s.
 Diafon gives each of them a sound that has no other letter. j is the
-consonant that goes with i, as w goes with u.
+consonant that goes with i. <span class="ug">ʼ</span> is the short stop in the throat, and it
+has no capital: a capital goes to the letter after it, <span class="ug">ʼAh̤mad</span>.
 
 ## The marks
 
@@ -39,12 +41,13 @@ one mark. A vowel takes at most one above and one below.
 
 --8<-- "marks.html"
 
-Eight letters show the pattern. Each row is one mark, and a gap means no
-language needs that letter.
+Eight letters show the pattern. Each row is one mark.
 
 --8<-- "marks-grid.html"
 
-On r the dot is the tap, <span class="ug">ṛ</span> /ɾ/.
+A sound has the same letter in every language that has it. The s of
+English *ship* is <span class="ug">ṣ</span>, the softer one of Polish *ś* is <span class="ug">ș</span>, and the one of
+Polish *sz*, made further back, is <span class="ug">s̤</span>.
 
 The anchor is Diafon's own mark. It is a comma-like stroke joined to its
 letter, and by hand the two are written in one movement. Thin letters take
@@ -52,8 +55,14 @@ it too: <span class="ug">ț ș n̦ l̦ r̦ f̦</span>.
 
 g and p already have a tail below, so their mark goes above: <span class="ug">p̓ g̓</span>.
 Capitals have no tail, and the mark stays below: <span class="ug">P̦ G̦</span>. This is the
-**float rule**. The dot and the double dot below move the same way: <span class="ug">ġ</span>,
-<span class="ug">g̈</span>, <span class="ug">G̤</span>.
+**float rule**. The dot moves the same way: <span class="ug">ġ</span>, <span class="ug">G̣</span>.
+
+### Glides
+
+A glide is a vowel said as a consonant. It is written as its vowel with
+the anchor: <span class="ug">u̦</span> /w/, <span class="ug">ü̦</span> /ɥ/, <span class="ug">a̦</span> /ʕ/. English *wet* is <span class="ug">u̦et</span> and
+French *huit* is <span class="ug">ü̦it</span>. The glide of i is the letter j, which began as an
+i drawn with a tail.
 
 ### On vowels
 
@@ -69,19 +78,20 @@ before it nasal. French *bon* is <span class="ug">boṃ</span> and Hindi *hā̃*
 
 Aspiration is written the same way, with h. <span class="ug">th</span> is an aspirated t, /tʰ/.
 
-Four consonants take the double dot too, above the letter: <span class="ug">r̈ ẅ m̈ n̈</span>. They are
-in the table of [added letters](#consonants).
+Four consonants take the double dot too, above the letter: <span class="ug">r̈ l̈ m̈ n̈</span>. Such
+a consonant is its syllable's vowel: English *bird* is <span class="ug">br̈d</span>
+([rule 4](reference.md#rule-4)).
 
 ## Length, capitals and tones
 
 A long vowel takes the acute, <span class="ug">á</span>. A long consonant is written twice,
-<span class="ug">șș</span>, in every language: Italian <span class="ug">mamma</span>.
+<span class="ug">tt</span>, in every language: Italian <span class="ug">mamma</span>.
 
 ### Capitals
 
 Capitals follow the spelling habits of each language and do not change the
-sound: <span class="ug">Șip</span>, <span class="ug">ȘIP</span>. A long consonant capitalises only its first letter,
-<span class="ug">Șș</span>.
+sound: <span class="ug">Ṣip</span>, <span class="ug">ṢIP</span>. A long consonant capitalises only its first letter,
+<span class="ug">Ṣṣ</span>.
 
 ### Tones
 
@@ -123,18 +133,18 @@ language reads its letters.
 ### Consonants
 
 A consonant's area is narrow. t is made at the teeth in French and a
-little further back in English. r is the trilled /r/ and also the English
-/ɹ/. <span class="ug">ṛ</span> is both the tap and the flap, /ɾ ɽ/, which languages hardly ever
-tell apart.
+little further back in English. r is the tap and the short trill, /ɾ r/,
+and also the English /ɹ/. A longer trill is written twice, <span class="ug">rr</span>
+([rule 5](reference.md#rule-5)).
 
-The chart shows the letters that stand for the same sound in every language.
+The chart shows the letters most languages use.
 
 --8<-- "sounds-consonants.html"
 
-Some languages need more letters and make them with the marks. These are
-not on the chart. One such letter can serve two languages in two ways:
-<span class="ug">t̤ d̤</span> are retroflex in Hindi and emphatic in Arabic. Read as the plain
-letter, each is still close.
+Some languages need more letters and make them with the same marks. These
+are not on the chart. One such letter can serve two close sounds:
+<span class="ug">t̤ d̤</span> are retroflex in Hindi and emphatic in Arabic, both made with the
+tongue pulled back. Read as the plain letter, each is still close.
 
 --8<-- "sounds-added.html"
 
@@ -186,10 +196,11 @@ A letter is a plain Latin letter with standard combining marks.
 |---|---|---|
 | anchor | U+0326 comma below | U+0313 comma above |
 | dot | U+0323 dot below | U+0307 dot above |
-| double dot below | U+0324 diaeresis below | U+0308 diaeresis above |
+| double dot below | U+0324 diaeresis below | |
 | acute, double acute | U+0301, U+030B | |
-| double dot | U+0308 | |
+| double dot, on a vowel and on r l m n | U+0308 | |
 | dot below a vowel | U+0323 | |
+| the letter ʼ | U+02BC modifier letter apostrophe | |
 | tone signs | U+02C9 ˉ, U+02CA ˊ, U+02C7 ˇ, U+02CB ˋ, U+02CD ˍ, U+02DC ˜, U+02C0 ˀ | |
 
 Text is stored in the standard composed form, NFC. Where Unicode has a
@@ -205,8 +216,10 @@ roughly. The [font check](font.md#check-a-font) shows how any font does.
 | Term | Meaning |
 |---|---|
 | mark | a small sign on a letter that changes its sound |
-| anchor | the comma-like mark joined below a consonant |
-| double dot below | two dots under a consonant, for a sound made further back |
+| anchor | the comma-like mark joined below a letter: a soft consonant, or the glide of a vowel |
+| dot | a dot under a consonant, for the letter opened: <span class="ug">ṭ ṣ ṇ</span> |
+| double dot below | two dots under a consonant, for a sound made with the tongue pulled back |
+| glide | a vowel said as a consonant, written as the vowel with the anchor |
 | float rule | on g and p a mark goes above the letter |
 | area | the range of sounds one letter covers |
 | split | a second vowel in one area, written only by the languages that have both |

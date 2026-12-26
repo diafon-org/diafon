@@ -6,11 +6,11 @@ private func dia(_ s: String, _ size: CGFloat = 20) -> Text { Text(s).font(.cust
 
 struct StoryView: View {
     /// One sound in four spellings, as the home page opens (scripts/gen_site.py).
-    private let chocolate = [("Czech", "čokoláda", "c̦okoláda"), ("Turkish", "çikolata", "c̦ikolata"),
-                             ("Polish", "czekolada", "c̦ekolada"), ("English", "chocolate", "c̦óklët")]
+    private let chocolate = [("Czech", "čokoláda", "c̣okoláda"), ("Turkish", "çikolata", "c̣ikolata"),
+                             ("Swahili", "chokoleti", "c̣okoleti"), ("English", "chocolate", "c̣óklët")]
     private let odd = [("c", "/t͡s/", "Czech cena", "cena"), ("x", "/d͡z/", "Polish dzwon", "xvon"),
-                       ("j", "/j/", "English yes", "jes"), ("w", "/w/", "English wet", "wet")]
-    private let anchor = [("s", "/s/", "ș", "/ʃ/"), ("z", "/z/", "z̦", "/ʒ/"), ("c", "/t͡s/", "c̦", "/t͡ʃ/"), ("x", "/d͡z/", "x̦", "/d͡ʒ/")]
+                       ("j", "/j/", "English yes", "jes"), ("ʼ", "/ʔ/", "Arabic Qurʼān", "K̤urʼán")]
+    private let anchor = [("s", "/s/", "ṣ", "/ʃ/"), ("z", "/z/", "ẓ", "/ʒ/"), ("c", "/t͡s/", "c̣", "/t͡ʃ/"), ("x", "/d͡z/", "x̣", "/d͡ʒ/")]
 
     var body: some View {
         NavigationStack {
@@ -23,7 +23,7 @@ struct StoryView: View {
                     .padding(.vertical, 6)
                 }
                 Section {
-                    rich("One sound, /t͡ʃ/, has four spellings here. Diafon always writes it [[c̦]].")
+                    rich("One sound, /t͡ʃ/, has four spellings here. Diafon always writes it [[c̣]].")
                     ForEach(chocolate, id: \.0) { lang, usual, diafon in
                         HStack {
                             Text(lang).foregroundStyle(.secondary).frame(width: 76, alignment: .leading)
@@ -38,7 +38,7 @@ struct StoryView: View {
                     point("Ordinary text", "Diafon is plain Unicode, Latin letters with standard marks. Any app, file or message can carry it.")
                 }
                 Section("The letters") {
-                    Text("Diafon uses twenty-four of the Latin letters, all but q and y. Five are vowels, a e i o u, and nineteen are consonants. Each letter stands for one sound.")
+                    rich("Diafon has twenty-four letters: twenty-three of the Latin ones, without q, w and y, and [[ʼ]]. Five are vowels, a e i o u, and nineteen are consonants. Each letter stands for one sound.")
                     Text("Most consonants sound as they do in English. Four do not.")
                     ForEach(odd, id: \.0) { letter, sound, example, written in
                         HStack {
@@ -51,7 +51,7 @@ struct StoryView: View {
                 }
                 Section("The marks") {
                     Text("A mark on a letter changes its sound. The same mark changes every letter in the same way, so a letter you have not met can still be read.")
-                    rich("Take the comma below, called the anchor. [[s]] is /s/ and [[ș]] is /ʃ/. The anchor does the same to z, c and x.")
+                    rich("Take the dot below. [[s]] is /s/ and [[ṣ]] is /ʃ/. The dot does the same to z, c and x.")
                     HStack(spacing: 8) {
                         ForEach(anchor, id: \.0) { plain, ps, marked, ms in
                             VStack(spacing: 2) {
@@ -66,7 +66,7 @@ struct StoryView: View {
                     Text("There are three marks for consonants and three for vowels. A consonant takes one mark. A vowel takes at most one above and one below.")
                 }
                 Section("Length and tones") {
-                    rich("A long vowel takes the acute, [[á]]. A long consonant is written twice, [[șș]], in every language: Italian [[mamma]].")
+                    rich("A long vowel takes the acute, [[á]]. A long consonant is written twice, [[tt]], in every language: Italian [[mamma]].")
                     rich("A tone is written with a sign after its syllable, and a sign means the same tone in every language: [[maˉ maˊ maˇ maˋ]].")
                 }
                 Section("In a few languages") {

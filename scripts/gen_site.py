@@ -36,7 +36,7 @@ def write(name, body):
 
 # ---- the hero: what the system is for, and one sound in the spellings of a few languages
 HERO = [('stage:cs', 'Czech', 'čokoláda', 'č'), ('stage:tr', 'Turkish', 'çikolata', 'ç'),
-        ('stage:pl', 'Polish', 'czekolada', 'cz'), ('stage:en', 'English', 'chocolate', 'ch')]
+        ('stage:sw', 'Swahili', 'chokoleti', 'ch'), ('stage:en', 'English', 'chocolate', 'ch')]
 USES = [('One sound, one letter', 'A sound has the same letter in every language that has it.'),
         ('To and from usual spelling', 'A text converts between Diafon and the usual spelling of each supported '
          'language, Pinyin included.'),
@@ -48,7 +48,7 @@ def hero():
     rows = []
     for src, lang, word, letters in HERO:
         out = nfc(stages.convert(word, src, 'script'))
-        assert out.startswith('c\u0326'), f'hero: {word} -> {out}'
+        assert out.startswith('c\u0323'), f'hero: {word} -> {out}'
         rows.append(f'<div class="same-row"><span class="same-lang">{esc(lang)}</span>'
                     f'<span class="same-nat"><b>{esc(letters)}</b>{esc(word[len(letters):])}</span>'
                     f'<span class="same-arrow" aria-hidden="true">→</span>'
@@ -61,7 +61,7 @@ def hero():
   <div class="hero-title">{mark}<div><h1>Diafon</h1>
     <p class="hero-tag">One alphabet for the sounds of many languages.</p></div></div>
   <div class="same">
-    <p class="same-k">One sound, /t͡ʃ/, has four spellings here. Diafon always writes it c̦.</p>
+    <p class="same-k">One sound, /t͡ʃ/, has four spellings here. Diafon always writes it c̣.</p>
     {''.join(rows)}
   </div>
   <div class="uses">{uses}</div>
@@ -76,7 +76,7 @@ def hero():
 # glyph · /reading/, coloured by the mark it wears; a cell holding a pair puts
 # voiceless (unrounded) left, voiced (rounded) right. Points are named as in
 # data/script.yaml; the chart writes the affricates with a tie.
-TIE = {'ts': 't͡s', 'dz': 'd͡z', 'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ'}
+TIE = {'ts': 't͡s', 'dz': 'd͡z', 'tʃ': 't͡ʃ', 'dʒ': 'd͡ʒ', 'tɕ': 't͡ɕ', 'dʑ': 'd͡ʑ', 'tʂ': 't͡ʂ', 'dʐ': 'd͡ʐ'}
 COMPOSED = {'c', 'ɟ', 'ɲ'}        # letters with a mark, shown where their sound sits, for orientation
 CONSONANTS = (['labial', 'dental', 'alveolar', 'postalveolar', 'palatal', 'velar', 'glottal'], [   # lips to throat
     ('stop', {'labial': 'p b', 'alveolar': 't d', 'palatal': 'c ɟ', 'velar': 'k g', 'glottal': 'ʔ'}),
@@ -84,17 +84,17 @@ CONSONANTS = (['labial', 'dental', 'alveolar', 'postalveolar', 'palatal', 'velar
     ('fricative', {'labial': 'f v', 'dental': 'θ ð', 'alveolar': 's z', 'postalveolar': 'ʃ ʒ',
                    'velar': 'x ɣ', 'glottal': 'h'}),
     ('nasal', {'labial': 'm', 'alveolar': 'n', 'palatal': 'ɲ', 'velar': 'ŋ'}),
-    ('trill · tap', {'dental': (3, 'r | ɾ')}),                        # r ṛ side by side, centred under n
-    ('approximant', {'labial': 'w', 'alveolar': 'l', 'palatal': 'j'}),     # the glides w j and the lateral l
+    ('trill · tap', {'alveolar': 'r'}),
+    ('approximant', {'labial': 'w', 'alveolar': 'l', 'palatal': 'j'}),     # the glides u̦ j and the lateral l
 ])
 # the mark a point wears -> the colour class of its edge
 MARK_CLASS = {(): 'base', ('anchor',): 'j', ('dot',): 'x', ('twodots',): 'y', ('flip',): 'c', ('underdot',): 'j'}
 MARK_GLOSS = [   # (class, on a consonant, on a vowel)
     ('base', 'no mark', 'no mark'),
-    ('j', 'the anchor: hushed or soft', 'the dot below: more open'),
-    ('x', 'the dot: a neighbouring sound', None),
+    ('j', 'the anchor: soft, and the glide of a vowel', 'the dot below: more open'),
+    ('x', 'the dot: the letter opened', None),
     ('c', None, 'the double dot: moved front or back'),
-    ('y', 'the double dot below: a sound made further back', None),
+    ('y', 'the double dot below: the tongue pulled back', None),
 ]
 
 
@@ -277,11 +277,10 @@ def consonant_chart():
 # is in the languages that write it (data/mapping.yaml), so a letter with two
 # roles shows in two rows
 ADDED = [   # (what they are, the test on (letter, marks, the language's sound))
-    ('soft sibilants', lambda l, m, ipa: m == ('dot',) and l in 'szcx'),
-    ('soft consonants', lambda l, m, ipa: m == ('anchor',)),
-    ('retroflex', lambda l, m, ipa: ipa[0] in 'ʈɖɳɭ'),
-    ('emphatic', lambda l, m, ipa: 'ˤ' in ipa),
-    ('made further back', lambda l, m, ipa: ipa[0] in 'qħʕ'),
+    ('soft, with the anchor', lambda l, m, ipa: m == ('anchor',)),
+    ('emphatic, with the double dot below', lambda l, m, ipa: 'ˤ' in ipa),
+    ('retroflex, with the double dot below', lambda l, m, ipa: m == ('twodots',) and l not in 'kh'),
+    ('made in the throat, with the double dot below', lambda l, m, ipa: m == ('twodots',)),
 ]
 
 
@@ -311,8 +310,9 @@ def added_table():
     for label, _ in ADDED:
         comps, where = rows[label]
         row([pair(letter(c), ' '.join(sorted(comps[c]))) for c in sorted(comps, key=order)], label, where)
-    # the double dot above on a consonant: the r with the tongue curled back, the glide of ü
-    for comp, label in [(script.POINTS['ɝ'], 'the r made with the tongue curled back'), (script.POINTS['ɥ'], 'the glide that goes with ü')]:
+    # the r that is a syllable's vowel, and the glides of ü and a
+    for comp, label in [(script.POINTS['ɝ'], 'the r that is its syllable\'s vowel'), (script.POINTS['ɥ'], 'the glide that goes with ü'),
+                        (script.POINTS['ʕ'], 'the glide that goes with a')]:
         sounds, where = [], set()
         for c in langs:
             for pts, reads in mapping.language_points(c).items():
@@ -322,7 +322,7 @@ def added_table():
                     where.add(short(c))
         row([pair(letter(comp), ' '.join(sorted(sounds)))], label, where)
     # the syllabic nasal before its own letter is a spelling of m and n, not a sound of its own (rule 4)
-    row([pair('m\u0308', 'm'), pair('n\u0308', 'n')], 'a nasal that is a syllable before its own letter', {'Igbo', 'Swahili'})
+    row([pair('m\u0308', 'm'), pair('n\u0308', 'n')], 'a nasal that is a syllable, before its own letter', {'Igbo', 'Swahili'})
     nasal = {short(c) for c in langs for pts in mapping.language_points(c) if any(comp == script.POINTS['ⁿ'] for comp, _ in pts)}
     row([pair(nfc(script.glyph("ⁿ")), '◌̃')], 'the nasal letter, which makes the vowel before it nasal', nasal)
     out.append('</table></div>')
@@ -339,7 +339,7 @@ def vowel_chart():
     ], cls='vt-key') + '</div>'
 
 
-# ---- the home page's first two figures: the twenty-four letters with their sounds, and the same
+# ---- the home page's first two figures: the twenty-four letters (ʼ among them) with their sounds, and the same
 # letters under each consonant mark
 ODD = 'cxj'          # read differently from what an English reader expects
 GRID = 'szcxtdnk'    # the letters every mark is shown on
@@ -351,7 +351,7 @@ def letters_figure():
 
     def tile(l):
         return (f'<span class="abc-l{" odd" if l in ODD else ""}">{ug(l)}<i>/{esc(sound(base[l]))}/</i></span>')
-    rows = [('Vowels', 'aeiou'), ('Consonants', 'bcdfghjklmnprstvwxz')]
+    rows = [('Vowels', 'aeiou'), ('Consonants', 'bcdfghjklmnprstvxzʼ')]
     assert sum(len(ls) for _, ls in rows) == 24 and all(l in base for _, ls in rows for l in ls)
     return '<div class="abc" markdown="0">' + ''.join(
         f'<div class="abc-row"><span class="abc-k">{k}</span><div class="abc-ls">{"".join(tile(l) for l in ls)}</div></div>'
