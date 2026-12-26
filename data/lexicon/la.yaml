@@ -1,6 +1,6 @@
 # Latin phrases as they live inside other languages' texts, unassimilated.
 # Read only, in the classical reading, the language's own: c and g always
-# hard, v = w, qu = kw, ae = aj, au = aw, long vowels long.
+# hard, v = u̦, qu = ku̦, ae = aj, au = au̦, long vowels long.
 code: la
 name: Latin
 kind: word
@@ -13,21 +13,21 @@ read:                    # single words: the reader works word by word
   priori: priórí
   posteriori: posteriórí
   curriculum: kurrikulum
-  vitae: wítaj
+  vitae: u̦ítaj
   status: status
-  quo: kwó
+  quo: ku̦ó
   se: sé
-  vice: wike
-  versa: wersá
+  vice: u̦ike
+  versa: u̦ersá
   ergo: ergó
   cetera: kétera
   situ: situ
-  quasi: kwasi
-  quantum: kwantum
-  aquincum: akwinkum
+  quasi: ku̦asi
+  quantum: ku̦antum
+  aquincum: aku̦inkum
   circa: kirká
   cum: kum
-  laude: lawde
+  laude: lau̦de
   summa: summá
   mater: máter
   nota: notá

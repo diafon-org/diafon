@@ -16,7 +16,7 @@ bʲ:
   glyph: b̦
   capital: B̦
   readings:
-    bʲ: [pl, ru]
+    bʲ: [pl, ro, ru]
 ts:
   letter: c
   marks: []
@@ -33,7 +33,7 @@ tɕ:
   glyph: c̦
   capital: C̦
   readings:
-    tsʲ: [uk]
+    tsʲ: [ro, uk]
     tɕ: [ja, ko, pl, ru, th, vi, zh]
 tɕː:
   letter: c
@@ -112,7 +112,7 @@ fʲ:
   glyph: f̦
   capital: F̦
   readings:
-    fʲ: [pl, ru]
+    fʲ: [pl, ro, ru]
 g:
   letter: g
   marks: []
@@ -128,7 +128,7 @@ gʲ:
   glyph: g̓
   capital: G̦
   readings:
-    gʲ: [pl, ru]
+    gʲ: [pl, ro, ru]
 ɣ:
   letter: g
   marks: [dot]
@@ -187,7 +187,7 @@ kʲ:
   glyph: k̦
   capital: K̦
   readings:
-    kʲ: [pl, ru]
+    kʲ: [pl, ro, ru]
 x:
   letter: k
   marks: [dot]
@@ -221,7 +221,7 @@ l:
   glyph: l̦
   capital: L̦
   readings:
-    lʲ: [et, ru, uk]
+    lʲ: [et, ro, ru, uk]
     ʎ: [it, pt]
 ɭ:
   letter: l
@@ -246,7 +246,7 @@ mʲ:
   glyph: m̦
   capital: M̦
   readings:
-    mʲ: [pl, ru]
+    mʲ: [pl, ro, ru]
 ⁿ:
   letter: m
   marks: [dot]
@@ -269,7 +269,7 @@ n:
   glyph: n̦
   capital: N̦
   readings:
-    nʲ: [et, ru, uk]
+    nʲ: [et, ro, ru, uk]
     ɲ: [cs, es, fr, hu, id, ig, it, pl, pt, sw, ta, vi]
 ŋ:
   letter: n
@@ -312,7 +312,7 @@ pʲ:
   glyph: p̓
   capital: P̦
   readings:
-    pʲ: [pl, ru]
+    pʲ: [pl, ro, ru]
 r:
   letter: r
   marks: []
@@ -338,7 +338,7 @@ rʲ:
   glyph: r̦
   capital: R̦
   readings:
-    rʲ: [ru, uk]
+    rʲ: [ro, ru, uk]
     r̝: [cs]
 ɽ:
   letter: r
@@ -468,7 +468,7 @@ vʲ:
   glyph: v̦
   capital: V̦
   readings:
-    vʲ: [pl, ru]
+    vʲ: [pl, ro, ru]
 dz:
   letter: x
   marks: []
@@ -516,7 +516,7 @@ z:
   glyph: z̦
   capital: Z̦
   readings:
-    zʲ: [ru, uk]
+    zʲ: [ro, ru, uk]
     ʑ: [pl]
 ʒ:
   letter: z
@@ -681,7 +681,7 @@ iː:
   glyph: ï
   capital: Ï
   readings:
-    ɨ: [pl, ro, vi, zh]
+    ɨ: [pl, ro, ru, vi, zh]
     ɯ: [ja, ko, th, tr]
 ɯː:
   letter: i

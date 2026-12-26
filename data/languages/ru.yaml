@@ -31,8 +31,8 @@ consonants:
   bʲ: M
   tʲ: M
   dʲ: M
-  kʲ: M
-  gʲ: M
+  kʲ: S       # mostly before i and e, where the place makes them
+  gʲ: S
   fʲ: M
   vʲ: M
   sʲ: M
@@ -43,6 +43,7 @@ consonants:
   rʲ: M
 vowels:
   i: L
+  ɨ: M        # ы: after a hard consonant (был), as i after a soft one (бил)
   e: L
   a: L
   o: L

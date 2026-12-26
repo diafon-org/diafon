@@ -28,12 +28,12 @@ arpabet:                     # ARPAbet -> script text (stress digits stripped)
   AA: á
   AE: ä        # TRAP, the front a (cat: kät)
   AH: a        # STRUT, stressed (sun: san); mapping.yaml: the a area's
-  AH0: ë       # the schwa: AH without stress (about: ëbawt)
+  AH0: ë       # the schwa: AH without stress (about: ëbau̦t)
   AO: ó
-  AW: aw
+  AW: au̦
   AY: aj
   B: b
-  CH: c̦
+  CH: c̣
   D: d
   DH: ḍ
   EH: e
@@ -44,28 +44,25 @@ arpabet:                     # ARPAbet -> script text (stress digits stripped)
   HH: h
   IH: i
   IY: í
-  JH: x̦
+  JH: x̣
   K: k
   L: l
   M: m
   N: n
   NG: ṇ
-  OW: ow
+  OW: ou̦
   OY: oj
   P: p
   R: r
   S: s
-  SH: ș
+  SH: ṣ
   T: t
   TH: ṭ
   UH: u
   UW: ú
   V: v
-  W: w
+  W: u̦
   Y: j
   Z: z
-  ZH: z̦
-assimilated:                 # predictable sounds the dictionary marks, written as the phoneme
-  NG:                        # ŋ before k and g: English contrasts n and ŋ nowhere there
-    before: [K, G]           # (think, finger), so it is the n; sing, singer keep ŋ
-    as: n
+  ZH: ẓ
+# ŋ is a sound of English, so it is written before k and g too (think: ṭiṇk, finger: fiṇgr̈), v2.md rule 3.

@@ -2,7 +2,7 @@
 # through a British pronunciation dictionary (Britfone, MIT licence,
 # sources/britfone.csv): Received Pronunciation, also called Standard
 # Southern British. No r after a vowel (car: ká), LOT with a short o (hot),
-# BATH with the long a (báṭ), GOAT from the schwa (go: gëw).
+# BATH with the long a (báṭ), GOAT from the schwa (go: gëu̦).
 # The dictionary's first reading of a word is taken: of a word with a weak and
 # a strong form, the weak one (to: të, of: ëv). Stress is dropped.
 # The dictionary is small (some 15,000 words): a word it lacks is read letter
@@ -49,8 +49,8 @@ ipa:                         # the dictionary's symbols -> script text (stress m
   eɪ: ej
   aɪ: aj
   ɔɪ: oj
-  aʊ: aw
-  əʊ: ëw       # GOAT
+  aʊ: au̦
+  əʊ: ëu̦       # GOAT
   ɪə: ië       # NEAR
   ɛə: eë       # SQUARE
   ʊə: uë       # CURE
@@ -60,16 +60,16 @@ ipa:                         # the dictionary's symbols -> script text (stress m
   d: d
   k: k
   g: g
-  tʃ: c̦
-  dʒ: x̦
+  tʃ: c̣
+  dʒ: x̣
   f: f
   v: v
   θ: ṭ
   ð: ḍ
   s: s
   z: z
-  ʃ: ș
-  ʒ: z̦
+  ʃ: ṣ
+  ʒ: ẓ
   h: h
   m: m
   n: n
@@ -77,8 +77,5 @@ ipa:                         # the dictionary's symbols -> script text (stress m
   l: l
   ɹ: r
   j: j
-  w: w
-assimilated:                 # as en.yaml: ŋ before k and g is the n
-  ŋ:
-    before: [k, g]
-    as: n
+  w: u̦
+# as en.yaml: ŋ is written before k and g too

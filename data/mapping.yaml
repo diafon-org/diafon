@@ -335,11 +335,13 @@ shares:
   ʑ:
     ʑ: primary
     zʲ:
+      ro: the soft z at a word's end (verzi)
       ru: зь; the soft z
       uk: зь; the soft z, beside the hush ж (ẓ)
   tɕ:
     tɕ: primary
     tsʲ:
+      ro: ți; the soft ts at a word's end (frați)
       uk: ць; the soft ts, beside the hush ч (c̣)
   x:
     x: primary
@@ -393,6 +395,7 @@ shares:
     ɲ: primary
     nʲ:
       et: the soft n; one phoneme with ɲ
+      ro: the soft n at a word's end (ani)
       ru: нь; the soft n
       uk: нь; the soft n
   rʲ:
@@ -403,6 +406,7 @@ shares:
     ʎ: primary
     lʲ:
       et: the soft l
+      ro: the soft l at a word's end (școli)
       ru: ль, the soft l
       uk: ль, the soft l
   ŋ:

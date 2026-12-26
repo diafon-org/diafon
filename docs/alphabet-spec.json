@@ -165,6 +165,7 @@
    "readings": {
     "bʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -207,6 +208,7 @@
    "capital": "C̦",
    "readings": {
     "tsʲ": [
+     "ro",
      "uk"
     ],
     "tɕ": [
@@ -436,6 +438,7 @@
    "readings": {
     "fʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -485,6 +488,7 @@
    "readings": {
     "gʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -680,6 +684,7 @@
    "readings": {
     "kʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -789,6 +794,7 @@
    "readings": {
     "lʲ": [
      "et",
+     "ro",
      "ru",
      "uk"
     ],
@@ -870,6 +876,7 @@
    "readings": {
     "mʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -942,6 +949,7 @@
    "readings": {
     "nʲ": [
      "et",
+     "ro",
      "ru",
      "uk"
     ],
@@ -1077,6 +1085,7 @@
    "readings": {
     "pʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -1150,6 +1159,7 @@
    "capital": "R̦",
    "readings": {
     "rʲ": [
+     "ro",
      "ru",
      "uk"
     ],
@@ -1514,6 +1524,7 @@
    "readings": {
     "vʲ": [
      "pl",
+     "ro",
      "ru"
     ]
    }
@@ -1638,6 +1649,7 @@
    "capital": "Z̦",
    "readings": {
     "zʲ": [
+     "ro",
      "ru",
      "uk"
     ],
@@ -2122,6 +2134,7 @@
     "ɨ": [
      "pl",
      "ro",
+     "ru",
      "vi",
      "zh"
     ],
@@ -8922,6 +8935,78 @@
      ],
      "frequency": "M"
     },
+    "pʲ": {
+     "points": [
+      "pʲ"
+     ],
+     "frequency": "S"
+    },
+    "bʲ": {
+     "points": [
+      "bʲ"
+     ],
+     "frequency": "S"
+    },
+    "mʲ": {
+     "points": [
+      "mʲ"
+     ],
+     "frequency": "S"
+    },
+    "fʲ": {
+     "points": [
+      "fʲ"
+     ],
+     "frequency": "S"
+    },
+    "vʲ": {
+     "points": [
+      "vʲ"
+     ],
+     "frequency": "S"
+    },
+    "nʲ": {
+     "points": [
+      "ɲ"
+     ],
+     "frequency": "S"
+    },
+    "lʲ": {
+     "points": [
+      "ʎ"
+     ],
+     "frequency": "S"
+    },
+    "rʲ": {
+     "points": [
+      "rʲ"
+     ],
+     "frequency": "S"
+    },
+    "tsʲ": {
+     "points": [
+      "tɕ"
+     ],
+     "frequency": "S"
+    },
+    "zʲ": {
+     "points": [
+      "ʑ"
+     ],
+     "frequency": "S"
+    },
+    "kʲ": {
+     "points": [
+      "kʲ"
+     ],
+     "frequency": "S"
+    },
+    "gʲ": {
+     "points": [
+      "gʲ"
+     ],
+     "frequency": "S"
+    },
     "i": {
      "points": [
       "i"
@@ -9123,13 +9208,13 @@
      "points": [
       "kʲ"
      ],
-     "frequency": "M"
+     "frequency": "S"
     },
     "gʲ": {
      "points": [
       "gʲ"
      ],
-     "frequency": "M"
+     "frequency": "S"
     },
     "fʲ": {
      "points": [
@@ -9184,6 +9269,12 @@
       "i"
      ],
      "frequency": "L"
+    },
+    "ɨ": {
+     "points": [
+      "ɯ"
+     ],
+     "frequency": "M"
     },
     "e": {
      "points": [
@@ -10775,7 +10866,7 @@
    "long": "double",
    "points": {},
    "caps": {},
-   "sample": "wan kíbórd, wan skript, mení längwëx̦ëz",
+   "sample": "u̦an kíbórd, u̦an skript, mení läṇgu̦ëx̣ëz",
    "read": {},
    "before_i": {},
    "i_softens": false,
@@ -10790,7 +10881,7 @@
    "long": "double",
    "points": {},
    "caps": {},
-   "sample": "wan kíbód, wan skript, meni längwix̦iz",
+   "sample": "u̦an kíbód, u̦an skript, meni läṇgu̦ix̣iz",
    "read": {},
    "before_i": {},
    "i_softens": false,
@@ -11369,7 +11460,7 @@
    "long": "double",
    "points": {},
    "caps": {},
-   "sample": "niˇ ḳawˇ, șïˋ c̣ieˋ",
+   "sample": "niˇ ḳau̦ˇ, s̤ïˋ c̦ieˋ",
    "read": {},
    "before_i": {},
    "i_softens": false,
@@ -11386,14 +11477,14 @@
    "loans": false,
    "foreign": null,
    "lengthen": {},
-   "sample": "wan kíbórd, wan skript, mení längwëx̦ëz",
+   "sample": "u̦an kíbórd, u̦an skript, mení läṇgu̦ëx̣ëz",
    "output": true,
    "sizes": {
     "read": 126053,
-    "write": 115001
+    "write": 115027
    },
    "file": "data/lexicon/en.json",
-   "sha256": "cf56b8960e007b83d36e7925ba33119d5b9679fb7764a46f24b761ac9d40b08f"
+   "sha256": "0e37d8895d64fed879766ba6e2580d217dfa912a4cf39e1166bc3897f83acdb7"
   },
   "en-gb": {
    "name": "English",
@@ -11402,14 +11493,14 @@
    "loans": false,
    "foreign": null,
    "lengthen": {},
-   "sample": "wan kíbód, wan skript, meni längwix̦iz",
+   "sample": "u̦an kíbód, u̦an skript, meni läṇgu̦ix̣iz",
    "output": true,
    "sizes": {
     "read": 15219,
     "write": 15411
    },
    "file": "data/lexicon/en-gb.json",
-   "sha256": "7b679c8f2834c10a1b3edc545535ccf988f406d7a5b4a370f4c7eb8708c2dbdc"
+   "sha256": "8483b0ffe1845f2662a743efd1b5ed12101db8e785468d2020eb3ef4ed7ef9bc"
   },
   "hu": {
    "name": "Hungarian",
@@ -11429,7 +11520,7 @@
     "native": 84834
    },
    "file": "data/lexicon/hu.json",
-   "sha256": "c2ef19a3a9ce33d27ccc63b0d0d7ba4988d53db221218858a3e7f00082420a88"
+   "sha256": "d831b42e75de845094545a895f2c4f2813fd987faf38309cf971e00b836d5b8f"
   },
   "la": {
    "name": "Latin",
@@ -11445,7 +11536,7 @@
     "write": 27
    },
    "file": "data/lexicon/la.json",
-   "sha256": "423286ae8a712c3060aedd4627fe15791e18ac78e145a79571d58c80605d0816"
+   "sha256": "1dbed400afe362348913fbe6810a89166d4f52d79bcdfc31a6ddb97b92634500"
   },
   "loans": {
    "name": "Loans",
@@ -11458,10 +11549,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41340
+    "write": 41342
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "128e053c15efa53708df1c720803a60d8a0d276c7c1b62ec0bab7102e89e12c4"
+   "sha256": "43a86f18221abfc9bb88bcff3d218e83f111d1d2ade50d277aae7e3a686d250d"
   },
   "zh": {
    "name": "Mandarin",
@@ -11470,7 +11561,7 @@
    "loans": false,
    "foreign": null,
    "lengthen": {},
-   "sample": "niˇ ḳawˇ, șïˋ c̣ieˋ",
+   "sample": "niˇ ḳau̦ˇ, s̤ïˋ c̦ieˋ",
    "output": true,
    "sizes": {
     "read": 404,
@@ -11478,7 +11569,7 @@
     "choices": 1384
    },
    "file": "data/lexicon/zh.json",
-   "sha256": "5146723090ba6ae8bff6b47c2b4ec7218136ac694060f9794763412cb708bf13"
+   "sha256": "a5f5a3ecd275d1939f84ffa6aa25c8fb3ef97a5cb6ff01bd99ca000a03daf0d1"
   }
  },
  "vectors": {
@@ -16997,7 +17088,7 @@
        "raw": "!"
       }
      ],
-     "Shun1, șok!"
+     "Șan1, șok!"
     ],
     [
      [
@@ -17014,7 +17105,7 @@
        "caps": true
       }
      ],
-     "SHUN"
+     "ȘAN"
     ],
     [
      [
@@ -17379,9 +17470,7 @@
     ],
     [
      [
-      {
-       "raw": "w"
-      },
+      "w",
       "a",
       "n",
       {
@@ -17399,9 +17488,7 @@
       {
        "raw": " "
       },
-      {
-       "raw": "w"
-      },
+      "w",
       "a",
       "n",
       {
@@ -17428,13 +17515,11 @@
       },
       "l",
       "æ",
-      "n",
+      "ŋ",
       "g",
-      {
-       "raw": "w"
-      },
+      "w",
       "ɤ",
-      "dʑ",
+      "dʒ",
       "ɤ",
       "z"
      ],
@@ -17460,7 +17545,7 @@
       "aː",
       "r"
      ],
-     "shock sép n̦ár"
+     "șok sép n̦ár"
     ],
     [
      [
@@ -17486,7 +17571,7 @@
        "raw": "!"
       }
      ],
-     "Shun1, shock!"
+     "Șan1, șok!"
     ],
     [
      [
@@ -17503,7 +17588,7 @@
        "caps": true
       }
      ],
-     "SHUN"
+     "ȘAN"
     ],
     [
      [
@@ -17868,9 +17953,7 @@
     ],
     [
      [
-      {
-       "raw": "w"
-      },
+      "w",
       "a",
       "n",
       {
@@ -17887,9 +17970,7 @@
       {
        "raw": " "
       },
-      {
-       "raw": "w"
-      },
+      "w",
       "a",
       "n",
       {
@@ -17916,13 +17997,11 @@
       },
       "l",
       "æ",
-      "n",
+      "ŋ",
       "g",
-      {
-       "raw": "w"
-      },
+      "w",
       "i",
-      "dʑ",
+      "dʒ",
       "i",
       "z"
      ],
@@ -20164,7 +20243,7 @@
        "raw": "!"
       }
      ],
-     "Shun1, șok!"
+     "Șan1, șok!"
     ],
     [
      [
@@ -20181,7 +20260,7 @@
        "caps": true
       }
      ],
-     "SHUN"
+     "ȘAN"
     ],
     [
      [
@@ -25710,7 +25789,7 @@
        "raw": "!"
       }
      ],
-     "Shān, șok!"
+     "Șan1, șok!"
     ],
     [
      [
@@ -25727,7 +25806,7 @@
        "caps": true
       }
      ],
-     "SHAN"
+     "ȘAN"
     ],
     [
      [
@@ -25865,7 +25944,7 @@
        "tones": "1"
       }
      ],
-     "c̦i3 shǐ zhī"
+     "jǐ șï3 c̦ï1"
     ],
     [
      [
@@ -26103,10 +26182,8 @@
       "x",
       "a",
       {
-       "raw": "w"
-      },
-      {
-       "raw": "ˇ"
+       "p": "w",
+       "tones": "3"
       },
       {
        "raw": ","
@@ -26114,7 +26191,7 @@
       {
        "raw": " "
       },
-      "ɕ",
+      "ʂ",
       {
        "p": "ɯ",
        "tones": "4"
@@ -26122,14 +26199,14 @@
       {
        "raw": " "
       },
-      "tʃ",
+      "tɕ",
       "i",
       {
        "p": "e",
        "tones": "4"
       }
      ],
-     "nǐ haoˇ, shì jiè"
+     "nǐ hǎo, shì jiè"
     ]
    ]
   },
@@ -27312,7 +27389,7 @@
      ]
     ],
     [
-     "Shun1, șok!",
+     "Șan1, șok!",
      [
       {
        "p": "ɕ",
@@ -27338,7 +27415,7 @@
      ]
     ],
     [
-     "SHUN",
+     "ȘAN",
      [
       {
        "p": "ɕ",
@@ -30252,7 +30329,7 @@
     "sok szép nyár, hosszú alma",
     "stage:hu",
     "stage:en-gb",
-    "ṣok sép n̦ár, hossú alma"
+    "shock sép n̦ár, hossú alma"
    ],
    [
     "sok szép nyár, hosszú alma",
@@ -30570,13 +30647,13 @@
     "Șanˉ, șok!",
     "script",
     "stage:hu",
-    "Shun1, șok!"
+    "Șan1, șok!"
    ],
    [
     "ȘAN",
     "script",
     "stage:hu",
-    "SHUN"
+    "ȘAN"
    ],
    [
     "G̦ P̦ G̤ T̤ Ü Șș C̤h Á",
@@ -30777,12 +30854,12 @@
     [
      "en",
      "quick",
-     "kwik"
+     "ku̦ik"
     ],
     [
      "en",
      "Shakespeare",
-     "Șejkspír"
+     "Ṣejkspír"
     ],
     [
      "en",
@@ -30817,7 +30894,7 @@
     [
      "en",
      "about",
-     "ëbawt"
+     "ëbau̦t"
     ],
     [
      "en-gb",
@@ -30857,7 +30934,7 @@
     [
      "en-gb",
      "go",
-     "gëw"
+     "gëu̦"
     ],
     [
      "en-gb",
@@ -30882,22 +30959,22 @@
     [
      "zh",
      "hao3",
-     "ḳawˇ"
+     "ḳau̦ˇ"
     ],
     [
      "zh",
      "Ni3hao3",
-     "Niˇḳawˇ"
+     "Niˇḳau̦ˇ"
     ],
     [
      "zh",
      "nihao",
-     "niḳaw"
+     "niḳau̦"
     ],
     [
      "zh",
      "you",
-     "iow"
+     "iou̦"
     ],
     [
      "zh",
@@ -30907,17 +30984,17 @@
     [
      "zh",
      "zhong1",
-     "c̦uṇˉ"
+     "c̤uṇˉ"
     ],
     [
      "zh",
      "xi1",
-     "ṣiˉ"
+     "șiˉ"
     ],
     [
      "zh",
      "shi4",
-     "șïˋ"
+     "s̤ïˋ"
     ],
     [
      "zh",
@@ -30932,17 +31009,17 @@
     [
      "zh",
      "Nǐhǎo",
-     "Niˇḳawˇ"
+     "Niˇḳau̦ˇ"
     ],
     [
      "zh",
      "zhōngguó",
-     "c̦uṇˉkuoˊ"
+     "c̤uṇˉkuoˊ"
     ],
     [
      "zh",
      "Xī'ān",
-     "Ṣiˉanˉ"
+     "Șiˉanˉ"
     ],
     [
      "zh",
@@ -30967,7 +31044,7 @@
     [
      "zh",
      "BĚIJĪNG",
-     "PEJˇC̣IṆˉ"
+     "PEJˇC̦IṆˉ"
     ],
     [
      "la",
@@ -30977,12 +31054,12 @@
     [
      "la",
      "vitae",
-     "wítaj"
+     "u̦ítaj"
     ],
     [
      "la",
      "quo",
-     "kwó"
+     "ku̦ó"
     ],
     [
      "hu",
@@ -31074,7 +31151,7 @@
     [
      "en-gb",
      "gëw",
-     "go"
+     null
     ],
     [
      "en-gb",
@@ -31133,17 +31210,17 @@
     [
      "zh",
      "ḳaw",
-     "hao"
+     null
     ],
     [
      "zh",
      "c̤uṇ",
-     null
+     "zhong"
     ],
     [
      "zh",
      "s̤ï",
-     null
+     "shi"
     ],
     [
      "zh",
@@ -31178,7 +31255,7 @@
     [
      "zh",
      "Ṣiˉ",
-     "Xī"
+     null
     ],
     [
      "zh",
@@ -31200,7 +31277,7 @@
     [
      "hu",
      "house",
-     "haws"
+     "hau̦s"
     ],
     [
      "hu",
@@ -31230,12 +31307,12 @@
     [
      "hu",
      "show",
-     "șow"
+     "ṣou̦"
     ],
     [
      "hu",
      "think",
-     "ṭink"
+     "ṭiṇk"
     ],
     [
      "hu",
@@ -31265,7 +31342,7 @@
     [
      "hu",
      "jamaicai",
-     "x̦ëmejkëi"
+     "x̣ëmejkëi"
     ],
     [
      "hu",
@@ -31280,7 +31357,7 @@
     [
      "hu",
      "Jamaicában",
-     "X̦ëmejkëban"
+     "X̣ëmejkëban"
     ],
     [
      "hu",
@@ -31295,12 +31372,12 @@
     [
      "hu",
      "franchise",
-     "fränc̦ajz"
+     "fränc̣ajz"
     ],
     [
      "hu",
      "chat",
-     "c̦ät"
+     "c̣ät"
     ],
     [
      "hu",
@@ -31375,7 +31452,7 @@
     [
      "hu",
      "ocho",
-     "oc̦o"
+     "oc̣o"
     ]
    ],
    "choices": [
@@ -31392,14 +31469,18 @@
     ],
     [
      "ḳawˇ",
-     [
-      "好",
-      "郝"
-     ]
+     []
     ],
     [
      "c̤uṇˉ",
-     []
+     [
+      "中",
+      "钟",
+      "鐘",
+      "终",
+      "終",
+      "忠"
+     ]
     ],
     [
      "kuoˊ",
@@ -31414,7 +31495,14 @@
     ],
     [
      "s̤ïˋ",
-     []
+     [
+      "是",
+      "事",
+      "世",
+      "市",
+      "似",
+      "式"
+     ]
     ],
     [
      "zzzˉ",
@@ -31430,12 +31518,12 @@
     [
      "stage:hu",
      "Meeting, like, house, taxi, ad hoc, team, tagja, Facebook.",
-     "Mítiṇ, lajk, haws, täksí, ad hok, tím, tagja, Fejsbuk."
+     "Mítiṇ, lajk, hau̦s, täksí, ad hok, tím, tagja, Fejsbuk."
     ],
     [
      "stage:hu",
      "Jamaicai franchise-ba, akinek traumái; Bach, pech, technika, chat.",
-     "X̦ëmejkëi fränc̦ajz-ba, akinek traumái; Baḳ, peh, technika, c̦ät."
+     "X̣ëmejkëi fränc̣ajz-ba, akinek traumái; Baḳ, peh, technika, c̣ät."
     ],
     [
      "stage:hu",
@@ -31445,7 +31533,7 @@
     [
      "stage:hu",
      "Cudjoe East, Ocho Rios.",
-     "Këx̦ow Íst, Oc̦o Ríows."
+     "Këx̣ou̦ Íst, Oc̣o Ríou̦s."
     ],
     [
      "stage:hu",
@@ -31455,47 +31543,47 @@
     [
      "stage:en",
      "The quick brown fox jumps over the lazy dog.",
-     "Ḍë kwik brawn fáks x̦amps owvr̈ ḍë lejzí dóg."
+     "Ḍë ku̦ik brau̦n fáks x̣amps ou̦vr̈ ḍë lejzí dóg."
     ],
     [
      "stage:en",
      "Shakespeare wrote Hamlet; Diafon reads it.",
-     "Șejkspír rowt Hämlët; Diafon rídz it."
+     "Ṣejkspír rou̦t Hämlët; Diafon rídz it."
     ],
     [
      "stage:en",
      "The apple, the hour, the university, the earth; THE END. The, apple.",
-     "Ḍi äpël, ḍi awr̈, ḍë júnëvr̈sëtí, ḍi r̈ṭ; ḌI END. Ḍë, äpël."
+     "Ḍi äpël, ḍi au̦r̈, ḍë júnëvr̈sëtí, ḍi r̈ṭ; ḌI END. Ḍë, äpël."
     ],
     [
      "stage:en-gb",
      "The car is hot; go near the nurse.",
-     "Ḍë ká iz hot; gëw nië ḍë ne̋s."
+     "Ḍë ká iz hot; gëu̦ nië ḍë ne̋s."
     ],
     [
      "stage:en-gb",
      "Water after the bath.",
-     "wÓtë áftë ḍë báṭ."
+     "U̦ótë áftë ḍë báṭ."
     ],
     [
      "stage:en-gb",
      "The apple, the hour, the university; to eat, to go. The end.",
-     "Ḍi äpël, ḍi awë, ḍë júnive̋siti; tu ít, të gëw. Ḍi end."
+     "Ḍi äpël, ḍi au̦ë, ḍë júnive̋siti; tu ít, të gëu̦. Ḍi end."
     ],
     [
      "stage:zh",
      "Ni3 hao3, shi4 jie4!",
-     "Niˇ ḳawˇ, șïˋ c̣ieˋ!"
+     "Niˇ ḳau̦ˇ, s̤ïˋ c̦ieˋ!"
     ],
     [
      "stage:zh",
      "nihao ma",
-     "niḳaw ma"
+     "niḳau̦ ma"
     ],
     [
      "stage:zh",
      "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ.",
-     "Niˇ ḳawˇ, șïˋc̣ieˋ! Ṣiˉanˉ, Pejˇc̣iṇˉ ḳuanˉiṇˊ niˇ."
+     "Niˇ ḳau̦ˇ, s̤ïˋc̦ieˋ! Șiˉanˉ, Pejˇc̦iṇˉ ḳuanˉiṇˊ niˇ."
     ]
    ],
    "roundtrip": [
@@ -31552,7 +31640,7 @@
     [
      "stage:en-gb",
      "Water after the bath.",
-     "wÓtë after the bath."
+     "Water after the bath."
     ],
     [
      "stage:en-gb",
@@ -31562,17 +31650,17 @@
     [
      "stage:zh",
      "Ni3 hao3, shi4 jie4!",
-     "Nǐ haoˇ, shì jiè!"
+     "Nǐ hǎo, shì jiè!"
     ],
     [
      "stage:zh",
      "nihao ma",
-     "niḳaw ma"
+     "niḳau̦ ma"
     ],
     [
      "stage:zh",
      "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ.",
-     "Nǐ haoˇ, shìjiè! Xī'ān, Běijīng huānyíng nǐ."
+     "Nǐ hǎo, shìjiè! Xī'ān, Běijīng huānyíng nǐ."
     ]
    ],
    "detect": [

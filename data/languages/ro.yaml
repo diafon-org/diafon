@@ -28,6 +28,19 @@ consonants:
   r: L
   j: M
   w: M
+  # the soft consonants at a word's end, the plural and the second person (lup, lupi [lupʲ]; an, ani [anʲ])
+  pʲ: S
+  bʲ: S
+  mʲ: S
+  fʲ: S
+  vʲ: S
+  nʲ: S
+  lʲ: S
+  rʲ: S
+  tsʲ: S
+  zʲ: S
+  kʲ: S
+  gʲ: S
 vowels:
   i: L
   e: L
