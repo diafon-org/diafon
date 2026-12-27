@@ -1,30 +1,33 @@
 # diafon-v2: the Diafon typing for version 2 of the alphabet (v2.md). Every
 # letter on a plain keyboard, with three operator keys: y, q and w, the
-# three letters the alphabet leaves out. One key, one mark, on every letter.
+# three letters the alphabet leaves out. An operator applies to the letter
+# before it, and each letter has one key sequence.
 #
 # The marks
 # - y is the anchor: ty ț, sy ș, ny n̦. On a vowel it makes the glide: uy u̦,
-#   uwy ü̦, ay a̦; iy is j, which has its own key too.
-# - q is the dot: tq ṭ, kq ḳ, sq ṣ, nq ṇ, mq ṃ; on a vowel eq ẹ, oq ọ.
-# - w is the two dots, below a consonant (tw t̤, sw s̤, kw k̤, hw h̤) and above
-#   a vowel (uw ü, ow ö, ew ë, iw ï).
-# - The two dots above a consonant, the syllable's vowel, are qw: nqw n̈,
-#   mqw m̈. Where q alone would write nothing it is enough: rq r̈, lq l̈
-#   (rqw and lqw write the same).
-# Length
-# - A letter typed twice is the long one, a vowel too: tt, aa á. An operator
-#   after it applies to both: ssq ṣṣ, oow ő, eeq ẹ́. The anchor on a doubled
-#   vowel takes the second only, the glide after its own vowel: saayala is
-#   saa̦ala, huuya huu̦a. The long glide is the glide twice: auyuyal au̦u̦al.
+#   uwy ü̦, ay a̦. (j is its own key.)
+# - w is the two dots above: on a vowel uw ü, ow ö, aw ä, ew ë, iw ï; on
+#   r l m n the syllable's vowel, rw r̈, lw l̈, mw m̈, nw n̈.
+# - q is the dot on a consonant (tq ṭ, kq ḳ, sq ṣ, nq ṇ, mq ṃ) and the acute
+#   on a vowel, the long one: aq á, owq ő, uwq ű.
+# - qw is the two dots below, on every consonant that takes them: tqw t̤,
+#   sqw s̤, kqw k̤, hqw h̤, nqw n̤, rqw r̤, lqw l̤.
+# - The dot below a vowel is qy, and long qw: eqy ẹ, oqy ọ, iqy ị, uqy ụ;
+#   eqw ẹ́, oqw ọ́. (owq is ő, oqw ọ́: the order tells.)
+# - hq is the letter ʼ; the apostrophe key is the plain apostrophe.
+# Doubled letters
+# - A doubled consonant is the long one, and a mark below applies to both:
+#   tt, nny n̦n̦, ssq ṣṣ, ttqw t̤t̤. The two dots above take the last letter
+#   only: rrw is r and r̈ (bearer berrw).
+# - A third letter parts the two: after three of the same consonant a mark
+#   below takes the last only, and two letters stand: tttq is t and ṭ.
+# - A vowel is not doubled into one letter: aa is a and a, aay a and a̦,
+#   oow o and ö. The long glide is the glide twice: uyuy.
 # Everything else
-# - The apostrophe is the letter ʼ.
-# - A doubled operator is the plain letter: syy is sy. An operator with
-#   nothing to apply to, or one the letter does not take, is the plain
-#   letter too: you, quick, bq.
-# - The separator, the semicolon, after a letter closes it and writes
-#   nothing when a letter, an operator or a digit follows: sato;oja is
-#   satooja, hoo;oo hóó, ni;3 ni3, s;y sy. Before a space, a line's end or
-#   any other sign it is the semicolon.
+# - An operator the letter does not take stands as its own letter (tw, bq,
+#   rq, ey), and so does one with nothing to apply to: we, you, quick.
+# - A doubled operator is the plain letter, after any letter: syy is sy,
+#   tww is tw, oww is ow.
 # - A digit after a letter is its tone (ni3); doubled, it is the plain
 #   digit (h22o is h2o). Two digits after a letter are a number, as typed
 #   (M61). A digit anywhere else is the digit.
@@ -37,93 +40,104 @@ alphabet: 2
 segment:
   kind: key-table
   operators: yqw
-  double: long              # a doubled letter key: the long letter
-  doubling: all             # vowels too (aa á)
+  double: long              # a doubled consonant key: the long letter
+  last: flip                # a mark that takes the last letter only of a doubled consonant (rrw: r and r̈)
+  third: true               # three of the same consonant and a mark: the mark takes the last, two letters stand
   escape: double            # a doubled operator: the plain letter
-  separator: ";"            # closes the letter before it, writes nothing
   zero: false               # no 0 escape
 case: base
 commit: segment
 tones: digits             # a digit after a letter is its tone number
 
 keys:
-  p: p                        # p
-  py: pʲ                      # p̓
-  b: b                        # b
-  by: bʲ                      # b̦
-  t: t                        # t
-  ty: c                       # ț
-  tq: θ                       # ṭ
-  tw: ʈ                       # t̤
-  d: d                        # d
-  dy: ɟ                       # d̦
-  dq: ð                       # ḍ
-  dw: ɖ                       # d̤
-  k: k                        # k
-  ky: kʲ                      # k̦
-  kq: x                       # ḳ
-  kw: q                       # k̤
-  g: g                        # g
-  gy: gʲ                      # g̓
-  gq: ɣ                       # ġ
-  f: f                        # f
-  fy: fʲ                      # f̦
-  v: v                        # v
-  vy: vʲ                      # v̦
-  s: s                        # s
-  sy: ɕ                       # ș
-  sq: ʃ                       # ṣ
-  sw: ʂ                       # s̤
-  z: z                        # z
-  zy: ʑ                       # z̦
-  zq: ʒ                       # ẓ
-  zw: ʐ                       # z̤
-  c: ts                       # c
-  cy: tɕ                      # c̦
-  cq: tʃ                      # c̣
-  cw: tʂ                      # c̤
-  x: dz                       # x
-  xy: dʑ                      # x̦
-  xq: dʒ                      # x̣
-  xw: dʐ                      # x̤
-  h: h                        # h
-  hw: ħ                       # h̤
-  m: m                        # m
-  my: mʲ                      # m̦
-  mq: ⁿ                       # ṃ
-  mqw: m+flip                 # m̈
-  n: n                        # n
-  ny: ɲ                       # n̦
-  nq: ŋ                       # ṇ
-  nw: ɳ                       # n̤
-  nqw: n+flip                 # n̈
-  l: l                        # l
-  ly: ʎ                       # l̦
-  lw: ɭ                       # l̤
-  lq: l+flip                  # l̈
-  lqw: {to: l+flip, alias: true}
-  r: r                        # r
-  ry: rʲ                      # r̦
-  rw: ɽ                       # r̤
-  rq: ɝ                       # r̈
-  rqw: {to: ɝ, alias: true}
-  j: j                        # j
-  "'": ʔ                      # ʼ
-  a: a                        # a
-  ay: ʕ                       # a̦
-  aw: æ                       # ä
-  e: e                        # e
-  ew: ɤ                       # ë
-  eq: ɛ                       # ẹ
-  i: i                        # i
-  iy: {to: j, alias: true}    # j
-  iw: ɯ                       # ï
-  iq: ɪ                       # ị
-  o: o                        # o
-  ow: ø                       # ö
-  oq: ɔ                       # ọ
-  u: u                        # u
-  uy: w                       # u̦
-  uw: y                       # ü
-  uwy: ɥ                      # ü̦
-  uq: ʊ                       # ụ
+  p:    p           # p
+  py:   pʲ          # p̓
+  b:    b           # b
+  by:   bʲ          # b̦
+  t:    t           # t
+  ty:   c           # ț
+  tq:   θ           # ṭ
+  tqw:  ʈ           # t̤
+  d:    d           # d
+  dy:   ɟ           # d̦
+  dq:   ð           # ḍ
+  dqw:  ɖ           # d̤
+  k:    k           # k
+  ky:   kʲ          # k̦
+  kq:   x           # ḳ
+  kqw:  q           # k̤
+  g:    g           # g
+  gy:   gʲ          # g̓
+  gq:   ɣ           # ġ
+  f:    f           # f
+  fy:   fʲ          # f̦
+  v:    v           # v
+  vy:   vʲ          # v̦
+  s:    s           # s
+  sy:   ɕ           # ș
+  sq:   ʃ           # ṣ
+  sqw:  ʂ           # s̤
+  z:    z           # z
+  zy:   ʑ           # z̦
+  zq:   ʒ           # ẓ
+  zqw:  ʐ           # z̤
+  c:    ts          # c
+  cy:   tɕ          # c̦
+  cq:   tʃ          # c̣
+  cqw:  tʂ          # c̤
+  x:    dz          # x
+  xy:   dʑ          # x̦
+  xq:   dʒ          # x̣
+  xqw:  dʐ          # x̤
+  h:    h           # h
+  hq:   ʔ           # ʼ
+  hqw:  ħ           # h̤
+  m:    m           # m
+  my:   mʲ          # m̦
+  mq:   ⁿ           # ṃ
+  mw:   m+flip      # m̈
+  n:    n           # n
+  ny:   ɲ           # n̦
+  nq:   ŋ           # ṇ
+  nw:   n+flip      # n̈
+  nqw:  ɳ           # n̤
+  l:    l           # l
+  ly:   ʎ           # l̦
+  lw:   l+flip      # l̈
+  lqw:  ɭ           # l̤
+  r:    r           # r
+  ry:   rʲ          # r̦
+  rw:   ɝ           # r̈
+  rqw:  ɽ           # r̤
+  j:    j           # j
+  a:    a           # a
+  aq:   aː          # á
+  aw:   æ           # ä
+  awq:  æː          # a̋
+  ay:   ʕ           # a̦
+  e:    e           # e
+  eq:   eː          # é
+  ew:   ɤ           # ë
+  ewq:  ɤː          # e̋
+  eqy:  ɛ           # ẹ
+  eqw:  ɛː          # ẹ́
+  i:    i           # i
+  iq:   iː          # í
+  iw:   ɯ           # ï
+  iwq:  ɯː          # i̋
+  iqy:  ɪ           # ị
+  iqw:  ɪː          # ị́
+  o:    o           # o
+  oq:   oː          # ó
+  ow:   ø           # ö
+  owq:  øː          # ő
+  oqy:  ɔ           # ọ
+  oqw:  ɔː          # ọ́
+  u:    u           # u
+  uq:   uː          # ú
+  uw:   y           # ü
+  uwq:  yː          # ű
+  uy:   w           # u̦
+  uwy:  ɥ           # ü̦
+  uqy:  ʊ           # ụ
+  uqw:  ʊː          # ụ́

@@ -144,10 +144,10 @@ enum SessionCheck {
         }
         for mode in modes {   // emoji: the word typed is tracked, and a picked emoji takes its place
             let ed = StringEditor(), s = session(ed, mode)
-            for c in "ok haart" { s.type(c) }
-            expect(s.word == "haart", "word \(mode): \(s.word.debugDescription)")
+            for c in "ok haqrt" { s.type(c) }
+            expect(s.word == "haqrt", "word \(mode): \(s.word.debugDescription)")
             s.backspace()
-            expect(s.word == "haar", "word after backspace \(mode): \(s.word.debugDescription)")
+            expect(s.word == "haqr", "word after backspace \(mode): \(s.word.debugDescription)")
             s.type("t")
             s.pick("❤️")
             expect(ed.display == "ok ❤️" && ed.marked.isEmpty && s.pending.isEmpty && s.word.isEmpty,

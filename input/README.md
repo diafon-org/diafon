@@ -33,29 +33,31 @@ tests/             the profiles, the JavaScript, the lessons, the Apple core,
 ## The typing: diafon-v2
 
 Every letter of the alphabet on a plain keyboard, with three operator keys:
-`y`, `q` and `w`, the letters the alphabet leaves out. The apostrophe key
-is the letter ʼ. It writes every language of the alphabet in full.
+`y`, `w` and `q`, the letters the alphabet leaves out. An operator marks the
+letter before it, and each letter has one key sequence. It writes every
+language of the alphabet in full.
 
-| | `y` | `q` | `w` |
+| Keys | Mark | Consonant | Vowel |
 |---|---|---|---|
-| consonant | anchor: `sy` ș | dot: `sq` ṣ | double dot below: `sw` s̤ |
-| vowel | anchor, its glide: `uy` u̦ | dot below: `eq` ẹ | double dot above: `uw` ü |
+| `y` | anchor | `sy` ș, `ny` n̦ | its glide: `uy` u̦, `ay` a̦ |
+| `w` | double dot above | on r l m n: `rw` r̈, `nw` n̈ | `uw` ü, `ow` ö |
+| `q` | dot; on a vowel the acute | `sq` ṣ, `tq` ṭ, `nq` ṇ | long: `aq` á, `owq` ő |
+| `qw` | double dot below | `tqw` t̤, `sqw` s̤, `nqw` n̤ | |
+| `qy`, `qw` | dot below a vowel | | `eqy` ẹ, long `eqw` ẹ́ |
 
-- A doubled letter is the long one, a vowel too: `aa` á, `ss` ss. An
-  operator after it applies to both: `oow` ő, `ssy` șș. The anchor on a
-  doubled vowel takes the second letter only: `saayala` saa̦ala; the long
-  glide is the glide twice, `uyuy`.
-- The double dot above a consonant: `q` on r and l (`rq` r̈, `lq` l̈), `qw`
-  on m and n (`mqw` m̈, `nqw` n̈), where `nq` is ṇ and `mq` is ṃ.
+- The letter ʼ is `hq`; the apostrophe key is the plain apostrophe.
+- A doubled consonant is the long one, and a mark below applies to both:
+  `nny` n̦n̦, `ttqw` t̤t̤. The double dot above takes the last letter only:
+  `rrw` rr̈. Three of the same consonant and a mark below are two letters,
+  the mark on the last: `tttq` tṭ.
+- A vowel is not doubled into one letter: `aa` aa, `aay` aa̦, `oow` oö.
+  The long glide is the glide twice, `uyuy`.
 - A nasal vowel is the vowel and `mq`: `bomq` boṃ.
-- A doubled operator is the plain letter: `cityy` city, `tqq` tq. An
-  operator with nothing to apply to, or one the letter does not take, is
-  plain too: you, quick, we.
+- An operator the letter does not take is its own letter (`tw`, `bq`, `rq`,
+  `ey`), and so is one with nothing to apply to: you, quick, we. A doubled
+  operator is the plain letter after any letter: `cityy` city, `tww` tw.
 - A digit after a letter is its tone: `ni3 kqauy3` niˇ ḳau̦ˇ. Doubled, it
   is the plain digit: `h22o` h2o. Two digits are a number, as typed: `M61` M61.
-- The separator key `;` after a letter closes it and writes nothing when a
-  letter, an operator or a digit follows: `sato;oja` satooja, `ni;3` ni3,
-  `s;y` sy. Before anything else it is the semicolon.
 
 The profile is data (`profiles/diafon-v2.yaml`); compiled
 (`spec/diafon-v2.json`) it carries its key table, the languages it writes
