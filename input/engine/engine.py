@@ -153,17 +153,22 @@ class Engine:
 
 class KeyEngine:
     """The engine for the profile kind `key-table`: the text is cut by longest
-    match over the key table. A doubled letter key is the long point (the
-    consonants in diafon-v1, every letter in diafon-v2), and an operator
-    after it applies to both (the anchor on a doubled vowel takes the second
-    only: aay is a and a̦); a doubled operator, or one with nothing to
-    apply to, is the plain letter; a digit after a point is its tone, a
-    doubled digit the plain digit, two digits a number as typed (M61). In
-    diafon-v1 a 0 after a point's keys leaves them as typed. In diafon-v2
-    the separator key after a point closes it and writes nothing when a
-    letter, an operator or a digit follows (sato;oja, ni;3, s;y); before
-    anything else it is the key's own character. A segment commits when the
-    next one starts."""
+    match over the key table: a letter key and the operators after it. A
+    doubled operator, after any letter, is the plain operator letter; an
+    operator the letter does not take, or one with nothing to apply to,
+    stands as its own letter. A digit after a point is its tone, a doubled
+    digit the plain digit, two digits a number as typed (M61). A segment
+    commits when the next one starts.
+
+    A doubled consonant key is the long point, and an operator after it
+    applies to both (nny). In diafon-v2 a mark named in `last` takes the
+    last letter only (rrw: r and r̈), and with `third` three of the same
+    consonant and a mark are two letters, the mark on the last (tttq: t and
+    ṭ); a vowel is long by its own key (aq). The earlier profiles: in
+    diafon-v1 a 0 after a point's keys leaves them as typed; a profile with
+    `doubling: all` doubles vowels too (the anchor on a doubled vowel takes
+    the second only), and one with a separator key closes a point with it
+    (sato;oja, ni;3, s;y)."""
 
     def __init__(self, compiled):
         self.profile = compiled
@@ -175,7 +180,26 @@ class KeyEngine:
         self.tones = compiled.get('tones', False)
         self.sep = seg.get('separator')
         self.zero = seg.get('zero', True)
+        self.last = set(seg.get('last', ()))
+        self.third = seg.get('third', False)
         self.keys = {k: ((v['to'][0], tuple(v['to'][1:])), v['long']) for k, v in compiled['keys'].items()}
+        self.prefixes = {k[:m] for k in self.keys for m in range(1, len(k) + 1)}
+
+    def match(self, low, i, j):
+        """The longest key from the letter at i with the operators from j on -> (key, end, escaped):
+        a doubled operator right after the key is the escape; inside a key not yet whole it ends the match."""
+        n = len(low)
+        key, end, cand, k = low[i], j, low[i], j
+        while k < n and low[k] in self.ops:
+            if k + 1 < n and low[k + 1] == low[k]:         # a doubled operator: the plain letter
+                return key, end, (k == end)
+            cand += low[k]
+            if cand not in self.prefixes:
+                break
+            k += 1
+            if cand in self.keys:
+                key, end = cand, k
+        return key, end, False
 
     def segments(self, text):
         """-> [(typed, tokens, is a point)]: a point with the keys that typed
@@ -205,15 +229,24 @@ class KeyEngine:
             double = ch in self.doubling and j < n and low[j] == ch
             if double:
                 j += 1
-            key, escaped = ch, None
-            while j < n and low[j] in self.ops:
-                if j + 1 < n and low[j + 1] == low[j]:     # a doubled operator: the plain letter
-                    escaped = text[j]
-                    break
-                if key + low[j] not in self.keys:
-                    break
-                key += low[j]
-                j += 1
+            if double and self.third and j < n and low[j] == ch:
+                # three of the same consonant: a mark below after them takes the last only (tttq: t and ṭ);
+                # a longer run gives up its first letter (ttttq: t, t and ṭ)
+                run = j + 1
+                while run < n and low[run] == ch:
+                    run += 1
+                key, _, _ = self.match(low, run - 1, run)
+                if key != ch and not (set(self.keys[key][0][1]) & self.last):
+                    plain = Tok(self.keys[ch][0], False, text[i].isupper(), src=text[i])
+                    if run - i > 3:
+                        out.append((text[i], [plain], True))
+                        i += 1
+                    else:
+                        out.append((text[i:i + 2], [plain], True))     # the letter, and the one that parts
+                        i += 2
+                    continue
+            key, j, escaped = self.match(low, i, j)
+            escaped = text[j] if escaped else None
             # a 0 after the letter's keys: the keys stand as typed (a doubled 0 is the plain digit)
             if self.tones and self.zero and not escaped and j < n and text[j] == '0' and not (j + 1 < n and text[j + 1] == '0'):
                 out.append((text[i:j + 1], [Tok(raw=c) for c in text[i:j]], True))
@@ -227,9 +260,9 @@ class KeyEngine:
                     tones = text[j]
                     j += 1
             comp, long = self.keys[key]
-            if double and ch in alphabet.VOWELS and 'anchor' in comp[1]:
-                # a glide after its own vowel (saa̦ala, huu̦a): the anchor takes the second letter only;
-                # the long glide is the glide twice (uyuy)
+            if double and ((ch in alphabet.VOWELS and 'anchor' in comp[1]) or set(comp[1]) & self.last):
+                # the mark takes the second letter only: a glide after its own vowel (saa̦ala), the
+                # syllable's vowel after its own consonant (berr̈); the long one is the letter twice
                 out.append((text[i], [Tok(self.keys[ch][0], False, text[i].isupper(), src=text[i])], True))
                 i += 1
                 double = False
@@ -250,14 +283,35 @@ class KeyEngine:
     def inventory(self):
         return sorted(self.keys)
 
+    def partial(self, segs):
+        """Where a key not yet whole starts at the end of the segments (lq, on the way to lqw), or None:
+        a letter and operators it does not take so far, which the next key may complete."""
+        k = len(segs) - 1
+        while k > 0 and segs[k][2] is False and segs[k][0].lower() in self.ops:
+            k -= 1
+        if k == len(segs) - 1 or segs[k][2] is not True:
+            return None
+        typed = ''.join(s[0] for s in segs[k:]).lower()
+        if typed[0] == typed[1]:               # a doubled letter: its key is the letter once
+            typed = typed[1:]
+        return k if typed in self.prefixes and typed not in self.keys else None
+
     def stream(self, buffer):
         """-> (committed, pending): a last segment that is a point may still
         grow (a doubling, an operator, a tone), so it stays pending."""
         segs = self.segments(buffer)
         if len(segs) > 1 and segs[-1][2] == 'separator':       # a point and the separator: both wait for the next key
             head, tail = segs[:-2], segs[-2][0] + segs[-1][0]
-        elif segs and segs[-1][2]:
-            head, tail = segs[:-1], segs[-1][0]
+        elif segs and (segs[-1][2] or self.partial(segs) is not None):
+            k = self.partial(segs)
+            if k is None:
+                k = len(segs) - 1
+            if self.third:                     # a run of one consonant waits whole: a mark may still part it (tttq)
+                ch = segs[k][0][0].lower()
+                if not segs[k][0].lower().strip(ch):
+                    while k > 0 and segs[k - 1][2] is True and not segs[k - 1][0].lower().strip(ch):
+                        k -= 1
+            head, tail = segs[:k], ''.join(s[0] for s in segs[k:])
         else:
             head, tail = segs, ''
         return alphabet.write([t for _, toks, _ in head for t in toks]), tail

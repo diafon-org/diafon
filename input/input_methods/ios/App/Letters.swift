@@ -43,7 +43,7 @@ final class LetterTable {
                                 long: long || isVowel ? nil : w["long"], vowel: isVowel, isLong: long, readings: reads)
             rows[isVowel]![String(k.dropFirst()), default: []].append(key)
         }
-        let order = ["", "y", "q", "w", "qw", "wy"]
+        let order = ["", "y", "w", "q", "qw", "wq", "qy", "wy"]
         func sorted(_ d: [String: [LetterKey]], _ by: [String]) -> [(String, [LetterKey])] {
             d.keys.sorted { (order.firstIndex(of: $0) ?? 99, $0) < (order.firstIndex(of: $1) ?? 99, $1) }.map { op in
                 (op, d[op]!.sorted { (by.firstIndex(of: String($0.id.prefix(1))) ?? 99) < (by.firstIndex(of: String($1.id.prefix(1))) ?? 99) })
@@ -109,7 +109,9 @@ struct LetterDetail: View {
                     Text(key.id).font(.system(.title2, design: .monospaced).weight(.semibold)).foregroundColor(.accentColor)
                 }
                 if let long = key.long {
-                    rich("Long, it is written twice: `\(key.id.prefix(1))\(key.id)` is [[\(long)]].")
+                    // the double dot above takes the last letter only, so the long one is its keys twice (rwrw)
+                    let upper = key.id.hasSuffix("w") && !key.id.hasSuffix("qw")
+                    rich("Long, it is written twice: `\(upper ? key.id + key.id : key.id.prefix(1) + key.id)` is [[\(long)]].")
                 } else if key.isLong {
                     Text("A long vowel.")
                 }

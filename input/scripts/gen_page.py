@@ -108,7 +108,7 @@ def langs(v, use):
     return [] if v['long'] else sorted(st['name'] for st in alphabet.SPEC['stages'].values() if any(g in k for k in st.get('pairs', {})))
 
 
-CODES = ['', 'y', 'q', 'w', 'qw', 'wy']      # the keys after a letter, the simplest first
+CODES = ['', 'y', 'w', 'q', 'qw', 'wq', 'qy', 'wy']      # the keys after a letter, the simplest first
 
 
 def grid(c, letters, use):
@@ -127,7 +127,7 @@ def grid(c, letters, use):
 def few(c, use):
     """The letters of at most FEW languages, laid out as the grids above (a row per code, the
     consonants before the vowels, in the alphabet's order), each tile with its languages under the keys."""
-    order = "pbtdkgfvszcxhmnlrj'aeiou"
+    order = "pbtdkgfvszcxhmnlrjaeiou"
     rows = []
     for code in CODES:
         tiles = []
@@ -152,10 +152,9 @@ hide:
 
 <link rel="stylesheet" href="input.css">
 
-Diafon is typed on a plain keyboard. Twenty-three keys are its letters, and
-the apostrophe key is one more, <span class="ug">ʼ</span>. The other three,
-`y`, `q` and `w`, are not Diafon letters. Typed after a letter, they put a
-mark on it.
+Diafon is typed on a plain keyboard. Twenty-three keys are its letters. The
+other three, `y`, `w` and `q`, are not Diafon letters. Typed after a letter,
+they put a mark on it.
 
 <div class="keys-try" markdown="0">
   <textarea id="keys-in" spellcheck="false" autocomplete="off" autocapitalize="off"
@@ -165,19 +164,24 @@ mark on it.
 
 ## The three keys
 
-| After | `y` | `q` | `w` |
+| Keys | Mark | After a consonant | After a vowel |
 |---|---|---|---|
-| a consonant | the anchor: `sy` <span class="ug">ș</span> | the dot: `sq` <span class="ug">ṣ</span> | the double dot below: `sw` <span class="ug">s̤</span> |
-| a vowel | the anchor, its glide: `uy` <span class="ug">u̦</span> | the dot below: `eq` <span class="ug">ẹ</span> | the double dot above: `uw` <span class="ug">ü</span> |
+| `y` | the anchor | `sy` <span class="ug">ș</span>, `ny` <span class="ug">n̦</span> | its glide: `uy` <span class="ug">u̦</span> |
+| `w` | the double dot above | on r l m n: `rw` <span class="ug">r̈</span> | `uw` <span class="ug">ü</span>, `ow` <span class="ug">ö</span> |
+| `q` | the dot, or the acute | the dot: `sq` <span class="ug">ṣ</span>, `tq` <span class="ug">ṭ</span> | the acute, long: `aq` <span class="ug">á</span> |
+| `qw` | the double dot below | `tqw` <span class="ug">t̤</span>, `sqw` <span class="ug">s̤</span> | |
+| `qy` | the dot below a vowel | | `eqy` <span class="ug">ẹ</span>; long `eqw` <span class="ug">ẹ́</span> |
 
-- A letter typed twice is long: `aa` is <span class="ug">á</span>, `ss` is <span class="ug">ss</span>. The key after it marks both: `oow` is <span class="ug">ő</span>, `ssy` is <span class="ug">șș</span>.
-- The anchor after a doubled vowel takes the second letter only: `saayala` is <span class="ug">saa̦ala</span>.
-- On r and l, `q` is the double dot above: `rq` is <span class="ug">r̈</span>, `lq` is <span class="ug">l̈</span>. On m and n it is `qw`: `mqw` is <span class="ug">m̈</span>, `nqw` is <span class="ug">n̈</span>, since `nq` is <span class="ug">ṇ</span>.
+- A key marks the letter before it. Two marks are two keys: `owq` is <span class="ug">ő</span>, `uwy` is <span class="ug">ü̦</span>.
+- The letter <span class="ug">ʼ</span> is `hq`. The apostrophe key is the plain apostrophe.
+- A long consonant is the letter typed twice, and a mark below is typed once, after both: `nny` is <span class="ug">n̦n̦</span>, `ssq` is <span class="ug">ṣṣ</span>.
+- The double dot above goes on the last letter only: `rrw` is <span class="ug">rr̈</span>.
+- To mark only the second of two consonants, type the letter three times: `tttq` is <span class="ug">tṭ</span>.
+- Two vowels in a row are two vowels: `aa` is <span class="ug">aa</span>, `aay` is <span class="ug">aa̦</span>.
 - A nasal vowel is the vowel and `mq`: `bomq` is <span class="ug">boṃ</span>.
-- The glide of <span class="ug">ü</span> is `uwy`, <span class="ug">ü̦</span>.
 - A digit after a letter is its tone: `ni3 kqauy3` is <span class="ug">niˇ ḳau̦ˇ</span>.
-- For a plain y, q, w or digit after a letter, type it twice: `cityy` is city, `noww` is now, `h22o` is h2o. Two digits after a letter are a number as typed: `M61` is M61.
-- `;` after a letter closes it and writes nothing, so the next key starts a new letter: `sato;oja` is <span class="ug">satooja</span>, `s;y` is sy. Before a space or the end of a line it is the semicolon itself.
+- Where a letter does not take a key, the key is its own letter: `tw` is tw, `two` is two.
+- For a plain y, q, w or digit after a letter that takes it, type it twice: `cityy` is city, `noww` is now, `h22o` is h2o. Two digits after a letter are a number as typed: `M61` is M61.
 
 ## Every letter and its keys
 
@@ -244,8 +248,7 @@ hide:
 <link rel="stylesheet" href="../input.css">
 
 Mandarin is typed in Diafon's letters, with a digit after each syllable for
-its tone. The Diafon – Pinyin keyboard writes pinyin from the same keys:
-`ni3 kqauy3` is <span class="ug">niˇ ḳau̦ˇ</span> in Diafon and nǐ hǎo in pinyin.
+its tone: `ni3 kqauy3` is <span class="ug">niˇ ḳau̦ˇ</span>, pinyin nǐ hǎo.
 The [Input page](../) has the keys of every letter and the lessons.
 
 The table has the @PY_COUNT@ syllables of pinyin, a column for each initial
@@ -268,7 +271,7 @@ hǎo is h `kq`, ao `auy` and the third tone `3`.
   <div class="py-scroll">@PY_CHART@</div>
 </div>
 
-- After z, c, s, zh, ch, sh and r the i is <span class="ug">ï</span>, `iw`: shi is `swiw`.
+- After z, c, s, zh, ch, sh and r the i is <span class="ug">ï</span>, `iw`: shi is `sqwiw`.
 - After j, q, x and y pinyin writes ü as u. It is still <span class="ug">ü</span>, `uw`: xu is `syuw`.
 - After b, p, m and f pinyin writes uo as o: bo is `puo`.
 @PY_REST@
@@ -348,7 +351,7 @@ def main():
         f.write('// generated by scripts/gen_page.py from spec/%s.json; do not edit\n' % PROFILE)
         f.write('const DIAFON_PROFILE = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     use = usage()
-    page = (PAGE.replace('@CONSONANTS@', grid(c, "pbtdkgfvszcxhmnlrj'", use)).replace('@VOWELS@', grid(c, 'aeiou', use))
+    page = (PAGE.replace('@CONSONANTS@', grid(c, "pbtdkgfvszcxhmnlrj", use)).replace('@VOWELS@', grid(c, 'aeiou', use))
             .replace('@FEW@', few(c, use)))
     with open(os.path.join(WEB, 'index.md'), 'w', encoding='utf-8') as f:
         f.write(page)

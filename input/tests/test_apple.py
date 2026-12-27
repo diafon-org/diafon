@@ -21,20 +21,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 APPLE = os.path.join(ROOT, 'input_methods', 'apple')
 FIELD, STEP, NL = '\x1e', '\x1f', '\x1d'
-TYPED = [('out:stage:hu', 'sqok seep nyaar, hossuu alma', 'sok szép nyár, hosszú alma'),      # typed, in a spelling
-         ('out:stage:cs', 'dobrii den, pryaatelee', 'dobrí den, přátelé'),
-         ('out:stage:ig', 'nqwnoq, keduq ka iq mere', 'nnọ, kedụ ka ị mere'),
-         ('render', 'mqwmaduq nqwne mma', 'm̈madụ n̈ne mma'), ('convert:stage:ig|script', 'mmadụ nne', 'm̈madụ n̈ne'),
-         ('convert:stage:sw|script', 'mmoja mtu', 'm̈mod̦a mtu'), ('keys', 'm̈madụ', 'mqwmaduq'),
-         ('out:transport', 'sy tq', 'sy tq'), ('keys', 'Ṣok sép n̦ár, hossú alma', 'Sqok seep nyaar, hossuu alma'),
+TYPED = [('out:stage:hu', 'sqok seqp nyaqr, hossuq alma', 'sok szép nyár, hosszú alma'),      # typed, in a spelling
+         ('out:stage:cs', 'dobriq den, pryaqteleq', 'dobrí den, přátelé'),
+         ('out:stage:ig', 'nwnoqy, keduqy ka iqy mere', 'nnọ, kedụ ka ị mere'),
+         ('render', 'mwmaduqy nwne mma', 'm̈madụ n̈ne mma'), ('convert:stage:ig|script', 'mmadụ nne', 'm̈madụ n̈ne'),
+         ('convert:stage:sw|script', 'mmoja mtu', 'm̈mod̦a mtu'), ('keys', 'm̈madụ', 'mwmaduqy'),
+         ('out:transport', 'sy tq', 'sy tq'), ('keys', 'Ṣok sép n̦ár, hossú alma', 'Sqok seqp nyaqr, hossuq alma'),
          ('keys', 'city niˇ h2o', 'cityy ni3 h22o'),
-         ('render', 'KUKKA Kukka HOSSYUU', 'KUKKA Kukka HOȘȘÚ'), ('keys', 'KUKKA Kukka HOȘȘÚ', 'KUKKA Kukka HOSSyUU'),   # all in capitals
-         ('out:stage:zh', 'ni3 kqauy3, cwunq1kuo2', 'nǐ hǎo, zhōngguó'), ('convert:stage:zh|script', 'ni3 hao3, Xī\'ān', 'niˇ ḳau̦ˇ, Șiˉanˉ'),   # pinyin, by its table
+         ('render', 'KUKKA Kukka HOSSYUQ', 'KUKKA Kukka HOȘȘÚ'), ('keys', 'KUKKA Kukka HOȘȘÚ', 'KUKKA Kukka HOSSyUq'),   # all in capitals
+         ('out:stage:zh', 'ni3 kqauy3, cqwunq1kuo2', 'nǐ hǎo, zhōngguó'), ('convert:stage:zh|script', 'ni3 hao3, Xī\'ān', 'niˇ ḳau̦ˇ, Șiˉanˉ'),   # pinyin, by its table
          ('convert:script|stage:zh', 'Niˇ ḳau̦ˇ, s̤ïˋ c̦ieˋ', 'Nǐ hǎo, shì jiè'),
-         ('out:stage:hu', 'ADD HOSSUU Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD'),
-         # the separator: two letters kept apart, and the anchor on a doubled vowel on the second letter only
-         ('render', 'sato;oja saayala a; b', 'satooja saa̦ala a; b'), ('keys', 'satooja saa̦ala', 'sato;oja saayala'),
-         ('keys', "ʼAh̤mad au̦u̦al now", "'Ahwmad auyuyal noww"), ('out:stage:cs', 'sato;oja', 'satooja')]
+         ('out:stage:hu', 'ADD HOSSUQ Kedd', 'ADD HOSSZÚ Kedd'), ('convert:stage:hu|script', 'ADD hozzá, KEDD', 'ADD hozzá, KEDD'),
+         # letters side by side: two vowels, a glide after its own vowel, the syllable's vowel after its
+         # own consonant, and the third letter that parts a plain consonant from a marked one
+         ('render', 'satooja saayala a; b', 'satooja saa̦ala a; b'), ('keys', 'satooja saa̦ala', 'satooja saayala'),
+         ('keys', 'berr̈ ejtṭ hórsṣú', 'berrw ejtttq hoqrsssquq'), ('keys', 'ttṭ tṭṭ r̈r̈ n̦n̦ t̤t̤', 'ttttq tttqtq rwrw nny ttqw'),
+         ('keys', "ʼAh̤mad au̦u̦al now don't", "hqAhqwmad auyuyal noww don't"), ('out:stage:cs', 'satooja', 'satooja')]
 
 
 def build(out):

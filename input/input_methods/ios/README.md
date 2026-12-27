@@ -94,7 +94,7 @@ modes pass items 1 and 3 below and the capitals-and-tones case
 To check on a device, per app (Notes, Messages, Safari textarea and
 contenteditable, Mail, WhatsApp, Telegram, a search field), in both modes:
 
-1. `sy cq aa` streams to `ș c̣ á`; nothing is doubled or dropped.
+1. `sy cq aq` streams to `ș c̣ á`; nothing is doubled or dropped.
 2. Fast typing (overlapping taps) loses no letter and keeps the order: every
    key, the space bar too, writes when it is touched.
 3. Backspace after `ny` + `a` leaves `n̦`; one more removes the whole `n̦`

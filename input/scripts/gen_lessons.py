@@ -5,11 +5,10 @@ For every language of the alphabet, the typing one idea at a time, each
 with that language's own sounds:
 
   letters   the letters typed as they are;
-  long      the letters typed twice: the long vowels;
   op:y      the letters typed with y;
-  op:q      the letters typed with q;
   op:w      the letters typed with w;
-  two       the letters typed with two operator keys (qw, wy);
+  op:q      the letters typed with q: a consonant's dot, a vowel's acute;
+  two       the letters typed with two operator keys (qw, wq, qy, wy);
   seq       sounds written as two letters in a row (aspirates, nasal vowels,
             diphthongs).
 
@@ -49,7 +48,7 @@ C = profile.compiled(PROFILE)
 ENG = make(C)
 KEY = {((v['to'][0], tuple(v['to'][1:])), v['long']): k for k, v in C['keys'].items() if not v.get('alias')}
 OPS = set(C['segment']['operators'])
-SEP = C['segment'].get('separator') or ''
+LAST = set(C['segment'].get('last', ()))        # the marks that take the last letter only of a doubled consonant
 
 
 def nfc(s):
@@ -57,36 +56,36 @@ def nfc(s):
 
 
 def key_of(comp, long):
-    """The keys that type one letter: its key, a long letter with the base doubled."""
+    """The keys that type one letter: its key; a long consonant with the letter doubled (nny), or its
+    key twice where the mark takes the last letter only (rwrw, and the glide uyuy)."""
     if (comp, long) in KEY:
         return KEY[comp, long]
     k = KEY[comp, False]
-    if comp[0] in script.VOWELS and 'anchor' in comp[1]:      # a long glide is the glide twice (uyuy)
+    if (comp[0] in script.VOWELS and 'anchor' in comp[1]) or set(comp[1]) & LAST:
         return k * 2
     return k[0] * 2 + k[1:]
 
 
 def typed(toks):
     """Script tokens -> the keys that type them, or None where a raw character would be read as a key.
-    Where two letters in a row would read as one long letter, the separator key stands between them."""
-    want = script.write(toks)
-    for sep in ('', SEP) if SEP else ('',):
-        out, last = '', None
-        for t in toks:
-            if t.raw is not None:
-                if t.raw.lower() in OPS or t.raw.isdigit() or t.raw == SEP:
-                    return None
-                out += t.raw
-                last = None
-                continue
-            k = key_of(t.comp, t.long)
-            if sep and last == k[0]:
-                out += sep
-            out += (k[0].upper() + k[1:] if t.caps else k) + t.tones
-            last = None if t.tones else k[0]
-        if ENG.render(out) == want:
-            return out
-    return None
+    After the same consonant plain, a third letter parts it from a marked one (tttq: t and ṭ)."""
+    out, plain = '', None
+    for t in toks:
+        if t.raw is not None:
+            if t.raw.lower() in OPS or t.raw.isdigit():
+                return None
+            out += t.raw
+            plain = None
+            continue
+        k = key_of(t.comp, t.long)
+        once = KEY.get((t.comp, False), k)
+        if plain == k[0] and len(once) > 1 and not set(t.comp[1]) & LAST:
+            out += plain
+            if t.long:
+                k = once * 2
+        out += (k[0].upper() + k[1:] if t.caps else k) + t.tones
+        plain = k[0] if not t.tones and len(once) == 1 and k[0] not in script.VOWELS else None
+    return out if ENG.render(out) == script.write(toks) else None
 
 
 def kind(pts):
@@ -95,7 +94,7 @@ def kind(pts):
     k = key_of(*pts[0])
     ops = ''.join(ch for ch in k if ch in OPS)
     if not ops:
-        return 'long' if len(k) > 1 else 'letters'
+        return 'letters'
     return 'op:' + ops if len(ops) == 1 else 'two'
 
 
@@ -176,7 +175,7 @@ def place_words(words, lesson_of, seqs, seq_at):
         if not toks or any(tk.raw is not None for tk in toks):
             continue
         keys = typed(toks)
-        if keys is None or (SEP and SEP in keys):      # the lessons' words need no separator
+        if keys is None:
             continue
         pts = [(tk.comp, tk.long and tk.comp[0] in script.VOWELS) for tk in toks]      # a long consonant is its letter doubled
         if any(p not in lesson_of for p in pts):
@@ -216,7 +215,7 @@ def main():
         groups = {}
         for pts in letters:
             groups.setdefault(kind(pts), []).append(pts)
-        plan = [k for k in ('letters', 'long', 'op:y', 'op:q', 'op:w', 'two', 'seq') if k in groups]
+        plan = [k for k in ('letters', 'op:y', 'op:w', 'op:q', 'two', 'seq') if k in groups]
         lessons = [(k, sorted(groups[k], key=lambda p: (p[0][0][0] not in 'aeiou', key_of(*p[0]), len(p)))) for k in plan]
         lesson_of = {}
         for i, (k, ps) in enumerate(lessons):

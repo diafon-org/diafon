@@ -59,6 +59,10 @@ def compile(pid):
                           'doubling': ''.join(sorted(b for b in bases if seg.get('doubling') == 'all' or b not in vowels))}
         if 'separator' in seg:                 # one key that closes the letter before it and writes nothing
             out['segment']['separator'] = seg['separator']
+        if 'last' in seg:                      # the marks that take the last letter only of a doubled consonant
+            out['segment']['last'] = seg['last'].split()
+        if seg.get('third'):                   # three of the same consonant and a mark: the mark takes the last only
+            out['segment']['third'] = True
         if 'zero' in seg:                      # whether a 0 after a letter leaves its keys as typed (version 1)
             out['segment']['zero'] = seg['zero']
         out['tones'] = p.get('tones') == 'digits'

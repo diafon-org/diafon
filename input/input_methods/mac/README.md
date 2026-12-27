@@ -15,7 +15,7 @@ Then, once: **System Settings → Keyboard → Input Sources → Edit… → +**
 search **Diafon** (listed under English) → Add; or `make enable`, which
 enables and selects it from the command line (and disables the old
 Diaphone input source if that is still installed). Pick it from the input menu
-in the menu bar and type `sy cq aa`: it streams out as `ș c̣ á`.
+in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
 
 ## What it does
 
@@ -51,10 +51,10 @@ in the menu bar and type `sy cq aa`: it streams out as `ș c̣ á`.
   keyboard.
 - **The typing.** What the keys mean comes from the compiled profile
   (`../../spec/diafon-v2.json`): `y`, `q` and `w` mark the letter before them
-  (`sy` ș, `cq` c̣, `sw` s̤), a doubled letter is long (`aa` á, `ssy` șș), a
+  (`sy` ș, `cq` c̣, `uw` ü, `aq` á, `sqw` s̤), a doubled consonant is long (`nny` n̦n̦), a
   doubled `y`, `q` or `w` is the plain letter (`cityy` city), and a digit after a
-  letter is its tone (`ni3 kqauy3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). `;` after a letter
-  closes it and writes nothing (`sato;oja` satooja); the apostrophe key is the letter ʼ.
+  letter is its tone (`ni3 kqauy3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). The letter ʼ
+  is `hq`; the apostrophe key is the plain apostrophe.
 - **No dictionaries.** The input method carries no word list. A language
   is offered when its spelling is written by its letters alone; English,
   whose spelling is a dictionary, is not, and comes out in the script.

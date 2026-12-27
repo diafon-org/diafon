@@ -9,15 +9,16 @@
 //   keys.segments(typed)         -> [{typed, script, letter, plain}]: key by key, for a lesson
 //
 // The rules are the profile's (see its yaml): the text is cut by longest match
-// over the key table; a doubled letter key is the long letter (both keys in
-// capitals: both letters capitals), and an operator after it applies to both
-// (the anchor on a doubled vowel takes the second only: aay is a and a̦); a
-// doubled operator, or one with nothing to apply to, is the plain letter; a
-// digit after a letter is its tone, a doubled digit the plain digit, and two
-// digits a number as typed (M61). The separator key after a letter closes it
-// and writes nothing when a letter, an operator or a digit follows (sato;oja,
-// ni;3, s;y); before anything else it is the key's own character. Version 1's
-// profile has no separator: there a 0 after a letter leaves it as its keys.
+// over the key table, a letter key and the operators after it. A doubled
+// consonant key is the long letter (both keys in capitals: both letters
+// capitals), and an operator after it applies to both (nny); a mark the
+// profile names in `last` takes the last letter only (rrw: r and r̈), and
+// with `third` three of the same consonant and a mark are two letters, the
+// mark on the last (tttq: t and ṭ). A doubled operator is the plain letter
+// after any letter; an operator the letter does not take, or one with
+// nothing to apply to, stands as its own letter. A digit after a letter is
+// its tone, a doubled digit the plain digit, and two digits a number as
+// typed (M61). Version 1's profile: a 0 after a letter leaves it as its keys.
 (function (root) {
   'use strict';
   const isDigit = ch => /^\p{Nd}$/u.test(ch);
@@ -28,7 +29,27 @@
     const ops = new Set(seg.operators), bases = new Set(seg.bases), doubling = new Set(seg.doubling);
     const keys = profile.keys, tones = !!profile.tones, signs = profile.tone_signs || {};
     const sep = seg.separator || null, zero = seg.zero !== false;
-    const glide = (ch, key) => 'aeiou'.includes(ch) && keys[key].to.slice(1).includes('anchor');
+    const lastOnly = new Set(seg.last || []), third = !!seg.third;
+    const prefixes = new Set();
+    for (const k of Object.keys(keys)) for (let m = 1; m <= k.length; m++) prefixes.add(k.slice(0, m));
+    const marks = key => keys[key].to.slice(1);
+    // the mark takes the second letter only: a glide after its own vowel (saa̦ala), the syllable's vowel after its own consonant (berr̈)
+    const second = (ch, key) => ('aeiou'.includes(ch) && marks(key).includes('anchor')) || marks(key).some(m => lastOnly.has(m));
+
+    // the longest key from the letter at i with the operators from j on -> [key, end, escaped]:
+    // a doubled operator right after the key is the escape; inside a key not yet whole it ends the match
+    function match(low, i, j) {
+      const n = low.length;
+      let key = low[i], end = j, cand = low[i], k = j;
+      while (k < n && ops.has(low[k])) {
+        if (k + 1 < n && low[k + 1] === low[k]) return [key, end, k === end];
+        cand += low[k];
+        if (!prefixes.has(cand)) break;
+        k++;
+        if (cand in keys) { key = cand; end = k; }
+      }
+      return [key, end, false];
+    }
 
     function cut(text) {
       const chars = Array.from(text), low = chars.map(c => c.toLowerCase()), n = chars.length, out = [];
@@ -49,12 +70,22 @@
         let j = i + 1;
         let double = doubling.has(ch) && j < n && low[j] === ch;
         if (double) j++;
-        let key = ch, escaped = null;
-        while (j < n && ops.has(low[j])) {
-          if (j + 1 < n && low[j + 1] === low[j]) { escaped = chars[j]; break; }
-          if (!(key + low[j] in keys)) break;
-          key += low[j]; j++;
+        if (double && third && j < n && low[j] === ch) {
+          // three of the same consonant: a mark below after them takes the last only (tttq: t and ṭ);
+          // a longer run gives up its first letter (ttttq: t, t and ṭ)
+          let run = j + 1;
+          while (run < n && low[run] === ch) run++;
+          const marked = match(low, run - 1, run)[0];
+          if (marked !== ch && !marks(marked).some(m => lastOnly.has(m))) {
+            const take = run - i > 3 ? 1 : 2;                // the letter, and with it the one that parts
+            out.push({ typed: chars.slice(i, i + take).join(''), key: ch, long: false, caps: isUpper(chars[i]), all: false, tones: '' });
+            i += take; continue;
+          }
         }
+        const m = match(low, i, j);
+        const key = m[0];
+        j = m[1];
+        let escaped = m[2] ? chars[j] : null;
         // a 0 after the letter's keys: the keys stand as typed (a doubled 0 is the plain digit)
         if (tones && zero && escaped === null && j < n && chars[j] === '0' && !(j + 1 < n && chars[j + 1] === '0')) {
           out.push({ typed: chars.slice(i, j + 1).join(''), raw: chars.slice(i, j).join(''), plain: true });
@@ -66,8 +97,7 @@
           if (j + 1 < n && chars[j + 1] === chars[j]) escaped = chars[j];
           else if (!(j + 1 < n && isDigit(chars[j + 1]))) { tone = chars[j]; j++; }
         }
-        if (double && glide(ch, key)) {
-          // a glide after its own vowel (saa̦ala): the anchor takes the second letter only
+        if (double && second(ch, key)) {
           out.push({ typed: chars[i], key: ch, long: false, caps: isUpper(chars[i]), all: false, tones: '' });
           i++; double = false;
         }
@@ -95,9 +125,26 @@
       const last = segs[segs.length - 1];
       if (segs.length > 1 && last.sep)          // a letter and the separator: both wait for the next key
         return [segs.slice(0, -2).map(s => glyph(s, false)).join(''), segs[segs.length - 2].typed + last.typed];
-      const open = segs.length && (last.raw === undefined || last.plain);      // x0 may still be x00
-      const head = open ? segs.slice(0, -1) : segs;
-      return [head.map(s => glyph(s, false)).join(''), open ? segs[segs.length - 1].typed : ''];
+      const isOp = s => s.raw !== undefined && !s.plain && ops.has(s.typed.toLowerCase());
+      const letter = s => s.raw === undefined;
+      let k = segs.length - 1;
+      while (k > 0 && isOp(segs[k])) k--;        // a key not yet whole (lq, on the way to lqw) waits for the next key
+      let partial = false;
+      if (k < segs.length - 1 && letter(segs[k])) {
+        let typed = segs.slice(k).map(s => s.typed).join('').toLowerCase();
+        if (typed[0] === typed[1]) typed = typed.slice(1);
+        partial = prefixes.has(typed) && !(typed in keys);
+      }
+      if (!partial) {
+        const open = segs.length && (last.raw === undefined || last.plain);      // x0 may still be x00
+        if (!open) return [segs.map(s => glyph(s, false)).join(''), ''];
+        k = segs.length - 1;
+      }
+      if (third && letter(segs[k])) {            // a run of one consonant waits whole: a mark may still part it (tttq)
+        const ch = segs[k].typed[0].toLowerCase(), only = s => letter(s) && Array.from(s.typed.toLowerCase()).every(c => c === ch);
+        if (only(segs[k])) while (k > 0 && only(segs[k - 1])) k--;
+      }
+      return [segs.slice(0, k).map(s => glyph(s, false)).join(''), segs.slice(k).map(s => s.typed).join('')];
     }
     const segments = text => cut(text).map(s => ({ typed: s.typed, script: glyph(s, false), letter: s.raw === undefined || !!s.plain, plain: !!s.plain }));
     return { render, stream, segments, profile };
