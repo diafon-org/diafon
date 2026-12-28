@@ -35,8 +35,9 @@ final class KeyboardView: UIView {
 
     /// The measures of the keys. On a phone held upright they are the system
     /// keyboard's own (iOS 26, measured on its Pinyin keyboard): keys 42⅓ points
-    /// high on a pitch of 54, six points apart, the edge keys 6⅔ from the screen's
-    /// edge, corners of 7, letters of 25.
+    /// high, six points apart, the edge keys 6⅔ from the screen's edge, corners of 7,
+    /// letters of 25, the first row 52⅓ points under the keyboard's top edge. The rows
+    /// stand 52.9 points apart, not the system's 54 (see `phone`).
     struct Metrics: Equatable {
         /// From one row's top to the next one's, and the space between two rows.
         var pitch: CGFloat, vgap: CGFloat
@@ -49,13 +50,18 @@ final class KeyboardView: UIView {
         var radius: CGFloat, letter: CGFloat, word: CGFloat
         /// How far above the key's middle its label is drawn.
         var lift: CGFloat
-        /// The strip above the keys.
-        var strip: CGFloat
+        /// The strip above the keys, and the part of it, from the top, its content sits in:
+        /// the system rounds the keyboard's top above our view, and the content is centred
+        /// between that edge and the keys, not in the strip.
+        var strip: CGFloat, content: CGFloat
 
-        static let phone = Metrics(pitch: 54, vgap: 54 - 127.0 / 3, top: 0, last: 0, edge: 11.0 / 3, aside: 8,
-                                   radius: 7, letter: 25, word: 18, lift: 1.5, strip: 32)
+        // the system gives a keyboard like ours 3⅓ points less at the bottom than its own bottom
+        // row takes, and cuts what reaches further: the first row stands where the system's does,
+        // the keys keep their height, and the rows stand that much closer (10.6 points apart, not 11.7)
+        static let phone = Metrics(pitch: 476.0 / 9, vgap: 476.0 / 9 - 127.0 / 3, top: 0, last: 0, edge: 11.0 / 3, aside: 8,
+                                   radius: 7, letter: 25, word: 18, lift: 1.5, strip: 36, content: 26)
         static func loose(_ pitch: CGFloat) -> Metrics {
-            Metrics(pitch: pitch, vgap: 6, top: 6, last: 5, edge: 0, aside: 0, radius: 5, letter: 22, word: 16, lift: 0, strip: 44)
+            Metrics(pitch: pitch, vgap: 6, top: 6, last: 5, edge: 0, aside: 0, radius: 5, letter: 22, word: 16, lift: 0, strip: 44, content: 44)
         }
         var height: CGFloat { top + pitch * CGFloat(KeyboardView.rowCount) - vgap + last + (last > 0 ? 1 : 0) }
     }

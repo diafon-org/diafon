@@ -33,6 +33,10 @@ final class StripView: UIView {
     var content: Content? { shown }
     /// Set by the controller, with the keys' measures (KeyboardView.Metrics).
     static var height: CGFloat = 44
+    /// The part of the strip, from its top, the content sits in (Metrics.content).
+    static var content: CGFloat = 44 { didSet { if content != oldValue { NotificationCenter.default.post(name: contentChanged, object: nil) } } }
+    private static let contentChanged = Notification.Name("StripView.content")
+    private var heights: [NSLayoutConstraint] = []
     private static let otherWidth: CGFloat = 44
 
     override init(frame: CGRect) {
@@ -63,19 +67,22 @@ final class StripView: UIView {
             other.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3),
             other.widthAnchor.constraint(equalToConstant: Self.otherWidth),
             other.topAnchor.constraint(equalTo: topAnchor),
-            other.bottomAnchor.constraint(equalTo: bottomAnchor),
             digits.topAnchor.constraint(equalTo: topAnchor),
-            digits.bottomAnchor.constraint(equalTo: bottomAnchor),
             scroll.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
             scrollEnd,
             scroll.topAnchor.constraint(equalTo: topAnchor),
-            scroll.bottomAnchor.constraint(equalTo: bottomAnchor),
             row.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor),
             row.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor),
             row.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor),
             row.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor),
             row.heightAnchor.constraint(equalTo: scroll.frameLayoutGuide.heightAnchor),
         ])
+        heights = [other, digits, scroll].map { $0.heightAnchor.constraint(equalToConstant: Self.content) }
+        NSLayoutConstraint.activate(heights)
+        scroll.clipsToBounds = false                  // an emoji is a little taller than its line
+        NotificationCenter.default.addObserver(forName: Self.contentChanged, object: nil, queue: .main) { [weak self] _ in
+            self?.heights.forEach { $0.constant = Self.content }
+        }
         show(.digits(nil))
     }
     required init?(coder: NSCoder) { fatalError() }
@@ -148,7 +155,7 @@ final class EmojiChip: UIControl {
             label.centerYAnchor.constraint(equalTo: centerYAnchor),
             label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
             label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
-            heightAnchor.constraint(equalToConstant: min(38, StripView.height - 2)),
+            heightAnchor.constraint(equalToConstant: min(38, StripView.content)),
         ])
         isAccessibilityElement = true
         accessibilityLabel = e

@@ -7,6 +7,12 @@ On a phone held upright the keys have the system keyboard's own measures
 (iOS 26, taken from its Pinyin keyboard: `Metrics` in Keyboard/KeyboardView.swift):
 their size and spacing, the room beside shift and delete, and the bottom row
 of the system keyboard that has no emoji key, the logo as wide as return.
+The top edge and the first row stand where the system's do (measured on an
+iPhone 14, to the pixel). The system gives a keyboard like this one 3⅓ points
+less at the bottom than its own bottom row takes and cuts whatever reaches
+further, so the rows stand 52.9 points apart, not 54, and the keys keep their
+height: the bottom row ends 3⅓ points above the system's. The strip's content
+is centred between the keyboard's top edge and the first row.
 It converts by the streaming rule and writes the result into whatever field
 has focus. The strip is the digit row between words; inside a word that
 names something in any of seven languages (English, Hungarian, Czech,
@@ -125,7 +131,7 @@ the tail as plain text, saved like any other: it is the default since.
 | letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones |
 | ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
-| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; held still (0.6 s): the keyboard's one setting in the strip, whether a y, q or w after a letter that does not take it writes itself (`tw → tw`, the default) or nothing (`tw → t`, `tww → tw`); a tap on the row takes the other choice, the next key closes it |
+| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; held still (0.6 s): the settings, a panel in the keys' place (Keyboard/SettingsPanel.swift), closed with Done; one setting so far, whether a y, q or w after a letter that does not take it writes itself (`tw → tw`, the default) or nothing (`tw → t`, `tww → tw`) |
 | space | on a language's keyboard, the language's code in its corner; bare on the Diafon keyboard; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
@@ -142,7 +148,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
-    Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it; the setting's row
+    Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif

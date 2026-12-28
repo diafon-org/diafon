@@ -148,6 +148,7 @@ final class KeyboardViewController: UIInputViewController {
         let metrics = KeyboardView.metrics(for: traitCollection, landscape: landscape)
         keys.metrics = metrics
         StripView.height = metrics.strip
+        StripView.content = metrics.content
         stripHeight?.constant = metrics.strip
         let total = metrics.strip + metrics.height
         if height == nil {
