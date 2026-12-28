@@ -26,10 +26,13 @@ How the typing reaches a text field on each platform.
 3. **One output.** What is typed is written in Diafon. No keyboard writes a
    language's spelling: there is one keyboard in the system's list, on the
    Mac and on iOS.
-4. **Settings**, the same on both platforms: `tones` (a tone digit writes
-   its tone sign; off leaves it out), `join` (a long consonant's two letters
-   joined, which the Diafon fonts draw fused), and nothing to turn off: the
-   plain letters are another keyboard.
+4. **Settings.** One on each platform: on iOS, whether a y, q or w after a
+   letter that takes no such mark writes itself or nothing (the keyboard's
+   panel); on the Mac, emoji suggestions (the status menu). The shared core
+   also knows `tones` (a tone digit writes its tone sign) and `join` (a long
+   consonant's two letters joined, which the Diafon fonts draw fused); both
+   stand at their defaults, tones written and no join. Nothing turns Diafon
+   off: the plain letters are another keyboard.
 
 The input methods carry no dictionary. A text in a language's spelling
 converts to Diafon where the spelling is written by its letters alone;

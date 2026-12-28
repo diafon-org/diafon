@@ -3,6 +3,8 @@ input/input_methods/mac/build/
 .DS_Store
 data/lexicon/sources/
 site/
+__pycache__/
+.pytest_cache/
 input/input_methods/ios/Diafon.xcodeproj/
 input/input_methods/ios/build/
 input/input_methods/ios/App/Info.plist

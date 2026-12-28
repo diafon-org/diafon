@@ -282,9 +282,6 @@ def overview():
 FREQ = {'L': 'frequent', 'M': 'ordinary', 'S': 'infrequent', 'X': 'marginal or in loans'}
 
 
-FREQ = {'L': 'frequent', 'M': 'ordinary', 'S': 'infrequent', 'X': 'marginal or in loans'}
-
-
 ACCENT = {'en-gb': 'English as spoken in Britain, in the standard southern accent.',
           'en': 'English as spoken in America, in the General American accent.'}
 

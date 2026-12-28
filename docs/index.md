@@ -51,7 +51,7 @@ Polish *sz*, made further back, is <span class="ug">s̤</span>.
 
 The anchor is Diafon's own mark. It is a comma-like stroke joined to its
 letter, and by hand the two are written in one movement. Thin letters take
-it too: <span class="ug">ț ș n̦ l̦ r̦ f̦</span>.
+it like the others: <span class="ug">ț ș n̦ l̦ r̦ f̦</span>.
 
 g and p already have a tail below, so their mark goes above: <span class="ug">p̓ g̓</span>.
 Capitals have no tail, and the mark stays below: <span class="ug">P̦ G̦</span>. This is the
