@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate docs/alphabet-spec.json: the alphabet as one machine-readable
-file (split.md, the alphabet's contract). It knows no keyboard: nothing in
+file (the alphabet's contract). It knows no keyboard: nothing in
 it is a typed form.
 
   version    semver: major for a removed point, a changed glyph or a changed
@@ -36,7 +36,7 @@ import script
 import stages
 from script import Tok
 
-VERSION = '2.0.0-pre.1'         # 1.0.0 once the split is done and the names are frozen (split.md)
+VERSION = '2.0.0-pre.1'         # 2.0.0 once version 2 is frozen (plan.md)
 OUT = os.path.join(ROOT, 'docs', 'alphabet-spec.json')
 
 CAPITALS = [('ig', 'NNE'), ('ig', 'NWANNE'), ('sw', 'MMOJA'), ('hu', 'SZÉP'),

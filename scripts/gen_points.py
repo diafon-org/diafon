@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The points of the alphabet -> data/points.yaml (generated; do not edit).
 
-One entry per point, by name (its canonical IPA value, split.md): the letter
+One entry per point, by name (its canonical IPA value): the letter
 and marks (data/script.yaml), the glyph small and capital, and the readings:
 which sound of which language the point writes (data/mapping.yaml). A long
 point follows its short one.

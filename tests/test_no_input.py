@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The alphabet knows no keyboard (split.md). Run: python3 tests/test_no_input.py  (or pytest tests/)
+"""The alphabet knows no keyboard. Run: python3 tests/test_no_input.py  (or pytest tests/)
 
 1. No script, test, font tool, data file or page of the alphabet names a
    typed form, an operator, the old transport form or the typing bridge.
@@ -10,8 +10,7 @@
    lessons. The typing lives in input/, and no script, test or font tool of
    the alphabet reads that folder.
 
-The alphabet is everything outside input/. The plan and the notes (split.md,
-plan.md, remarks.md, publish.md) tell the story of the split and are not
+The alphabet is everything outside input/. The plan (plan.md) is not
 scanned. The site carries one page on typing, docs/input, a link to
 input/web: it is the typing's and is not scanned either.
 """

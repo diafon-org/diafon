@@ -204,4 +204,4 @@ one with the globe or the switcher.
 - A Shortcuts action (App Intent) and a share-sheet action for converting text.
 - Key previews on press; haptics (these need full access, so probably never).
 - Release: privacy label (Data Not Collected), screenshots, the listing at
-  about one dollar (remarks.md, 2026-09-27).
+  about one dollar.

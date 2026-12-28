@@ -2,7 +2,7 @@
 """The script: points <-> glyphs, from data/script.yaml.
 
 A composition is a letter and its marks, (letter, marks); a point is a
-composition with a name, its canonical IPA value (split.md). The text is
+composition with a name, its canonical IPA value. The text is
 the composition itself, normalized (NFC): where Unicode has a precomposed
 letter for the pair (ș ṭ ä á) it appears, elsewhere the sequence stands
 (t̤ k̦ ȁ).

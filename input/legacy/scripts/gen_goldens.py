@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The pre-split goldens (split.md, P0): what the system writes at the tag
+"""The pre-split goldens: what the system writes at the tag
 v1-presplit, frozen as the oracle for the split. Run once at the tag; never
 regenerated afterwards. `--check` recomputes every frozen row from its own
 input with the code as it is (through the bridge, scripts/universal_v1.py).
@@ -119,7 +119,7 @@ def write(name, rows):
 
 def generate():
     if os.path.exists(os.path.join(OUT, 'MANIFEST.json')) and '--force' not in sys.argv:
-        sys.exit('tests/goldens exists: the goldens are frozen (split.md, P0)')
+        sys.exit('tests/goldens exists: the goldens are frozen')
     os.makedirs(OUT, exist_ok=True)
     src = os.path.join(OUT, 'spec.json')
     shutil.copyfile(os.path.join(ROOT, 'docs', 'spec.json'), src)
@@ -146,7 +146,7 @@ def generate():
 #
 # Every frozen row is recomputed from its own input (the typed text, or the
 # spelling) and must come out the same. Two differences are the split's own
-# decisions and are counted, not failed (split.md, decision 4 and the text
+# decisions and are counted, not failed (the split's decision 4 and the text
 # as script):
 #   doubled   two equal consonants in a row are the long one once the text
 #             is script, so a word a lexicon reads comes back typed long

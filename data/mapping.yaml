@@ -3,7 +3,7 @@
 # Notation: KEYS are bare IPA symbols, the sounds of the languages. VALUES
 # are point names (data/script.yaml), or a list of them where a sound is
 # written as a sequence (pʰ: [p, h]). A point's name is the IPA value it was
-# frozen with (split.md): it is a name, not a claim about the sound on its
+# frozen with: it is a name, not a claim about the sound on its
 # left, so sˤ: ʂ under Arabic says that Arabic's sˤ is written with the
 # point named ʂ. Prose (docs, comments) writes IPA between slashes, /S/, to
 # keep sounds apart from point names and glyphs.

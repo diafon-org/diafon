@@ -29,7 +29,7 @@ marks:
                                                  #   ones, ë ï the back ones. On r l m n, the consonant is the syllable's
                                                  #   vowel (r̈ is a point; l̈ m̈ n̈ are open compositions, no point name)
 
-# The points, by name (the canonical IPA value, split.md): letter, then marks.
+# The points, by name (the canonical IPA value): letter, then marks.
 # Every point has a long partner, named with ː: a vowel takes the acute, a
 # consonant doubles. A letter with marks that no point here names is still
 # script (an open composition): it reads and writes, and has no name yet.
