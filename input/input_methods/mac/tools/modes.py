@@ -1,41 +1,31 @@
 #!/usr/bin/env python3
-"""The Mac input method's Info.plist with its input modes, and their names.
+"""The Mac input method's Info.plist with its input mode, and its name.
 
-Each output is an input mode of its own, so the system's keyboard switching
-(the input menu, the Globe key, Control-Space) chooses it: Diafon (the
-script), one per language written by its letters alone (Diafon – Magyar), and
-Mandarin's pinyin, a table of syllables the app carries (Diafon – Pinyin).
-The list is fixed at build time, from the alphabet's spec; a mode is switched on
-in System Settings → Keyboard → Input Sources.
+Diafon is one input mode, so the system's keyboard switching (the input
+menu, the Globe key, Control-Space) chooses it like any keyboard. It is
+switched on in System Settings → Keyboard → Input Sources. There are no
+modes per language: no keyboard writes a language's spelling.
 
-Each mode has its own icon, drawn whole by tools/badge.swift (the system draws
-nothing around an input method's icon): a filled frame with Diafon's mark cut
-out of it, and for a language the mark's two dots over its code (HU), one
-colour, which the system tints for the highlight and the dark menu bar.
+The mode's icon is drawn whole by tools/badge.swift (the system draws
+nothing around an input method's icon): a filled frame with Diafon's mark
+cut out of it, one colour, which the system tints for the highlight and the
+dark menu bar.
 
 Usage: modes.py <Info.plist template> <the app's Contents directory>
 """
-import json
 import os
 import plistlib
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 BASE = 'org.diafon.inputmethod.Diafon'
-TABLES = {'zh': 'zh-Hans'}      # scripts/gen_apple.py TABLES: the language the system files the keyboard under
-LABEL = {'zh': 'PY'}             # the icon's letters where the language code is not what people know it by
-NATIVE = {'zh': 'Pinyin', 'cs': 'Čeština', 'fi': 'Suomi', 'hu': 'Magyar', 'ig': 'Igbo', 'pl': 'Polski', 'sw': 'Kiswahili', 'tr': 'Türkçe'}
+LABEL = {}
 
 
 def modes():
-    """-> [(mode id, name, language)]: Universal first, then the languages by name."""
-    spec = json.load(open(os.path.join(os.path.dirname(ROOT), 'docs', 'alphabet-spec.json'), encoding='utf-8'))
-    langs = sorted((c for c, st in spec['stages'].items() if st['state'] != 'lexical' or c in TABLES), key=lambda c: spec['stages'][c]['name'])
-    # Diafon itself belongs to no one language: 'mul' (ISO 639, multiple languages), so the system
-    # does not file it under English
-    return [(f'{BASE}.universal', 'Diafon', 'mul')] + \
-        [(f'{BASE}.{c}', f'Diafon – {NATIVE.get(c, spec["stages"][c]["name"])}', TABLES.get(c, c)) for c in langs]
+    """-> [(mode id, name, language)]: Diafon itself. It belongs to no one language: 'mul'
+    (ISO 639, multiple languages), so the system does not file it under English."""
+    return [(f'{BASE}.universal', 'Diafon', 'mul')]
 
 
 def main():
@@ -67,7 +57,7 @@ def main():
         f.write('"CFBundleName" = "Diafon";\n"CFBundleDisplayName" = "Diafon";\n')
         for mid, name, _ in modes():
             f.write(f'"{mid}" = "{name}";\n')
-    print(f'{len(modes())} input modes: ' + ', '.join(m[1] for m in modes()))
+    print(f'{len(modes())} input mode: ' + ', '.join(m[1] for m in modes()))
 
 
 if __name__ == '__main__':

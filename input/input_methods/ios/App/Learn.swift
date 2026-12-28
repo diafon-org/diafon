@@ -366,10 +366,9 @@ struct PracticeView: View {
         }
     }
 
-    /// Any keys that write the same letters are right; so is the word as a Diafon keyboard wrote it,
-    /// in Diafon or (a language's keyboard) in its usual spelling.
+    /// Any keys that write the same letters are right; so is the word as the Diafon keyboard wrote it.
     private func correct(_ got: String) -> Bool {
-        written == item.written || got == item.written || (item.word.map { got.lowercased() == $0.lowercased() } ?? false)
+        written == item.written || got == item.written
     }
 
     private func submit() {

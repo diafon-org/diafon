@@ -1,8 +1,7 @@
 // What the iOS keyboard adds to the shared settings (apple/Core/Prefs.swift):
 // the base layout and how the tail is kept provisional. The keyboard has no
-// settings panel: these stand at their defaults. What a keyboard writes is
-// not a setting either: each language is a keyboard of its own in the system's
-// list (Prefs.fixedOutput), and the system's globe switches between them.
+// settings panel: these stand at their defaults. What the keyboard writes is
+// not a setting either: it writes Diafon.
 // Without full access a keyboard cannot share a container with its app, so
 // these live in the keyboard's own defaults and are set in its panel.
 import Foundation
@@ -24,10 +23,6 @@ extension Prefs {
         get { defaults.string(forKey: "tailMode").flatMap(TailMode.init(rawValue:)) ?? .replace }
         set { store(newValue.rawValue, "tailMode") }
     }
-
-    /// What a language's keyboard writes, short, for the space bar: the language's code.
-    /// The Diafon keyboard's space bar is bare.
-    func shortLabel() -> String { universal ? "" : language }
 
     /// Shift on at a sentence start, where the field asks for it; off by default.
     var autoCaps: Bool {

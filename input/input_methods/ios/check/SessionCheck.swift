@@ -30,7 +30,7 @@ let D = Diafon.shared
 /// A session writing an output, as the keyboard makes it (Prefs.renderer, Prefs.stream).
 func session(_ ed: TextSink, _ mode: TailMode, _ out: String = "script") -> Session {
     Session(sink: ed, mode: mode, render: { D.render($0, output: out) },
-            stream: { D.stream($0, output: out, wordwise: out.hasPrefix("stage:")) })
+            stream: { D.stream($0, output: out) })
 }
 
 @main
@@ -66,8 +66,8 @@ enum SessionCheck {
             }
         }
 
-        // fuzz: random keys in every output, both modes, against a model
-        let outputs = ["script", "transport"] + D.stageOrder.filter { !(D.stages[$0]?.lexical ?? true) }.map { "stage:" + $0 }
+        // fuzz: random keys, written out and left as keys, both modes, against a model
+        let outputs = ["script", "transport"]
         let keys = Array("synzwaeouiqtkcxlrhy1234 ,.;'SYN") + ["⌫", "⌫"]
         var rng = Rng(s: 0x5eed)
         for out in outputs {
@@ -84,7 +84,7 @@ enum SessionCheck {
                             if !pending.isEmpty { pending.removeLast() } else if !final.isEmpty { final.removeLast() }
                         } else {
                             s.type(k)
-                            let (h, t) = D.stream(pending + String(k), output: out, wordwise: out.hasPrefix("stage:"))
+                            let (h, t) = D.stream(pending + String(k), output: out)
                             final += h; pending = t
                         }
                         let want = final + (pending.isEmpty ? "" : render(pending))

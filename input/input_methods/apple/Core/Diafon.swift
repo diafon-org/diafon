@@ -5,8 +5,9 @@
 // site writes. scripts/gen_apple.py puts the five files in apple/Resources;
 // tests/test_apple.py replays the vectors through this file.
 //
-// An output is "script" (Diafon), "stage:<code>" (a language's spelling) or
-// "transport" (the keys as typed, the escape path).
+// What is typed is written in Diafon ("script"), or left as its keys
+// ("transport", the escape path). A source of a conversion is "script" or
+// "stage:<code>" (a language's spelling); its target is Diafon.
 import Foundation
 import JavaScriptCore
 
@@ -90,9 +91,9 @@ final class Diafon {
     }
 
     /// The streaming rule: (what is final, written out; the keys still open). A letter stays
-    /// open while the next key could still change it; wordwise, the whole word being typed does.
-    func stream(_ buffer: String, output: String = "script", tones: Bool = true, join: Bool = false, wordwise: Bool = false) -> (String, String) {
-        guard let r = call("diafonStream", [buffer, output, tones, join, wordwise])?.toArray(), r.count == 2,
+    /// open while the next key could still change it.
+    func stream(_ buffer: String, output: String = "script", tones: Bool = true, join: Bool = false) -> (String, String) {
+        guard let r = call("diafonStream", [buffer, output, tones, join])?.toArray(), r.count == 2,
               let head = r[0] as? String, let tail = r[1] as? String else { return (buffer, "") }
         return (head, tail)
     }

@@ -228,7 +228,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private func refresh() {
         keys.enabledMode = prefs.enabled
-        keys.spaceLabel = prefs.enabled ? prefs.shortLabel() : ""
+        keys.spaceLabel = ""
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
@@ -247,10 +247,9 @@ final class KeyboardViewController: UIInputViewController {
             // the word as typed for Diafon, then as usually spelled (read by the person's own
             // spellings): with conversion on, laza or cool typed as written finds its emoji too
             let spellings = prefs.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
-            // the keyboard's own language names its emoji first; the Diafon keyboard has none
-            // and prefers none: every language's hand picks, then the most used
-            let own = prefs.universal ? Emoji.languages : [prefs.language]
-            emoji = Emoji.offer(session.word, diafon: prefs.enabled, spellings: spellings, languages: own)
+            // the keyboard has no language of its own and prefers none: every language's hand
+            // picks, then the most used
+            emoji = Emoji.offer(session.word, diafon: prefs.enabled, spellings: spellings, languages: Emoji.languages)
         }
         // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
         // it; after it the rest of the list it was picked from

@@ -113,8 +113,7 @@ per-app choice if the apps disagree.
 `documentContextBeforeInput` leaves the marked text out (item 4 fails: after
 `D` is marked the context still ends `Boronyák `), and Done saves the field
 without the marked word: `Dóra` was lost. The keyboard gets no call before
-the save, so nothing can settle it in time. In a language's spelling the whole
-word stays marked, so the loss is a word, not a letter. Replace mode keeps
+the save, so nothing can settle it in time. Replace mode keeps
 the tail as plain text, saved like any other: it is the default since.
 
 ## The keyboard, key by key
@@ -138,7 +137,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     project.yml                       the Xcode project as text (XcodeGen); Diafon.xcodeproj is generated
     Makefile                          check, data, icon, project, sim, uitest, open
     Shared/Session.swift              the streaming rule against a TextSink; no UIKit
-    Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode, the space bar's label
+    Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
     Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it
@@ -158,24 +157,18 @@ into the macOS input method as well; it runs the site's JavaScript.
 
 ## The keyboards
 
-Diafon and each language written by its letters are keyboards of their own in
-the system's list, as on the Mac: Diafon, čeština (cs), suomi (fi), magyar
-(hu), igbo (ig), polski (pl), kiswahili (sw), türkçe (tr), pinyin (zh). They
-are added in Settings (Add New Keyboard… → Diafon, a switch each) and the
-system's globe switches between them; the keyboard has no menu of its own
-for it, and no "off".
+Diafon is one keyboard in the system's list, as on the Mac. It is added in
+Settings (Add New Keyboard… → Diafon) and the system's globe switches to it;
+it writes Diafon, and has no menu and no "off". The keyboards that wrote a
+language's spelling are gone.
 
 The keyboard itself, the shared core and the alphabet's files are in one
-framework, DiafonKit, which the app carries once. A keyboard of the list is
+framework, DiafonKit, which the app carries once. The keyboard of the list is
 a target with one line of code that links it (`Stub/Keyboard.swift`) and an
-Info.plist that names what it writes (`DiafonOutput`: `script` or
-`stage:<code>`), its language (`PrimaryLanguage`) and DiafonKit's
-`KeyboardViewController` as its class. So a language costs its target
-alone, not a copy of the keyboard. A new one is a line under `targets` in
-project.yml, and its name in the scheme and in the app's dependencies.
+Info.plist that names DiafonKit's `KeyboardViewController` as its class.
 
-The keyboards have no settings panel and nothing to set: what one writes is
-which keyboard it is, and the rest is fixed (the QWERTY layout on every keyboard,
+The keyboard has no settings panel and nothing to set: it writes Diafon, and
+the rest is fixed (the QWERTY layout,
 tones written, no capital at a sentence start, the tail as plain text
 rewritten in place). Without full access a keyboard shares no storage with
 the app, so a setting made in the app could not reach it.

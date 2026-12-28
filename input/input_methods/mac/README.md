@@ -21,8 +21,7 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
 
 - **Streaming conversion.** Letters, digits, space and punctuation go through
   the streaming rule (`Diafon.stream`): everything before the last letter is
-  final, and the last letter can still change with the next key; in a
-  language's spelling the whole word being typed can. This tail is written
+  final, and the last letter can still change with the next key. This tail is written
   into the app as ordinary text and rewritten in place (`sy`: s, then ș
   over it), so the app's own autocompletion, search and spell check see the
   word as it grows. Before rewriting, the tail is read back from before the
@@ -39,13 +38,9 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   that everywhere. Backspace takes the last key off the tail first; Escape
   puts the tail in as typed; Return, Tab, arrows and any shortcut make the
   tail final and pass through.
-- **Each output is a keyboard.** Diafon (the script) and one keyboard per
-  language written by its letters (Diafon – Magyar, Diafon – Polski, …) are
-  input modes of the one input method, so the system's own switching picks
-  them: the input menu, the Globe key, ⌃Space. Diafon is on from the start;
-  a language becomes a keyboard when it is added in System Settings →
-  Keyboard → Input Sources. The list is the system's; Diafon keeps none of its own
-  (`Sources/Keyboards.swift` reads and changes the system's input sources).
+- **One keyboard.** Diafon is the one input mode of the input method, and the
+  system's own switching picks it: the input menu, the Globe key, ⌃Space.
+  What is typed comes out in Diafon; no mode writes a language's spelling.
   The controller writes what the selected keyboard says, checked each time a
   field is entered. There is no "off": for plain letters, switch to another
   keyboard.
@@ -55,13 +50,11 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   doubled `y`, `q` or `w` is the plain letter (`cityy` city), and a digit after a
   letter is its tone (`ni3 kqauy3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). The letter ʼ
   is `hq`; the apostrophe key is the plain apostrophe.
-- **No dictionaries.** The input method carries no word list. A language
-  is offered when its spelling is written by its letters alone; English,
-  whose spelling is a dictionary, is not, and comes out in the script.
-  Mandarin's pinyin is a table of syllables, not a dictionary, and is a
-  keyboard (Diafon – Pinyin): `ni3 kqaw3` writes nǐ hǎo. The characters
-  are not carried. Hungarian is written by its letters: every /j/ is j, and a loan is
-  spelled as it sounds.
+- **No dictionaries.** The input method carries no word list. A text in a
+  language's spelling converts to Diafon where the spelling is written by
+  its letters alone; English, whose spelling is a dictionary, does not.
+  Mandarin's pinyin is a table of syllables, not a dictionary, and converts
+  too. The characters are not carried.
 - **The status menu**, under the input source in the menu bar: Convert
   selection to Diafon and Convert selection…, and one thing to set, Emoji
   suggestions (below). Which languages are keyboards is the system's business (Input
@@ -113,9 +106,8 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
 1. Pick Diafon in the input menu (or ⌃Space). The letters sit where your
    own keyboard has them (QWERTY, QWERTZ, AZERTY, Dvorak, Colemak).
 2. Type a letter, then `y`, `q` or `w` for its mark: `sy` → ș, `cq` → c̣,
-   `aa` → á; the last sound stays underlined until the next key settles it.
-3. Switch between Diafon and your language keyboards as between any
-   keyboards; for plain letters, switch to another keyboard.
+   `aq` → á; the last sound stays underlined until the next key settles it.
+3. For plain letters, switch to another keyboard.
 4. Text in a language's spelling: select it, then Diafon menu → Convert
    selection to Diafon (or right-click → Services → Convert with Diafon);
    the … variants let you set the source first.

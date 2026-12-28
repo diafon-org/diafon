@@ -17,28 +17,27 @@ How the typing reaches a text field on each platform.
 
 1. **The keys.** What was typed is cut by the profile's key table
    (`profiles/diafon-v2.yaml`): a letter, then y, q and w for its marks, a
-   doubled letter for the long one, a digit for a tone, `;` to close a letter. Anything else
+   doubled consonant for the long one, a digit for a tone. Anything else
    passes through as typed.
 2. **The streaming rule.** After every key the text is cut again.
    Everything before the last letter is final and goes into the editor. The
    last letter may still change (a mark, a doubling or a tone could follow),
-   so it stays provisional, shown as composing text. A space or a
-   punctuation mark is final at once.
-3. **A language's spelling.** When the output is a language's spelling, the
-   whole word being typed stays provisional: a spelling can depend on the
-   letter that follows (Polish si, Hungarian ssz).
-4. **Settings**, the same on both platforms: what is written (Diafon, or
-   one language's spelling; each is a keyboard in the system's list, on the
-   Mac and on iOS), `tones` (a
-   tone digit writes its tone sign; off leaves it out), `join` (a long
-   consonant's two letters joined, which the Diafon fonts draw fused),
-   and nothing to turn off: the plain letters are another keyboard.
+   so it stays provisional, shown as composing text; a run of one consonant
+   stays provisional whole (`tttq` is t and ṭ). A space or a punctuation
+   mark is final at once.
+3. **One output.** What is typed is written in Diafon. No keyboard writes a
+   language's spelling: there is one keyboard in the system's list, on the
+   Mac and on iOS.
+4. **Settings**, the same on both platforms: `tones` (a tone digit writes
+   its tone sign; off leaves it out), `join` (a long consonant's two letters
+   joined, which the Diafon fonts draw fused), and nothing to turn off: the
+   plain letters are another keyboard.
 
-The input methods carry no dictionary. A language is offered when its
-spelling is written by its letters alone; English is not. Mandarin's pinyin
-is no dictionary but a table of some 400 syllables made by rule (12 KB,
-lexicons.json), so it is offered too: `ni3 kqaw3` writes nǐ hǎo, the tone
-as pinyin's mark. The characters are not carried.
+The input methods carry no dictionary. A text in a language's spelling
+converts to Diafon where the spelling is written by its letters alone;
+English is not. Mandarin's pinyin is no dictionary but a table of some 400
+syllables made by rule (12 KB, lexicons.json), so pinyin converts too. The
+characters are not carried.
 
 ## Checks
 

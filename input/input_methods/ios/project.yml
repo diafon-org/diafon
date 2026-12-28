@@ -1,12 +1,9 @@
 # The Xcode project, as text: `make project` (XcodeGen) writes Diafon.xcodeproj,
 # which is not committed. The app (setup, try, convert, how-to) carries one
 # framework, DiafonKit: the keyboard, the shared core (../apple/Core), Shared/
-# and the alphabet's files (../apple/Resources), once. Each keyboard of the
-# system's list (Diafon, and one per language written by its letters) is a
-# small target from the Keyboard template that links the framework; its
-# Info.plist names what it writes (DiafonOutput). None asks for full access.
-# A new language: one line under `targets`, and its name in the three lists
-# (the scheme, the app's dependencies).
+# and the alphabet's files (../apple/Resources), once. The keyboard of the
+# system's list, Diafon, is a small target from the Keyboard template that
+# links the framework. It does not ask for full access.
 name: Diafon
 options:
   bundleIdPrefix: io.diafon
@@ -25,11 +22,11 @@ settings:
 schemes:
   Diafon:
     build:
-      targets: {Diafon: all, DiafonKit: all, DiafonKeyboard: all, DiafonKeyboardCS: all, DiafonKeyboardFI: all, DiafonKeyboardHU: all, DiafonKeyboardIG: all, DiafonKeyboardPL: all, DiafonKeyboardSW: all, DiafonKeyboardTR: all, DiafonKeyboardZH: all}
+      targets: {Diafon: all, DiafonKit: all, DiafonKeyboard: all}
     test:
       targets: [DiafonUITests]
 targetTemplates:
-  Keyboard:                                      # one keyboard of the system's list
+  Keyboard:                                      # the keyboard in the system's list
     type: app-extension
     platform: iOS
     sources: [Stub]
@@ -43,7 +40,6 @@ targetTemplates:
       path: Stubs/${target_name}.plist
       properties:
         CFBundleDisplayName: ${title}
-        DiafonOutput: ${output}
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -70,14 +66,6 @@ targets:
         link: false                              # carried for the keyboards; the app reads its files
         embed: true
       - target: DiafonKeyboard
-      - target: DiafonKeyboardCS
-      - target: DiafonKeyboardFI
-      - target: DiafonKeyboardHU
-      - target: DiafonKeyboardIG
-      - target: DiafonKeyboardPL
-      - target: DiafonKeyboardSW
-      - target: DiafonKeyboardTR
-      - target: DiafonKeyboardZH
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.diafon.app
@@ -123,28 +111,4 @@ targets:
         SKIP_INSTALL: YES
   DiafonKeyboard:
     templates: [Keyboard]
-    templateAttributes: {bundle: keyboard, title: "Diafon", output: "script", language: mul}
-  DiafonKeyboardCS:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-cs, title: "čeština (cs)", output: "stage:cs", language: cs}
-  DiafonKeyboardFI:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-fi, title: "suomi (fi)", output: "stage:fi", language: fi}
-  DiafonKeyboardHU:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-hu, title: "magyar (hu)", output: "stage:hu", language: hu}
-  DiafonKeyboardIG:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-ig, title: "igbo (ig)", output: "stage:ig", language: ig}
-  DiafonKeyboardPL:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-pl, title: "polski (pl)", output: "stage:pl", language: pl}
-  DiafonKeyboardSW:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-sw, title: "kiswahili (sw)", output: "stage:sw", language: sw}
-  DiafonKeyboardTR:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-tr, title: "türkçe (tr)", output: "stage:tr", language: tr}
-  DiafonKeyboardZH:
-    templates: [Keyboard]
-    templateAttributes: {bundle: keyboard-zh, title: "pinyin (zh)", output: "stage:zh", language: zh-Hans}
+    templateAttributes: {bundle: keyboard, title: "Diafon", language: mul}

@@ -2,8 +2,9 @@
 // typing (diafon-keys.js), as plain functions on plain values, so the Swift
 // side (Diafon.swift) passes strings in and takes strings out.
 //
-// An output is 'script' (Diafon), 'stage:<code>' (a language's spelling) or
-// 'transport' (the keys as typed, the escape path).
+// What is typed is written in Diafon ('script'), or left as its keys
+// ('transport', the escape path). A source of a conversion is 'script' or
+// 'stage:<code>' (a language's spelling); its target is Diafon.
 (function (root) {
   'use strict';
   var core = null, keys = null, signs = [], spec = null;
@@ -26,53 +27,22 @@
     });
   };
 
-  // a key of a word: a letter, a digit, and in an earlier profile a letter key that is a sign and the separator
-  function wordKey(ch) {
-    var seg = keys.profile.segment;
-    return /^[A-Za-z0-9]$/.test(ch) || seg.bases.indexOf(ch) >= 0 || ch === seg.separator;
-  }
-
   function toneless(s) { return signs.reduce(function (t, g) { return t.split(g).join(''); }, s); }
 
-  // script text written out: as it is, or in a language's spelling
-  function out(script, target, tones) {
-    if (!tones) script = toneless(script);
-    return target === 'script' ? script : core.convert(script, 'script', target);
-  }
-
-  /* What was typed, written out. A letter left as its keys (a 0 after it: x0) is no
-     letter of the alphabet's, so a language's spelling does not respell it: tax0i is taxi. */
+  /* What was typed, written out: in Diafon, or ('transport') as its keys. */
   root.diafonRender = function (typed, target, tones, join) {
     if (target === 'transport') return typed;
-    if (target !== 'script' && typed.indexOf('0') >= 0) {
-      var parts = [''], plain = false;
-      keys.segments(typed).forEach(function (s) {
-        if (s.plain) { parts.push(s.script, ''); plain = true; } else parts[parts.length - 1] += s.typed;
-      });
-      if (plain) return parts.map(function (part, n) { return n % 2 || !part ? part : root.diafonRender(part, target, tones, join); }).join('');
-    }
-    return out(keys.render(typed, { join: join && target === 'script' }), target, tones);
+    var script = keys.render(typed, { join: join });
+    return tones ? script : toneless(script);
   };
 
   /* The streaming rule: [what is final, written out; the keys still open].
-     A letter stays open while the next key could still change it. Wordwise, for
-     a language's spelling, the whole word being typed stays open: a spelling can
-     depend on the letter that follows. */
-  root.diafonStream = function (buffer, target, tones, join, wordwise) {
-    var head, tail;
-    if (wordwise) {
-      var chars = Array.from(buffer), i = chars.length;
-      while (i > 0 && wordKey(chars[i - 1])) i--;
-      head = chars.slice(0, i).join(''); tail = chars.slice(i).join('');
-    } else {
-      var st = keys.stream(buffer);               // the open letter, or the run of letters a later key may still change
-      tail = st[1];
-      head = buffer.slice(0, buffer.length - tail.length);
-      // a separator that closed the last final letter wrote nothing: the head is what the stream made final
-      // (and with the third letter the letters before it are the stream's too: tttq is t and ṭ)
-      if ((keys.profile.segment.separator || keys.profile.segment.third) && target !== 'transport') return [st[0] ? out(st[0], target, tones) : '', tail];
-    }
-    return [head ? root.diafonRender(head, target, tones, join) : '', tail];
+     A letter stays open while the next key could still change it, and with it the
+     letters before it that it may still change (tttq is t and ṭ). */
+  root.diafonStream = function (buffer, target, tones, join) {
+    var st = keys.stream(buffer, { join: join }), tail = st[1];
+    if (target === 'transport') return [buffer.slice(0, buffer.length - tail.length), tail];
+    return [tones ? st[0] : toneless(st[0]), tail];
   };
 
   /* A text read in one source and written in a target ('transport' as a

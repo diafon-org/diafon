@@ -37,10 +37,10 @@ public class DiafonInputController: IMKInputController {
     private var output: String { prefs.output }
     private func render() -> (String) -> String { prefs.renderer(output) }
 
-    // MARK: the input modes: each output is an input source of its own (tools/modes.py)
+    // MARK: the input mode (tools/modes.py)
 
-    /// The system tells which mode was picked (the input menu, the Globe key, Control-Space):
-    /// org.diafon.inputmethod.Diafon.universal is the script, ….<code> a language's spelling.
+    /// The system tells that the mode was picked (the input menu, the Globe key, Control-Space):
+    /// org.diafon.inputmethod.Diafon.universal.
     public override func setValue(_ value: Any!, forTag tag: Int, client sender: Any!) {
         guard tag == Int(kTextServiceInputModePropertyTag), let id = value as? String, let out = Keyboards.output(id) else {
             super.setValue(value, forTag: tag, client: sender)
@@ -56,7 +56,7 @@ public class DiafonInputController: IMKInputController {
         if !prefs.enabled { prefs.enabled = true }
         guard out != prefs.output else { return }
         if let client = sender as? IMKTextInput { flush(client) }
-        if out.hasPrefix("stage:") { prefs.language = String(out.dropFirst(6)) } else { prefs.output = out }
+        prefs.output = out
     }
 
     /// A field is entered. The keyboard selected in the system says what is written,
@@ -179,14 +179,14 @@ public class DiafonInputController: IMKInputController {
     }
 
     /// The bar under the word being typed, with the emoji it names: as typed for Diafon,
-    /// then as usually spelled. The Diafon keyboard prefers no language, a language's its own.
+    /// then as usually spelled. The keyboard prefers no language.
     private func suggest(_ client: IMKTextInput) {
         guard EmojiBar.on, direct, !quiet, !wordKeys.isEmpty else {
             if EmojiBar.shared.owner === self { EmojiBar.shared.hide() }
             return
         }
         let p = prefs
-        let own = p.universal ? Emoji.languages : [p.language]
+        let own = Emoji.languages
         let spellings = p.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
         let list = Emoji.offer(wordKeys, diafon: true, spellings: spellings, languages: own, limit: EmojiBar.most)
         // where the word starts on the screen; an app that does not say gets the bar at the bottom
@@ -338,13 +338,12 @@ public class DiafonInputController: IMKInputController {
     public override func menu() -> NSMenu! {
         // Shown by a system process, which sends back only top-level clicks (a
         // submenu's never arrive) and greys every item unless enabling is by
-        // hand. So: flat and short, and only the conversions. What is written
-        // (Diafon, a language's spelling) is an input mode, picked like any keyboard; where
-        // the letters sit follows the Mac's own keyboard layout.
+        // hand. So: flat and short, and only the conversions. Where the letters sit
+        // follows the Mac's own keyboard layout.
         let m = NSMenu()
         m.autoenablesItems = false
         // the selection in the app, converted in place: from the source detected, or chosen, always to Diafon
-        // (a language's spelling is a mode to type in, never a target: Diafon does not hold what it would need)
+        // (a language's spelling is never a target: Diafon does not hold what it would need)
         let conv = NSMenuItem(title: "Convert selection to Diafon", action: #selector(convertSelection(_:)), keyEquivalent: "")
         m.addItem(conv)
         m.addItem(NSMenuItem(title: "Convert selection…", action: #selector(convertSelectionChoosing(_:)), keyEquivalent: ""))

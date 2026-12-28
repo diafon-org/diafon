@@ -29,8 +29,8 @@ struct SetupView: View {
         NavigationStack {
             Form {
                 Section("Turn it on, once") {
-                    Text("1. Settings → General → Keyboard → Keyboards → Add New Keyboard… → Diafon, and turn on Diafon and the languages you write.")
-                    Text("2. In any text field, hold the globe (or the keyboard switcher below the keys) and pick Diafon or one of its languages.")
+                    Text("1. Settings → General → Keyboard → Keyboards → Add New Keyboard… → Diafon.")
+                    Text("2. In any text field, hold the globe (or the keyboard switcher below the keys) and pick Diafon.")
                     Text("Diafon does not ask for full access: no network, nothing stored.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Button("Open Settings") {
@@ -46,19 +46,8 @@ struct SetupView: View {
                         .accessibilityIdentifier("trial")
                 }
                 Section {
-                    Text("Diafon and each language's spelling are keyboards of their own. Switch between them with the globe, as between any keyboards. A language's keyboard has its code on the space bar.")
+                    Text("Diafon is one keyboard: what you type comes out in Diafon. Switch to it with the globe, as to any keyboard.")
                     Text("Select text in any spelling and the strip above the keys offers to convert it.")
-                }
-                Section("The keyboards: the same keys, each language's spelling") {
-                    ForEach(Prefs.languages, id: \.0) { code, name in
-                        if let st = Diafon.shared.stages[code], !st.sample.isEmpty {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("\(name) · \(code)").font(.caption).foregroundStyle(.secondary)
-                                Text(Diafon.shared.keys(for: st.sample)).font(.system(.body, design: .monospaced))
-                                Text(Diafon.shared.convert(st.sample, "script", "stage:" + code)).font(.custom("DiafonSerif-Regular", size: 19))
-                            }
-                        }
-                    }
                 }
             }
             .navigationTitle("Setup")

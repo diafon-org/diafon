@@ -1,25 +1,16 @@
-// The keyboards the system shows. Each output is an input mode of Diafon
-// (tools/modes.py): Diafon itself, and one per language. The system's own
-// list of input sources is the one record of which are on (System Settings →
-// Keyboard → Input Sources): this file only reads which one is selected, and
-// from the Mac's own layout where the letters sit. Diafon keeps no list and no setting.
+// The keyboard the system shows: Diafon, one input mode (tools/modes.py). This
+// file reads whether it is the one selected, and from the Mac's own layout
+// where the letters sit. Diafon keeps no list and no setting.
 import Carbon
 import Foundation
 
 enum Keyboards {
     static let base = "org.diafon.inputmethod.Diafon"
 
-    /// An output's input mode: "script" is ….universal, "stage:hu" is ….hu.
-    static func id(_ output: String) -> String {
-        base + "." + (output.hasPrefix("stage:") ? String(output.dropFirst(6)) : "universal")
-    }
-    /// An input mode's output, or nil when the mode is not one of Diafon's.
-    static func output(_ id: String) -> String? {
-        guard id.hasPrefix(base + ".") else { return nil }
-        let mode = String(id.dropFirst(base.count + 1))
-        if mode == "universal" { return "script" }
-        return Prefs.spelled(mode) ? "stage:" + mode : nil
-    }
+    /// The input mode: ….universal.
+    static let id = base + ".universal"
+    /// An input mode's output, or nil when the mode is not Diafon's.
+    static func output(_ id: String) -> String? { id == Keyboards.id ? "script" : nil }
 
     /// The output of the keyboard selected in the system; nil when it is not one of Diafon's.
     static var current: String? {

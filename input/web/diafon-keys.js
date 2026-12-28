@@ -4,7 +4,7 @@
 //
 //   const keys = DiafonKeys.create(profile)
 //   keys.render(typed, {join})   typed text -> script text
-//   keys.stream(buffer)          -> [committed script text, pending keys]: what a
+//   keys.stream(buffer, {join})  -> [committed script text, pending keys]: what a
 //                                keyboard commits, and the last letter still open
 //   keys.segments(typed)         -> [{typed, script, letter, plain}]: key by key, for a lesson
 //
@@ -120,11 +120,12 @@
     }
 
     const render = (text, opts) => cut(text).map(s => glyph(s, opts && opts.join)).join('');
-    function stream(buffer) {
+    function stream(buffer, opts) {
+      const join = !!(opts && opts.join), glyph0 = glyph;
       const segs = cut(buffer);
       const last = segs[segs.length - 1];
       if (segs.length > 1 && last.sep)          // a letter and the separator: both wait for the next key
-        return [segs.slice(0, -2).map(s => glyph(s, false)).join(''), segs[segs.length - 2].typed + last.typed];
+        return [segs.slice(0, -2).map(s => glyph0(s, join)).join(''), segs[segs.length - 2].typed + last.typed];
       const isOp = s => s.raw !== undefined && !s.plain && ops.has(s.typed.toLowerCase());
       const letter = s => s.raw === undefined;
       let k = segs.length - 1;
@@ -137,14 +138,14 @@
       }
       if (!partial) {
         const open = segs.length && (last.raw === undefined || last.plain);      // x0 may still be x00
-        if (!open) return [segs.map(s => glyph(s, false)).join(''), ''];
+        if (!open) return [segs.map(s => glyph0(s, join)).join(''), ''];
         k = segs.length - 1;
       }
       if (third && letter(segs[k])) {            // a run of one consonant waits whole: a mark may still part it (tttq)
         const ch = segs[k].typed[0].toLowerCase(), only = s => letter(s) && Array.from(s.typed.toLowerCase()).every(c => c === ch);
         if (only(segs[k])) while (k > 0 && only(segs[k - 1])) k--;
       }
-      return [segs.slice(0, k).map(s => glyph(s, false)).join(''), segs.slice(k).map(s => s.typed).join('')];
+      return [segs.slice(0, k).map(s => glyph0(s, join)).join(''), segs.slice(k).map(s => s.typed).join('')];
     }
     const segments = text => cut(text).map(s => ({ typed: s.typed, script: glyph(s, false), letter: s.raw === undefined || !!s.plain, plain: !!s.plain }));
     return { render, stream, segments, profile };
