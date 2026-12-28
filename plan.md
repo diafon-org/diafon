@@ -48,9 +48,10 @@ macOS and iOS first, until both are right; then Android, Windows and Linux.
 
 ## Open decisions
 
-- The named owner behind the project, and the legal structure behind any
-  payment or donation.
-- Whether and where donations are taken.
+- Under whose name the apps go to the App Store and the project is held: the
+  maintainer as a person, or a company. The store asks for it at the first
+  release; the same name would stand behind the licence and the Diafon name.
+- Whether donations are taken, and through which service.
 
 ## Launch
 
