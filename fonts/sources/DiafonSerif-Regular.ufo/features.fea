@@ -810,7 +810,9 @@ feature dist {
 } dist;
 
 lookup long_tight153 { pos [d_uni0326] <0 0 -153 0>; } long_tight153;
+lookup long_tight146 { pos [a_uni0326] <0 0 -146 0>; } long_tight146;
 lookup long_tight126 { pos [m_uni0326 n_uni0326] <0 0 -126 0>; } long_tight126;
+lookup long_tight121 { pos [u_uni0326 udieresis_uni0326] <0 0 -121 0>; } long_tight121;
 lookup long_tight103 { pos [O O_uni0300 O_uni0301 O_uni030B Ocircumflex Odieresis Oslash Otilde Q Q_uni0308 Q_uni0326 uni1ECC uni1ECC_uni0300 uni1ECC_uni0301] <0 0 -103 0>; } long_tight103;
 lookup long_tight100 { pos [eth o o_uni0300 o_uni0301 ocircumflex odieresis oslash otilde uni1ECD uni1ECD_uni0300 uni1ECD_uni0301] <0 0 -100 0>; } long_tight100;
 lookup long_tight95 { pos [e e_uni0300 e_uni0301 ecaron ecircumflex edieresis edotaccent emacron eogonek oe uni1EB9 uni1EB9_uni0300 uni1EB9_uni0301] <0 0 -95 0>; } long_tight95;
@@ -820,7 +822,7 @@ lookup long_tight88 { pos [OE o_uni030B uni1E93 z z_uni0308 zacute zcaron zdotac
 lookup long_tight87 { pos [z_uni0326] <0 0 -87 0>; } long_tight87;
 lookup long_tight85 { pos [D D_uni0308 Dcaron Dcroat Eth uni1E0C] <0 0 -85 0>; } long_tight85;
 lookup long_tight84 { pos [c c_uni0308 cacute ccaron ccedilla cdotaccent] <0 0 -84 0>; } long_tight84;
-lookup long_tight83 { pos [a a_uni0300 a_uni0301 a_uni030B a_uni0326 abreve acircumflex adieresis amacron aogonek aring atilde uni1EA1 uni1EA1_uni0300 uni1EA1_uni0301] <0 0 -83 0>; } long_tight83;
+lookup long_tight83 { pos [a a_uni0300 a_uni0301 a_uni030B abreve acircumflex adieresis amacron aogonek aring atilde uni1EA1 uni1EA1_uni0300 uni1EA1_uni0301] <0 0 -83 0>; } long_tight83;
 lookup long_tight81 { pos [C C_uni0308 C_uni0326 Cacute Ccaron Ccedilla Cdotaccent] <0 0 -81 0>; } long_tight81;
 lookup long_tight79 { pos [s s_uni0308 sacute scaron scedilla uni1E63] <0 0 -79 0>; } long_tight79;
 lookup long_tight76 { pos [uni0237] <0 0 -76 0>; } long_tight76;
@@ -836,6 +838,7 @@ lookup long_tight60 { pos [b_uni0326 ordmasculine] <0 0 -60 0>; } long_tight60;
 lookup long_tight58 { pos [K_uni0326 p p_uni0308 p_uni0313 p_uni0314 uni1E57] <0 0 -58 0>; } long_tight58;
 lookup long_tight57 { pos [germandbls] <0 0 -57 0>; } long_tight57;
 lookup long_tight56 { pos [N N_uni0308 N_uni0326 Nacute Ncaron Ntilde uni0145 uni1E46] <0 0 -56 0>; } long_tight56;
+lookup long_tight52 { pos [A_uni0326] <0 0 -52 0>; } long_tight52;
 lookup long_tight51 { pos [I_uni0301 uni1ECA_uni0301] <0 0 -51 0>; } long_tight51;
 lookup long_tight50 { pos [I_uni0300 uni1E9E uni1ECA_uni0300] <0 0 -50 0>; } long_tight50;
 lookup long_tight46 { pos [m m_uni0308 n n_uni0308 nacute ncaron ntilde uni0146 uni1E43 uni1E47] <0 0 -46 0>; } long_tight46;
@@ -843,7 +846,7 @@ lookup long_tight43 { pos [k_uni0326] <0 0 -43 0>; } long_tight43;
 lookup long_tight42 { pos [ordfeminine] <0 0 -42 0>; } long_tight42;
 lookup long_tight38 { pos [r r_uni0308 racute rcaron uni1E5B] <0 0 -38 0>; } long_tight38;
 lookup long_tight37 { pos [j_uni0314 r_uni0324] <0 0 -37 0>; } long_tight37;
-lookup long_tight36 { pos [h h_uni0308 h_uni0326 u u_uni0300 u_uni0301 u_uni030B u_uni0326 ucircumflex udieresis udieresis_uni0326 umacron uni1E25 uni1EE5 uni1EE5_uni0300 uni1EE5_uni0301 uogonek uring] <0 0 -36 0>; } long_tight36;
+lookup long_tight36 { pos [h h_uni0308 h_uni0326 u u_uni0300 u_uni0301 u_uni030B ucircumflex udieresis umacron uni1E25 uni1EE5 uni1EE5_uni0300 uni1EE5_uni0301 uogonek uring] <0 0 -36 0>; } long_tight36;
 lookup long_tight35 { pos [hbar] <0 0 -35 0>; } long_tight35;
 lookup long_tight32 { pos [AE t t_uni0308 uni1E6D] <0 0 -32 0>; } long_tight32;
 lookup long_tight30 { pos [T T_uni0308 T_uni0326 Tcaron X_uni0326 f_f_i f_f_l fi fl lslash uni1E6C] <0 0 -30 0>; } long_tight30;
@@ -866,8 +869,11 @@ lookup long_tight2 { pos [j_uni0313] <0 0 -2 0>; } long_tight2;
 lookup long_tight {
     lookupflag IgnoreMarks;
     pos d_uni0326' lookup long_tight153 uni200D d_uni0326;
+    pos a_uni0326' lookup long_tight146 uni200D a_uni0326;
     pos m_uni0326' lookup long_tight126 uni200D m_uni0326;
     pos n_uni0326' lookup long_tight126 uni200D n_uni0326;
+    pos u_uni0326' lookup long_tight121 uni200D u_uni0326;
+    pos udieresis_uni0326' lookup long_tight121 uni200D udieresis_uni0326;
     pos O' lookup long_tight103 uni200D O;
     pos O_uni0300' lookup long_tight103 uni200D O_uni0300;
     pos O_uni0301' lookup long_tight103 uni200D O_uni0301;
@@ -941,7 +947,6 @@ lookup long_tight {
     pos a_uni0300' lookup long_tight83 uni200D a_uni0300;
     pos a_uni0301' lookup long_tight83 uni200D a_uni0301;
     pos a_uni030B' lookup long_tight83 uni200D a_uni030B;
-    pos a_uni0326' lookup long_tight83 uni200D a_uni0326;
     pos abreve' lookup long_tight83 uni200D abreve;
     pos acircumflex' lookup long_tight83 uni200D acircumflex;
     pos adieresis' lookup long_tight83 uni200D adieresis;
@@ -1053,6 +1058,7 @@ lookup long_tight {
     pos Ntilde' lookup long_tight56 uni200D Ntilde;
     pos uni0145' lookup long_tight56 uni200D uni0145;
     pos uni1E46' lookup long_tight56 uni200D uni1E46;
+    pos A_uni0326' lookup long_tight52 uni200D A_uni0326;
     pos I_uni0301' lookup long_tight51 uni200D I_uni0301;
     pos uni1ECA_uni0301' lookup long_tight51 uni200D uni1ECA_uni0301;
     pos I_uni0300' lookup long_tight50 uni200D I_uni0300;
@@ -1084,10 +1090,8 @@ lookup long_tight {
     pos u_uni0300' lookup long_tight36 uni200D u_uni0300;
     pos u_uni0301' lookup long_tight36 uni200D u_uni0301;
     pos u_uni030B' lookup long_tight36 uni200D u_uni030B;
-    pos u_uni0326' lookup long_tight36 uni200D u_uni0326;
     pos ucircumflex' lookup long_tight36 uni200D ucircumflex;
     pos udieresis' lookup long_tight36 uni200D udieresis;
-    pos udieresis_uni0326' lookup long_tight36 uni200D udieresis_uni0326;
     pos umacron' lookup long_tight36 uni200D umacron;
     pos uni1E25' lookup long_tight36 uni200D uni1E25;
     pos uni1EE5' lookup long_tight36 uni200D uni1EE5;
