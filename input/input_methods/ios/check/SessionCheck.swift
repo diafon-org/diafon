@@ -269,6 +269,10 @@ enum SessionCheck {
             for w in ["ezvan", "sorry", "sry", "bocs", "bocsika", "passz", "nemtom"] {
                 expect(offer(w).contains("🤷"), "offer \(w), the shrug: \(offer(w))")
             }
+            // the Diafon form as typed (sqrag: ṣrag, kowsi: kösi) and a spelling typed with its escape (sorryy: sorry)
+            expect(offer("sqrag").contains("🤷") && offer("kowsi").contains("🙏"), "offer, the Diafon form: \(offer("sqrag")) \(offer("kowsi"))")
+            expect(offer("sorryy") == offer("sorry") && offer("sorryy").contains("🙏"), "offer, an escaped spelling: \(offer("sorryy"))")
+            expect(offer("happyy") == offer("happy") && offer("happyy").contains("😀"), "offer, escaped: \(offer("happyy"))")
             expect(offer("bele").isEmpty && offer("akkor").isEmpty, "offer, no stem of another language: \(offer("bele")) \(offer("akkor"))")
             // the error list (data/emoji_not.yaml): a look-alike's word is offered nothing, to a person who writes that language
             expect(offer("legyen").isEmpty && offer("volt").isEmpty && offer("have").isEmpty, "offer, the error list: \(offer("legyen")) \(offer("volt")) \(offer("have"))")

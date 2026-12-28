@@ -191,6 +191,14 @@ enum Emoji {
         guard let t = table else { return [] }
         let word = typed.lowercased().precomposedStringWithCanonicalMapping
         guard base(word).count >= shortest else { return [] }
+        // keys with an escape (sorryy: sorry) write a word as usually spelled: plain letters,
+        // not the keys typed. That word is looked up, as a spelling
+        if diafon {
+            let shown = Diafon.shared.render(typed, tones: false).lowercased()
+            if shown != word, !shown.isEmpty, shown.allSatisfy({ $0.isASCII && $0.isLetter }) {
+                return offer(shown, diafon: false, spellings: spellings, languages: languages, limit: limit)
+            }
+        }
         let all = (1 << t.langs.count) - 1
         // the error list: a word known to find only look-alikes, in a language the person
         // writes (or the keyboard's own), is offered nothing
