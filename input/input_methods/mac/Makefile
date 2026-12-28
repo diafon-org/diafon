@@ -8,7 +8,7 @@ ROOT  := ../..
 BUILD := build
 APP   := DiafonIM
 SWIFTC := xcrun swiftc -swift-version 5 -O
-CORE  := $(ROOT)/input_methods/apple/Core/Diafon.swift $(ROOT)/input_methods/apple/Core/Prefs.swift $(ROOT)/input_methods/apple/Core/Layouts.swift $(ROOT)/input_methods/apple/Core/Emoji.swift
+CORE  := $(ROOT)/input_methods/apple/Core/Diafon.swift $(ROOT)/input_methods/apple/Core/Prefs.swift $(ROOT)/input_methods/apple/Core/Emoji.swift
 RES   := $(ROOT)/input_methods/apple/Resources
 APPSRC := Sources/Keyboards.swift Sources/main.swift Sources/Services.swift Sources/ConvertWindow.swift Sources/Hud.swift Sources/EmojiBar.swift Sources/DiafonInputController.swift
 

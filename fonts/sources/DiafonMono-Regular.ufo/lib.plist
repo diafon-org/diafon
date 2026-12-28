@@ -235,7 +235,6 @@
       <string>g</string>
       <string>g_uni0308</string>
       <string>g_uni0313</string>
-      <string>g_uni0314</string>
       <string>gbreve</string>
       <string>gdotaccent</string>
       <string>germandbls</string>
@@ -263,7 +262,6 @@
       <string>j</string>
       <string>j_uni0308</string>
       <string>j_uni0313</string>
-      <string>j_uni0314</string>
       <string>k</string>
       <string>k_uni0308</string>
       <string>k_uni0326</string>
@@ -305,7 +303,6 @@
       <string>p</string>
       <string>p_uni0308</string>
       <string>p_uni0313</string>
-      <string>p_uni0314</string>
       <string>paragraph</string>
       <string>parenleft</string>
       <string>parenright</string>
@@ -316,7 +313,6 @@
       <string>q</string>
       <string>q_uni0308</string>
       <string>q_uni0313</string>
-      <string>q_uni0314</string>
       <string>question</string>
       <string>questiondown</string>
       <string>quotedbl</string>
@@ -400,7 +396,6 @@
       <string>uni030B</string>
       <string>uni030C</string>
       <string>uni0313</string>
-      <string>uni0314</string>
       <string>uni0324</string>
       <string>uni0326</string>
       <string>uni0327</string>
@@ -480,7 +475,6 @@
       <string>x_uni0326</string>
       <string>y</string>
       <string>y_uni0313</string>
-      <string>y_uni0314</string>
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>ydieresis</string>
@@ -958,8 +952,6 @@
       <string>base</string>
       <key>g_uni0313</key>
       <string>base</string>
-      <key>g_uni0314</key>
-      <string>base</string>
       <key>gbreve</key>
       <string>base</string>
       <key>gdotaccent</key>
@@ -1013,8 +1005,6 @@
       <key>j_uni0308</key>
       <string>base</string>
       <key>j_uni0313</key>
-      <string>base</string>
-      <key>j_uni0314</key>
       <string>base</string>
       <key>k</key>
       <string>base</string>
@@ -1098,8 +1088,6 @@
       <string>base</string>
       <key>p_uni0313</key>
       <string>base</string>
-      <key>p_uni0314</key>
-      <string>base</string>
       <key>paragraph</key>
       <string>base</string>
       <key>parenleft</key>
@@ -1119,8 +1107,6 @@
       <key>q_uni0308</key>
       <string>base</string>
       <key>q_uni0313</key>
-      <string>base</string>
-      <key>q_uni0314</key>
       <string>base</string>
       <key>question</key>
       <string>base</string>
@@ -1288,8 +1274,6 @@
       <string>mark</string>
       <key>uni0313</key>
       <string>mark</string>
-      <key>uni0314</key>
-      <string>mark</string>
       <key>uni0324</key>
       <string>mark</string>
       <key>uni0326</key>
@@ -1448,8 +1432,6 @@
       <string>base</string>
       <key>y_uni0313</key>
       <string>base</string>
-      <key>y_uni0314</key>
-      <string>base</string>
       <key>yacute</key>
       <string>base</string>
       <key>ycircumflex</key>
@@ -1476,7 +1458,7 @@
       <string>base</string>
     </dict>
     <key>public.openTypeHeadModified</key>
-    <string>2026/12/26 15:22:21</string>
+    <string>2026/12/28 18:10:47</string>
     <key>public.openTypeMeta</key>
     <dict>
       <key>dlng</key>

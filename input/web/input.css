@@ -1,5 +1,4 @@
 /* The Input page: the try-out, the key table and the lessons; the tiles reuse the point tiles of the site (diafon.css) */
-.md-typeset .learn-lede{color:var(--muted);max-width:46rem}
 .md-typeset .learn{max-width:52rem}
 .md-typeset .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:1rem 0;padding:.6rem .8rem;
   border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -25,7 +24,6 @@
 .md-typeset .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.4rem 1.2rem 1.1rem;scroll-margin-top:3.5rem}
 .md-typeset .lesson h2{margin:.8rem 0 .6rem}
 .md-typeset .lesson h3{font:600 .64rem/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:1.2rem 0 .5rem}
-.md-typeset .ln-op{font:600 1rem var(--mono)}
 .md-typeset .ln-tiles{display:flex;flex-wrap:wrap;gap:.35rem}
 .md-typeset .ln-tiles .pt{flex:0 0 auto;min-width:4.2rem;margin:0}
 .md-typeset .ln-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.35rem}
@@ -54,8 +52,6 @@
 .md-typeset .keys-out:empty::before{content:attr(data-empty);color:var(--muted);font-size:1rem}
 .md-typeset .keys-grid{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 1rem}
 .md-typeset .keys-grid .pt{flex:0 0 auto;min-width:4.2rem;margin:0}
-.md-typeset table.keys-codes td:first-child,.md-typeset table.keys-codes th:first-child{white-space:nowrap}
-.md-typeset table.keys-codes code{white-space:nowrap}
 .md-typeset .keys-rows{margin:.4rem 0 1rem}
 .md-typeset .keys-row{display:flex;align-items:flex-start;gap:.6rem;padding:.3rem 0;border-top:1px solid var(--line)}
 .md-typeset .keys-row:first-child{border-top:0}

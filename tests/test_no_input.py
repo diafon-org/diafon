@@ -28,7 +28,7 @@ import script
 
 GONE = ['scripts/universal_v1.py', 'scripts/engine.py', 'scripts/gen_spec.py', 'scripts/gen_play.py', 'scripts/gen_learn.py',
         'docs/engine.js', 'docs/play-data.js', 'docs/learn-data.js', 'docs/learn.md', 'docs/spec.json', 'docs/lexicon',
-        'data/learn.yaml', 'data/layouts.yaml', 'data/emoji.json', 'input_methods/README.md',
+        'data/learn.yaml', 'data/emoji.json', 'input_methods/README.md',
         'scripts/sync_input_page.py', 'input/vendor']
 TYPING = re.compile(r'universal_v1|\btransport\b|input form|legacy_(?:script|mapping)|\boperators?\b|diafon-input|play-data|engine\.js')
 SELF = {'tests/test_no_input.py', 'tests/test_alphabet_spec.py'}      # they name the words they forbid

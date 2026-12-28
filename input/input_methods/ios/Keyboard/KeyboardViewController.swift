@@ -286,7 +286,6 @@ final class KeyboardViewController: UIInputViewController {
 
     private func refresh() {
         keys.enabledMode = prefs.enabled
-        keys.spaceLabel = ""
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
         if settingOpen {
@@ -388,7 +387,6 @@ final class KeyboardViewController: UIInputViewController {
         session.flush()                              // the shown tail belongs to the old renderer
         session.render = prefs.renderer()
         session.mode = prefs.tailMode
-        keys.layoutCode = prefs.layout
         keys.operatorKeys = Diafon.shared.operators
         Diafon.shared.unusedKeys(drop: !prefs.plainUnused)
         refresh()

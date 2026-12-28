@@ -19,9 +19,8 @@ spec/              the compiled profiles, with their vectors
 engine/            the Python reference: alphabet.py (the script, from the
                    alphabet's spec), profile.py (compile), engine.py (segment,
                    letters, stream)
-input_methods/     macOS and iOS on diafon-v2, with the core they share; Android asleep (see below)
-legacy/            the typing from before the split and everything built on its
-                   key strings; kept, not built
+input_methods/     macOS and iOS on diafon-v2, with the core they share
+data/              the emoji words, the lessons' sources
 web/               the site's Input page: the typing in JavaScript, the
                    try-out and the lessons (docs/input links here)
 scripts/           compile_profile.py, gen_lessons.py, gen_page.py, gen_apple.py,
@@ -73,14 +72,6 @@ the alphabet's spec and the compiled profile
 (`input_methods/apple/Core/Diafon.swift`). A change to the alphabet reaches
 them with the next build, and `tests/test_apple.py` replays the vectors
 through the Swift side.
-
-## What is asleep
-
-The typing Diafon had before the split, `universal-v1` (twenty base letters,
-five operators), and the first two-operator table, `minimal-hu-v1`, are in
-`legacy/` with their generators, tests and frozen data. The Android input
-method still holds its text in `universal-v1` key strings and carries the
-alphabet as it was when it was last generated; it is due the same rewrite.
 
 ## The alphabet
 

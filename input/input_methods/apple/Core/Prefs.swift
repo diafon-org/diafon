@@ -25,11 +25,6 @@ final class Prefs {
         set { set(newValue, "language") }
     }
 
-    /// Off, or on again (iOS).
-    func toggleOff() {
-        if !enabled, output == "transport" { d.set("script", forKey: "output") }
-        set(!enabled, "enabled")
-    }
     /// Write tones: a digit after a syllable becomes its tone sign; off, tone digits are dropped.
     var tones: Bool { get { bool("tones", true) } set { set(newValue, "tones") } }
     /// Join a long consonant's two letters with a ZWJ (the Diafon fonts draw them
@@ -40,12 +35,6 @@ final class Prefs {
     func renderer(_ out: String? = nil) -> (String) -> String {
         let out = out ?? output, tones = self.tones, join = self.join
         return { Diafon.shared.render($0, output: out, tones: tones, join: join) }
-    }
-
-    /// The same for a text already in Diafon letters (a sample).
-    func writer(_ out: String? = nil) -> (String) -> String {
-        let out = out ?? output, tones = self.tones, join = self.join
-        return { Diafon.shared.convert($0, "script", out, tones: tones, join: join) }
     }
 
     /// The streaming rule: (what is final, the keys still open).

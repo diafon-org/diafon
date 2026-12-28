@@ -474,8 +474,6 @@
     <string>g_uni0308.glif</string>
     <key>g_uni0313</key>
     <string>g_uni0313.glif</string>
-    <key>g_uni0314</key>
-    <string>g_uni0314.glif</string>
     <key>gbreve</key>
     <string>gbreve.glif</string>
     <key>gdotaccent</key>
@@ -530,8 +528,6 @@
     <string>j_uni0308.glif</string>
     <key>j_uni0313</key>
     <string>j_uni0313.glif</string>
-    <key>j_uni0314</key>
-    <string>j_uni0314.glif</string>
     <key>k</key>
     <string>k.glif</string>
     <key>k_uni0308</key>
@@ -612,8 +608,6 @@
     <string>p_uni0308.glif</string>
     <key>p_uni0313</key>
     <string>p_uni0313.glif</string>
-    <key>p_uni0314</key>
-    <string>p_uni0314.glif</string>
     <key>paragraph</key>
     <string>paragraph.glif</string>
     <key>parenleft</key>
@@ -634,8 +628,6 @@
     <string>q_uni0308.glif</string>
     <key>q_uni0313</key>
     <string>q_uni0313.glif</string>
-    <key>q_uni0314</key>
-    <string>q_uni0314.glif</string>
     <key>question</key>
     <string>question.glif</string>
     <key>questiondown</key>
@@ -812,8 +804,6 @@
     <string>uni030C_.glif</string>
     <key>uni0313</key>
     <string>uni0313.glif</string>
-    <key>uni0314</key>
-    <string>uni0314.glif</string>
     <key>uni0324</key>
     <string>uni0324.glif</string>
     <key>uni0326</key>
@@ -972,8 +962,6 @@
     <string>y.glif</string>
     <key>y_uni0313</key>
     <string>y_uni0313.glif</string>
-    <key>y_uni0314</key>
-    <string>y_uni0314.glif</string>
     <key>yacute</key>
     <string>yacute.glif</string>
     <key>ycircumflex</key>

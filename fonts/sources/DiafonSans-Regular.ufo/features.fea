@@ -1,7 +1,7 @@
 languagesystem DFLT dflt;
 languagesystem latn dflt;
 
-@above = [acutecomb gravecomb tildecomb uni0302 uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C uni0313 uni0314];
+@above = [acutecomb gravecomb tildecomb uni0302 uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C uni0313];
 
 feature ccmp {
     sub A uni0326 by A_uni0326;
@@ -32,18 +32,14 @@ feature ccmp {
     sub d uni0326 by d_uni0326;
     sub f uni0326 by f_uni0326;
     sub g uni0313 by g_uni0313;
-    sub g uni0314 by g_uni0314;
     sub h uni0326 by h_uni0326;
     sub j uni0313 by j_uni0313;
-    sub j uni0314 by j_uni0314;
     sub k uni0326 by k_uni0326;
     sub l uni0326 by l_uni0326;
     sub m uni0326 by m_uni0326;
     sub n uni0326 by n_uni0326;
     sub p uni0313 by p_uni0313;
-    sub p uni0314 by p_uni0314;
     sub q uni0313 by q_uni0313;
-    sub q uni0314 by q_uni0314;
     sub r uni0326 by r_uni0326;
     sub s uni0326 by s_uni0326;
     sub t uni0326 by t_uni0326;
@@ -51,7 +47,6 @@ feature ccmp {
     sub v uni0326 by v_uni0326;
     sub x uni0326 by x_uni0326;
     sub y uni0313 by y_uni0313;
-    sub y uni0314 by y_uni0314;
     sub z uni0326 by z_uni0326;
     sub Udieresis uni0326 by Udieresis_uni0326;
     sub udieresis uni0326 by udieresis_uni0326;
@@ -158,9 +153,9 @@ feature liga {
     sub f f l by f_f_l;
 } liga;
 
-@letter = [A AE A_uni0300 A_uni0301 A_uni030B A_uni0326 Abreve Acircumflex Adieresis Amacron Aogonek Aring Atilde B B_uni0308 B_uni0326 C C_uni0308 C_uni0326 Cacute Ccaron Ccedilla Cdotaccent D D_uni0308 D_uni0326 Dcaron Dcroat E E_uni0300 E_uni0301 E_uni030B Ecaron Ecircumflex Edieresis Edotaccent Emacron Eogonek Eth F F_uni0308 F_uni0326 G G_uni0308 G_uni0326 Gbreve Gdotaccent H H_uni0308 H_uni0326 Hbar I I_uni0300 I_uni0301 I_uni030B Icircumflex Idieresis Idotaccent Imacron Iogonek J J_uni0308 J_uni0326 K K_uni0308 K_uni0326 L L_uni0308 L_uni0326 Lacute Lcaron Lslash M M_uni0308 M_uni0326 N N_uni0308 N_uni0326 Nacute Ncaron Ntilde O OE O_uni0300 O_uni0301 O_uni030B Ocircumflex Odieresis Oslash Otilde P P_uni0308 P_uni0326 Q Q_uni0308 Q_uni0326 R R_uni0308 R_uni0326 Racute Rcaron S S_uni0308 S_uni0326 Sacute Scaron Scedilla T T_uni0308 T_uni0326 Tcaron Thorn U U_uni0300 U_uni0301 U_uni030B U_uni0326 Ucircumflex Udieresis Udieresis_uni0326 Umacron Uogonek Uring V V_uni0308 V_uni0326 W Wacute Wcircumflex Wdieresis Wgrave X X_uni0308 X_uni0326 Y Y_uni0326 Yacute Ycircumflex Ydieresis Ygrave Z Z_uni0308 Z_uni0326 Zacute Zcaron Zdotaccent a a_uni0300 a_uni0301 a_uni030B a_uni0326 abreve acircumflex adieresis ae amacron aogonek aring atilde b b_uni0308 b_uni0326 c c_uni0308 c_uni0326 cacute ccaron ccedilla cdotaccent d d_uni0308 d_uni0326 dcaron dcroat dotlessi e e_uni0300 e_uni0301 e_uni030B ecaron ecircumflex edieresis edotaccent emacron eogonek eth f f_f f_f_i f_f_l f_uni0308 f_uni0326 fi fl g g_uni0308 g_uni0313 g_uni0314 gbreve gdotaccent germandbls h h_uni0308 h_uni0326 hbar i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 j_uni0314 k k_uni0308 k_uni0326 l l_uni0308 l_uni0326 lacute lcaron lslash m m_uni0308 m_uni0326 n n_uni0308 n_uni0326 nacute ncaron ntilde o o_uni0300 o_uni0301 o_uni030B ocircumflex odieresis oe ordfeminine ordmasculine oslash otilde p p_uni0308 p_uni0313 p_uni0314 q q_uni0308 q_uni0313 q_uni0314 r r_uni0308 r_uni0324 r_uni0326 racute rcaron s s_uni0308 s_uni0326 sacute scaron scedilla t t_uni0308 t_uni0326 tcaron thorn u u_uni0300 u_uni0301 u_uni030B u_uni0326 ucircumflex udieresis udieresis_uni0326 umacron uni0122 uni0123 uni0136 uni0137 uni013B uni013C uni0145 uni0146 uni0237 uni1E04 uni1E05 uni1E0C uni1E0D uni1E24 uni1E25 uni1E32 uni1E33 uni1E36 uni1E37 uni1E42 uni1E43 uni1E46 uni1E47 uni1E56 uni1E57 uni1E5A uni1E5B uni1E62 uni1E63 uni1E6C uni1E6D uni1E7E uni1E7F uni1E92 uni1E93 uni1E9E uni1EA0 uni1EA0_uni0300 uni1EA0_uni0301 uni1EA1 uni1EA1_uni0300 uni1EA1_uni0301 uni1EB8 uni1EB8_uni0300 uni1EB8_uni0301 uni1EB9 uni1EB9_uni0300 uni1EB9_uni0301 uni1ECA uni1ECA_uni0300 uni1ECA_uni0301 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301 uni1ECC uni1ECC_uni0300 uni1ECC_uni0301 uni1ECD uni1ECD_uni0300 uni1ECD_uni0301 uni1EE4 uni1EE4_uni0300 uni1EE4_uni0301 uni1EE5 uni1EE5_uni0300 uni1EE5_uni0301 uogonek uring v v_uni0308 v_uni0326 w wacute wcircumflex wdieresis wgrave x x_uni0308 x_uni0326 y y_uni0313 y_uni0314 yacute ycircumflex ydieresis ygrave z z_uni0308 z_uni0326 zacute zcaron zdotaccent];
+@letter = [A AE A_uni0300 A_uni0301 A_uni030B A_uni0326 Abreve Acircumflex Adieresis Amacron Aogonek Aring Atilde B B_uni0308 B_uni0326 C C_uni0308 C_uni0326 Cacute Ccaron Ccedilla Cdotaccent D D_uni0308 D_uni0326 Dcaron Dcroat E E_uni0300 E_uni0301 E_uni030B Ecaron Ecircumflex Edieresis Edotaccent Emacron Eogonek Eth F F_uni0308 F_uni0326 G G_uni0308 G_uni0326 Gbreve Gdotaccent H H_uni0308 H_uni0326 Hbar I I_uni0300 I_uni0301 I_uni030B Icircumflex Idieresis Idotaccent Imacron Iogonek J J_uni0308 J_uni0326 K K_uni0308 K_uni0326 L L_uni0308 L_uni0326 Lacute Lcaron Lslash M M_uni0308 M_uni0326 N N_uni0308 N_uni0326 Nacute Ncaron Ntilde O OE O_uni0300 O_uni0301 O_uni030B Ocircumflex Odieresis Oslash Otilde P P_uni0308 P_uni0326 Q Q_uni0308 Q_uni0326 R R_uni0308 R_uni0326 Racute Rcaron S S_uni0308 S_uni0326 Sacute Scaron Scedilla T T_uni0308 T_uni0326 Tcaron Thorn U U_uni0300 U_uni0301 U_uni030B U_uni0326 Ucircumflex Udieresis Udieresis_uni0326 Umacron Uogonek Uring V V_uni0308 V_uni0326 W Wacute Wcircumflex Wdieresis Wgrave X X_uni0308 X_uni0326 Y Y_uni0326 Yacute Ycircumflex Ydieresis Ygrave Z Z_uni0308 Z_uni0326 Zacute Zcaron Zdotaccent a a_uni0300 a_uni0301 a_uni030B a_uni0326 abreve acircumflex adieresis ae amacron aogonek aring atilde b b_uni0308 b_uni0326 c c_uni0308 c_uni0326 cacute ccaron ccedilla cdotaccent d d_uni0308 d_uni0326 dcaron dcroat dotlessi e e_uni0300 e_uni0301 e_uni030B ecaron ecircumflex edieresis edotaccent emacron eogonek eth f f_f f_f_i f_f_l f_uni0308 f_uni0326 fi fl g g_uni0308 g_uni0313 gbreve gdotaccent germandbls h h_uni0308 h_uni0326 hbar i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 k k_uni0308 k_uni0326 l l_uni0308 l_uni0326 lacute lcaron lslash m m_uni0308 m_uni0326 n n_uni0308 n_uni0326 nacute ncaron ntilde o o_uni0300 o_uni0301 o_uni030B ocircumflex odieresis oe ordfeminine ordmasculine oslash otilde p p_uni0308 p_uni0313 q q_uni0308 q_uni0313 r r_uni0308 r_uni0324 r_uni0326 racute rcaron s s_uni0308 s_uni0326 sacute scaron scedilla t t_uni0308 t_uni0326 tcaron thorn u u_uni0300 u_uni0301 u_uni030B u_uni0326 ucircumflex udieresis udieresis_uni0326 umacron uni0122 uni0123 uni0136 uni0137 uni013B uni013C uni0145 uni0146 uni0237 uni1E04 uni1E05 uni1E0C uni1E0D uni1E24 uni1E25 uni1E32 uni1E33 uni1E36 uni1E37 uni1E42 uni1E43 uni1E46 uni1E47 uni1E56 uni1E57 uni1E5A uni1E5B uni1E62 uni1E63 uni1E6C uni1E6D uni1E7E uni1E7F uni1E92 uni1E93 uni1E9E uni1EA0 uni1EA0_uni0300 uni1EA0_uni0301 uni1EA1 uni1EA1_uni0300 uni1EA1_uni0301 uni1EB8 uni1EB8_uni0300 uni1EB8_uni0301 uni1EB9 uni1EB9_uni0300 uni1EB9_uni0301 uni1ECA uni1ECA_uni0300 uni1ECA_uni0301 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301 uni1ECC uni1ECC_uni0300 uni1ECC_uni0301 uni1ECD uni1ECD_uni0300 uni1ECD_uni0301 uni1EE4 uni1EE4_uni0300 uni1EE4_uni0301 uni1EE5 uni1EE5_uni0300 uni1EE5_uni0301 uogonek uring v v_uni0308 v_uni0326 w wacute wcircumflex wdieresis wgrave x x_uni0308 x_uni0326 y y_uni0313 yacute ycircumflex ydieresis ygrave z z_uni0308 z_uni0326 zacute zcaron zdotaccent];
 @tone = [macronmod acutemod caron gravemod];
-@narrow = [I I_uni0300 I_uni0301 I_uni030B Icircumflex Idieresis Idotaccent Imacron Iogonek J J_uni0308 J_uni0326 dotlessi f f_uni0308 f_uni0326 i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 j_uni0314 l l_uni0308 l_uni0326 lacute lcaron lslash ordfeminine t t_uni0308 t_uni0326 tcaron uni013C uni0237 uni1E37 uni1E6D uni1ECA uni1ECA_uni0300 uni1ECA_uni0301 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301];
+@narrow = [I I_uni0300 I_uni0301 I_uni030B Icircumflex Idieresis Idotaccent Imacron Iogonek J J_uni0308 J_uni0326 dotlessi f f_uni0308 f_uni0326 i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 l l_uni0308 l_uni0326 lacute lcaron lslash ordfeminine t t_uni0308 t_uni0326 tcaron uni013C uni0237 uni1E37 uni1E6D uni1ECA uni1ECA_uni0300 uni1ECA_uni0301 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301];
 @tone_w1 = [tone1.w1 tone2.w1 tone3.w1 tone4.w1];
 @tone_w2 = [tone1.w2 tone2.w2 tone3.w2 tone4.w2];
 @tone_w1n = [tone1.w1n tone2.w1n tone3.w1n tone4.w1n];
@@ -173,7 +168,7 @@ feature calt {
     sub @letter @tone' by @tone_w1;
 } calt;
 
-@adv258 = [dotlessi i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 j_uni0314 l l_uni0308 l_uni0326 lacute lcaron lslash uni013C uni0237 uni1E37 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301];
+@adv258 = [dotlessi i i_uni0300 i_uni0301 i_uni030B icircumflex idieresis imacron iogonek j j_uni0308 j_uni0313 l l_uni0308 l_uni0326 lacute lcaron lslash uni013C uni0237 uni1E37 uni1ECB uni1ECB_uni0300 uni1ECB_uni0301];
 @adv273 = [J J_uni0308 J_uni0326];
 @adv339 = [I I_uni0300 I_uni0301 I_uni030B Icircumflex Idieresis Idotaccent Imacron Iogonek uni1ECA uni1ECA_uni0300 uni1ECA_uni0301];
 @adv344 = [f f_uni0308 f_uni0326];
@@ -185,7 +180,7 @@ feature calt {
 @adv479 = [s s_uni0308 s_uni0326 sacute scaron scedilla uni1E63];
 @adv480 = [c c_uni0308 c_uni0326 cacute ccaron ccedilla cdotaccent];
 @adv508 = [uni1E7F v v_uni0308 v_uni0326];
-@adv510 = [y y_uni0313 y_uni0314 yacute ycircumflex ydieresis ygrave];
+@adv510 = [y y_uni0313 yacute ycircumflex ydieresis ygrave];
 @adv519 = [F F_uni0308 F_uni0326];
 @adv524 = [L L_uni0308 L_uni0326 Lacute Lcaron Lslash uni013B uni1E36];
 @adv529 = [x x_uni0308 x_uni0326];
@@ -200,7 +195,7 @@ feature calt {
 @adv600 = [V V_uni0308 V_uni0326 uni1E7E];
 @adv602 = [fi fl];
 @adv605 = [P P_uni0308 P_uni0326 Thorn eth o o_uni0300 o_uni0301 o_uni030B ocircumflex odieresis oslash otilde uni1E56 uni1ECD uni1ECD_uni0300 uni1ECD_uni0301];
-@adv615 = [b b_uni0308 b_uni0326 d d_uni0308 d_uni0326 dcaron g g_uni0308 g_uni0313 g_uni0314 gbreve gdotaccent p p_uni0308 p_uni0313 p_uni0314 q q_uni0308 q_uni0313 q_uni0314 thorn uni0123 uni1E05 uni1E0D uni1E57];
+@adv615 = [b b_uni0308 b_uni0326 d d_uni0308 d_uni0326 dcaron g g_uni0308 g_uni0313 gbreve gdotaccent p p_uni0308 p_uni0313 q q_uni0308 q_uni0313 thorn uni0123 uni1E05 uni1E0D uni1E57];
 @adv617 = [dcroat];
 @adv618 = [h h_uni0308 h_uni0326 hbar n n_uni0308 n_uni0326 nacute ncaron ntilde u u_uni0300 u_uni0301 u_uni030B u_uni0326 ucircumflex udieresis udieresis_uni0326 umacron uni0146 uni1E25 uni1E47 uni1EE5 uni1EE5_uni0300 uni1EE5_uni0301 uogonek uring];
 @adv619 = [K K_uni0308 K_uni0326 uni0136 uni1E32];
@@ -745,7 +740,7 @@ lookup long_tight141 { pos [B B_uni0308 uni1E04] <0 0 -141 0>; } long_tight141;
 lookup long_tight140 { pos [uni013C] <0 0 -140 0>; } long_tight140;
 lookup long_tight138 { pos [P P_uni0308 Thorn uni1E56] <0 0 -138 0>; } long_tight138;
 lookup long_tight136 { pos [u_uni030B] <0 0 -136 0>; } long_tight136;
-lookup long_tight130 { pos [b b_uni0308 d d_uni0308 d_uni0326 g g_uni0308 g_uni0313 g_uni0314 gbreve gdotaccent p p_uni0308 p_uni0313 p_uni0314 q q_uni0308 q_uni0313 q_uni0314 thorn uni0123 uni1E05 uni1E0D uni1E57] <0 0 -130 0>; } long_tight130;
+lookup long_tight130 { pos [b b_uni0308 d d_uni0308 d_uni0326 g g_uni0308 g_uni0313 gbreve gdotaccent p p_uni0308 p_uni0313 q q_uni0308 q_uni0313 thorn uni0123 uni1E05 uni1E0D uni1E57] <0 0 -130 0>; } long_tight130;
 lookup long_tight125 { pos [G G_uni0308 Gbreve Gdotaccent uni0122] <0 0 -125 0>; } long_tight125;
 lookup long_tight121 { pos [G_uni0326] <0 0 -121 0>; } long_tight121;
 lookup long_tight120 { pos [germandbls] <0 0 -120 0>; } long_tight120;
@@ -793,7 +788,7 @@ lookup long_tight26 { pos [x x_uni0308] <0 0 -26 0>; } long_tight26;
 lookup long_tight20 { pos [uni0237] <0 0 -20 0>; } long_tight20;
 lookup long_tight17 { pos [L_uni0308] <0 0 -17 0>; } long_tight17;
 lookup long_tight15 { pos [W Wacute Wcircumflex Wdieresis Wgrave X_uni0326] <0 0 -15 0>; } long_tight15;
-lookup long_tight12 { pos [j j_uni0314 w wacute wcircumflex wdieresis wgrave] <0 0 -12 0>; } long_tight12;
+lookup long_tight12 { pos [j w wacute wcircumflex wdieresis wgrave] <0 0 -12 0>; } long_tight12;
 lookup long_tight11 { pos [T T_uni0308 T_uni0326 Tcaron uni1E6C] <0 0 -11 0>; } long_tight11;
 lookup long_tight3 { pos [J J_uni0326] <0 0 -3 0>; } long_tight3;
 lookup long_tight {
@@ -895,17 +890,14 @@ lookup long_tight {
     pos g' lookup long_tight130 uni200D g;
     pos g_uni0308' lookup long_tight130 uni200D g_uni0308;
     pos g_uni0313' lookup long_tight130 uni200D g_uni0313;
-    pos g_uni0314' lookup long_tight130 uni200D g_uni0314;
     pos gbreve' lookup long_tight130 uni200D gbreve;
     pos gdotaccent' lookup long_tight130 uni200D gdotaccent;
     pos p' lookup long_tight130 uni200D p;
     pos p_uni0308' lookup long_tight130 uni200D p_uni0308;
     pos p_uni0313' lookup long_tight130 uni200D p_uni0313;
-    pos p_uni0314' lookup long_tight130 uni200D p_uni0314;
     pos q' lookup long_tight130 uni200D q;
     pos q_uni0308' lookup long_tight130 uni200D q_uni0308;
     pos q_uni0313' lookup long_tight130 uni200D q_uni0313;
-    pos q_uni0314' lookup long_tight130 uni200D q_uni0314;
     pos thorn' lookup long_tight130 uni200D thorn;
     pos uni0123' lookup long_tight130 uni200D uni0123;
     pos uni1E05' lookup long_tight130 uni200D uni1E05;
@@ -1088,7 +1080,6 @@ lookup long_tight {
     pos Wgrave' lookup long_tight15 uni200D Wgrave;
     pos X_uni0326' lookup long_tight15 uni200D X_uni0326;
     pos j' lookup long_tight12 uni200D j;
-    pos j_uni0314' lookup long_tight12 uni200D j_uni0314;
     pos w' lookup long_tight12 uni200D w;
     pos wacute' lookup long_tight12 uni200D wacute;
     pos wcircumflex' lookup long_tight12 uni200D wcircumflex;

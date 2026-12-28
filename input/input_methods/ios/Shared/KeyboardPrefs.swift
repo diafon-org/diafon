@@ -13,9 +13,6 @@ extension Prefs {
         NotificationCenter.default.post(name: Prefs.changed, object: nil)
     }
 
-    /// The base layout (apple/Core/Layouts.swift): QWERTY on every keyboard, with nothing to set.
-    var layout: String { Layouts.all[0].code }
-
     /// How the tail stays provisional: plain text the keyboard rewrites (the default),
     /// or marked text (underlined, as the system's own keyboards compose). Contacts
     /// leaves marked text out of the context and drops it on Done (README, the text path).

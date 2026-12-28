@@ -16,8 +16,8 @@ kept but inert, so variants are swapped in by renaming. Capitals are filed by
 codepoint (uni0041.svg for A: a and A cannot share a folder on a
 case-insensitive disk). Marks seed the baked letter+mark compositions, so a
 curated mark changes every composition; a composition (t_uni0326.svg) can be
-curated as a whole too. fonts/tools/serif_tail.py writes the serif's anchor
-compositions into this folder from a few numbers.
+curated as a whole too. The serif's anchor compositions are drawn by hand,
+one file each.
 
 The canvas: one SVG unit is one font unit, the root's data-origin is the SVG
 point of the font's (0, 0), y grows down in SVG and up in the font. Two

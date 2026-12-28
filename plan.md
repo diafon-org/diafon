@@ -19,7 +19,7 @@ present.
   (input/engine) and JavaScript (input/web/diafon-keys.js) hold them. The
   typing reads the alphabet, never the other way.
 - **The keyboards** (input/input_methods): iOS and macOS on diafon-v2 with a
-  shared Swift core; Android asleep on an older typing. One keyboard each:
+  shared Swift core. One keyboard each:
   what is typed is written in Diafon.
 - **The site**: Diafon (the overview and the reference), Font (the fonts, the
   converter, the dictionaries), Input (the typing and its lessons).
@@ -43,8 +43,7 @@ macOS and iOS first, until both are right; then Android, Windows and Linux.
 | iOS | The device pass (input/input_methods/ios/README.md), then the release | open |
 | iOS | A person's own emoji words; English words restored as usually spelled | put off |
 | macOS | Rebuild and install on diafon-v2; apps open at that moment may need a restart | open |
-| Android | Rewrite on diafon-v2 | open |
-| Windows, Linux | Input methods | not begun |
+| Android, Windows, Linux | Input methods | not begun |
 
 ## Open decisions
 

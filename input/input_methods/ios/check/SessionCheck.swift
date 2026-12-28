@@ -100,14 +100,6 @@ enum SessionCheck {
 
         // cases
         for mode in modes {
-            do {   // take: a picked spelling replaces the tail and is final
-                let ed = StringEditor(), s = session(ed, mode)
-                for c in "ok ny" { s.type(c) }
-                s.take("ny")
-                expect(ed.display == "ok ny" && ed.marked.isEmpty && s.pending.isEmpty, "take \(mode): \(ed.display.debugDescription)")
-                s.type("a")
-                expect(ed.display == "ok nya", "take \(mode) then a: \(ed.display.debugDescription)")
-            }
             do {   // insertFinal settles the tail first
                 let ed = StringEditor(), s = session(ed, mode)
                 for c in "sy" { s.type(c) }

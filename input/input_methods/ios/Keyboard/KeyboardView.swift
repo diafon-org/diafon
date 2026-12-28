@@ -1,4 +1,4 @@
-// The keys: the 26 letters on the chosen base layout (Layouts.swift), two
+// The keys: the 26 letters in QWERTY order, two
 // pages of signs behind the Diafon logo key, and the few functional keys; the
 // digits are on the strip above (StripView). Drawn in one view,
 // not one view per key, so a touch between keys still lands on the nearest.
@@ -15,7 +15,6 @@ enum Key: Equatable {
 final class KeyboardView: UIView {
     var onKey: ((Key) -> Void)?
 
-    var layoutCode = "qwerty" { didSet { if layoutCode != oldValue { rebuild() } } }
     var showsGlobe = false { didSet { if showsGlobe != oldValue { rebuild() } } }
     /// The signs instead of the letters (the logo key), and which of their two pages.
     var symbolsPage = false { didSet { if symbolsPage != oldValue { if !symbolsPage { morePage = false }; rebuild() } } }
@@ -29,7 +28,6 @@ final class KeyboardView: UIView {
     /// The return key's symbol, for the field's return key type.
     var returnSymbol = "return.left" { didSet { if returnSymbol != oldValue { setNeedsDisplay() } } }
     /// The mode in use, named on the space bar.
-    var spaceLabel = "" { didSet { if spaceLabel != oldValue { setNeedsDisplay() } } }
 
     let globeButton = UIButton(type: .system)
 
@@ -107,8 +105,11 @@ final class KeyboardView: UIView {
     static let signs = [["-/:;()$&@\"", "[]{}#%^*+=", ".,?!'"],
                         ["_\\|~<>€£¥•", "„“”«»‘’–—…", ".,?!'"]]
 
+    /// The letters: QWERTY on every keyboard, with nothing to set.
+    static let letters = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+
     private func rebuild() {
-        let letters = Layouts.get(layoutCode).rows
+        let letters = KeyboardView.letters
         func keys(_ s: String) -> [(Key, CGFloat)] { s.map { (.char($0), 1) } }
         func sided(_ left: Key, _ s: String) -> [(Key, CGFloat)] {
             let side = max(1, (10 - CGFloat(s.count)) / 2)     // the side keys share what the row leaves
@@ -155,8 +156,6 @@ final class KeyboardView: UIView {
     }
 
     /// The logo key's frame, for the menu that opens from it.
-    var logoFrame: CGRect { slots.first { $0.key == .logo }?.rect ?? .zero }
-    var spaceFrame: CGRect { slots.first { $0.key == .space }?.rect ?? .zero }
 
     // MARK: accessibility: one element per key, for VoiceOver and for UI tests
 
@@ -213,7 +212,7 @@ final class KeyboardView: UIView {
     private func label(_ key: Key) -> String {
         switch key {
         case .char(let c): return shifted || capsLock ? String(c).uppercased() : String(c)
-        case .space: return spaceLabel
+        case .space: return ""
         case .backspace: return "⌫"
         case .shift: return capsLock ? "⇪" : "⇧"
         case .enter: return returnLabel
@@ -284,16 +283,7 @@ final class KeyboardView: UIView {
                 Self.drawMark(in: s.rect.insetBy(dx: 8, dy: 9), color: symbolsPage ? Theme.onAccent : enabledMode ? Theme.accent : Theme.muted)
                 continue
             }
-            if s.key == .space {
-                // a language's code in the corner, as the system's keyboards name themselves
-                let corner = CGRect(x: s.rect.maxX - 6 - 22, y: s.rect.maxY - 4.5 - 12, width: 22, height: 12)
-                if !spaceLabel.isEmpty {
-                    let attrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 11, weight: .medium), .foregroundColor: Theme.muted]
-                    let text = spaceLabel as NSString, size = text.size(withAttributes: attrs)
-                    text.draw(at: CGPoint(x: corner.maxX - size.width, y: corner.midY - size.height / 2), withAttributes: attrs)
-                }
-                continue
-            }
+            if s.key == .space { continue }
             var color = on ? Theme.onAccent : Theme.ink
             if let name = symbol(s.key) {
                 // the functional keys as symbols, in the letters' ink and weight

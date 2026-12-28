@@ -69,16 +69,13 @@ by precomposed letters (uni0307 and dotaccent, uni0308 and dieresis,
 acutecomb and acute, tildecomb and tilde, uni0304 and uni02C9): edit both of
 a pair identically or the two renderings drift apart.
 
-**The serif's anchor compositions** (n̦ n̖ and the rest) are written into this
-folder by `python3 fonts/tools/serif_tail.py`: the tail continues the right
-stem of n m h d H M N J, or is drawn by hand (t s k b, read off Inkscape
-edits) and borrowed by the letters with a like bottom, every stroke brought to
-one weight; it lands on a one-sided plate, inward for the anchor and outward
-for the anti-anchor. Edit a written file by hand like any override, or change
-a number and regenerate. Earlier versions are not kept beside them: the fonts hold
-what shipped, and `font_svg.py export` gives any glyph back as an SVG. The
-anchors and dots of the other families stay procedural
-(`anchor.yaml`, `families.yaml`); an SVG override wins over them.
+**The serif's anchor compositions** (n̦ and the rest) are drawn by hand, one
+file each in this folder: the tail continues the letter's own stroke at one
+weight and lands on a one-sided plate. Edit a file like any override. Earlier
+versions are not kept beside them: the fonts hold what shipped, and
+`font_svg.py export` gives any glyph back as an SVG. The anchors and dots of
+the other families stay procedural (`anchor.yaml`, `families.yaml`); an SVG
+override wins over them.
 
 ## Long consonants (t ZWJ t)
 

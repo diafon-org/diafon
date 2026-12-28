@@ -17,7 +17,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPLE = os.path.join(ROOT, 'input_methods', 'apple')
 IOS = os.path.join(ROOT, 'input_methods', 'ios')
-CORE = [os.path.join(APPLE, 'Core', f) for f in ('Diafon.swift', 'Prefs.swift', 'Emoji.swift', 'Layouts.swift')]
+CORE = [os.path.join(APPLE, 'Core', f) for f in ('Diafon.swift', 'Prefs.swift', 'Emoji.swift')]
 
 
 def swift_files(*dirs):

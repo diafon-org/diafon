@@ -160,7 +160,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     check/SessionCheck.swift          the Mac check of Session, driven by tests/test_ios_session.py
     UITests/KeyboardTests.swift       the keyboard in a simulator: keys tapped by accessibility id, the field read back
 
-The shared core is `../apple/Core` (Diafon, Prefs, Emoji, Layouts), compiled
+The shared core is `../apple/Core` (Diafon, Prefs, Emoji), compiled
 into the macOS input method as well; it runs the site's JavaScript.
 
 ## The keyboards

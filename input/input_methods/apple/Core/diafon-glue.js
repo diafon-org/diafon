@@ -80,18 +80,18 @@
         if (!(g in m) || k.length < m[g].length) m[g] = k;
       });
     }
-    var out = '', letter = false, sep = seg.separator || '', single = '', plain = '', lastKey = '';
+    var out = '', letter = false, plain = '', lastKey = '';
     var lastOnly = seg.last || [];
     // a digit in a Diafon text is a plain digit (a tone is its sign): the first one after a letter is doubled
     script.split(/([0-9]+)/).forEach(function (part, n) {
       // (a number of two digits or more is typed as it is, unless it starts with a doubled one)
-      if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; single = ''; plain = ''; return; }
+      if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; plain = ''; return; }
       core.read(part).forEach(function (t) {
         if (t.raw !== undefined && t.raw !== null) {
           // (in a profile with the third letter, only where the letter takes the key: tw stands as typed)
           var takes = !seg.third || starts[lastKey + t.raw.toLowerCase()];
           out += letter && takes && ops.indexOf(t.raw.toLowerCase()) >= 0 ? t.raw + t.raw : t.raw;
-          letter = false; single = ''; plain = '';
+          letter = false; plain = '';
           return;
         }
         var one = function (long) { return core.write([{ c: t.c, long: long, caps: false, tones: '' }]); };
@@ -104,10 +104,7 @@
         // long consonant whose mark takes the last letter only (rwrw)
         var base = k;                                   // the key of the letter once
         if (!k) { k = base = byGlyph[one(false)]; if (k && t.long) { if (isGlide(k) || isLast(k)) k = k + k; else { k = k[0] + k; doubled = true; } } }
-        if (!k) { out += core.write([t]); letter = false; single = ''; plain = ''; return; }
-        // after a letter typed with its one key, the same key again would make it long: the separator
-        // keeps them apart (o;o), but for a glide after its own vowel (aay is a and a̦)
-        if (sep && single === k[0] && !(!doubled && isGlide(base))) out += sep;
+        if (!k) { out += core.write([t]); letter = false; plain = ''; return; }
         // the same consonant plain before a marked one: a third letter parts them (tttq), and the
         // long marked one is then its key twice (tttqtq)
         if (seg.third && plain === k[0] && base.length > 1 && !isLast(base)) {
@@ -119,7 +116,6 @@
         out += (t.caps ? k.slice(0, both ? 2 : 1).toUpperCase() + k.slice(both ? 2 : 1) : k) + (t.tones || '');
         lastKey = base;
         letter = !t.tones;                              // after a tone digit, a y, q or digit is plain already
-        single = !t.tones && k.length === 1 ? k : '';
         plain = !t.tones && seg.doubling.indexOf(k[0]) >= 0 && base.length === 1 ? k[0] : '';
       });
     });

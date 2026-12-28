@@ -23,7 +23,7 @@ sans:
       tip_w: 96
       lean_frac: 0.6
       depth: -285
-      letters:      # per letter: the anchor's keys, the reverse anchor's under `reverse`.
+      letters:      # per letter: the anchor's keys.
                     #   leave: along — the hook continues the letter's edge with no kink;
                     #   bend: [k0, k1] — the curve's handles as fractions of the spine (1/3
                     #   each by default; long k0, short k1 = straight, then a late bend);
@@ -31,15 +31,10 @@ sans:
                     #   extend: the letter's terminal is lengthened first (curl: degrees up)
                     #   and the hook leaves its end; back_along: the anchor grows out of the
                     #   letter's own underside that far back from the far tip, in one bend
-                    #   (reverse: from the right tip, down and right; anchor: from the left
-                    #   tip, down and left)
-        t: {extend: 70, depth: -330, lean_frac: 0.9, reach: 230,
-            reverse: {back_along: 80}}
-        d: {reverse: {back_along: 80}}
-        z: {reverse: {back_along: 80}}
-        c: {reverse: {back_along: 80}}
-        s: {back_along: 80, reverse: {back_along: null}}   # the anchor, the other way round:
-        b: {back_along: 80, reverse: {back_along: null}}   #   from the left tip, back, then down-left
+                    #   (from the left tip, down and left)
+        t: {extend: 70, depth: -330, lean_frac: 0.9, reach: 230}
+        s: {back_along: 80}   # the anchor, the other way round:
+        b: {back_along: 80}   #   from the left tip, back, then down-left
         n: {leave: along, bend: [0.45, 0.3], rise: 220, lean_frac: 0.8}   # one slight bend from up in the stem, m's sweep
         m: {leave: along, bend: [0.45, 0.3], rise: 220}
         x: {leave: along, bend: [0.36, 0.36], lean_frac: 0.4, rise: 240}  # the leg flows on into one even arc
@@ -58,7 +53,7 @@ mono:
       tip_w: 96
       lean_frac: 0.6
       depth: -285
-      letters:      # per letter: the anchor's keys, the reverse anchor's under `reverse`.
+      letters:      # per letter: the anchor's keys.
                     #   leave: along — the hook continues the letter's edge with no kink;
                     #   bend: [k0, k1] — the curve's handles as fractions of the spine (1/3
                     #   each by default; long k0, short k1 = straight, then a late bend);
@@ -66,15 +61,10 @@ mono:
                     #   extend: the letter's terminal is lengthened first (curl: degrees up)
                     #   and the hook leaves its end; back_along: the anchor grows out of the
                     #   letter's own underside that far back from the far tip, in one bend
-                    #   (reverse: from the right tip, down and right; anchor: from the left
-                    #   tip, down and left)
-        t: {extend: 70, depth: -330, lean_frac: 0.9, reach: 230,
-            reverse: {back_along: 80}}
-        d: {reverse: {back_along: 80}}
-        z: {reverse: {back_along: 80}}
-        c: {reverse: {back_along: 80}}
-        s: {back_along: 80, reverse: {back_along: null}}   # the anchor, the other way round:
-        b: {back_along: 80, reverse: {back_along: null}}   #   from the left tip, back, then down-left
+                    #   (from the left tip, down and left)
+        t: {extend: 70, depth: -330, lean_frac: 0.9, reach: 230}
+        s: {back_along: 80}   # the anchor, the other way round:
+        b: {back_along: 80}   #   from the left tip, back, then down-left
         n: {leave: along, bend: [0.45, 0.3], rise: 220, lean_frac: 0.8}   # one slight bend from up in the stem, m's sweep
         m: {leave: along, bend: [0.45, 0.3], rise: 220}
         x: {leave: along, bend: [0.36, 0.36], lean_frac: 0.4, rise: 240}  # the leg flows on into one even arc

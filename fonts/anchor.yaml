@@ -4,13 +4,13 @@
 #
 # mode:
 #   stroke — per-letter: starts at the letter's outermost bottom point (the
-#            right edge for the anchor, the left for the reverse), bites up
+#            right edge), bites up
 #            into the letter to absorb its serif, slants toward the letter's
 #            middle, reaches the depth of the deepest descender, and ends in
 #            a serif foot: a big long serif with some tilt. Baked per letter
 #            pair via ccmp ligatures; the above-anchor of the float rule is
 #            the vowels' long acute, a little longer, its foot standing at
-#            the letter's middle and rising outward (mirrored for the reverse).
+#            the letter's middle and rising outward.
 #   comma  — the typeface's own comma (ball + curved tail), raised to attach
 #            to the letter and stretched to the tip depth
 #   wedge  — a drawn tapered stroke (straight, minimal), centred; also the
@@ -30,15 +30,14 @@ stroke:
                     #   most `reach` across) at depth, in a round (or flat) cap; a
                     #   `letters` map beside it overrides per letter (families.yaml)
   above_acute: true # the above-anchor (g̓ p̓) is the standard acute, as the vowels wear it (á):
-                    #   its foot at acute_grave.foot_at across the letter's upper part,
-                    #   mirrored for the reverse; above_scale, above_start and the
+                    #   its foot at acute_grave.foot_at across the letter's upper part;
+                    #   above_scale, above_start and the
                     #   families' above_hook then do nothing
-  above_scale: 1.25 # the above-anchor is the vowels' long acute (mirrored for
-                    #   the reverse), stretched by this along its own stroke:
+  above_scale: 1.25 # the above-anchor is the vowels' long acute,
+                    #   stretched by this along its own stroke:
                     #   longer, its weight unchanged
   above_start: 0.5  # where its foot stands: this far across the letter, from
-                    #   the left for the anchor and the right for the reverse
-                    #   (0.5 = the middle), rising outward; omit to centre it
+                    #   the left (0.5 = the middle), rising outward; omit to centre it
 double_acute:       # the vowels' long flip mark (a̋ ő ű), baked per letter
   gap_at: 0.5       # the gap between its two strokes, where they start (at their
                     #   feet), stands this far across the letter (0.5 = the middle;

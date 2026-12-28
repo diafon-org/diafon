@@ -81,9 +81,7 @@ language. The example words use only what earlier lessons have taught.
 
 ## Keyboards
 
-This is the only typing Diafon has. The Mac and iPhone keyboards use it. The
-Android keyboard still has an older typing with five mark keys, and is
-being rebuilt on this one.
+This is the only typing Diafon has. The Mac and iPhone keyboards use it.
 
 <script src="input-data.js"></script>
 <script src="diafon-keys.js"></script>

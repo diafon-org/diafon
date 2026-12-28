@@ -39,8 +39,6 @@ final class Session {
     /// written out; the keys still open). Prefs.stream; a language's spelling keeps
     /// the whole word open.
     var stream: (String) -> (String, String)
-    /// What the tail shows while typed (its letters); nil shows render.
-    var preview: ((String) -> String)? = nil
     /// The typed tail whose reading can still change, as typed.
     private(set) var pending = ""
     /// What the editor shows for the tail: its render, or "" with no tail.
@@ -161,14 +159,6 @@ final class Session {
     /// A new field, or the keyboard back after a while: nothing typed before is ours.
     func forget() { pending = ""; shown = ""; word = ""; run = ""; runText = ""; held = nil }
 
-    /// A spelling picked from the strip takes the tail's place and is final.
-    func take(_ text: String) {
-        held = nil
-        guard !pending.isEmpty else { return }
-        if mode == .marked { sink.insertText(text) } else { replaceTail(with: text) }
-        pending = ""; shown = ""; word = ""; run = ""; runText = ""
-    }
-
     /// An emoticon picked from the strip takes the place of everything typed since
     /// the last space (the run: `:D`, `<3`). The session's own record decides what
     /// goes: the host's context only vetoes it when it is known, settled and no
@@ -241,7 +231,7 @@ final class Session {
     /// Committed head, then the new tail; the editor ends up showing head + render(tail).
     private func show(head: String, tail: String) {
         lastEdit = Date()
-        let next = tail.isEmpty ? "" : (preview ?? render)(tail)
+        let next = tail.isEmpty ? "" : render(tail)
         switch mode {
         case .marked:
             if !head.isEmpty { sink.insertText(head) }    // replaces the old marked tail, final

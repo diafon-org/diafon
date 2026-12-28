@@ -9,10 +9,10 @@ sources and fontmake compiles those into the shipping fonts/<Family>-Regular.ttf
 Subset Noto Serif to the system's character set (from fonts/glyphs.js —
 regenerate that first), then apply the glyph surgery:
 
-- the ANCHOR (U+0326) and the reverse anchor (U+0316): a rotated copy of the
+- the ANCHOR (U+0326): a rotated copy of the
   font's acute, elongated, attached to the letter — now ending in a SERIF
   FOOT, the same terminal the font's own descenders wear;
-- the comma above (U+0313) and NEW its mirror (U+0314), upright acutes;
+- the comma above (U+0313), an upright acute;
 - NEW the double dot below (U+0324): two copies of the font's dot below;
 - the glides (u̦ a̦ ü̦): the anchor baked on the vowel, as on the consonants;
 - NEW precomposed ḷ ṃ ṿ, composed like their existing siblings;
@@ -240,7 +240,7 @@ def _clone_gpos_mark(font, model, new):
     print(f'  GPOS: {new} inherits {n} attachment records from {model}')
 
 
-ANCHOR_MARKS = {0x0326, 0x0316, 0x0313, 0x0314}
+ANCHOR_MARKS = {0x0326, 0x0313}
 
 
 def _anchor_pairs():
@@ -259,14 +259,9 @@ def _anchor_pairs():
                     if ord(ch) in ANCHOR_MARKS and 'a' <= prev <= 'z':
                         pairs.add((prev, ord(ch)))
     # the full principled set: below marks on every anchorable letter, above
-    # marks on the descenders and g (the float rule); the thin stems l r f
-    # take the anchor, never the reverse. Capitals inherit their small form's side.
-    for ch in 'bcdghjkmnpqstvxyz':
-        marks = (0x0313, 0x0314) if ch in 'gjpqy' else (0x0326, 0x0316)
-        pairs.update((ch, m) for m in marks)
-        pairs.update((ch.upper(), m) for m in (0x0326, 0x0316))  # caps never float
-    for ch in 'lrf':
-        pairs.update(((ch, 0x0326), (ch.upper(), 0x0326)))
+    # marks on the descenders and g (the float rule), the thin stems l r f too
+    for ch in 'bcdghjkmnpqstvxyzlrf':
+        pairs.update(((ch, 0x0313 if ch in 'gjpqy' else 0x0326), (ch.upper(), 0x0326)))  # caps never float
     for ch in 'auü':    # the glides: the anchor on a vowel (u̦ a̦ ü̦), below, capitals too
         pairs.update(((ch, 0x0326), (ch.upper(), 0x0326)))
     return sorted(pairs)
@@ -630,14 +625,14 @@ def _bake_strokes(font, gs, cmap, P, xh):
     liga = {}
     for base, mark in _anchor_pairs():
         bname = cmap.get(ord(base))
-        if bname is None or (mark == 0x0316 and mark not in cmap):
+        if bname is None:
             continue
         mname = cmap.get(mark) or f'uni{mark:04X}'
         rec, _, _, bymax = _outline(gs, bname)
         pts = [pt for op, args in rec.value for pt in args if isinstance(pt, tuple)]
         mx = (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2
-        above = mark in (0x0313, 0x0314)
-        left = mark in (0x0316, 0x0314)
+        above = mark == 0x0313
+        left = False        # the anchor's own side; the hook's mirrored frame serves `back_along`
         pen = TTGlyphPen(None)
         rec.replay(pen)
         if above and S.get('above_acute'):
@@ -664,9 +659,7 @@ def _bake_strokes(font, gs, cmap, P, xh):
                 S, a_rec, a_cx, a_ymin, left, mx, foot, dy)))
         elif S.get('hook'):
             SL, ov = dict(S), (S.get('letters') or {}).get(base) or {}
-            SL.update({k: v for k, v in ov.items() if k != 'reverse'})
-            if left:
-                SL.update(ov.get('reverse') or {})
+            SL.update(ov)
             d2 = depth if SL['depth'] == S['depth'] else (
                 _outline(gs, cmap[ord(SL['depth'])])[2] if isinstance(SL['depth'], str) else SL['depth'])
             if SL.get('rise') and SL.get('leave') == 'along':
@@ -896,8 +889,6 @@ def _anchor_glyphs(font, skip_0324=False):
         return name
 
     put(0x0326, stroke(0x0326), 0x0326)                    # the anchor, serifed
-    if 0x0316 in cmap:      # the reverse anchor: retired from the script, built only where it still is
-        put(0x0316, stroke(0x0316, mirror=True), 0x0316)
     if P['mode'] == 'stroke':   # bare above marks: the vowels' long acute,
         # moved into the frame of the mark's own attachment point so it
         # lands where the acute would (the mark keeps 0313's GPOS records)
@@ -913,10 +904,8 @@ def _anchor_glyphs(font, skip_0324=False):
             a_rec.replay(TransformPen(pen, shift.transform(t)))
             return pen.glyph()
         put(0x0313, acute_mark(), 0x0313)
-        put(0x0314, acute_mark(True), 0x0313)
     else:
         put(0x0313, stroke(0x0313, above=True), 0x0313)        # comma above
-        put(0x0314, stroke(0x0313, mirror=True, above=True), 0x0313)   # mirror above
 
     # U+0324: the diaeresis's own two dots, set below — their gap the
     # diaeresis's times double_dot_below.gap, their top `top` below the
@@ -939,9 +928,8 @@ def _anchor_glyphs(font, skip_0324=False):
                     getattr(tp, o)(*a)
                 cur, i = [], i + 1
         put(0x0324, pen.glyph(), 0x0323)
-    _clone_gpos_mark(font, cmap[0x0313], 'uni0314')
     _clone_gpos_mark(font, cmap[0x0323], 'uni0324')
-    print(f"  anchor family ({P['mode']}): attach {top} tip {tip} serif {2*sw:.0f}x{st:.0f}; 0314/0324 created")
+    print(f"  anchor family ({P['mode']}): attach {top} tip {tip} serif {2*sw:.0f}x{st:.0f}; 0324 created")
     if P['mode'] == 'stroke':
         _bake_strokes(font, gs, cmap, P, xh)
 
@@ -1205,7 +1193,7 @@ def build(key='serif'):
     font.diafon_family = fam
     cmap = font.getBestCmap()
     needed = {ord(c) for c in chars}
-    creatable = set(NEW_PRECOMPOSED) | {0x0314, 0x0324}
+    creatable = set(NEW_PRECOMPOSED) | {0x0324}
     missing = sorted(c for c in needed if c not in cmap and c not in creatable)
     if missing:
         print('MISSING from source font:', [f'U+{c:04X}' for c in missing])

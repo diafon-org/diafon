@@ -15,7 +15,7 @@
 // profile names in `last` takes the last letter only (rrw: r and r̈), and
 // with `third` three of the same consonant and a mark are two letters, the
 // mark on the last (tttq: t and ṭ). A doubled operator is the plain letter
-// after any letter; an operator the letter does not take, or one with
+// after a letter that takes it (syy: sy); an operator the letter does not take, or one with
 // nothing to apply to, stands as its own letter. A digit after a letter is
 // its tone, a doubled digit the plain digit, and two digits a number as
 // typed (M61). Version 1's profile: a 0 after a letter leaves it as its keys.
@@ -33,7 +33,7 @@
     const seg = profile.segment;
     const ops = new Set(seg.operators), bases = new Set(seg.bases), doubling = new Set(seg.doubling);
     const keys = profile.keys, tones = !!profile.tones, signs = profile.tone_signs || {};
-    const sep = seg.separator || null, zero = seg.zero !== false;
+    const zero = seg.zero !== false;
     const lastOnly = new Set(seg.last || []), third = !!seg.third;
     const prefixes = new Set();
     for (const k of Object.keys(keys)) for (let m = 1; m <= k.length; m++) prefixes.add(k.slice(0, m));
@@ -62,16 +62,6 @@
       let i = 0;
       while (i < n) {
         const ch = low[i], prev = out[out.length - 1];
-        if (sep && ch === sep && prev && prev.raw === undefined) {      // the separator, right after a letter
-          const nxt = i + 1 < n ? low[i + 1] : null;
-          if (nxt === null) { out.push({ typed: chars[i], raw: chars[i], sep: true }); i++; continue; }   // it may still be either
-          if (bases.has(nxt) || ops.has(nxt) || isDigit(nxt)) {
-            out.push({ typed: chars[i], raw: '' });            // it closed the letter; what follows starts anew
-            i++;
-            if (!bases.has(nxt)) { out.push({ typed: chars[i], raw: chars[i] }); i++; }   // an operator or a digit with nothing to apply to
-            continue;
-          }
-        }
         if (!bases.has(ch)) {
           // an operator the letter before it does not take: its own letter, or (unused: 'drop') nothing
           const after = drop && ops.has(ch) && prev && (prev.raw === undefined || prev.dropped);
@@ -136,8 +126,6 @@
       const join = !!(opts && opts.join), glyph0 = glyph;
       const segs = cut(buffer);
       const last = segs[segs.length - 1];
-      if (segs.length > 1 && last.sep)          // a letter and the separator: both wait for the next key
-        return [segs.slice(0, -2).map(s => glyph0(s, join)).join(''), segs[segs.length - 2].typed + last.typed];
       const isOp = s => s.raw !== undefined && !s.plain && ops.has(s.typed.toLowerCase());
       const letter = s => s.raw === undefined;
       let k = segs.length - 1;
