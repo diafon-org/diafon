@@ -9,14 +9,14 @@
 # acute fuse into the double acute); with the anchor below it is its glide.
 # A long consonant doubles its letter, and a doubled letter is always the
 # long one. ʼ is a letter without marks and without a capital.
-# The combining marks are approximations until the Diafon fonts carry the
-# true attached anchor.
+# In text the anchor is the comma below (U+0326); the Diafon fonts draw it
+# attached to the letter.
 
 letters:
   consonants: [b, c, d, f, g, h, j, k, l, m, n, p, r, s, t, v, x, z, ʼ]
   vowels: [a, e, i, o, u]
 
-descenders: [g, j, p, y]
+descenders: [g, j, p]
 
 marks:
   anchor:        {below: "̦", above: "̓"}   # the tongue raised to the palate: the soft consonant; on a vowel, its glide (u̦ a̦)

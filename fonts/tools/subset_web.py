@@ -28,7 +28,7 @@ def needed_codepoints():
                     for form in ('NFC', 'NFD'):
                         cps.update(ord(c) for c in ud.normalize(form, cell['g']))
                         cps.update(ord(c) for c in ud.normalize(form, cell['g'].upper()))
-    # every mark the script defines: the playground free-types any form
+    # every mark the script defines: a page may show any form
     def walk(node):
         if isinstance(node, dict):
             for v in node.values():

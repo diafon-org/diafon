@@ -19,7 +19,6 @@ import subprocess
 import sys
 
 BASE = 'org.diafon.inputmethod.Diafon'
-LABEL = {}
 
 
 def modes():
@@ -35,7 +34,7 @@ def main():
     for k, (mid, name, lang) in enumerate(modes()):
         code = mid.rsplit('.', 1)[1]
         icon = f'Diafon-{code}'
-        icons.append(icon + '=' + ('' if k == 0 else LABEL.get(code, code.upper())))
+        icons.append(icon)
         listed[mid] = {
             'TISInputSourceID': mid, 'TISIntendedLanguage': lang, 'TISIconIsTemplate': True,
             'tsInputModeDefaultStateKey': k == 0, 'tsInputModeIsVisibleKey': True,

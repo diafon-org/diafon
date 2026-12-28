@@ -1,4 +1,4 @@
-// The font check on the Tools page: every Diafon letter in use, small and capital, in a
+// The font check on the Font page: every Diafon letter in use, small and capital, in a
 // grid set in the chosen font, each probed for a missing mark or another font stepping
 // in. Only the grid changes font. The letters come from the alphabet's spec (alphabet-spec.json).
 (function(){

@@ -1,7 +1,7 @@
 # Diafon for macOS
 
 An input method for macOS 13 and later. Pick it in the input menu and type
-the input form in any app; it converts as you type, by the streaming rule:
+in any app; it converts as you type, by the streaming rule:
 every letter is in the text the moment it is typed, and a key that changes
 the letter before it rewrites it in place. No compose step, nothing
 underlined, and no network.
@@ -12,7 +12,7 @@ underlined, and no network.
     make install   # build, ad-hoc sign, copy to ~/Library/Input Methods
 
 Then, once: **System Settings → Keyboard → Input Sources → Edit… → +** →
-search **Diafon** (listed under English) → Add; or `make enable`, which
+search **Diafon** → Add; or `make enable`, which
 enables and selects it from the command line (and disables the old
 Diaphone input source if that is still installed). Pick it from the input menu
 in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
@@ -48,7 +48,7 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   (`../../spec/diafon-v2.json`): `y`, `q` and `w` mark the letter before them
   (`sy` ș, `cq` c̣, `uw` ü, `aq` á, `sqw` s̤), a doubled consonant is long (`nny` n̦n̦), a
   doubled `y`, `q` or `w` is the plain letter (`cityy` city), and a digit after a
-  letter is its tone (`ni3 kqauy3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). The letter ʼ
+  letter is its tone (`ni3 kqau3`), doubled the plain digit (`h22o`), two digits a number as typed (`M61`). The letter ʼ
   is `hq`; the apostrophe key is the plain apostrophe.
 - **No dictionaries.** The input method carries no word list. A text in a
   language's spelling converts to Diafon where the spelling is written by
@@ -57,15 +57,15 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   too. The characters are not carried.
 - **The status menu**, under the input source in the menu bar: Convert
   selection to Diafon and Convert selection…, and one thing to set, Emoji
-  suggestions (below). Which languages are keyboards is the system's business (Input
-  Sources), and so is where the letters sit (below). Flat by
+  suggestions (below). Where the letters sit is the system's business
+  (below). Flat by
   necessity: the menu is shown by a system process that returns only
   top-level clicks, so a submenu cannot be picked from.
 - **Emoji suggestions**, off unless turned on in the status menu: while a
   word is typed, the emoji it names show in a small bar under it (the
   table and the lookup of the iOS keyboard: a word as typed for Diafon or
-  as usually spelled, `kuța`, `kutya`, `what`; the Diafon keyboard prefers
-  no language, a language's keyboard its own). From the third letter on;
+  as usually spelled, `hárt`, `heart`, `what`; no language is preferred).
+  From the third letter on;
   the best fitting come first and the weak hits are left out (how the
   word names the emoji, how it was found, whose word it is: `offer` in
   Emoji.swift), so `viz` shows 💧 and not what another language's longer
@@ -93,8 +93,7 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   when the text reads in several); **Convert selection…** opens a window
   first: the source, detected and changeable, and a preview. Diafon is the
   one target: a text is never converted to a language's spelling, which
-  holds what Diafon does not write (the Hungarian ly is j). A language's
-  spelling is a keyboard to type in, where the writer chooses the letters. The same two are text Services, **Convert with Diafon** and
+  holds what Diafon does not write. The same two are text Services, **Convert with Diafon** and
   **Convert with Diafon…**, in the selection's right-click menu under
   Services and in the app menu's Services submenu, which work with any
   input source selected; no key combination, those are taken or shadowed
@@ -106,7 +105,7 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
 1. Pick Diafon in the input menu (or ⌃Space). The letters sit where your
    own keyboard has them (QWERTY, QWERTZ, AZERTY, Dvorak, Colemak).
 2. Type a letter, then `y`, `q` or `w` for its mark: `sy` → ș, `cq` → c̣,
-   `aq` → á; the last sound stays underlined until the next key settles it.
+   `aq` → á; the last letter may still change with the next key.
 3. For plain letters, switch to another keyboard.
 4. Text in a language's spelling: select it, then Diafon menu → Convert
    selection to Diafon (or right-click → Services → Convert with Diafon);
@@ -116,21 +115,20 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
 
     ../apple/Core/Diafon.swift         the alphabet and the typing: the site's JavaScript, run in JavaScriptCore
     ../apple/Core/diafon-glue.js       what the apps ask of it, as plain functions
-    ../apple/Core/Prefs.swift          the settings (output, language, tones, join) and the renderer
+    ../apple/Core/Prefs.swift          the settings (language, tones, join) and the renderer
     ../apple/Check/main.swift          stdin/stdout driver used by tests/test_apple.py
     Sources/DiafonInputController.swift  IMKInputController: keystrokes in, streaming rule, insertText / setMarkedText out; the status menu
     Sources/ConvertWindow.swift        the From / To window of Convert with Diafon…
     Sources/Hud.swift                  a small label shown for a moment (nothing selected to convert)
     Sources/EmojiBar.swift             the bar of a word's emoji (../apple/Core/Emoji.swift, data/emoji.json)
-    Sources/Keyboards.swift            the keyboards: the system's input sources read, switched on and off, selected
-    tools/modes.py                     the Info.plist with one input mode per output
+    Sources/Keyboards.swift            the keyboard: whether Diafon is the input source selected, and where the Mac's layout puts the letters
+    tools/modes.py                     the Info.plist with the one input mode
     Sources/Services.swift             the text service
     Sources/main.swift                 IMKServer bootstrap, services registration
     Info.plist                         the input source, the services, the app icon (docs/logo/Diafon.icns) and
                                        the icons' keys
-    tools/badge.swift                  the keyboards' icons, drawn whole (the system draws no frame around an input
-                                       method's icon): a filled frame with the mark cut out for Diafon, the mark's two
-                                       dots over its code for a language (HU, CS, PY); one colour, tinted by the system
+    tools/badge.swift                  the keyboard's icon, drawn whole (the system draws no frame around an input
+                                       method's icon): a filled frame with the mark cut out; one colour, tinted by the system
     tools/enable.swift                 enable + select the input source (make enable)
 
 The files in ../apple/Core are pure Swift with no AppKit dependency; that is

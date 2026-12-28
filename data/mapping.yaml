@@ -122,14 +122,14 @@ consonants:
   tɕʰ: [tɕ, h]
   tʂʰ: [tʂ, h]
   t̪ʰ: [t, h]
-  ʈʰ: [ʈ, h]   # a sequence: ʈ + h; the special cannot stack on the anti-anchor
+  ʈʰ: [ʈ, h]   # a sequence: ʈ + h
   bʱ: [b, h]
   d̪ʱ: [d, h]
   ɖʱ: [ɖ, h]
   dʒʱ: [dʒ, h]
   gʱ: [g, h]
   ɽʱ: [ɽ, h]
-  # long (w); Korean fortis rides length
+  # long (the letter doubled); Korean fortis rides length
   p͈: pː
   t͈: tː
   k͈: kː
@@ -168,7 +168,7 @@ vowels:
   ɐ: ɤ
   ɚ: ɝ
   ɝ: ɝ
-  # long (w)
+  # long (the acute)
   iː: iː
   uː: uː
   eː: eː
@@ -209,7 +209,7 @@ vowels:
 # `split` takes the split point, which also means the same everywhere: ẹ is
 # the open-mid ɛ. Only those languages write it, and once a language makes
 # the split it writes that vowel split everywhere: long, nasal and in
-# diphthongs (German ɔ is ọ in Gott and in Leute, ọẅ). No point is ever read
+# diphthongs (German ɔ is ọ in Gott and in Leute). No point is ever read
 # two ways. `core` is the area's reference value.
 areas:
   i:  {core: i, split: {ɪ: [ɪ]}}
@@ -254,7 +254,7 @@ overrides:
     ʌ: a         #   STRUT and TRAP as in en
     ɒ: o         #   LOT is the short o, as THOUGHT is the long one (hot: hot, caught: kót)
     ɜː: ɤː       #   NURSE is the long schwa (bird: be̋d)
-    əʊ: [ɤ, w]   #   GOAT starts from the schwa (go: gëw)
+    əʊ: [ɤ, w]   #   GOAT starts from the schwa (go: gëu̦)
     ɪə: [i, ɤ]   #   NEAR, SQUARE and CURE end in the schwa (here: hië)
     eə: [e, ɤ]
     ʊə: [u, ɤ]
@@ -296,7 +296,7 @@ shares:
     tʼ:
       ka: the ejective; the bare letter is the licensed approximation
     t̪:
-      bn: the dental series on the plain slot; retroflex rides y
+      bn: the dental series on the plain slot; the retroflex is t̤
       hi: the dental series; ʈ is carried by t̤
       ta: dental t̪ against retroflex ʈ (t̤); the plain slot is the dental
   d:

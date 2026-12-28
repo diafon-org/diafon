@@ -1,9 +1,9 @@
 // What the iOS keyboard adds to the shared settings (apple/Core/Prefs.swift):
-// the base layout and how the tail is kept provisional. The keyboard has no
-// settings panel: these stand at their defaults. What the keyboard writes is
-// not a setting either: it writes Diafon.
+// how the tail is kept provisional (fixed, nothing sets it) and the one
+// setting of its panel (Keyboard/SettingsPanel.swift). What the keyboard
+// writes is not a setting: it writes Diafon.
 // Without full access a keyboard cannot share a container with its app, so
-// these live in the keyboard's own defaults and are set in its panel.
+// these live in the keyboard's own defaults.
 import Foundation
 
 extension Prefs {

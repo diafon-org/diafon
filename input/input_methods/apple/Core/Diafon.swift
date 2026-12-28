@@ -2,7 +2,7 @@
 // ported: the apps run the site's own JavaScript (diafon-core.js, the
 // alphabet; diafon-keys.js, the typing) in JavaScriptCore, on the alphabet's
 // spec and the compiled profile, so a letter typed here is the letter the
-// site writes. scripts/gen_apple.py puts the five files in apple/Resources;
+// site writes. scripts/gen_apple.py puts the files in apple/Resources;
 // tests/test_apple.py replays the vectors through this file.
 //
 // What is typed is written in Diafon ("script"), or left as its keys

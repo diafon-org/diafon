@@ -1,7 +1,5 @@
-// Register the installed Diafon input method, enable its Universal mode and the
-// mode of the first system language that has one, and select Universal; disable
-// the old Diaphone source where present. The other modes are switched on in
-// System Settings → Keyboard → Input Sources.
+// Register the installed Diafon input method, enable its one input mode and
+// select it; disable the old Diaphone source where present.
 //   swift tools/enable.swift           (or: make enable)
 import Carbon
 
@@ -29,14 +27,5 @@ for old in sources("org.diaphone.inputmethod.Diaphone") {
 }
 if let parent = sources(base).first { TISEnableInputSource(parent) }
 TISEnableInputSource(universal)
-// the language Diafon was last set to, then the system's languages
-let saved = UserDefaults(suiteName: base)?.string(forKey: "language").map { [$0] } ?? []
-for l in saved + Locale.preferredLanguages {
-    if let mode = sources(base + "." + String(l.prefix(2)).lowercased()).first {
-        TISEnableInputSource(mode)
-        print("enabled: " + id(mode))
-        break
-    }
-}
 TISSelectInputSource(universal)
 print("Diafon enabled and selected")

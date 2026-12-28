@@ -5,7 +5,7 @@ A composition is a letter and its marks, (letter, marks); a point is a
 composition with a name, its canonical IPA value. The text is
 the composition itself, normalized (NFC): where Unicode has a precomposed
 letter for the pair (ș ṭ ä á) it appears, elsewhere the sequence stands
-(t̤ k̦ ȁ).
+(t̤ k̦ a̋).
 
 - A consonant's mark sits below, floating above on the small letters that
   descend; no capital descends, so a capital wears its mark below (p̓ P̦).

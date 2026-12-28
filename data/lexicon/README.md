@@ -49,7 +49,7 @@ writes a loan back.
 
 - `hand`: `origin.yaml`, the words no dictionary here reads, or reads
   otherwise than the hosts borrow them, as their own language says them, in
-  the script (jamaica: x̦ạmejkạ, bach: baḳ). Matched as stems
+  the script (jamaica: x̣ëmejkë, bach: baḳ). Matched as stems
   (jamaicai, Jamaicában), ahead of a host's dictionary.
 - `read`: the dictionaries, per origin: Latin (la.yaml), English (CMUdict,
   its common words only: the frequency list, not the names). A spelling

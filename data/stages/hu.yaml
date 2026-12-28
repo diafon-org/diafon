@@ -1,7 +1,5 @@
 # Hungarian spelling stage: the point stream rendered in today's Hungarian
-# orthography. A stage is render-only: the text stays the script, no
-# shortcut ever claims a key, and a text typed for this stage reads
-# correctly in the script and in every other stage too.
+# orthography. A stage is render-only: the text stays the script.
 #
 # ly is l̦, both ways: the sound ly once had and a few dialects keep, where
 # today's Hungarian says j (folyó: fol̦ó, lyuk: l̦uk, gally: gal̦l̦). So a

@@ -190,7 +190,7 @@ def gen_en(cfg):
         if m:
             word, variant = m.group(1), int(m.group(2))
         # an unstressed ER before a vowel is a schwa and an r that starts the next syllable:
-        # around is ërawnd, not r̈awnd
+        # around is ërau̦nd, not r̈au̦nd
         split = [i for i, p in enumerate(phones[:-1]) if p == 'ER0' and re.sub(r'\d', '', phones[i + 1]) in vowels]
         # a phone is looked up with its stress digit first (AH0, the schwa), then bare (AH, STRUT)
         phones = [p if p in arpa else re.sub(r'\d', '', p) for p in phones]

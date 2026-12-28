@@ -31,7 +31,7 @@ points:
   m: m
   n: n
   ŋ: ng
-  ŋː: ng               # ng is long: read back as nxw
+  ŋː: ng               # ng is long: read back as ṇṇ
   l: l
   r: r
   j: j

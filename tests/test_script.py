@@ -5,7 +5,7 @@
    combining marks and nothing else; the marks are those data/script.yaml
    defines, each with one meaning on every letter.
 2. Normalized: every glyph is NFC, so a pair Unicode precomposes (ș ṭ ä á)
-   appears as that letter, and a pair it does not (t̤ k̦ ȁ) stays a sequence;
+   appears as that letter, and a pair it does not (t̤ k̦ a̋) stays a sequence;
    both are the same text to Unicode, and there is exactly one spelling.
 3. Capitals follow the float rule: no capital in the system descends, so a
    capital wears its mark below (G̦, P̦), and the base letter of a capital is

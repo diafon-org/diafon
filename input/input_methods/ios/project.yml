@@ -1,5 +1,5 @@
 # The Xcode project, as text: `make project` (XcodeGen) writes Diafon.xcodeproj,
-# which is not committed. The app (setup, try, convert, how-to) carries one
+# which is not committed. The app (the alphabet in short, lessons, letters, setup) carries one
 # framework, DiafonKit: the keyboard, the shared core (../apple/Core), Shared/
 # and the alphabet's files (../apple/Resources), once. The keyboard of the
 # system's list, Diafon, is a small target from the Keyboard template that

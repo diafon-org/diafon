@@ -2,7 +2,7 @@
 # do not carry, or carry behind less fitting ones (scripts/gen_emoji.py ->
 # data/emoji.json). Per language, in the language's usual spelling; one word
 # each (the keyboard looks up the word being typed). A word's emoji from here
-# are offered first on that language's keyboard, in the table's order (most
+# are offered first, in the table's order (most
 # used first). Hungarian and English for now. The plainest words stand here
 # too (nagyon, mindig, always): every simple word finds something.
 hu:

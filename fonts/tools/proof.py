@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FONT = os.path.join(ROOT, 'fonts', 'DiafonSerif-Regular.ttf')
 OUT = os.path.join(ROOT, 'fonts', 'proof.png')
 SIZE = 300
-TEXT = 'ș z̦ c̦ x̦ ț d̦ n̦ s̖ t̖ p̓ g̓ t̤ s̤ l̤ a̋ i̋ ő Ș Z̦ C̦ Ț N̦ T̖ P̓ G̓ T̤ Á A̋ Ő'
+TEXT = 'ș z̦ c̦ x̦ ț d̦ n̦ p̓ g̓ t̤ s̤ l̤ a̋ i̋ ő Ș Z̦ C̦ Ț N̦ P̓ G̓ T̤ Á A̋ Ő'
 
 def main(font=FONT, out=OUT):
     global FONT, OUT

@@ -361,8 +361,8 @@ def _hook(pen, rec, mx, left, S, depth, hw, tw, xh):
     way there (at most `reach` across) with its foot at `depth`, in a round
     cap (or flat). The width eases from the head to the foot. The buried head
     follows the letter's own edge above the corner (stem, slanted leg or
-    terminal cut), so nothing shows beside the join. Drawn on the right; the
-    reverse anchor is the same construction mirrored.
+    terminal cut), so nothing shows beside the join. Drawn on the right; `back_along`
+    uses the same construction mirrored.
 
     Per-letter keys (stroke.letters in families.yaml): `leave: along` makes
     the hook continue the letter's own edge with no kink (a stem: straight
@@ -375,8 +375,7 @@ def _hook(pen, rec, mx, left, S, depth, hw, tw, xh):
     lengthens the letter's terminal along its own direction and the hook
     leaves the extended end; `back_along` grows the anchor out of the
     letter's own underside that far back from the far tip along its outline
-    (the reverse anchor: from the right tip, then down and to the right; the
-    anchor: from the left tip, then down and to the left), in one bend."""
+    (from the left tip, then down and to the left), in one bend."""
     import math
     from fontTools.pens.cu2quPen import Cu2QuPen
     from fontTools.pens.reverseContourPen import ReverseContourPen

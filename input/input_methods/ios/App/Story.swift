@@ -10,7 +10,7 @@ struct StoryView: View {
                              ("Swahili", "chokoleti", "c̣okoleti"), ("English", "chocolate", "c̣óklët")]
     private let odd = [("c", "/t͡s/", "Czech cena", "cena"), ("x", "/d͡z/", "Polish dzwon", "xvon"),
                        ("j", "/j/", "English yes", "jes"), ("ʼ", "/ʔ/", "Arabic Qurʼān", "K̤urʼán")]
-    private let anchor = [("s", "/s/", "ṣ", "/ʃ/"), ("z", "/z/", "ẓ", "/ʒ/"), ("c", "/t͡s/", "c̣", "/t͡ʃ/"), ("x", "/d͡z/", "x̣", "/d͡ʒ/")]
+    private let dotted = [("s", "/s/", "ṣ", "/ʃ/"), ("z", "/z/", "ẓ", "/ʒ/"), ("c", "/t͡s/", "c̣", "/t͡ʃ/"), ("x", "/d͡z/", "x̣", "/d͡ʒ/")]
 
     var body: some View {
         NavigationStack {
@@ -53,7 +53,7 @@ struct StoryView: View {
                     Text("A mark on a letter changes its sound. The same mark changes every letter in the same way, so a letter you have not met can still be read.")
                     rich("Take the dot below. [[s]] is /s/ and [[ṣ]] is /ʃ/. The dot does the same to z, c and x.")
                     HStack(spacing: 8) {
-                        ForEach(anchor, id: \.0) { plain, ps, marked, ms in
+                        ForEach(dotted, id: \.0) { plain, ps, marked, ms in
                             VStack(spacing: 2) {
                                 dia(plain, 24); Text(ps).font(.caption).foregroundStyle(.secondary)
                                 Image(systemName: "arrow.down").font(.caption2).foregroundStyle(.secondary)

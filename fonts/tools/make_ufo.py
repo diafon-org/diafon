@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Turn a derived font into editable sources: fonts/sources/<Family>-Regular.ufo.
 
-The chain: build_font.py derives fonts/build/Diafon-derived.ttf from Noto Serif
-(the surgery, the web letters); this script extracts a UFO from it, prunes it
-to what the system reaches, and writes the feature code the font needs; then
-fontmake compiles the UFO into the shipping fonts/Diafon-Regular.ttf, the
+The chain: build_font.py derives fonts/build/<Family>-derived.ttf from the
+family's Noto source (the surgery, the web letters); this script extracts a UFO
+from it, prunes it to what the system reaches, and writes the feature code the
+font needs; then fontmake compiles the UFO into the shipping
+fonts/<Family>-Regular.ttf, the
 build Google Fonts expects (sources + fontmake), checked by FontBakery.
 
 What the UFO carries:

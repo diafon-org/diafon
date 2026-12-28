@@ -16,7 +16,7 @@ by the language's own reading (English: the dictionary; the others: their
 spelling). A Diafon word reads the same in every language, so the words of
 all the languages share one table: kuța and dóg both find the dog. A word
 typed in a language's usual letters is read into Diafon by the keyboard
-(Emoji.swift, plain: the person's own spellings, also on the bare letters
+(Emoji.swift, offer: the person's own spellings, also on the bare letters
 alone, then the other languages of the table), so those need no spelled
 keys. English has no reading by rule: the table's English words go with it
 as spelled ("spell": what -> wat).

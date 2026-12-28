@@ -1,9 +1,9 @@
 // The container app, four tabs: Diafon (the alphabet in short, Story.swift),
 // Learn (the lessons, Learn.swift), Letters (every letter and its keys,
-// Letters.swift) and Setup (turning the keyboards on, a field to try them in).
-// A converter for long texts is on the site. The keyboards have no
-// settings: what one writes is which keyboard it is. Without full access the
-// app shares no storage with them, and Diafon asks for none.
+// Letters.swift) and Setup (turning the keyboard on, a field to try it in).
+// A converter for long texts is on the site. The app holds no setting of the
+// keyboard: without full access it shares no storage with it, and Diafon
+// asks for none; the keyboard's one setting is in the keyboard itself.
 import SwiftUI
 
 @main

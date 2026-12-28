@@ -2,7 +2,7 @@
 // pages of signs behind the Diafon logo key, and the few functional keys; the
 // digits are on the strip above (StripView). Drawn in one view,
 // not one view per key, so a touch between keys still lands on the nearest.
-// Characters and the space are emitted on touch down, as on Android: the layout
+// Characters and the space are emitted on touch down: the layout
 // has no slide corrections to wait for, fast typists overlap their taps, and a
 // touch the system cancels has written its key already. The
 // globe is a real UIButton, since the system's input-mode list needs one.
