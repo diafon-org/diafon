@@ -74,7 +74,10 @@ final class KeyboardView: UIView {
     /// The logo touch: where it started (letters or signs), whether it slid off the
     /// key, whether its hold opened the menu.
     private var logoTouch: ObjectIdentifier?
-    private var logoFromLetters = false, logoSlid = false
+    private var logoFromLetters = false, logoSlid = false, logoHeld = false
+    private var logoTimer: Timer?
+    /// The logo key held without a slide: the keyboard's one setting opens in the strip.
+    var onLogoHold: (() -> Void)?
     private let gap: CGFloat = 6
 
     override init(frame: CGRect) {
@@ -331,7 +334,15 @@ final class KeyboardView: UIView {
                 logoTouch = ObjectIdentifier(t)
                 logoFromLetters = !symbolsPage
                 logoSlid = false
+                logoHeld = false
                 if logoFromLetters { symbolsPage = true }
+                logoTimer?.invalidate()
+                logoTimer = Timer.scheduledTimer(withTimeInterval: 0.6, repeats: false) { [weak self] _ in
+                    guard let self, self.logoTouch != nil, !self.logoSlid else { return }
+                    self.logoHeld = true
+                    if self.logoFromLetters { self.symbolsPage = false }      // a hold is no visit to the signs
+                    self.onLogoHold?()
+                }
             case .backspace:
                 emit(key)
                 repeatTimer = Timer.scheduledTimer(withTimeInterval: 0.45, repeats: false) { [weak self] _ in
@@ -363,7 +374,10 @@ final class KeyboardView: UIView {
             guard let key = down.removeValue(forKey: id) else { continue }
             if id == logoTouch {
                 logoTouch = nil
-                if logoSlid {
+                logoTimer?.invalidate(); logoTimer = nil
+                if logoHeld {
+                    logoHeld = false                      // the hold opened the setting: nothing else
+                } else if logoSlid {
                     // a slide from the logo: the key let go on, once, then back where it started
                     if logoFromLetters { symbolsPage = false }
                     if fire, case .char = key { emit(key) }

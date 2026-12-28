@@ -35,8 +35,8 @@ English word in English spelling finds nothing). While
 a word's emoji show, a `123` key at the strip's end brings the digits back, so a
 tone can be typed; the digits then stay, with the word's first emoji on that key
 to switch back, and the side chosen last is kept. A number typed before a word
-is not part of it: a picked emoji leaves it. Select text in a
-language's spelling and the strip offers to convert it to Diafon, the one target. The emoji table (data/emoji.json, 817 KB: every emoji but the skin tones and gendered variants, 1,718, under 28,622 words, with 3,428 English spellings) is the
+is not part of it: a picked emoji leaves it. A word's emoji stay through the space after it: a tap then takes the word's place, the space kept; a second space closes the offer and writes nothing more (so no full stop). On the signs the strip is the digits alone; the emoji of a `:)` typed there show on the way back to the letters. Select text in a
+language's spelling and the strip offers to convert it to Diafon, the one target. The emoji table (data/emoji.json, 883 KB: every emoji but the skin tones and gendered variants, 1,718, under 29,028 words, with 3,651 English spellings) is the
 only word list the keyboard carries: no dictionary, no prediction, no
 network, no full access.
 
@@ -125,7 +125,7 @@ the tail as plain text, saved like any other: it is the default since.
 | letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones |
 | ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
-| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; no hold |
+| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; held still (0.6 s): the keyboard's one setting in the strip, whether a y, q or w after a letter that does not take it writes itself (`tw → tw`, the default) or nothing (`tw → t`, `tww → tw`); a tap on the row takes the other choice, the next key closes it |
 | space | on a language's keyboard, the language's code in its corner; bare on the Diafon keyboard; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
@@ -142,7 +142,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Shared/KeyboardPrefs.swift        what iOS adds to the shared settings: layout, tail mode
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
-    Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it
+    Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it; the setting's row
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints, Diafon Serif

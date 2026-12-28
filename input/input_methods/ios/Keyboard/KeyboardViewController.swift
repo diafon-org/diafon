@@ -56,6 +56,8 @@ final class KeyboardViewController: UIInputViewController {
     private var lastShiftTap = Date.distantPast, lastSpaceAt = Date.distantPast
     /// The strip shows an emoticon's emoji (:D <3): a pick replaces what was typed since the space.
     private var emoticon = false
+    /// The setting's row is open in the strip (the logo key was held); the next key closes it.
+    private var settingOpen = false
     /// The emoji picked last and when, and the list it came from: it is offered again at
     /// once, before the host's context has it, and the rest of its list stays after it.
     private var picked: (emoji: String, at: Date)?
@@ -95,6 +97,8 @@ final class KeyboardViewController: UIInputViewController {
         strip.onSwitch = { [weak self] in guard let self else { return }; self.prefs.stripDigits.toggle(); self.refresh() }
         strip.onEmoji = { [weak self] e in self?.pickEmoji(e) }
         strip.onConvert = { [weak self] in self?.convertSelection() }
+        strip.onSetting = { [weak self] in guard let self else { return }; self.prefs.plainUnused.toggle() }
+        keys.onLogoHold = { [weak self] in guard let self else { return }; self.settingOpen = true; self.refresh() }
         observer = NotificationCenter.default.addObserver(forName: Prefs.changed, object: nil, queue: .main) { [weak self] _ in
             self?.prefsChanged()
         }
@@ -149,6 +153,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private func key(_ key: Key) {
         Trace.log("key \(key)")
+        settingOpen = false
         if key != .space { lastSpaceAt = .distantPast }
         switch key {
         case .char(let c):
@@ -156,9 +161,14 @@ final class KeyboardViewController: UIInputViewController {
             if shifted, !capsLock { setShift(false) }
             type(ch)
         case .space:
-            // a second space soon after a word's: a full stop and a space, as iOS's own
+            // a second space soon after a word's: a full stop and a space, as iOS's own;
+            // while the word's emoji are still offered after its space, it closes the offer
+            // and writes nothing
             let now = Date()
-            if now.timeIntervalSince(lastSpaceAt) < 0.6, stopFits() {
+            if session.holds, case .emoji? = strip.content {
+                session.dropHeld()
+                lastSpaceAt = .distantPast
+            } else if now.timeIntervalSince(lastSpaceAt) < 0.6, stopFits() {
                 session.backspace()
                 session.insertFinal(". ")
                 lastSpaceAt = .distantPast
@@ -235,28 +245,41 @@ final class KeyboardViewController: UIInputViewController {
         keys.spaceLabel = ""
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
+        if settingOpen {
+            strip.show(.setting(prefs.plainUnused))
+            return
+        }
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
             strip.show(.convert)
             return
         }
+        // on the signs the top row is the digits, always: an emoticon typed there (:D) has its
+        // emoji once the letters are back
+        if keys.symbolsPage {
+            strip.show(.digits(nil))
+            return
+        }
         // inside a word, its suggestions take the digits' place, or wait behind the key at
-        // the strip's end for someone who keeps the digits (they write a syllable's tone)
+        // the strip's end for someone who keeps the digits (they write a syllable's tone);
+        // after the one space that ended the word they stay (Session.held)
         emoticon = false
         var emoji: [String] = []
+        let word = session.holds ? session.heldWord : session.word
         // read from the keys typed since the space: the host's context lags, and may
         // leave out the marked tail (the D of :D)
-        if let list = Emoji.emoticons[session.run] {
+        if let list = Emoji.emoticons[session.holds ? session.heldRun : session.run] {
             emoticon = true; emoji = list
-        } else if !keys.symbolsPage {
+        } else {
             // the word as typed for Diafon, then as usually spelled (read by the person's own
             // spellings): with conversion on, laza or cool typed as written finds its emoji too
             let spellings = prefs.preferredSources.filter { $0.hasPrefix("stage:") }.map { String($0.dropFirst(6)) }
             // the keyboard has no language of its own and prefers none: every language's hand
             // picks, then the most used
-            emoji = Emoji.offer(session.word, diafon: prefs.enabled, spellings: spellings, languages: Emoji.languages)
+            emoji = Emoji.offer(word, diafon: prefs.enabled, spellings: spellings, languages: Emoji.languages)
         }
         // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
         // it; after it the rest of the list it was picked from
+        if emoji.isEmpty, session.holds { session.dropHeld() }      // nothing to keep open after the space
         if emoji.isEmpty, session.word.isEmpty, session.pending.isEmpty {
             var last = Emoji.last(of: textDocumentProxy.documentContextBeforeInput)
             if last == nil, session.run.isEmpty, let p = picked, Date().timeIntervalSince(p.at) < Session.settle { last = p.emoji }
@@ -271,7 +294,9 @@ final class KeyboardViewController: UIInputViewController {
         Trace.log("pick \(e) word \(Trace.q(session.word)) ctx \(Trace.q(textDocumentProxy.documentContextBeforeInput))")
         if case .emoji(let list)? = strip.content { pickedFrom = list }
         picked = (e, Date())
-        if emoticon {
+        if session.holds {
+            session.pickHeld(e, emoticon: emoticon)
+        } else if emoticon {
             session.replaceRun(with: e)
         } else {
             session.pick(e)
@@ -321,6 +346,7 @@ final class KeyboardViewController: UIInputViewController {
         session.mode = prefs.tailMode
         keys.layoutCode = prefs.layout
         keys.operatorKeys = Diafon.shared.operators
+        Diafon.shared.unusedKeys(drop: !prefs.plainUnused)
         refresh()
     }
 }

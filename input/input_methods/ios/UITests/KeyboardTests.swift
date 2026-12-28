@@ -108,6 +108,34 @@ final class KeyboardTests: XCTestCase {
         XCTAssertFalse(convert.waitForExistence(timeout: 2), "the convert key stayed after converting")
     }
 
+    /// The logo key held: the one setting in the strip. An emoji offer stays through one space.
+    func testSetting() {
+        start()
+        type("ok haqrt ")
+        let heart = app.buttons["❤️"].firstMatch
+        XCTAssertTrue(heart.waitForExistence(timeout: 5), "the offer went with the first space")
+        shot("offer kept after a space")
+        heart.tap()
+        XCTAssertEqual(value, "ok ❤️ ", "the emoji takes the word's place after a space")
+
+        start()
+        type("tw ")
+        XCTAssertEqual(value, "tw ", "a key the letter does not take writes itself")
+        let row = app.buttons["strip:setting"].firstMatch
+        key("diafon").press(forDuration: 1.0)
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "no setting under the held logo key")
+        shot("setting: writes itself")
+        row.tap()
+        shot("setting: writes nothing")
+        type("tw tww")
+        XCTAssertEqual(value, "tw t tw", "the key writes nothing, doubled it writes its letter")
+        key("diafon").press(forDuration: 1.0)               // and back, for the tests after this one
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.tap()
+        type(" tw")
+        XCTAssertEqual(value, "tw t tw tw", "the setting, back")
+    }
+
     func testTyping() {
         cases("replace")
     }
