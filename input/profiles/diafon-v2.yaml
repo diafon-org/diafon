@@ -26,8 +26,8 @@
 # Everything else
 # - An operator the letter does not take stands as its own letter (tw, bq,
 #   rq, ey), and so does one with nothing to apply to: we, you, quick.
-# - A doubled operator is the plain letter, after any letter: syy is sy,
-#   tww is tw, oww is ow.
+# - A doubled operator after a letter that takes it is the plain letter:
+#   syy is sy, oww is ow. (After one that does not, the keys stand: tww.)
 # - A digit after a letter is its tone (ni3); doubled, it is the plain
 #   digit (h22o is h2o). Two digits after a letter are a number, as typed
 #   (M61). A digit anywhere else is the digit.

@@ -160,6 +160,29 @@ enum SessionCheck {
             s.pick("🔥")                                       // no word: the emoji goes in, nothing is deleted
             expect(ed.display.hasSuffix(" x🔥"), "pick with no word \(mode): \(ed.display.debugDescription)")
         }
+        for mode in modes {   // after the one space that ended a word its emoji stay offered: a pick takes the word's place, the space kept
+            let ed = StringEditor(), s = session(ed, mode)
+            for c in "ok haqrt " { s.type(c) }
+            expect(s.holds && s.heldWord == "haqrt" && s.word.isEmpty, "held after a space \(mode): \(s.heldWord.debugDescription)")
+            s.pickHeld("❤️", emoticon: false)
+            expect(ed.display == "ok ❤️ " && !s.holds, "pick after the space \(mode): \(ed.display.debugDescription)")
+            for c in "haqrt " { s.type(c) }
+            s.dropHeld()                                     // the second space: the offer is closed, nothing written
+            expect(ed.display == "ok ❤️ " + D.render("haqrt") + " " && !s.holds, "closed offer \(mode): \(ed.display.debugDescription)")
+            for c in "ok " { s.type(c) }
+            s.type("a")
+            expect(!s.holds, "the next key lets the held word go \(mode)")
+            s.type(" "); s.backspace()
+            expect(!s.holds, "a backspace lets the held word go \(mode)")
+            for c in " :D " { s.type(c) }
+            expect(s.heldRun == ":D", "held emoticon \(mode): \(s.heldRun.debugDescription)")
+            s.pickHeld("😃", emoticon: true)
+            expect(ed.display.hasSuffix("a 😃 "), "emoticon picked after the space \(mode): \(ed.display.debugDescription)")
+            for c in "haqrt " { s.type(c) }
+            ed.unmarkText(); ed.text += "x"                 // an edit from outside: the held word is not ours
+            s.editorChanged()
+            expect(!s.holds, "held word dropped on an outside edit \(mode)")
+        }
         for mode in modes {   // a number before a word is not the word's: a picked emoji leaves it
             let ed = StringEditor(), s = session(ed, mode)
             for c in "ok 5kutya" { s.type(c) }

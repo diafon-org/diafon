@@ -29,6 +29,14 @@ for (const path of process.argv.slice(2)) {
     eq(got, steps, 'stream ' + t);
   }
 }
+// the switch: an operator the letter does not take writes nothing, the doubled one its letter
+{
+  const p = JSON.parse(fs.readFileSync(process.argv.slice(2).find(x => x.endsWith('diafon-v2.json')), 'utf8'));
+  const k = K.create(p, {unused: 'drop'});
+  for (const [t, want] of [['tw', 't'], ['tww', 'tw'], ['two', 'to'], ['we you', 'we you'], ['lq', 'l'], ['lqw', 'l̤'], ['sy syy', 'ș sy'], ['ey bq twy', 'e b t']]) {
+    n++; if (k.render(t) !== want) bad.push(['diafon-v2', 'unused: drop ' + t, k.render(t), want]);
+  }
+}
 if (bad.length) { console.error(JSON.stringify(bad.slice(0, 5), null, 1)); process.exit(1); }
 console.log(n);
 '''

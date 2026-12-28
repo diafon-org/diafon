@@ -24,6 +24,14 @@ extension Prefs {
         set { store(newValue.rawValue, "tailMode") }
     }
 
+    /// A y, q or w after a letter that does not take it writes itself (tw, the default); off,
+    /// it writes nothing, and only the doubled one writes the letter (tww). Set from the row
+    /// the logo key's hold opens.
+    var plainUnused: Bool {
+        get { defaults.object(forKey: "plainUnused") == nil ? true : defaults.bool(forKey: "plainUnused") }
+        set { store(newValue, "plainUnused") }
+    }
+
     /// Shift on at a sentence start, where the field asks for it; off by default.
     var autoCaps: Bool {
         get { defaults.object(forKey: "autoCaps") == nil ? false : defaults.bool(forKey: "autoCaps") }

@@ -62,12 +62,27 @@ final class Session {
     private(set) var run = ""
     private var runText = ""
 
+    /// The word and the run a single space has just ended: their emoji stay offered
+    /// after that one space, and one picked still takes their place, the space kept.
+    /// Any other key, a backspace or an edit from outside lets them go.
+    private var held: (word: String, plain: Bool, run: String, text: String)?
+    var heldWord: String { held?.word ?? "" }
+    var heldRun: String { held?.run ?? "" }
+    var holds: Bool { held != nil }
+    /// The offer after the space is closed (a second space): nothing is written.
+    func dropHeld() { held = nil }
+    /// What the space is about to end, noted before it goes in.
+    private func hold(_ ch: Character) {
+        held = ch == " " && !(word.isEmpty && run.isEmpty) ? (word, wordPlain, run, runText + shown) : nil
+    }
+
     init(sink: TextSink, mode: TailMode, render: @escaping (String) -> String, stream: @escaping (String) -> (String, String)) {
         self.sink = sink; self.mode = mode; self.render = render; self.stream = stream
     }
 
     /// One character in: the streaming rule decides what is final.
     func type(_ ch: Character) {
+        hold(ch)
         track(ch, plain: false)
         if ch.isWhitespace { run = "" } else { run.append(ch) }
         let (committed, tail) = stream(pending + String(ch))
@@ -79,6 +94,7 @@ final class Session {
     func typePlain(_ ch: Character) {
         lastEdit = Date()
         flush()
+        hold(ch)
         sink.insertText(String(ch))
         noteFinal(String(ch))
         if ch.isWhitespace { run = "" } else { run.append(ch) }
@@ -100,6 +116,7 @@ final class Session {
     /// Text that is final at once (a space key, a chosen spelling's neighbour,
     /// a symbol): the tail is settled first, then the text goes in as it is.
     func insertFinal(_ text: String) {
+        held = nil
         lastEdit = Date()
         flush()
         sink.insertText(text)
@@ -115,6 +132,7 @@ final class Session {
 
     /// Backspace edits the tail first; with no tail, one grapheme of the editor's text.
     func backspace() {
+        held = nil
         lastEdit = Date()
         if pending.isEmpty {
             sink.deleteBackward()
@@ -141,10 +159,11 @@ final class Session {
     }
 
     /// A new field, or the keyboard back after a while: nothing typed before is ours.
-    func forget() { pending = ""; shown = ""; word = ""; run = ""; runText = "" }
+    func forget() { pending = ""; shown = ""; word = ""; run = ""; runText = ""; held = nil }
 
     /// A spelling picked from the strip takes the tail's place and is final.
     func take(_ text: String) {
+        held = nil
         guard !pending.isEmpty else { return }
         if mode == .marked { sink.insertText(text) } else { replaceTail(with: text) }
         pending = ""; shown = ""; word = ""; run = ""; runText = ""
@@ -155,6 +174,7 @@ final class Session {
     /// goes: the host's context only vetoes it when it is known, settled and no
     /// longer ends with the run (the person moved or the app edited).
     func replaceRun(with text: String) {
+        held = nil
         let ours = settling || (sink.contextBefore.map { $0.hasSuffix(runText + shown) } ?? false)
         if ours {
             if !pending.isEmpty { if mode == .marked { sink.setMarkedText("") } else { replaceTail(with: "") } }
@@ -172,6 +192,7 @@ final class Session {
     /// character takes its syllable's. The word goes only if the editor still ends
     /// with it; otherwise (or with unknown context) the emoji goes in after it.
     func pick(_ emoji: String) {
+        held = nil
         let typed = word
         flush()
         let shown = written(typed)
@@ -179,6 +200,25 @@ final class Session {
             for _ in 0..<shown.count { sink.deleteBackward() }
         }
         sink.insertText(emoji)
+        word = ""; run = ""; runText = ""
+    }
+
+    /// An emoji picked after the one space that ended its word, or its emoticon: it takes
+    /// their place and the space stays after it. They go only if the editor still ends
+    /// with them and the space (or has not caught up with our own edit yet); otherwise
+    /// the emoji goes in where the cursor is.
+    func pickHeld(_ emoji: String, emoticon: Bool) {
+        guard let h = held else { sink.insertText(emoji); return }
+        held = nil
+        let text = emoticon ? h.text : (h.plain ? h.word : render(h.word))
+        let ours = !text.isEmpty && (sink.contextBefore.map { $0.hasSuffix(text + " ") } ?? settling)
+        if ours {
+            for _ in 0..<(text.count + 1) { sink.deleteBackward() }
+            sink.insertText(emoji + " ")
+        } else {
+            sink.insertText(emoji)
+        }
+        lastEdit = Date()
         word = ""; run = ""; runText = ""
     }
 
@@ -190,6 +230,7 @@ final class Session {
     /// a tail that is still in place survives.
     func editorChanged() {
         if settling { return }                            // our own edit, not yet in the context
+        if let h = held, let before = sink.contextBefore, !before.hasSuffix(h.text + " ") { held = nil }
         if !word.isEmpty, let before = sink.contextBefore, !before.hasSuffix(written(word)) { word = "" }
         if !run.isEmpty, let before = sink.contextBefore, !before.hasSuffix(runText + shown) { run = ""; runText = "" }
         guard !pending.isEmpty, let before = sink.contextBefore, !before.hasSuffix(shown) else { return }

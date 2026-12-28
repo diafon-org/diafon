@@ -71,7 +71,7 @@ def test_vectors():
                         ('rw rqw ry', 'r̈ r̤ r̦'), ('nwne mwtu vlwk', 'n̈ne m̈tu vl̈k'), ('h22o', 'h2o'),
                         ('ahqmad sahhqal', 'aʼmad saʼʼal'), ("don't", "don't"), ('kasya kasqwa sqwajf', 'kașa kas̤a s̤ajf'), ('iy uwy', 'iy ü̦'),
                         ('satooja aa aaq', 'satooja aa aá'), ('szo; es a;b', 'szo; es a;b'), ('tw sweet two', 'tw sweet two'),
-                        ('tww oww', 'tw ow'), ('rq lq lqw', 'rq lq l̤'), ('saayala huuya auyuyal', 'saa̦ala huu̦a au̦u̦al'),
+                        ('tww oww', 'tww ow'), ('rq lq lqw', 'rq lq l̤'), ('saayala huuya auyuyal', 'saa̦ala huu̦a au̦u̦al'),
                         ('Aq AQ SSQ Ssq', 'Á Á ṢṢ Ṣṣ'), ('nny ttqw', 'n̦n̦ t̤t̤'), ('berrw nnw rwrw', 'berr̈ nn̈ r̈r̈'),
                         ('ejtttq hoqrsssquq', 'ejtṭ hórsṣú'), ('ttt ttttq tttqtq rrrw', 'ttt ttṭ tṭṭ rrr̈')]:
         assert eng.render(typed) == want, (typed, eng.render(typed), want)

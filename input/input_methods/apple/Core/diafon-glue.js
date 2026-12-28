@@ -14,6 +14,7 @@
     var tables = tablesJson ? JSON.parse(tablesJson) : {};
     var profile = JSON.parse(profileJson);
     core = root.DiafonCore.create(spec);
+    profileOf = profile;
     keys = root.DiafonKeys.create(profile);
     // a spelling the apps carry as a table (Mandarin's pinyin syllables) is written like a lettered one
     Object.keys(tables).forEach(function (code) { core.addLexicon(code, tables[code]); });
@@ -25,6 +26,14 @@
         return { code: code, name: st.name, lexical: lexical, sample: st.sample || '' };
       }),
     });
+  };
+
+  /* An operator key after a letter that does not take it: its own letter (tw), or with
+     `drop` nothing, and only the doubled one writes the letter (tww). */
+  var profileOf = null;
+  root.diafonUnused = function (drop) {
+    keys = root.DiafonKeys.create(profileOf, drop ? { unused: 'drop' } : null);
+    byGlyph = null;
   };
 
   function toneless(s) { return signs.reduce(function (t, g) { return t.split(g).join(''); }, s); }
@@ -58,19 +67,20 @@
      with the letter doubled (nny); a long glide, and a long consonant with a mark that takes
      the last letter only, is its key twice (uyuy, rwrw); a long vowel has its own key. After
      the same consonant plain, a third letter parts the two (tttq: t and ṭ). A plain
-     operator key or digit after a letter is doubled. */
-  var byGlyph = null, byLong = null, ops = null;
+     operator key after a letter that takes it is doubled, and so is a digit after a letter. */
+  var byGlyph = null, byLong = null, ops = null, starts = null;
   root.diafonKeys = function (script) {
     var seg = keys.profile.segment;
     if (!byGlyph) {
-      byGlyph = {}; byLong = {}; ops = seg.operators;
+      byGlyph = {}; byLong = {}; ops = seg.operators; starts = {};
       Object.keys(keys.profile.keys).forEach(function (k) {
         var v = keys.profile.keys[k], m = v.long ? byLong : byGlyph, g = v.long ? v.writes.long : v.writes.glyph;
+        for (var n = 1; n <= k.length; n++) starts[k.slice(0, n)] = true;
         if (v.alias) return;
         if (!(g in m) || k.length < m[g].length) m[g] = k;
       });
     }
-    var out = '', letter = false, sep = seg.separator || '', single = '', plain = '';
+    var out = '', letter = false, sep = seg.separator || '', single = '', plain = '', lastKey = '';
     var lastOnly = seg.last || [];
     // a digit in a Diafon text is a plain digit (a tone is its sign): the first one after a letter is doubled
     script.split(/([0-9]+)/).forEach(function (part, n) {
@@ -78,7 +88,9 @@
       if (n % 2) { out += (letter && (part.length < 2 || part[1] === part[0]) ? part[0] : '') + part; letter = false; single = ''; plain = ''; return; }
       core.read(part).forEach(function (t) {
         if (t.raw !== undefined && t.raw !== null) {
-          out += letter && ops.indexOf(t.raw.toLowerCase()) >= 0 ? t.raw + t.raw : t.raw;
+          // (in a profile with the third letter, only where the letter takes the key: tw stands as typed)
+          var takes = !seg.third || starts[lastKey + t.raw.toLowerCase()];
+          out += letter && takes && ops.indexOf(t.raw.toLowerCase()) >= 0 ? t.raw + t.raw : t.raw;
           letter = false; single = ''; plain = '';
           return;
         }
@@ -105,6 +117,7 @@
         // a long capital written with both letters capitals (KK) is typed with both keys capitals
         var both = doubled && t.caps && t.src && t.src === t.src.toUpperCase();
         out += (t.caps ? k.slice(0, both ? 2 : 1).toUpperCase() + k.slice(both ? 2 : 1) : k) + (t.tones || '');
+        lastKey = base;
         letter = !t.tones;                              // after a tone digit, a y, q or digit is plain already
         single = !t.tones && k.length === 1 ? k : '';
         plain = !t.tones && seg.doubling.indexOf(k[0]) >= 0 && base.length === 1 ? k[0] : '';

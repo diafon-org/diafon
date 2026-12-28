@@ -191,8 +191,8 @@ class KeyEngine:
         n = len(low)
         key, end, cand, k = low[i], j, low[i], j
         while k < n and low[k] in self.ops:
-            if k + 1 < n and low[k + 1] == low[k]:         # a doubled operator: the plain letter
-                return key, end, (k == end)
+            if k + 1 < n and low[k + 1] == low[k]:         # a doubled operator: the plain letter, where the letter takes it
+                return key, end, (k == end and cand + low[k] in self.prefixes)
             cand += low[k]
             if cand not in self.prefixes:
                 break

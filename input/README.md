@@ -55,7 +55,7 @@ language of the alphabet in full.
 - A nasal vowel is the vowel and `mq`: `bomq` boṃ.
 - An operator the letter does not take is its own letter (`tw`, `bq`, `rq`,
   `ey`), and so is one with nothing to apply to: you, quick, we. A doubled
-  operator is the plain letter after any letter: `cityy` city, `tww` tw.
+  operator after a letter that takes it is the plain letter: `cityy` city.
 - A digit after a letter is its tone: `ni3 kqauy3` niˇ ḳau̦ˇ. Doubled, it
   is the plain digit: `h22o` h2o. Two digits are a number, as typed: `M61` M61.
 

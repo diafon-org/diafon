@@ -2,7 +2,7 @@
 // (spec/diafon-v2.json) in, script text out. No other table is needed: each
 // key of the profile carries the letters it writes.
 //
-//   const keys = DiafonKeys.create(profile)
+//   const keys = DiafonKeys.create(profile, {unused})   unused: 'drop' (see below)
 //   keys.render(typed, {join})   typed text -> script text
 //   keys.stream(buffer, {join})  -> [committed script text, pending keys]: what a
 //                                keyboard commits, and the last letter still open
@@ -19,12 +19,17 @@
 // nothing to apply to, stands as its own letter. A digit after a letter is
 // its tone, a doubled digit the plain digit, and two digits a number as
 // typed (M61). Version 1's profile: a 0 after a letter leaves it as its keys.
+//
+// With {unused: 'drop'} an operator after a letter that does not take it writes
+// nothing (tw is t), and only the doubled one writes its letter (tww is tw); an
+// operator with no letter before it stays its own letter (we, you).
 (function (root) {
   'use strict';
   const isDigit = ch => /^\p{Nd}$/u.test(ch);
   const isUpper = ch => ch !== ch.toLowerCase() && ch === ch.toUpperCase();
 
-  function create(profile) {
+  function create(profile, options) {
+    const drop = !!options && options.unused === 'drop';
     const seg = profile.segment;
     const ops = new Set(seg.operators), bases = new Set(seg.bases), doubling = new Set(seg.doubling);
     const keys = profile.keys, tones = !!profile.tones, signs = profile.tone_signs || {};
@@ -42,7 +47,8 @@
       const n = low.length;
       let key = low[i], end = j, cand = low[i], k = j;
       while (k < n && ops.has(low[k])) {
-        if (k + 1 < n && low[k + 1] === low[k]) return [key, end, k === end];
+        // (doubled after a letter that does not take it, it is no escape: the letters stand as typed)
+        if (k + 1 < n && low[k + 1] === low[k]) return [key, end, k === end && prefixes.has(cand + low[k])];
         cand += low[k];
         if (!prefixes.has(cand)) break;
         k++;
@@ -66,7 +72,13 @@
             continue;
           }
         }
-        if (!bases.has(ch)) { out.push({ typed: chars[i], raw: chars[i] }); i++; continue; }
+        if (!bases.has(ch)) {
+          // an operator the letter before it does not take: its own letter, or (unused: 'drop') nothing
+          const after = drop && ops.has(ch) && prev && (prev.raw === undefined || prev.dropped);
+          if (after && i + 1 < n && low[i + 1] === ch) { out.push({ typed: chars[i] + chars[i + 1], raw: chars[i] }); i += 2; continue; }   // doubled: the letter
+          out.push(after ? { typed: chars[i], raw: '', dropped: true } : { typed: chars[i], raw: chars[i] });
+          i++; continue;
+        }
         let j = i + 1;
         let double = doubling.has(ch) && j < n && low[j] === ch;
         if (double) j++;

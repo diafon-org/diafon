@@ -76,6 +76,10 @@ final class Diafon {
         failure = nil
     }
 
+    /// An operator key after a letter that does not take it: its own letter (tw), or with
+    /// `drop` nothing, and only the doubled one writes the letter (tww).
+    func unusedKeys(drop: Bool) { _ = call("diafonUnused", [drop]) }
+
     private func call(_ name: String, _ args: [Any]) -> JSValue? {
         guard let f = ctx.objectForKeyedSubscript(name), !f.isUndefined else { return nil }
         let before = failure
