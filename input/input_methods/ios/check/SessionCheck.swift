@@ -266,6 +266,9 @@ enum SessionCheck {
                 expect(!offer(w).isEmpty, "offer \(w): nothing")
             }
             expect(offer("penzt").contains("💰") && offer("napot").first == "☀️" && offer("minutes").first == "⏱️", "offer, a word with an ending: \(offer("penzt")) \(offer("napot")) \(offer("minutes"))")
+            for w in ["ezvan", "sorry", "sry", "bocs", "bocsika", "passz", "nemtom"] {
+                expect(offer(w).contains("🤷"), "offer \(w), the shrug: \(offer(w))")
+            }
             expect(offer("bele").isEmpty && offer("akkor").isEmpty, "offer, no stem of another language: \(offer("bele")) \(offer("akkor"))")
             // the error list (data/emoji_not.yaml): a look-alike's word is offered nothing, to a person who writes that language
             expect(offer("legyen").isEmpty && offer("volt").isEmpty && offer("have").isEmpty, "offer, the error list: \(offer("legyen")) \(offer("volt")) \(offer("have"))")
