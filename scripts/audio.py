@@ -2,7 +2,9 @@
 
 play(ipa) -> the play button for a sound that has a recording of its own, else ''.
 A sound with a modifier (soft, aspirated, long, nasal) has none: the plain
-sound's recording would say another sound than the letter.
+sound's recording would say another sound than the letter. A sound with
+no recording that names a close one (see) gets a star instead, a link to
+that sound's row (WHERE: sound -> the link, set by the caller).
 credits() -> the authors and licences, for the Reference page.
 """
 import html
@@ -15,20 +17,31 @@ FILES = os.path.join(ROOT, 'docs', 'assets', 'audio')
 ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9l7-4.5z"/></svg>'
 
 
+def rows():
+    return yaml.safe_load(open(os.path.join(ROOT, 'data', 'audio', 'sources.yaml')))
+
+
 def sources():
-    rows = yaml.safe_load(open(os.path.join(ROOT, 'data', 'audio', 'sources.yaml')))
-    return [r for r in rows if r['file'] and os.path.exists(os.path.join(FILES, r['file']))]
+    return [r for r in rows() if r['file'] and os.path.exists(os.path.join(FILES, r['file']))]
 
 
-_BY = None
+WHERE = {}      # a sound (NFD) -> the address of its row, for the star's link
+
+
+_BY = _SEE = None
 
 
 def play(ipa):
-    global _BY
+    global _BY, _SEE
     if _BY is None:
         _BY = {ud.normalize('NFD', r['ipa']): r for r in sources()}
+        _SEE = {ud.normalize('NFD', r['ipa']): r['see'] for r in rows() if r.get('see')}
     r = _BY.get(ud.normalize('NFD', ipa))
     if not r:
+        see = _SEE.get(ud.normalize('NFD', ipa))
+        if see and ud.normalize('NFD', see) in _BY and ud.normalize('NFD', see) in WHERE:
+            return (f'<a class="rec-see" href="{WHERE[ud.normalize("NFD", see)]}" '
+                    f'title="No recording of its own. The closest sound with one is /{html.escape(see)}/.">*</a>')
         return ''
     return (f'<button class="play" type="button" data-audio="{html.escape(r["file"])}" '
             f'aria-label="Play the {html.escape(r["name"])}">{ICON}</button>')

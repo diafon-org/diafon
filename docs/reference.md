@@ -66,7 +66,8 @@ Texts in languages other than English come with an English translation.
 ## Sound recordings
 
 The recordings of single sounds are from Wikimedia Commons, converted to MP3. A sound
-with no recording of its own has no button.
+with no recording of its own has no button. A star after a sound leads to the closest
+sound that has one.
 
 --8<-- "audio-credits.html"
 
