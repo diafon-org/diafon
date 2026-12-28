@@ -148,7 +148,7 @@ final class KeyboardViewController: UIInputViewController {
         let metrics = KeyboardView.metrics(for: traitCollection, landscape: landscape)
         keys.metrics = metrics
         StripView.height = metrics.strip
-        StripView.content = metrics.content
+        stripContent = metrics.content
         stripHeight?.constant = metrics.strip
         let total = metrics.strip + metrics.height
         if height == nil {
@@ -159,6 +159,21 @@ final class KeyboardViewController: UIInputViewController {
             height?.constant = total
         }
         super.viewWillLayoutSubviews()
+    }
+
+    /// The strip's content height where the system leaves room above the view (Metrics.content).
+    private var stripContent: CGFloat = 44
+
+    /// In some fields the system rounds the keyboard's top some 16 points above our view (a
+    /// chat's message field), in others the view starts at the very edge (a search field).
+    /// With room above, the strip's content sits in the strip's upper part, so that it stands
+    /// midway between that edge and the keys; with none, in the strip's middle.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let above = view.window == nil ? 0 : view.convert(CGPoint.zero, to: nil).y
+        let content = above >= 8 ? stripContent : StripView.height
+        Trace.log("layout: \(above) above the view, the strip's content \(content) high")
+        if StripView.content != content { StripView.content = content }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
