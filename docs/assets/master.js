@@ -73,4 +73,20 @@ fromHash();
 showTable();
 showSamples();
 goRow();
+// ---- a sound's recording: one plays at a time, fetched when asked for
+const audioBase = new URL('audio/', document.currentScript.src);
+let playing = null, playBtn = null;
+function stopPlay(){ if (playing){ playing.pause(); playBtn.classList.remove('on'); playing = playBtn = null; } }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.play');
+  if (!b) return;
+  const again = b === playBtn;
+  stopPlay();
+  if (again) return;
+  playing = new Audio(new URL(b.dataset.audio, audioBase));
+  playBtn = b;
+  b.classList.add('on');
+  playing.onended = playing.onerror = stopPlay;
+  playing.play().catch(stopPlay);
+});
 })();

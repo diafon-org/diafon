@@ -19,6 +19,7 @@ import unicodedata as ud
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import audio
 import ipa_names
 import mapping
 import script
@@ -236,7 +237,7 @@ def universal_table(agg, shares):
     for key, pts, rd in rows:
         out += group_rows(pts, state, 4) + note_row(pts, state, 4)
         ipa, (n, s, codes) = rd[0]
-        primary = (f'<a class="wref ug" href="{ipa_names.url(ipa)}" target="_blank">/{ipa}/</a>'
+        primary = (f'<a class="wref ug" href="{ipa_names.url(ipa)}" target="_blank">/{ipa}/</a>{audio.play(ipa)}'
                    f'<a class="rname" href="{ipa_names.url(ipa)}" target="_blank">{ipa_names.name(ipa)}</a>'
                    f'<span class="st"><span class="who" title="{html.escape(english(codes))}">{n} language{"s" if n > 1 else ""}</span>'
                    f' · {fmt(s)} native speakers</span>' + also(ipa, pts))
@@ -244,7 +245,7 @@ def universal_table(agg, shares):
         for ipa, (n, s, codes) in rd[1:]:
             lines = f'<span class="just">{", ".join(name(c) for c in sorted(codes, key=lambda c: langs[c]["name"] if c in langs else c))}</span>'
             groups += (f'<div class="rgroup">'
-                       f'<a class="wref ug" href="{ipa_names.url(ipa)}" target="_blank">/{ipa}/</a>'
+                       f'<a class="wref ug" href="{ipa_names.url(ipa)}" target="_blank">/{ipa}/</a>{audio.play(ipa)}'
                        f'<a class="rname" href="{ipa_names.url(ipa)}" target="_blank">{ipa_names.name(ipa)}</a>{lines}{also(ipa, pts)}</div>')
         out.append(f'<tr data-letter="{html.escape(glyph(pts))}">{glyph_cell(pts)}'
                    f'<td class="tt">{kind(pts)}</td><td>{primary}</td><td>{groups}</td></tr>')
@@ -304,7 +305,7 @@ def language_tables():
             pairs = sorted(by[pts], key=lambda p: rank[p[1]])
             reading = ' = '.join(
                 f'<a class="wref ug" href="{ipa_names.url(i)}" target="_blank">'
-                f'/{ud.normalize("NFC", i)}/</a>' for i, _ in pairs)
+                f'/{ud.normalize("NFC", i)}/</a>{audio.play(i)}' for i, _ in pairs)
             reading += (f'<a class="rname" href="{ipa_names.url(pairs[0][0])}"'
                         f' target="_blank">{ipa_names.name(pairs[0][0])}</a>')
             if len(pairs) > 1:
@@ -341,6 +342,7 @@ def main():
     page = universal_table(agg, shares) + '\n' + language_tables() + '\n'
     out = os.path.join(ROOT, 'docs', '.include', 'master-tables.html')
     open(out, 'w').write(page)
+    open(os.path.join(ROOT, 'docs', '.include', 'audio-credits.html'), 'w').write(audio.credits() + '\n')
     print(f'mapping valid · {out}: {len(agg)} letters and sequences, {len(load_languages())} languages')
 
 
