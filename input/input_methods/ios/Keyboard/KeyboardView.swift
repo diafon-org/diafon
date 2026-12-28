@@ -33,12 +33,37 @@ final class KeyboardView: UIView {
 
     let globeButton = UIButton(type: .system)
 
-    /// The height of one row; the controller sizes the keyboard from it.
-    static func rowHeight(for traits: UITraitCollection, landscape: Bool) -> CGFloat {
-        if traits.userInterfaceIdiom == .pad { return landscape ? 62 : 54 }
-        return landscape ? 34 : 46
+    /// The measures of the keys. On a phone held upright they are the system
+    /// keyboard's own (iOS 26, measured on its Pinyin keyboard): keys 42⅓ points
+    /// high on a pitch of 54, six points apart, the edge keys 6⅔ from the screen's
+    /// edge, corners of 7, letters of 25.
+    struct Metrics: Equatable {
+        /// From one row's top to the next one's, and the space between two rows.
+        var pitch: CGFloat, vgap: CGFloat
+        /// Above the first row, and how much taller the bottom row is than the others.
+        var top: CGFloat, last: CGFloat
+        /// Between the screen's edge and the half gap of the first key.
+        var edge: CGFloat
+        /// Between shift or delete and the letters, more than the gap.
+        var aside: CGFloat
+        var radius: CGFloat, letter: CGFloat, word: CGFloat
+        /// How far above the key's middle its label is drawn.
+        var lift: CGFloat
+        /// The strip above the keys.
+        var strip: CGFloat
+
+        static let phone = Metrics(pitch: 54, vgap: 54 - 127.0 / 3, top: 0, last: 0, edge: 11.0 / 3, aside: 8,
+                                   radius: 7, letter: 25, word: 18, lift: 1.5, strip: 32)
+        static func loose(_ pitch: CGFloat) -> Metrics {
+            Metrics(pitch: pitch, vgap: 6, top: 6, last: 5, edge: 0, aside: 0, radius: 5, letter: 22, word: 16, lift: 0, strip: 44)
+        }
+        var height: CGFloat { top + pitch * CGFloat(KeyboardView.rowCount) - vgap + last + (last > 0 ? 1 : 0) }
     }
-    var rowHeight: CGFloat = 46 { didSet { setNeedsLayout() } }
+    static func metrics(for traits: UITraitCollection, landscape: Bool) -> Metrics {
+        if traits.userInterfaceIdiom == .pad { return .loose(landscape ? 62 : 54) }
+        return landscape ? .loose(34) : .phone
+    }
+    var metrics = Metrics.phone { didSet { if metrics != oldValue { globeButton.layer.cornerRadius = metrics.radius; setNeedsLayout() } } }
     static let rowCount = 4
 
     private struct Slot { let key: Key; var rect: CGRect }
@@ -60,7 +85,7 @@ final class KeyboardView: UIView {
         globeButton.setImage(UIImage(systemName: "globe"), for: .normal)
         globeButton.tintColor = Theme.ink
         globeButton.backgroundColor = Theme.functional
-        globeButton.layer.cornerRadius = 5
+        globeButton.layer.cornerRadius = metrics.radius
         globeButton.isHidden = true
         globeButton.accessibilityLabel = "next keyboard"
         addSubview(globeButton)
@@ -80,9 +105,11 @@ final class KeyboardView: UIView {
             let side = max(1, (10 - CGFloat(s.count)) / 2)     // the side keys share what the row leaves
             return [(left, side)] + keys(s) + [(.backspace, side)]
         }
-        var bottom: [(Key, CGFloat)] = [(.logo, 1.75)]
+        // the system's bottom row without its emoji key: the signs key as wide as return; the globe,
+        // where the system does not show its own, takes half of it
+        var bottom: [(Key, CGFloat)] = [(.logo, showsGlobe ? 1.25 : 2.5)]
         if showsGlobe { bottom.append((.globe, 1.25)) }
-        bottom += [(.space, showsGlobe ? 5 : 6.25), (.enter, 2)]
+        bottom += [(.space, 5), (.enter, 2.5)]
         let page = Self.signs[morePage ? 1 : 0]
         rows = symbolsPage
             ? [keys(page[0]), keys(page[1]), [(.more, 1.5)] + page[2].map { (.char($0), 1.4) } + [(.backspace, 1.5)], bottom]
@@ -97,14 +124,19 @@ final class KeyboardView: UIView {
         for (r, row) in rows.enumerated() {
             let total = row.reduce(0) { $0 + $1.1 }
             // a row of more than ten units (Dvorak's third: nine letters, shift, delete) narrows its keys to fit
-            let unit = bounds.width / max(10, total)
+            let m = metrics
+            let unit = (bounds.width - 2 * m.edge) / max(10, total)
             var x = (bounds.width - total * unit) / 2
-            let top = CGFloat(r) * rowHeight
-            for (key, w) in row {
-                // the bottom row reaches down into the margin under it: the space bar ends where the
-                // system keyboard's does, which is where the thumb looks for it
-                let h = r == rows.count - 1 ? rowHeight - 1 : rowHeight - gap
-                slots.append(Slot(key: key, rect: CGRect(x: x + gap / 2, y: top + gap, width: w * unit - gap, height: h)))
+            let top = m.top + CGFloat(r) * m.pitch
+            let h = m.pitch - m.vgap + (r == rows.count - 1 ? m.last : 0)
+            for (i, (key, w)) in row.enumerated() {
+                var rect = CGRect(x: x + gap / 2, y: top, width: w * unit - gap, height: h)
+                // shift, delete and the key of the second signs stand off from the keys between them
+                if r == 2, w >= 1.5, row.count > 2 {
+                    if i == 0 { rect.size.width -= m.aside }
+                    if i == row.count - 1 { rect.origin.x += m.aside; rect.size.width -= m.aside }
+                }
+                slots.append(Slot(key: key, rect: rect))
                 x += w * unit
             }
         }
@@ -165,7 +197,7 @@ final class KeyboardView: UIView {
         axDirty = true                                   // labels follow shift and mode
     }
 
-    override var intrinsicContentSize: CGSize { CGSize(width: UIView.noIntrinsicMetric, height: rowHeight * CGFloat(Self.rowCount) + gap) }
+    override var intrinsicContentSize: CGSize { CGSize(width: UIView.noIntrinsicMetric, height: metrics.height) }
 
     // MARK: drawing
 
@@ -232,14 +264,25 @@ final class KeyboardView: UIView {
             let on = s.key == .shift && (shifted || capsLock)
             let fill: UIColor = pressed.contains("\(s.key)") ? Theme.pressed : on ? Theme.accent : functional ? Theme.functional : Theme.key
             Theme.shadow.setFill()
-            UIBezierPath(roundedRect: s.rect.offsetBy(dx: 0, dy: 1), cornerRadius: 5).fill()
+            let radius = metrics.radius
+            UIBezierPath(roundedRect: s.rect.offsetBy(dx: 0, dy: 1), cornerRadius: radius).fill()
             fill.setFill()
-            UIBezierPath(roundedRect: s.rect, cornerRadius: 5).fill()
+            UIBezierPath(roundedRect: s.rect, cornerRadius: radius).fill()
 
             if s.key == .logo {
                 // on the signs the key is lit: a tap brings the letters back
-                if symbolsPage { Theme.accent.setFill(); UIBezierPath(roundedRect: s.rect, cornerRadius: 5).fill() }
+                if symbolsPage { Theme.accent.setFill(); UIBezierPath(roundedRect: s.rect, cornerRadius: radius).fill() }
                 Self.drawMark(in: s.rect.insetBy(dx: 8, dy: 9), color: symbolsPage ? Theme.onAccent : enabledMode ? Theme.accent : Theme.muted)
+                continue
+            }
+            if s.key == .space {
+                // a language's code in the corner, as the system's keyboards name themselves
+                let corner = CGRect(x: s.rect.maxX - 6 - 22, y: s.rect.maxY - 4.5 - 12, width: 22, height: 12)
+                if !spaceLabel.isEmpty {
+                    let attrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 11, weight: .medium), .foregroundColor: Theme.muted]
+                    let text = spaceLabel as NSString, size = text.size(withAttributes: attrs)
+                    text.draw(at: CGPoint(x: corner.maxX - size.width, y: corner.midY - size.height / 2), withAttributes: attrs)
+                }
                 continue
             }
             var color = on ? Theme.onAccent : Theme.ink
@@ -250,16 +293,16 @@ final class KeyboardView: UIView {
                 }
                 continue
             }
-            var font = UIFont.systemFont(ofSize: functional ? 16 : 22)
+            var font = UIFont.systemFont(ofSize: functional ? metrics.word : metrics.letter)
             if case .char(let c) = s.key {
-                if operatorKeys.contains(c), let op = Theme.operators[c], enabledMode, !symbolsPage { color = op; font = .systemFont(ofSize: 22, weight: .semibold) }
+                if operatorKeys.contains(c), let op = Theme.operators[c], enabledMode, !symbolsPage { color = op; font = .systemFont(ofSize: metrics.letter, weight: .semibold) }
             }
             if s.key == .more { font = .systemFont(ofSize: 15) }
-            if s.key == .space { font = .systemFont(ofSize: 13); color = Theme.muted }
             let text = label(s.key) as NSString
             let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
             let size = text.size(withAttributes: attrs)
-            text.draw(at: CGPoint(x: s.rect.midX - size.width / 2, y: s.rect.midY - size.height / 2), withAttributes: attrs)
+            // a letter sits a little above the key's middle, as the system's
+            text.draw(at: CGPoint(x: s.rect.midX - size.width / 2, y: s.rect.midY - size.height / 2 - metrics.lift), withAttributes: attrs)
         }
     }
 
@@ -268,12 +311,12 @@ final class KeyboardView: UIView {
     /// The key under a point, or the nearest one in its row.
     private func slot(at p: CGPoint) -> Int? {
         layoutIfNeeded()
-        if let i = slots.firstIndex(where: { $0.rect.insetBy(dx: -gap / 2, dy: -gap / 2).contains(p) }) { return i }
-        // the row is the nearest one, so the strips above the first row and below the last are no dead ground
-        let r = min(max(Int((p.y - gap / 2) / rowHeight), 0), Self.rowCount - 1)
-        let midY = CGFloat(r) * rowHeight + gap + (rowHeight - gap) / 2
-        let row = slots.indices.filter { abs(slots[$0].rect.midY - midY) < gap }
-        return row.min { abs(slots[$0].rect.midX - p.x) < abs(slots[$1].rect.midX - p.x) }
+        if let i = slots.firstIndex(where: { $0.rect.insetBy(dx: -gap / 2, dy: -metrics.vgap / 2).contains(p) }) { return i }
+        // the row is the nearest one, so the strips above the first row and below the last are no dead
+        // ground; in it the nearest key, so neither is the space beside shift and delete
+        guard let near = slots.min(by: { abs($0.rect.midY - p.y) < abs($1.rect.midY - p.y) }) else { return nil }
+        func away(_ i: Int) -> CGFloat { max(slots[i].rect.minX - p.x, p.x - slots[i].rect.maxX, 0) }
+        return slots.indices.filter { abs(slots[$0].rect.midY - near.rect.midY) < 1 }.min { away($0) < away($1) }
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {

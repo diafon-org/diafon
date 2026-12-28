@@ -31,7 +31,8 @@ final class StripView: UIView {
     private var shown: Content?
     /// What the strip shows now.
     var content: Content? { shown }
-    static let height: CGFloat = 44
+    /// Set by the controller, with the keys' measures (KeyboardView.Metrics).
+    static var height: CGFloat = 44
     private static let otherWidth: CGFloat = 44
 
     override init(frame: CGRect) {
@@ -139,7 +140,7 @@ final class EmojiChip: UIControl {
     init(_ e: String) {
         super.init(frame: .zero)
         label.text = e
-        label.font = .systemFont(ofSize: 26)
+        label.font = .systemFont(ofSize: StripView.height < 40 ? 24 : 26)
         label.translatesAutoresizingMaskIntoConstraints = false
         addSubview(label)
         layer.cornerRadius = 6
@@ -147,7 +148,7 @@ final class EmojiChip: UIControl {
             label.centerYAnchor.constraint(equalTo: centerYAnchor),
             label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
             label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
-            heightAnchor.constraint(equalToConstant: 38),
+            heightAnchor.constraint(equalToConstant: min(38, StripView.height - 2)),
         ])
         isAccessibilityElement = true
         accessibilityLabel = e

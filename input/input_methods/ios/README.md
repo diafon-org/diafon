@@ -3,8 +3,10 @@
 A custom keyboard for iOS 16 and later, with the app that carries it. It shows
 four rows: the strip on top, the 26 letters on the base layout of your
 choice, and a bottom row of three keys: the Diafon logo, space and return.
-The bottom row is a little taller than the letter rows and ends where the
-system keyboard's space bar ends, so the thumb finds it in the same place.
+On a phone held upright the keys have the system keyboard's own measures
+(iOS 26, taken from its Pinyin keyboard: `Metrics` in Keyboard/KeyboardView.swift):
+their size and spacing, the room beside shift and delete, and the bottom row
+of the system keyboard that has no emoji key, the logo as wide as return.
 It converts by the streaming rule and writes the result into whatever field
 has focus. The strip is the digit row between words; inside a word that
 names something in any of seven languages (English, Hungarian, Czech,
@@ -124,7 +126,7 @@ the tail as plain text, saved like any other: it is the default since.
 | ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
 | logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; no hold |
-| space | on a language's keyboard, the language's code; bare on the Diafon keyboard; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
+| space | on a language's keyboard, the language's code in its corner; bare on the Diafon keyboard; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon and each of its languages are keyboards of their own; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
 
