@@ -1,6 +1,6 @@
 # The script: the letters, the marks and the points they compose.
 #
-# Version 2 (v2.md). Three marks: the anchor, the dot, the two dots.
+# Version 2. Three marks: the anchor, the dot, the two dots.
 #
 # A point is a letter and its marks. A consonant's mark sits below, and
 # floats above on the letters that descend (the float rule); no capital

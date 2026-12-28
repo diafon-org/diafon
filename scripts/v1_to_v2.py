@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diafon text of version 1 -> the same text in version 2 (v2.md).
+"""Diafon text of version 1 -> the same text in version 2.
 
 Every letter is mapped in one pass, since several letters changed meaning
 under the same shape. What moves:
