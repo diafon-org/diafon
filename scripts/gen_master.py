@@ -339,10 +339,6 @@ def language_tables():
 def main():
     agg = mapping.aggregate()  # validates
     shares = load_mapping()[5]
-    for pts, reads in agg.items():          # where each sound stands in the table of all languages (the star's link)
-        if len(pts) == 1 and not pts[0][1]:
-            for i in reads:
-                audio.WHERE[nfd(i)] = f'#table=universal&amp;letter={html.escape(glyph(pts))}'
     page = universal_table(agg, shares) + '\n' + language_tables() + '\n'
     out = os.path.join(ROOT, 'docs', '.include', 'master-tables.html')
     open(out, 'w').write(page)

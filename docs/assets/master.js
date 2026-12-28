@@ -79,7 +79,7 @@ let playing = null, playBtn = null;
 function stopPlay(){ if (playing){ playing.pause(); playBtn.classList.remove('on'); playing = playBtn = null; } }
 document.addEventListener('click', e => {
   const b = e.target.closest('button.play');
-  if (!b) return;
+  if (!b || !b.dataset.audio) return;      // a greyed button has no recording
   const again = b === playBtn;
   stopPlay();
   if (again) return;

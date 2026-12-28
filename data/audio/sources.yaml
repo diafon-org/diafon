@@ -3,7 +3,7 @@
 # files are in docs/assets/audio/. Each entry names its page on Commons, its
 # licence and its author (uploader: where the page names no author).
 # file: null marks a sound with no recording found; see: the closest sound
-# that has one (the page marks the sound with a star that leads there).
+# that has one (the page shows a grey button that names it).
 - ipa: a
   name: open central unrounded vowel
   file: ipa/open-central-unrounded-vowel.mp3

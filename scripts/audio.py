@@ -3,8 +3,8 @@
 play(ipa) -> the play button for a sound that has a recording of its own, else ''.
 A sound with a modifier (soft, aspirated, long, nasal) has none: the plain
 sound's recording would say another sound than the letter. A sound with
-no recording that names a close one (see) gets a star instead, a link to
-that sound's row (WHERE: sound -> the link, set by the caller).
+no recording that names a close one (see) gets a greyed button that plays
+nothing; under the pointer, or in focus, it says which sound is the closest.
 credits() -> the authors and licences, for the Reference page.
 """
 import html
@@ -25,9 +25,6 @@ def sources():
     return [r for r in rows() if r['file'] and os.path.exists(os.path.join(FILES, r['file']))]
 
 
-WHERE = {}      # a sound (NFD) -> the address of its row, for the star's link
-
-
 _BY = _SEE = None
 
 
@@ -39,9 +36,11 @@ def play(ipa):
     r = _BY.get(ud.normalize('NFD', ipa))
     if not r:
         see = _SEE.get(ud.normalize('NFD', ipa))
-        if see and ud.normalize('NFD', see) in _BY and ud.normalize('NFD', see) in WHERE:
-            return (f'<a class="rec-see" href="{WHERE[ud.normalize("NFD", see)]}" '
-                    f'title="No recording of its own. The closest sound with one is /{html.escape(see)}/.">*</a>')
+        near = _BY.get(ud.normalize('NFD', see)) if see else None
+        if near:
+            note = f'no recording; the closest is the {html.escape(near["name"])} /{html.escape(see)}/'
+            return (f'<button class="play none" type="button" aria-disabled="true" aria-label="{note}">{ICON}</button>'
+                    f'<span class="play-note" aria-hidden="true">{note}</span>')
         return ''
     return (f'<button class="play" type="button" data-audio="{html.escape(r["file"])}" '
             f'aria-label="Play the {html.escape(r["name"])}">{ICON}</button>')
