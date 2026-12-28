@@ -1,0 +1,609 @@
+# Recordings of single sounds, one for each base sound the letters cover.
+# Taken from Wikimedia Commons and converted to MP3, otherwise unchanged; the
+# files are in docs/assets/audio/. Each entry names its page on Commons, its
+# licence and its author (uploader: where the page names no author).
+# file: null marks a sound with no recording found.
+- ipa: a
+  name: open central unrounded vowel
+  file: ipa/open-central-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen_central_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: b
+  name: voiced bilabial plosive
+  file: ipa/voiced-bilabial-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_bilabial_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: c
+  name: voiceless palatal plosive
+  file: ipa/voiceless-palatal-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_palatal_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: d
+  name: voiced alveolar plosive
+  file: ipa/voiced-alveolar-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolar_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: dz
+  name: voiced alveolar affricate
+  file: ipa/voiced-alveolar-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolar_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: dʐ
+  name: voiced retroflex affricate
+  file: ipa/voiced-retroflex-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_retroflex_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Halibutt
+- ipa: dʑ
+  name: voiced alveolo-palatal affricate
+  file: ipa/voiced-alveolo-palatal-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolo-palatal_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Halibutt
+- ipa: dʒ
+  name: voiced postalveolar affricate
+  file: ipa/voiced-postalveolar-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_postalveolar_affricate.ogg
+  license: Public domain
+  author: Octane
+- ipa: e
+  name: close-mid front unrounded vowel
+  file: ipa/close-mid-front-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose-mid_front_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: f
+  name: voiceless labiodental fricative
+  file: ipa/voiceless-labiodental-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_labiodental_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: g
+  name: voiced velar plosive
+  file: ipa/voiced-velar-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_velar_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: h
+  name: voiceless glottal fricative
+  file: ipa/voiceless-glottal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_glottal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: i
+  name: close front unrounded vowel
+  file: ipa/close-front-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose_front_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: j
+  name: palatal approximant
+  file: ipa/palatal-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3APalatal_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: k
+  name: voiceless velar plosive
+  file: ipa/voiceless-velar-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_velar_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: l
+  name: alveolar lateral approximant
+  file: ipa/alveolar-lateral-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AAlveolar_lateral_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: m
+  name: bilabial nasal
+  file: ipa/bilabial-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ABilabial_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: n
+  name: alveolar nasal
+  file: ipa/alveolar-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AAlveolar_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: o
+  name: close-mid back rounded vowel
+  file: ipa/close-mid-back-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose-mid_back_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: p
+  name: voiceless bilabial plosive
+  file: ipa/voiceless-bilabial-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_bilabial_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: AntonioToni30
+- ipa: q
+  name: voiceless uvular plosive
+  file: ipa/voiceless-uvular-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_uvular_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: r
+  name: alveolar trill
+  file: ipa/alveolar-trill.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AAlveolar_trill.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: r̝
+  name: raised alveolar trill
+  file: ipa/raised-alveolar-trill.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ARaised_alveolar_non-sonorant_trill.ogg
+  license: CC0
+  license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  author: Rockrunnerthecard
+- ipa: s
+  name: voiceless alveolar fricative
+  file: ipa/voiceless-alveolar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_alveolar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: t
+  name: voiceless alveolar plosive
+  file: ipa/voiceless-alveolar-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_alveolar_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ts
+  name: voiceless alveolar affricate
+  file: ipa/voiceless-alveolar-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_alveolar_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: tɕ
+  name: voiceless alveolo-palatal affricate
+  file: ipa/voiceless-alveolo-palatal-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_alveolo-palatal_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Halibutt
+- ipa: tʂ
+  name: voiceless retroflex affricate
+  file: ipa/voiceless-retroflex-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_retroflex_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Halibutt
+- ipa: tʃ
+  name: voiceless postalveolar affricate
+  file: ipa/voiceless-postalveolar-affricate.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_postalveolar_affricate.ogg
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  author: Peter Isotalo
+- ipa: t͈ɕ
+  name: fortis alveolo-palatal affricate
+  file: null
+- ipa: u
+  name: close back rounded vowel
+  file: ipa/close-back-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose_back_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: v
+  name: voiced labiodental fricative
+  file: ipa/voiced-labiodental-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_labiodental_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: w
+  name: labial-velar approximant
+  file: ipa/labial-velar-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_labio-velar_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: x
+  name: voiceless velar fricative
+  file: ipa/voiceless-velar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_velar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: y
+  name: close front rounded vowel
+  file: ipa/close-front-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose_front_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: z
+  name: voiced alveolar fricative
+  file: ipa/voiced-alveolar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: æ
+  name: near-open front unrounded vowel
+  file: ipa/near-open-front-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ANear-open_front_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ð
+  name: voiced dental fricative
+  file: ipa/voiced-dental-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_dental_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: ø
+  name: close-mid front rounded vowel
+  file: ipa/close-mid-front-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose-mid_front_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ħ
+  name: voiceless pharyngeal fricative
+  file: ipa/voiceless-pharyngeal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_pharyngeal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Leonel Sohns
+- ipa: ŋ
+  name: velar nasal
+  file: ipa/velar-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVelar_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: œ
+  name: open-mid front rounded vowel
+  file: ipa/open-mid-front-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen-mid_front_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: JøMa
+- ipa: ɐ
+  name: near-open central vowel
+  file: ipa/near-open-central-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ANear-open_central_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɑ
+  name: open back unrounded vowel
+  file: ipa/open-back-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen_back_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɒ
+  name: open back rounded vowel
+  file: ipa/open-back-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen_back_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɓ
+  name: voiced bilabial implosive
+  file: ipa/voiced-bilabial-implosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_bilabial_implosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ɔ
+  name: open-mid back rounded vowel
+  file: ipa/open-mid-back-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen-mid_back_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɕ
+  name: voiceless alveolo-palatal fricative
+  file: ipa/voiceless-alveolo-palatal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_alveolo-palatal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: ɖ
+  name: voiced retroflex plosive
+  file: ipa/voiced-retroflex-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_retroflex_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɗ
+  name: voiced alveolar implosive
+  file: ipa/voiced-alveolar-implosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolar_implosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ə
+  name: mid central vowel (schwa)
+  file: ipa/mid-central-vowel-schwa.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AMid-central_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɚ
+  name: rhotacized schwa
+  file: ipa/rhotacized-schwa.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AEn-us-er.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Dvortygirl
+- ipa: ɛ
+  name: open-mid front unrounded vowel
+  file: ipa/open-mid-front-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen-mid_front_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɝ
+  name: rhotacized mid central vowel
+  file: ipa/rhotacized-schwa.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AEn-us-er.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Dvortygirl
+- ipa: ɟ
+  name: voiced palatal plosive
+  file: ipa/voiced-palatal-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_palatal_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɣ
+  name: voiced velar fricative
+  file: ipa/voiced-velar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_velar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Adamsa123
+- ipa: ɤ
+  name: close-mid back unrounded vowel
+  file: ipa/close-mid-back-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose-mid_back_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɥ
+  name: labial-palatal approximant
+  file: ipa/labial-palatal-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ALL-Q150_%28fra%29-WikiLucas00-IPA_%C9%A5.wav
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  author: WikiLucas00
+- ipa: ɦ
+  name: voiced glottal fricative
+  file: ipa/voiced-glottal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_glottal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Karmosin
+- ipa: ɨ
+  name: close central unrounded vowel
+  file: ipa/close-central-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose_central_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɪ
+  name: near-close front unrounded vowel
+  file: ipa/near-close-front-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ANear-close_near-front_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɭ
+  name: retroflex lateral approximant
+  file: ipa/retroflex-lateral-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ARetroflex_lateral_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɯ
+  name: close back unrounded vowel
+  file: ipa/close-back-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AClose_back_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ɲ
+  name: palatal nasal
+  file: ipa/palatal-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3APalatal_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɳ
+  name: retroflex nasal
+  file: ipa/retroflex-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ARetroflex_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɴ
+  name: moraic (uvular) nasal
+  file: ipa/moraic-uvular-nasal.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AUvular_nasal.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɹ
+  name: alveolar approximant
+  file: ipa/alveolar-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AAlveolar_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Erutuon
+- ipa: ɻ
+  name: retroflex approximant
+  file: ipa/retroflex-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ARetroflex_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Karmosin
+- ipa: ɽ
+  name: retroflex flap
+  file: ipa/retroflex-flap.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ARetroflex_flap.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ɾ
+  name: alveolar tap
+  file: ipa/alveolar-tap.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AAlveolar_tap.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ʁ
+  name: voiced uvular fricative
+  file: ipa/voiced-uvular-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_uvular_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ʂ
+  name: voiceless retroflex fricative
+  file: ipa/voiceless-retroflex-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_retroflex_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʃ
+  name: voiceless postalveolar fricative
+  file: ipa/voiceless-postalveolar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_postalveolar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʈ
+  name: voiceless retroflex plosive
+  file: ipa/voiceless-retroflex-plosive.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_retroflex_plosive.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʊ
+  name: near-close back rounded vowel
+  file: ipa/near-close-back-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ANear-close_near-back_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ʋ
+  name: labiodental approximant
+  file: ipa/labiodental-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ALabiodental_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: ʌ
+  name: open-mid back unrounded vowel
+  file: ipa/open-mid-back-unrounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AOpen-mid_back_unrounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ʎ
+  name: palatal lateral approximant
+  file: ipa/palatal-lateral-approximant.mp3
+  source: https://commons.wikimedia.org/wiki/File%3APalatal_lateral_approximant.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: ʏ
+  name: near-close front rounded vowel
+  file: ipa/near-close-front-rounded-vowel.mp3
+  source: https://commons.wikimedia.org/wiki/File%3ANear-close_near-front_rounded_vowel.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Denelson83
+- ipa: ʐ
+  name: voiced retroflex fricative
+  file: ipa/voiced-retroflex-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_retroflex_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʑ
+  name: voiced alveolo-palatal fricative
+  file: ipa/voiced-alveolo-palatal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_alveolo-palatal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʒ
+  name: voiced postalveolar fricative
+  file: ipa/voiced-postalveolar-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_postalveolar_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʔ
+  name: glottal stop
+  file: ipa/glottal-stop.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AGlottal_stop.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʕ
+  name: voiced pharyngeal fricative
+  file: ipa/voiced-pharyngeal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_pharyngeal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  author: Peter Isotalo
+- ipa: ʝ
+  name: voiced palatal fricative
+  file: ipa/voiced-palatal-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiced_palatal_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Karmosin
+- ipa: θ
+  name: voiceless dental fricative
+  file: ipa/voiceless-dental-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_dental_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Peter Isotalo
+- ipa: χ
+  name: voiceless uvular fricative
+  file: ipa/voiceless-uvular-fricative.mp3
+  source: https://commons.wikimedia.org/wiki/File%3AVoiceless_uvular_fricative.ogg
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  uploader: Nardog

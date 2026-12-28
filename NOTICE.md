@@ -25,6 +25,14 @@ The generated tables (`data/lexicon/*.json`) are derived from them.
 
 Because of FrequencyWords, `en.json` and `en-gb.json` are shared under CC BY-SA 4.0.
 
+## Sound recordings
+
+The recordings of single sounds on the Reference page (`docs/assets/audio/`) are from
+[Wikimedia Commons](https://commons.wikimedia.org), converted to MP3 and otherwise
+unchanged. Nearly all are CC BY-SA 3.0, and each keeps its own licence. The list in
+`data/audio/sources.yaml` names every file's page on Commons, its licence and its
+author, and the Reference page shows the same.
+
 ## Sample texts
 
 Aesop's *The North Wind and the Sun*, Shakespeare's Sonnet 18 and Petőfi's

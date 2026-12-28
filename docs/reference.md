@@ -63,4 +63,11 @@ Texts in languages other than English come with an English translation.
 
 </div>
 
+## Sound recordings
+
+The recordings of single sounds are from Wikimedia Commons, converted to MP3. A sound
+with no recording of its own has no button.
+
+--8<-- "audio-credits.html"
+
 <script src="../assets/master.js"></script>
