@@ -164,8 +164,8 @@ GROUPS = [
     ((False, ('flip',)), 'consonants', "the double dot above: the consonant is the syllable's vowel"),
     ((True, ('anchor',)), 'consonants', 'the anchor on a vowel: its glide'),
     ((True, ()), 'vowels', 'plain letters'),
-    ((True, ('flip',)), 'vowels', 'the double dot: lip rounding swapped; on a, the front a'),
-    ((True, ('underdot',)), 'vowels', 'the dot below: more open, only in languages with both; on a, the schwa'),
+    ((True, ('flip',)), 'vowels', 'the double dot: front and back swapped; on a, the front a'),
+    ((True, ('underdot',)), 'vowels', 'the dot below: more open, only in languages with both'),
 ]
 _GROUP = {k: i for i, (k, _, _) in enumerate(GROUPS)}
 _GROUP[True, ('flip', 'anchor')] = _GROUP[True, ('anchor',)]      # ü̦ beside u̦

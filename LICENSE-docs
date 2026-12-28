@@ -5,8 +5,9 @@ under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 This covers the docs site's text (docs/*.md, docs/.include), the mapping, the
-language tables and stages, the lessons and the spec (data/*.yaml,
-data/languages, data/stages, docs/spec.json). You may copy, translate and adapt
+language tables and stages, the hand-written dictionaries, the lessons and
+the spec (data/*.yaml, data/languages, data/stages, data/lexicon/*.yaml,
+input/data, docs/alphabet-spec.json). You may copy, translate and adapt
 them for any purpose, crediting "The Diafon Project" with a link to
 https://diafon.io.
 

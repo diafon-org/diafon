@@ -223,8 +223,8 @@ def build():
             'rules': [
                 'A point is a letter and its marks; its text is the composition, NFC.',
                 'A consonant wears at most one of the anchor, the dot and the double dot below (twodots), below; above on a small letter that descends. No capital descends: a capital wears its mark below.',
-                'No double dot on the thin stems l r f; only the dot on j w; the flip stands on w r m n, alone, and on the dotted r.',
-                'A vowel wears the flip or the underdot, not both; long, the acute; the flip and the acute fuse into the double acute.',
+                'No double dot below on the thin stem f; only the dot on j; no mark on ʼ; the flip stands on r l m n, alone.',
+                'A vowel wears the flip or the underdot, not both; u, ü and a take the anchor and are then their glides; long, the acute; the flip and the acute fuse into the double acute.',
                 'A long consonant doubles its letter. A capital one capitalizes the first, and the second is the first one small; beside another capital, as in a word all in capitals, both are capitals (KUKKA). A joiner (U+200D) between the two marks the fused drawing and nothing else.',
                 'Two equal consonant letters in a row are the long point. A nasal that is a syllable before its own letter wears the flip (m̈m, n̈n); a syllabic consonant anywhere else is unmarked.',
                 'A tone is a sign after the syllable; the unmarked contour writes nothing. A digit after a point reads as a tone number.',

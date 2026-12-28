@@ -10,7 +10,7 @@ many languages. The text is ordinary Unicode.
 The repository has two parts.
 
 - **The alphabet**, everything outside `input/`: the letters and marks, the
-  languages, the spellings it converts to and from, the fonts, the site, and
+  languages, the usual spellings it reads, the fonts, the site, and
   one machine-readable file of all of it, `docs/alphabet-spec.json`. It
   knows no keyboard, and a test holds it to that
   (`tests/test_no_input.py`).

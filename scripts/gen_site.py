@@ -38,8 +38,8 @@ def write(name, body):
 HERO = [('stage:cs', 'Czech', 'čokoláda', 'č'), ('stage:tr', 'Turkish', 'çikolata', 'ç'),
         ('stage:sw', 'Swahili', 'chokoleti', 'ch'), ('stage:en', 'English', 'chocolate', 'ch')]
 USES = [('One sound, one letter', 'A sound has the same letter in every language that has it.'),
-        ('To and from usual spelling', 'A text converts between Diafon and the usual spelling of each supported '
-         'language, Pinyin included.'),
+        ('From usual spelling', 'A text in the usual spelling of each supported language, Pinyin included, '
+         'converts to Diafon.'),
         ('Ordinary text', 'Diafon is plain Unicode, Latin letters with standard marks. Any app, file or '
          'message can carry it.')]
 
