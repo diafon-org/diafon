@@ -15,9 +15,6 @@ final class StripView: UIView {
         case emoji([String])
         /// The digit row, and the key at the end that converts the selection.
         case convert
-        /// The keyboard's one setting (the logo key held): whether a y, q or w after a letter
-        /// that does not take it writes itself (true) or nothing.
-        case setting(Bool)
     }
 
     var onDigit: ((Character) -> Void)?
@@ -25,9 +22,6 @@ final class StripView: UIView {
     var onConvert: (() -> Void)?
     /// The key at the strip's end: the other side (digits, emoji), or the conversion.
     var onSwitch: (() -> Void)?
-    /// The setting's row was tapped: the other choice.
-    var onSetting: (() -> Void)?
-    private let setting = UIButton(type: .system)
 
     private let digits = DigitRow()
     private let scroll = UIScrollView()
@@ -58,23 +52,12 @@ final class StripView: UIView {
             UIDevice.current.playInputClick()
             if self.shown == .convert { self.onConvert?() } else { self.onSwitch?() }
         }, for: .touchDown)
-        setting.tintColor = Theme.ink
-        setting.titleLabel?.font = .systemFont(ofSize: 14)
-        setting.titleLabel?.adjustsFontSizeToFitWidth = true
-        setting.titleLabel?.minimumScaleFactor = 0.7
-        setting.accessibilityIdentifier = "strip:setting"
-        setting.isHidden = true
-        setting.addAction(UIAction { [weak self] _ in UIDevice.current.playInputClick(); self?.onSetting?() }, for: .touchUpInside)
-        for v in [digits, scroll, other, setting] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
+        for v in [digits, scroll, other] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
         digitsEnd = digits.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3)
         scrollEnd = scroll.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6)
         row.translatesAutoresizingMaskIntoConstraints = false
         scroll.addSubview(row)
         NSLayoutConstraint.activate([
-            setting.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
-            setting.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
-            setting.topAnchor.constraint(equalTo: topAnchor),
-            setting.bottomAnchor.constraint(equalTo: bottomAnchor),
             digits.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 3),
             digitsEnd,
             other.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3),
@@ -105,19 +88,8 @@ final class StripView: UIView {
         if case .emoji = content { switchTo = "123" }
         let converts = content == .convert
         if converts { onDigits = true }
-        var sets = false
-        if case .setting(let plain) = content {
-            sets = true
-            // the keys and what they write now; a tap takes the other choice
-            let t = NSMutableAttributedString(string: "y q w after a letter with no such mark:  ", attributes: [.foregroundColor: Theme.muted])
-            t.append(NSAttributedString(string: plain ? "tw → tw" : "tw → t", attributes: [.foregroundColor: Theme.accent, .font: UIFont.systemFont(ofSize: 15, weight: .semibold)]))
-            setting.setAttributedTitle(t, for: .normal)
-            setting.accessibilityLabel = plain ? "a mark key the letter does not take writes its letter; tap to make it write nothing"
-                                               : "a mark key the letter does not take writes nothing; tap to make it write its letter"
-        }
-        setting.isHidden = !sets
-        digits.isHidden = !onDigits || sets
-        scroll.isHidden = onDigits || sets
+        digits.isHidden = !onDigits
+        scroll.isHidden = onDigits
         let end = switchTo != nil || converts
         other.isHidden = !end
         other.setTitle(switchTo, for: .normal)
@@ -134,7 +106,7 @@ final class StripView: UIView {
         scrollEnd.constant = end ? -(3 + Self.otherWidth) : -6
         row.arrangedSubviews.forEach { $0.removeFromSuperview() }
         switch content {
-        case .digits, .convert, .setting: break
+        case .digits, .convert: break
         case .emoji(let list):
             for e in list { row.addArrangedSubview(emojiChip(e) { [weak self] in self?.onEmoji?(e) }) }
         }

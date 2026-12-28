@@ -56,8 +56,9 @@ final class KeyboardViewController: UIInputViewController {
     private var lastShiftTap = Date.distantPast, lastSpaceAt = Date.distantPast
     /// The strip shows an emoticon's emoji (:D <3): a pick replaces what was typed since the space.
     private var emoticon = false
-    /// The setting's row is open in the strip (the logo key was held); the next key closes it.
-    private var settingOpen = false
+    /// The settings, in the keys' place while open (the logo key was held); made when first asked for.
+    private var panel: SettingsPanel?
+    private var settingOpen: Bool { panel?.isHidden == false }
     /// The emoji picked last and when, and the list it came from: it is offered again at
     /// once, before the host's context has it, and the rest of its list stays after it.
     private var picked: (emoji: String, at: Date)?
@@ -97,8 +98,7 @@ final class KeyboardViewController: UIInputViewController {
         strip.onSwitch = { [weak self] in guard let self else { return }; self.prefs.stripDigits.toggle(); self.refresh() }
         strip.onEmoji = { [weak self] e in self?.pickEmoji(e) }
         strip.onConvert = { [weak self] in self?.convertSelection() }
-        strip.onSetting = { [weak self] in guard let self else { return }; self.prefs.plainUnused.toggle() }
-        keys.onLogoHold = { [weak self] in guard let self else { return }; self.settingOpen = true; self.refresh() }
+        keys.onLogoHold = { [weak self] in self?.openSettings() }
         observer = NotificationCenter.default.addObserver(forName: Prefs.changed, object: nil, queue: .main) { [weak self] _ in
             self?.prefsChanged()
         }
@@ -106,9 +106,38 @@ final class KeyboardViewController: UIInputViewController {
 
     deinit { observer.map(NotificationCenter.default.removeObserver) }
 
+    private func openSettings() {
+        if panel == nil {
+            let p = SettingsPanel()
+            p.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(p)
+            NSLayoutConstraint.activate([
+                p.topAnchor.constraint(equalTo: keys.topAnchor),
+                p.leadingAnchor.constraint(equalTo: keys.leadingAnchor),
+                p.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
+                p.bottomAnchor.constraint(equalTo: keys.bottomAnchor),
+            ])
+            p.onDone = { [weak self] in self?.closeSettings() }
+            p.onPlainUnused = { [weak self] on in self?.prefs.plainUnused = on }
+            panel = p
+        }
+        panel?.plainUnused = prefs.plainUnused
+        panel?.isHidden = false
+        keys.isHidden = true
+        refresh()
+    }
+
+    private func closeSettings() {
+        guard settingOpen else { return }
+        panel?.isHidden = true
+        keys.isHidden = false
+        refresh()
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         session.forget()                              // a tail from the last field must not come back here
+        closeSettings()
         prefsChanged()
         autoShift()
     }
@@ -153,7 +182,6 @@ final class KeyboardViewController: UIInputViewController {
 
     private func key(_ key: Key) {
         Trace.log("key \(key)")
-        settingOpen = false
         if key != .space { lastSpaceAt = .distantPast }
         switch key {
         case .char(let c):
@@ -246,7 +274,7 @@ final class KeyboardViewController: UIInputViewController {
         keys.returnLabel = returnLabel()
         keys.returnSymbol = returnSymbol()
         if settingOpen {
-            strip.show(.setting(prefs.plainUnused))
+            strip.show(.digits(nil))
             return
         }
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {

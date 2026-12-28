@@ -121,17 +121,20 @@ final class KeyboardTests: XCTestCase {
         start()
         type("tw ")
         XCTAssertEqual(value, "tw ", "a key the letter does not take writes itself")
-        let row = app.buttons["strip:setting"].firstMatch
+        let row = app.switches["setting:plainUnused"].firstMatch, done = app.buttons["setting:done"].firstMatch
         key("diafon").press(forDuration: 1.0)
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "no setting under the held logo key")
-        shot("setting: writes itself")
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "no settings under the held logo key")
+        shot("settings: writes itself")
         row.tap()
-        shot("setting: writes nothing")
+        shot("settings: writes nothing")
+        done.tap()
+        XCTAssertTrue(key("s").waitForExistence(timeout: 5), "the keys did not come back")
         type("tw tww")
         XCTAssertEqual(value, "tw t tw", "the key writes nothing, doubled it writes its letter")
         key("diafon").press(forDuration: 1.0)               // and back, for the tests after this one
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.tap()
+        done.tap()
         type(" tw")
         XCTAssertEqual(value, "tw t tw tw", "the setting, back")
     }
