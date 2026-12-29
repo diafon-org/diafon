@@ -146,7 +146,7 @@ the tail as plain text, saved like any other: it is the default since.
 | letters, digits | `Session.type`: the head becomes final, the tail stays provisional; digits (on the strip) are tones |
 | ⇧ | next letter capital; double tap locks; no capital at a sentence start |
 | ⌫ | edits the tail first, then one grapheme of the field; repeats when held |
-| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; held still (0.6 s): the settings, a panel in the keys' place (Keyboard/SettingsPanel.swift), closed with Done; one setting so far, whether a y, q or w after a letter that does not take it writes itself (`tw → tw`, the default) or nothing (`tw → t`, `tww → tw`) |
+| logo | a tap: the signs (two pages in the system keyboard's order, `1/2` and `2/2`), the key lit; a tap again: the letters; press and slide to a sign: that sign, then the letters again; held still (0.6 s): the settings, a panel in the keyboard's place, the strip covered too (Keyboard/SettingsPanel.swift), closed with Done; one setting so far, whether a y, q or w after a letter that does not take it writes itself (`tw → tw`, the default) or nothing (`tw → t`, `tww → tw`) |
 | space | bare; goes in when touched, as every key (a touch the system cancels has written its space already); after a sign, the letters come back; two spaces after a word: a full stop and a space |
 | 🌐 | the system's keyboard list, where Diafon is one keyboard; shown only where the system has no switcher of its own (`needsInputModeSwitchKey`) |
 | return | settles the tail, then a newline; labelled by the field's return key type |
@@ -164,7 +164,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     Keyboard/KeyboardViewController.swift  UIInputViewController: proxy ↔ Session, keys, strip, convert selection
     Keyboard/KeyboardView.swift       the keys, drawn in one view; touch down emits; the globe button
     Keyboard/StripView.swift          the digit row, or a word's emoji; with a selection, the key at its end that converts it
-    Keyboard/SettingsPanel.swift      the settings, a panel in the keys' place
+    Keyboard/SettingsPanel.swift      the settings, a panel in the keyboard's place
     Keyboard/Kit.swift                the symbol each keyboard target names, so DiafonKit stays linked
     Stub/Keyboard.swift               all the code of a keyboard target: it links DiafonKit
     Keyboard/Theme.swift              the palette (light and dark), operator tints

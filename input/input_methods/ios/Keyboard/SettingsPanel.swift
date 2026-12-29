@@ -1,4 +1,4 @@
-// The keyboard's settings, in the keys' place while the logo key is held:
+// The keyboard's settings, in the keyboard's place while the logo key is held:
 // a title, a Done key, and a row per setting (one so far). Built when first
 // opened, so typing never pays for it.
 import UIKit
@@ -58,7 +58,7 @@ final class SettingsPanel: UIView {
         for v in [name, example, toggle] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; card.addSubview(v) }
         NSLayoutConstraint.activate([
             title.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 18),
-            title.topAnchor.constraint(equalTo: topAnchor, constant: 6),
+            title.topAnchor.constraint(equalTo: topAnchor, constant: 14),
             done.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -18),
             done.centerYAnchor.constraint(equalTo: title.centerYAnchor),
             card.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 12),

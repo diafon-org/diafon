@@ -112,7 +112,7 @@ final class KeyboardViewController: UIInputViewController {
             p.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(p)
             NSLayoutConstraint.activate([
-                p.topAnchor.constraint(equalTo: keys.topAnchor),
+                p.topAnchor.constraint(equalTo: strip.topAnchor),      // the whole keyboard: no digit row over the settings
                 p.leadingAnchor.constraint(equalTo: keys.leadingAnchor),
                 p.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
                 p.bottomAnchor.constraint(equalTo: keys.bottomAnchor),
@@ -124,6 +124,7 @@ final class KeyboardViewController: UIInputViewController {
         panel?.plainUnused = prefs.plainUnused
         panel?.isHidden = false
         keys.isHidden = true
+        strip.isHidden = true
         refresh()
     }
 
@@ -131,6 +132,7 @@ final class KeyboardViewController: UIInputViewController {
         guard settingOpen else { return }
         panel?.isHidden = true
         keys.isHidden = false
+        strip.isHidden = false
         refresh()
     }
 
