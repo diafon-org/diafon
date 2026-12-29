@@ -66,6 +66,28 @@ enum SessionCheck {
             }
         }
 
+        // the person's own words: a selection parsed, saved, found as typed, as shown and without accents
+        do {
+            var store: [String: [String]] = [:]
+            OwnWords.read = { store }; OwnWords.write = { store = $0 }
+            expect(OwnWords.parse("ezvan 🤷")?.values == ["🤷"] && OwnWords.parse("Ezvan 🤷")?.word == "ezvan", "own: ezvan 🤷")
+            expect(OwnWords.parse("ezvan 🤷😅 👍")?.values == ["🤷", "😅", "👍"], "own: several emoji \(String(describing: OwnWords.parse("ezvan 🤷😅 👍")))")
+            expect(OwnWords.parse("nice https://media.giphy.com/media/abc/giphy.gif")?.values == ["https://media.giphy.com/media/abc/giphy.gif"], "own: a link")
+            expect(OwnWords.parse("two words") == nil && OwnWords.parse("ezvan") == nil && OwnWords.parse("🤷 ezvan") == nil && OwnWords.parse("a b 🤷") == nil, "own: not a word and its values")
+            expect(OwnWords.lookup(typed: "ezvan", shown: "ezvan").isEmpty, "own: nothing saved yet")
+            OwnWords.save("ezvan", ["🤷"])
+            OwnWords.save("szív", ["💚"])
+            OwnWords.save("kuța", ["🐕‍🦺"])
+            expect(OwnWords.lookup(typed: "ezvan", shown: D.render("ezvan")) == ["🤷"], "own: ezvan as typed")
+            expect(OwnWords.lookup(typed: "Ezvan", shown: D.render("Ezvan")) == ["🤷"], "own: any case")
+            expect(OwnWords.lookup(typed: "sziv", shown: D.render("sziv")) == ["💚"], "own: szív typed without its accent")
+            expect(OwnWords.lookup(typed: "kutya", shown: D.render("kutya")) == ["🐕‍🦺"], "own: a Diafon word by its keys (kutya: \(D.render("kutya")))")
+            expect(OwnWords.lookup(typed: "ezva", shown: "ezva").isEmpty, "own: a word merely begun finds nothing")
+            expect(OwnWords.label("https://media.giphy.com/media/abc/giphy.gif") == "GIF" && OwnWords.label("https://www.example.org/a") == "example.org" && OwnWords.label("🤷") == "🤷", "own: labels")
+            OwnWords.remove("ezvan")
+            expect(OwnWords.lookup(typed: "ezvan", shown: "ezvan").isEmpty && OwnWords.all.count == 2, "own: removed")
+        }
+
         // fuzz: random keys, written out and left as keys, both modes, against a model
         let outputs = ["script", "transport"]
         let keys = Array("synzwaeouiqtkcxlrhy1234 ,.;'SYN") + ["⌫", "⌫"]

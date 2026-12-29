@@ -57,6 +57,17 @@ strip is the digits alone; the emoji of a `:)` typed there show on the way
 back to the letters. Select text in a language's spelling and the strip
 offers to convert it to Diafon, the one target.
 
+**Your own words.** A word can be given emoji of its own, or a link (a GIF's
+address, written as text: the app typed into shows it as it shows any link).
+In any text, write the word and after it the emoji (from any keyboard, or
+pasted) or the link, select both (`ezvan 🤷`), and the strip shows them with
+a + key at its end that saves them. From then on the word offers them first,
+typed as saved, as its Diafon keys write it, or without its accents; a link
+shows on the strip as a short name (GIF, or its site). The list is in the
+settings (hold the logo key), each word with a key that removes it. It is kept
+in the keyboard's own storage, nothing is fetched, and nothing leaves the
+phone (`../apple/Core/OwnWords.swift`).
+
 The emoji table (data/emoji.json, 905 KB: every emoji but the skin tones and
 gendered variants, 1,718, under 29,030 words, with 3,651 English spellings)
 is the only word list the keyboard carries.
@@ -176,7 +187,7 @@ it; the UI test taps it by its id, `key:s`, `key:space`, `key:delete`).
     check/SessionCheck.swift          the Mac check of Session, driven by tests/test_ios_session.py
     UITests/KeyboardTests.swift       the keyboard in a simulator: keys tapped by accessibility id, the field read back
 
-The shared core is `../apple/Core` (Diafon, Prefs, Emoji), compiled
+The shared core is `../apple/Core` (Diafon, Prefs, Emoji, OwnWords), compiled
 into the macOS input method as well; it runs the site's JavaScript.
 
 ## The keyboards
@@ -191,7 +202,8 @@ a target with one line of code that links it (`Stub/Keyboard.swift`) and an
 Info.plist that names DiafonKit's `KeyboardViewController` as its class.
 
 The keyboard has one setting (hold the logo key): whether a y, q or w after
-a letter that takes no such mark writes itself or nothing. The rest is fixed:
+a letter that takes no such mark writes itself or nothing. Under it stands
+the list of the person's own words. The rest is fixed:
 the QWERTY layout, tones written, no capital at a sentence start, the tail
 as plain text rewritten in place.
 

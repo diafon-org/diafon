@@ -5,7 +5,8 @@ How the typing reaches a text field on each platform.
 - `apple/Core` is what the Mac and iOS share. `Diafon.swift` runs the site's
   JavaScript (the alphabet, `docs/assets/diafon-core.js`; the typing,
   `web/diafon-keys.js`) in JavaScriptCore, through `diafon-glue.js`.
-  `Prefs.swift` holds the settings, `Emoji.swift` the word-to-emoji choices.
+  `Prefs.swift` holds the settings, `Emoji.swift` the word-to-emoji choices, `OwnWords.swift` the person's own
+  words and what they offer.
   `scripts/gen_apple.py` puts the files
   the apps bundle in `apple/Resources` (made by the builds, not committed).
 - `mac` is the macOS input method, `ios` the iOS keyboard and its app; each

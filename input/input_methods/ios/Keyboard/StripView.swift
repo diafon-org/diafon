@@ -4,7 +4,9 @@
 // A key at the strip's end then switches between the two (123, or the first
 // emoji), so a tone can always be typed; the side chosen last stays.
 // With text selected in the app the digits stay, and the key at the end
-// converts the selection to Diafon.
+// converts the selection to Diafon; a selected word with its emoji or link
+// (`ezvan 🤷`) is shown instead, and the key at the end saves it as the
+// person's own word (OwnWords).
 import UIKit
 
 final class StripView: UIView {
@@ -15,11 +17,14 @@ final class StripView: UIView {
         case emoji([String])
         /// The digit row, and the key at the end that converts the selection.
         case convert
+        /// A word and its emoji or link, selected: the key at the end saves it; saved, a tick stands there.
+        case save(String, Bool)
     }
 
     var onDigit: ((Character) -> Void)?
     var onEmoji: ((String) -> Void)?
     var onConvert: (() -> Void)?
+    var onSave: (() -> Void)?
     /// The key at the strip's end: the other side (digits, emoji), or the conversion.
     var onSwitch: (() -> Void)?
 
@@ -54,7 +59,7 @@ final class StripView: UIView {
         other.addAction(UIAction { [weak self] _ in
             guard let self else { return }
             UIDevice.current.playInputClick()
-            if self.shown == .convert { self.onConvert?() } else { self.onSwitch?() }
+            if self.shown == .convert { self.onConvert?() } else if case .save(_, let done)? = self.shown { if !done { self.onSave?() } } else { self.onSwitch?() }
         }, for: .touchDown)
         for v in [digits, scroll, other] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
         digitsEnd = digits.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3)
@@ -97,14 +102,19 @@ final class StripView: UIView {
         if converts { onDigits = true }
         digits.isHidden = !onDigits
         scroll.isHidden = onDigits
-        let end = switchTo != nil || converts
+        var saves: Bool? = nil
+        if case .save(_, let done) = content { saves = done }
+        let end = switchTo != nil || converts || saves != nil
         other.isHidden = !end
         other.setTitle(switchTo, for: .normal)
-        other.setImage(converts ? Self.convertImage : nil, for: .normal)
-        other.tintColor = converts ? Theme.accent : Theme.ink
-        other.accessibilityIdentifier = converts ? "strip:convert" : "strip:switch"
+        let symbol = UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
+        other.setImage(converts ? Self.convertImage : saves.map { UIImage(systemName: $0 ? "checkmark.circle.fill" : "plus.circle.fill", withConfiguration: symbol) } ?? nil, for: .normal)
+        other.tintColor = converts || saves != nil ? Theme.accent : Theme.ink
+        other.accessibilityIdentifier = converts ? "strip:convert" : saves != nil ? "strip:save" : "strip:switch"
         if converts {
             other.accessibilityLabel = "convert the selection to Diafon"
+        } else if let saves {
+            other.accessibilityLabel = saves ? "saved as your own word" : "save as your own word"
         } else if switchTo != nil {
             other.titleLabel?.font = .systemFont(ofSize: onDigits ? 24 : 15)
             other.accessibilityLabel = onDigits ? "emoji" : "digits"
@@ -114,6 +124,12 @@ final class StripView: UIView {
         row.arrangedSubviews.forEach { $0.removeFromSuperview() }
         switch content {
         case .digits, .convert: break
+        case .save(let text, _):
+            let l = UILabel()
+            l.text = text
+            l.font = .systemFont(ofSize: 17)
+            l.textColor = Theme.ink
+            row.addArrangedSubview(l)
         case .emoji(let list):
             for e in list { row.addArrangedSubview(emojiChip(e) { [weak self] in self?.onEmoji?(e) }) }
         }
@@ -146,8 +162,10 @@ final class EmojiChip: UIControl {
 
     init(_ e: String) {
         super.init(frame: .zero)
-        label.text = e
-        label.font = .systemFont(ofSize: StripView.height < 40 ? 24 : 26)
+        let shown = OwnWords.label(e)                 // a link shows as a short name (GIF, its site)
+        label.text = shown
+        label.font = shown == e ? .systemFont(ofSize: StripView.height < 40 ? 24 : 26) : .systemFont(ofSize: 15, weight: .semibold)
+        if shown != e { label.textColor = Theme.accent }
         label.translatesAutoresizingMaskIntoConstraints = false
         addSubview(label)
         layer.cornerRadius = 6
@@ -158,7 +176,7 @@ final class EmojiChip: UIControl {
             heightAnchor.constraint(equalToConstant: min(38, StripView.content)),
         ])
         isAccessibilityElement = true
-        accessibilityLabel = e
+        accessibilityLabel = shown
         accessibilityTraits = .button
     }
     required init?(coder: NSCoder) { fatalError() }

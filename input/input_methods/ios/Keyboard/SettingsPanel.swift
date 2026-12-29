@@ -1,6 +1,7 @@
 // The keyboard's settings, in the keyboard's place while the logo key is held:
-// a title, a Done key, and a row per setting (one so far). Built when first
-// opened, so typing never pays for it.
+// a title, a Done key, a row per setting (one so far), and the person's own
+// words (OwnWords), each with a key that removes it. Built when first opened,
+// so typing never pays for it.
 import UIKit
 
 final class SettingsPanel: UIView {
@@ -10,6 +11,8 @@ final class SettingsPanel: UIView {
     var onPlainUnused: ((Bool) -> Void)?
 
     private let toggle = UISwitch()
+    private let words = UIStackView()
+    private let wordsScroll = UIScrollView()
     private let example = UILabel()
 
     var plainUnused: Bool = true {
@@ -54,7 +57,11 @@ final class SettingsPanel: UIView {
         toggle.setContentHuggingPriority(.required, for: .horizontal)
         toggle.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-        for v in [title, done, card] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
+        words.axis = .vertical
+        words.spacing = 2
+        words.translatesAutoresizingMaskIntoConstraints = false
+        wordsScroll.addSubview(words)
+        for v in [title, done, card, wordsScroll] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; addSubview(v) }
         for v in [name, example, toggle] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false; card.addSubview(v) }
         NSLayoutConstraint.activate([
             title.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 18),
@@ -72,7 +79,56 @@ final class SettingsPanel: UIView {
             example.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -10),
             toggle.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -12),
             toggle.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+            wordsScroll.topAnchor.constraint(equalTo: card.bottomAnchor, constant: 8),
+            wordsScroll.leadingAnchor.constraint(equalTo: card.leadingAnchor),
+            wordsScroll.trailingAnchor.constraint(equalTo: card.trailingAnchor),
+            wordsScroll.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -6),
+            words.topAnchor.constraint(equalTo: wordsScroll.contentLayoutGuide.topAnchor),
+            words.bottomAnchor.constraint(equalTo: wordsScroll.contentLayoutGuide.bottomAnchor),
+            words.leadingAnchor.constraint(equalTo: wordsScroll.frameLayoutGuide.leadingAnchor, constant: 12),
+            words.trailingAnchor.constraint(equalTo: wordsScroll.frameLayoutGuide.trailingAnchor, constant: -4),
         ])
     }
     required init?(coder: NSCoder) { fatalError() }
+
+    /// The person's own words, as they stand now; with none, how one is made.
+    func reloadWords() {
+        words.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        let all = OwnWords.all
+        let head = UILabel()
+        head.font = .systemFont(ofSize: 13)
+        head.textColor = Theme.muted
+        head.numberOfLines = 0
+        head.text = all.isEmpty
+            ? "Your own words: in a text, select a word with its emoji or a link after it (ezvan 🤷), then tap + above the keys."
+            : "Your own words"
+        words.addArrangedSubview(head)
+        for (word, values) in all {
+            let line = UIStackView()
+            line.axis = .horizontal
+            line.spacing = 8
+            line.alignment = .center
+            let text = UILabel()
+            text.font = .systemFont(ofSize: 16)
+            text.textColor = Theme.ink
+            text.text = word + "  " + values.map(OwnWords.label).joined(separator: " ")
+            text.lineBreakMode = .byTruncatingTail
+            let remove = UIButton(type: .system)
+            remove.setImage(UIImage(systemName: "minus.circle"), for: .normal)
+            remove.tintColor = Theme.muted
+            remove.accessibilityLabel = "remove " + word
+            remove.accessibilityIdentifier = "own:remove:" + word
+            remove.setContentHuggingPriority(.required, for: .horizontal)
+            remove.widthAnchor.constraint(equalToConstant: 40).isActive = true
+            remove.heightAnchor.constraint(equalToConstant: 30).isActive = true
+            remove.addAction(UIAction { [weak self] _ in
+                UIDevice.current.playInputClick()
+                OwnWords.remove(word)
+                self?.reloadWords()
+            }, for: .touchUpInside)
+            line.addArrangedSubview(text)
+            line.addArrangedSubview(remove)
+            words.addArrangedSubview(line)
+        }
+    }
 }

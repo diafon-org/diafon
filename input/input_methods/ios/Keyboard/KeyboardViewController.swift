@@ -98,6 +98,11 @@ final class KeyboardViewController: UIInputViewController {
         strip.onSwitch = { [weak self] in guard let self else { return }; self.prefs.stripDigits.toggle(); self.refresh() }
         strip.onEmoji = { [weak self] e in self?.pickEmoji(e) }
         strip.onConvert = { [weak self] in self?.convertSelection() }
+        strip.onSave = { [weak self] in
+            guard let self, let own = self.textDocumentProxy.selectedText.flatMap(OwnWords.parse) else { return }
+            OwnWords.save(own.word, own.values)
+            self.refresh()
+        }
         keys.onLogoHold = { [weak self] in self?.openSettings() }
         observer = NotificationCenter.default.addObserver(forName: Prefs.changed, object: nil, queue: .main) { [weak self] _ in
             self?.prefsChanged()
@@ -122,6 +127,7 @@ final class KeyboardViewController: UIInputViewController {
             panel = p
         }
         panel?.plainUnused = prefs.plainUnused
+        panel?.reloadWords()
         panel?.isHidden = false
         keys.isHidden = true
         strip.isHidden = true
@@ -295,7 +301,13 @@ final class KeyboardViewController: UIInputViewController {
             return
         }
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
-            strip.show(.convert)
+            // a word with its emoji or link, selected: the person's own word, to save
+            if let own = OwnWords.parse(sel) {
+                let text = own.word + " → " + own.values.map(OwnWords.label).joined(separator: " ")
+                strip.show(.save(text, OwnWords.lookup(typed: own.word, shown: own.word) == own.values))
+            } else {
+                strip.show(.convert)
+            }
             return
         }
         // on the signs the top row is the digits, always: an emoticon typed there (:D) has its
@@ -321,6 +333,9 @@ final class KeyboardViewController: UIInputViewController {
             // the keyboard has no language of its own and prefers none: every language's hand
             // picks, then the most used
             emoji = Emoji.offer(word, diafon: prefs.enabled, spellings: spellings, languages: Emoji.languages)
+            // the person's own word: what they saved for it, first
+            let own = OwnWords.lookup(typed: word, shown: session.render(word))
+            if !own.isEmpty { emoji = own + emoji.filter { !own.contains($0) } }
         }
         // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
         // it; after it the rest of the list it was picked from
