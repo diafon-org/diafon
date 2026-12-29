@@ -73,6 +73,8 @@ enum SessionCheck {
             expect(OwnWords.parse("ezvan 🤷")?.values == ["🤷"] && OwnWords.parse("Ezvan 🤷")?.word == "ezvan", "own: ezvan 🤷")
             expect(OwnWords.parse("ezvan 🤷😅 👍")?.values == ["🤷", "😅", "👍"], "own: several emoji \(String(describing: OwnWords.parse("ezvan 🤷😅 👍")))")
             expect(OwnWords.parse("nice https://media.giphy.com/media/abc/giphy.gif")?.values == ["https://media.giphy.com/media/abc/giphy.gif"], "own: a link")
+            expect(OwnWords.parse("nemjo https://media.giphy.com/media/v1  Y2lkPTc5/gvnBUe6e3ZRxC/giphy.gif")?.values == ["https://media.giphy.com/media/v1.Y2lkPTc5/gvnBUe6e3ZRxC/giphy.gif"], "own: the full stop iOS turns into two spaces")
+            expect(OwnWords.parse("two  words") == nil && OwnWords.parse("ezvan  🤷")?.values == ["🤷"], "own: two spaces elsewhere")
             expect(OwnWords.parse("two words") == nil && OwnWords.parse("ezvan") == nil && OwnWords.parse("🤷 ezvan") == nil && OwnWords.parse("a b 🤷") == nil, "own: not a word and its values")
             expect(OwnWords.lookup(typed: "ezvan", shown: "ezvan").isEmpty, "own: nothing saved yet")
             OwnWords.save("ezvan", ["🤷"])

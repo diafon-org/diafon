@@ -32,7 +32,24 @@ enum OwnWords {
 
     /// A selection that is a word and its emoji or links: `ezvan 🤷`, `ezvan 🤷😅`,
     /// `nice https://…`. Anything else (two words, a word alone) is no such thing.
+    /// iOS hands a keyboard the selection with a full stop before a capital turned
+    /// into two spaces (…/v1.Y2lk… arrives as …/v1  Y2lk…: seen on a device, in a
+    /// GIF's address). An address holds no space, so where the selection does not
+    /// read as it is, two spaces inside it are read as that full stop.
     static func parse(_ selection: String) -> (word: String, values: [String])? {
+        if let own = read(selection) { return own }
+        guard selection.contains("  "), let space = selection.firstIndex(where: { $0.isWhitespace }) else { return nil }
+        var rest = String(selection[space...]), mended = ""
+        while let r = rest.range(of: "  ") {
+            let before = rest[..<r.lowerBound], after = rest[r.upperBound...]
+            let inside = before.last.map { !$0.isWhitespace } == true && after.first.map { !$0.isWhitespace } == true
+            mended += String(before) + (inside ? "." : "  ")
+            rest = String(after)
+        }
+        return read(String(selection[..<space]) + mended + rest)
+    }
+
+    private static func read(_ selection: String) -> (word: String, values: [String])? {
         let parts = selection.split(whereSeparator: { $0.isWhitespace }).map(String.init)
         guard parts.count >= 2, let word = parts.first, word.count <= 40,
               word.contains(where: { $0.isLetter }), !word.contains(where: isEmoji), !isLink(word) else { return nil }

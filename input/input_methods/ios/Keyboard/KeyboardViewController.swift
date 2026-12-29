@@ -302,6 +302,7 @@ final class KeyboardViewController: UIInputViewController {
         }
         if let sel = textDocumentProxy.selectedText, !sel.isEmpty, session.pending.isEmpty {
             // a word with its emoji or link, selected: the person's own word, to save
+            Trace.log("selection \(sel.count) chars own \(OwnWords.parse(sel).map { $0.word + " " + String($0.values.count) } ?? "no"): " + sel.prefix(400).unicodeScalars.map { $0.isASCII && $0.value > 32 ? String($0) : String(format: "<%04X>", $0.value) }.joined())
             if let own = OwnWords.parse(sel) {
                 let text = own.word + " → " + own.values.map(OwnWords.label).joined(separator: " ")
                 strip.show(.save(text, OwnWords.lookup(typed: own.word, shown: own.word) == own.values))
