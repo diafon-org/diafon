@@ -259,6 +259,9 @@ overrides:
   arc:           # the emphatics: the double dot below, as in Arabic
     tˤ: ʈ
     sˤ: ʂ
+  hbo:           # the emphatics: the double dot below, as in Arabic
+    tˤ: ʈ
+    sˤ: ʂ
   es:            # pero, perro: the tap is r, the trill the long one (rr)
     r: rː
   ta:            # ர and ற: the tap is r, the trill the long one

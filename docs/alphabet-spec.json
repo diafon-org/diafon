@@ -131,6 +131,7 @@
      "fa",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -312,6 +313,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hu",
      "id",
@@ -379,7 +381,8 @@
      "ar",
      "arc",
      "el",
-     "en"
+     "en",
+     "hbo"
     ]
    }
   },
@@ -420,6 +423,7 @@
      "es",
      "fa",
      "fr",
+     "hbo",
      "he",
      "hu",
      "ig",
@@ -474,6 +478,7 @@
      "fa",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -524,6 +529,7 @@
     "ɣ": [
      "arc",
      "el",
+     "hbo",
      "ig",
      "vi"
     ],
@@ -555,6 +561,7 @@
      "fa",
      "fi",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -590,7 +597,8 @@
    "readings": {
     "ħ": [
      "ar",
-     "arc"
+     "arc",
+     "hbo"
     ]
    }
   },
@@ -614,6 +622,7 @@
      "fa",
      "fi",
      "fr",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -660,6 +669,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -739,6 +749,7 @@
      "el",
      "es",
      "fa",
+     "hbo",
      "he",
      "nl",
      "peo",
@@ -768,7 +779,8 @@
      "akk",
      "ar",
      "arc",
-     "fa"
+     "fa",
+     "hbo"
     ],
     "qʼ": [
      "ka"
@@ -798,6 +810,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -883,6 +896,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -961,6 +975,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -1088,6 +1103,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -1166,6 +1182,7 @@
      "fa",
      "fi",
      "grc",
+     "hbo",
      "hi",
      "hu",
      "id",
@@ -1292,6 +1309,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -1390,6 +1408,7 @@
      "en",
      "fa",
      "fr",
+     "hbo",
      "he",
      "hi",
      "hu",
@@ -1419,7 +1438,8 @@
     "sˤ": [
      "akk",
      "ar",
-     "arc"
+     "arc",
+     "hbo"
     ],
     "ʂ": [
      "pl",
@@ -1450,6 +1470,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hu",
      "id",
@@ -1533,6 +1554,7 @@
      "el",
      "en",
      "es",
+     "hbo",
      "peo"
     ]
    }
@@ -1550,7 +1572,8 @@
     "tˤ": [
      "akk",
      "ar",
-     "arc"
+     "arc",
+     "hbo"
     ],
     "ʈ": [
      "bn",
@@ -1577,6 +1600,7 @@
      "fa",
      "fi",
      "fr",
+     "hbo",
      "he",
      "hu",
      "ig",
@@ -1709,6 +1733,7 @@
      "en",
      "fa",
      "fr",
+     "hbo",
      "he",
      "hu",
      "ig",
@@ -1806,6 +1831,7 @@
      "ar",
      "arc",
      "fa",
+     "hbo",
      "he",
      "th",
      "vi"
@@ -1828,6 +1854,7 @@
      "arc",
      "en",
      "fr",
+     "hbo",
      "id",
      "ig",
      "ja",
@@ -1872,7 +1899,8 @@
    "readings": {
     "ʕ": [
      "ar",
-     "arc"
+     "arc",
+     "hbo"
     ]
    }
   },
@@ -1895,6 +1923,7 @@
      "es",
      "fr",
      "grc",
+     "hbo",
      "he",
      "id",
      "ig",
@@ -2018,6 +2047,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "id",
      "ig",
@@ -2092,6 +2122,7 @@
      "de",
      "en",
      "fr",
+     "hbo",
      "hi",
      "id",
      "nl",
@@ -2141,6 +2172,7 @@
     "ɛ": [
      "bn",
      "fr",
+     "hbo",
      "it",
      "pt",
      "th",
@@ -2185,6 +2217,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hu",
      "id",
@@ -2320,6 +2353,7 @@
      "fi",
      "fr",
      "grc",
+     "hbo",
      "he",
      "hu",
      "id",
@@ -2432,6 +2466,7 @@
     "ɔ": [
      "bn",
      "fr",
+     "hbo",
      "ig",
      "it",
      "pt",
@@ -2476,6 +2511,7 @@
      "fa",
      "fi",
      "fr",
+     "hbo",
      "he",
      "hu",
      "id",
@@ -6749,6 +6785,227 @@
       "w"
      ],
      "frequency": "S"
+    }
+   }
+  },
+  "hbo": {
+   "name": "Biblical Hebrew",
+   "sounds": {
+    "p": {
+     "points": [
+      "p"
+     ],
+     "frequency": "M"
+    },
+    "b": {
+     "points": [
+      "b"
+     ],
+     "frequency": "L"
+    },
+    "t": {
+     "points": [
+      "t"
+     ],
+     "frequency": "L"
+    },
+    "d": {
+     "points": [
+      "d"
+     ],
+     "frequency": "M"
+    },
+    "k": {
+     "points": [
+      "k"
+     ],
+     "frequency": "M"
+    },
+    "g": {
+     "points": [
+      "g"
+     ],
+     "frequency": "M"
+    },
+    "q": {
+     "points": [
+      "q"
+     ],
+     "frequency": "M"
+    },
+    "ʔ": {
+     "points": [
+      "ʔ"
+     ],
+     "frequency": "L"
+    },
+    "f": {
+     "points": [
+      "f"
+     ],
+     "frequency": "S"
+    },
+    "v": {
+     "points": [
+      "v"
+     ],
+     "frequency": "L"
+    },
+    "θ": {
+     "points": [
+      "θ"
+     ],
+     "frequency": "L"
+    },
+    "ð": {
+     "points": [
+      "ð"
+     ],
+     "frequency": "M"
+    },
+    "x": {
+     "points": [
+      "x"
+     ],
+     "frequency": "L"
+    },
+    "ɣ": {
+     "points": [
+      "ɣ"
+     ],
+     "frequency": "S"
+    },
+    "s": {
+     "points": [
+      "s"
+     ],
+     "frequency": "M"
+    },
+    "z": {
+     "points": [
+      "z"
+     ],
+     "frequency": "M"
+    },
+    "ʃ": {
+     "points": [
+      "ʃ"
+     ],
+     "frequency": "L"
+    },
+    "ħ": {
+     "points": [
+      "ħ"
+     ],
+     "frequency": "M"
+    },
+    "ʕ": {
+     "points": [
+      "ʕ"
+     ],
+     "frequency": "M"
+    },
+    "h": {
+     "points": [
+      "h"
+     ],
+     "frequency": "L"
+    },
+    "m": {
+     "points": [
+      "m"
+     ],
+     "frequency": "L"
+    },
+    "n": {
+     "points": [
+      "n"
+     ],
+     "frequency": "L"
+    },
+    "l": {
+     "points": [
+      "l"
+     ],
+     "frequency": "L"
+    },
+    "r": {
+     "points": [
+      "r"
+     ],
+     "frequency": "L"
+    },
+    "w": {
+     "points": [
+      "w"
+     ],
+     "frequency": "L"
+    },
+    "j": {
+     "points": [
+      "j"
+     ],
+     "frequency": "L"
+    },
+    "tˤ": {
+     "points": [
+      "ʈ"
+     ],
+     "frequency": "M"
+    },
+    "sˤ": {
+     "points": [
+      "ʂ"
+     ],
+     "frequency": "M"
+    },
+    "i": {
+     "points": [
+      "i"
+     ],
+     "frequency": "L"
+    },
+    "e": {
+     "points": [
+      "e"
+     ],
+     "frequency": "L"
+    },
+    "ɛ": {
+     "points": [
+      "ɛ"
+     ],
+     "frequency": "M"
+    },
+    "a": {
+     "points": [
+      "a"
+     ],
+     "frequency": "L"
+    },
+    "ɔ": {
+     "points": [
+      "ɔ"
+     ],
+     "frequency": "L"
+    },
+    "o": {
+     "points": [
+      "o"
+     ],
+     "frequency": "L"
+    },
+    "u": {
+     "points": [
+      "u"
+     ],
+     "frequency": "M"
+    },
+    "ə": {
+     "points": [
+      "ɤ"
+     ],
+     "frequency": "L"
     }
    }
   },
@@ -12605,11 +12862,11 @@
    "output": true,
    "sizes": {
     "read": 3,
-    "write": 66,
+    "write": 86,
     "native": 84834
    },
    "file": "data/lexicon/hu.json",
-   "sha256": "aa353df9fdf90902d826c19ec4ebeddd9815190e8c628d9ba15e649db15fc9cf"
+   "sha256": "2a21b998df894a9aef9a3e8234252648306ec29706cc2ac4c3d88d44f53d3146"
   },
   "la": {
    "name": "Latin",
@@ -12638,10 +12895,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41398
+    "write": 41418
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "f4a139a472b64a563b88e1276d47beae38f6a2fd1f7c9fdf7c511d55085bd644"
+   "sha256": "a37dad404d3344bcdc0725912adb1790d4b3b5a995a10ab5e82c3b35f0932f4c"
   },
   "zh": {
    "name": "Mandarin",

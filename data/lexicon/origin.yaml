@@ -87,3 +87,27 @@ malkā:       {lang: arc, t: malká}
 šlāmā:       {lang: arc, t: ṣlámá}
 ʾaḥīqar:     {lang: arc, t: ʼah̤ík̤ar}
 yēšūaʿ:      {lang: arc, t: jéṣúa̦, note: "the vowels follow the later pointing; a shorter Yēšū is also read"}
+
+# Biblical Hebrew, in the Tiberian reading, keyed by the pointed spelling.
+# The names live on in every language in forms of its own (Dávid, David);
+# those are the hosts' words, so no host spelling is given.
+דָּוִד:        {lang: hbo, t: dọu̦iḍ}
+מֹשֶׁה:        {lang: hbo, t: moṣẹ}
+אַבְרָהָם:     {lang: hbo, t: ʼavrọhọm}
+שְׁלֹמֹה:      {lang: hbo, t: ṣëlomo}
+שָׂרָה:        {lang: hbo, t: sọrọ, note: "ś is read s; in the biblical period it was the lateral fricative (ḷọrọ)"}
+רָחֵל:        {lang: hbo, t: rọh̤el}
+מִרְיָם:       {lang: hbo, t: mirjọm}
+אֵלִיָּהוּ:     {lang: hbo, t: ʼelijjọhu}
+יְשַׁעְיָהוּ:    {lang: hbo, t: jëṣaa̦jọhu}
+דָּנִיֵּאל:      {lang: hbo, t: dọnijjel}
+שִׁמְשׁוֹן:     {lang: hbo, t: ṣimṣon}
+יִשְׂרָאֵל:     {lang: hbo, t: jisrọʼel, note: "ś is read s; in the biblical period it was the lateral fricative (jiḷrọʼel)"}
+יְרוּשָׁלַיִם:   {lang: hbo, t: jëruṣọlajim, note: "the pointing reads -ajim; the consonants spell the older -em (jëruṣọlem)"}
+שָׁלוֹם:       {lang: hbo, t: ṣọlom}
+תּוֹרָה:       {lang: hbo, t: torọ}
+שַׁבָּת:       {lang: hbo, t: ṣabbọṭ}
+אָמֵן:        {lang: hbo, t: ʼọmen}
+מָשִׁיחַ:      {lang: hbo, t: mọṣiah̤}
+אֱלֹהִים:      {lang: hbo, t: ʼẹlohim}
+שָׂטָן:        {lang: hbo, t: sọt̤ọn, note: "ś is read s; in the biblical period it was the lateral fricative (ḷọt̤ọn)"}

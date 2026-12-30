@@ -1,0 +1,73 @@
+# Biblical Hebrew (as the Tiberian tradition read it); phoneme metadata
+# only (IPA inventory, coarse frequency, speakers). No point mapping.
+# freq: L frequent · M ordinary · S infrequent · X marginal/loan. See
+# data/README.md.
+#
+# The inventory follows G. Khan, The Tiberian Pronunciation Tradition of
+# Biblical Hebrew (2020), with the Tiberian Hebrew and Biblical Hebrew
+# phonology overviews as cross-checks. This is the one reading of the
+# Bible that is recorded and not reconstructed: the pointing of the
+# Masoretic text, 8th to 10th century. It is later than the language: in
+# the biblical period ś (שׂ) was the lateral fricative /ɬ/, which the
+# tradition reads s; ḥ and ʿ each stood for two sounds; and b g d k p t
+# had no fricatives yet. The six fricatives are listed because the
+# pointing marks each one. The seven vowels are the pointing's; length
+# follows from the syllable and is not listed. The shwa is given as /ə/
+# (Khan: a short a), and waw as /w/ (Khan: mostly v).
+code: hbo
+name: Biblical Hebrew
+native_name: עברית מקראית
+speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  The reading of the Tiberian tradition, which the pointing of the Bible
+  records; it is later than the language. In the biblical period ś was the
+  lateral fricative /ɬ/, read s here, and the vowels differed.
+geminates: true
+consonants:
+  p: M
+  b: L
+  t: L
+  d: M
+  k: M
+  g: M
+  q: M
+  ʔ: L
+  f: S
+  v: L
+  θ: L
+  ð: M
+  x: L
+  ɣ: S
+  s: M
+  z: M
+  ʃ: L
+  ħ: M
+  ʕ: M
+  h: L
+  m: L
+  n: L
+  l: L
+  r: L
+  w: L
+  j: L
+  tˤ: M
+  sˤ: M
+vowels:
+  i: L
+  e: L
+  ɛ: M
+  a: L
+  ɔ: L
+  o: L
+  u: M
+  ə: L
+notes:
+  f: p after a vowel.
+  v: b after a vowel.
+  θ: t after a vowel.
+  ð: d after a vowel.
+  x: k after a vowel.
+  ɣ: g after a vowel.
+  ɔ: The qamatz.
+  ɛ: The segol.
+  ə: The shwa.
