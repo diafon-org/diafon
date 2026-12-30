@@ -114,7 +114,7 @@ final class StripView: UIView {
         if converts {
             other.accessibilityLabel = "convert the selection to Diafon"
         } else if let saves {
-            other.accessibilityLabel = saves ? "saved as your own word" : "save as your own word"
+            other.accessibilityLabel = saves ? "saved as a custom emoji trigger" : "save as a custom emoji trigger"
         } else if switchTo != nil {
             other.titleLabel?.font = .systemFont(ofSize: onDigits ? 24 : 15)
             other.accessibilityLabel = onDigits ? "emoji" : "digits"

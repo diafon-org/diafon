@@ -91,7 +91,7 @@ final class SettingsPanel: UIView {
     }
     required init?(coder: NSCoder) { fatalError() }
 
-    /// The person's own words, as they stand now; with none, how one is made.
+    /// The custom emoji triggers as they stand now and, after them, how one is made.
     func reloadWords() {
         words.arrangedSubviews.forEach { $0.removeFromSuperview() }
         let all = OwnWords.all
@@ -99,9 +99,7 @@ final class SettingsPanel: UIView {
         head.font = .systemFont(ofSize: 13)
         head.textColor = Theme.muted
         head.numberOfLines = 0
-        head.text = all.isEmpty
-            ? "Your own words: in a text, select a word with its emoji or a link after it (ezvan 🤷), then tap + above the keys."
-            : "Your own words"
+        head.text = "Custom emoji triggers"
         words.addArrangedSubview(head)
         for (word, values) in all {
             let line = UIStackView()
@@ -130,5 +128,12 @@ final class SettingsPanel: UIView {
             line.addArrangedSubview(remove)
             words.addArrangedSubview(line)
         }
+        let how = UILabel()
+        how.font = .systemFont(ofSize: 13)
+        how.textColor = Theme.muted
+        how.numberOfLines = 0
+        how.text = "To add one, write a word in any text with its emoji or a link after it (ezvan 🤷), select both and tap + above the keys. Typing the word then offers them first."
+        how.accessibilityIdentifier = "own:how"
+        words.addArrangedSubview(how)
     }
 }

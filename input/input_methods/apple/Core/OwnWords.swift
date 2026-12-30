@@ -1,4 +1,4 @@
-// The person's own words: a word and what the strip offers for it first, one
+// Custom emoji triggers: a word and what the strip offers for it first, one
 // or more emoji or a link (a GIF's address: the app typed into shows it as it
 // shows any link). Saved from a text: the word and its emoji or link, selected
 // together (`ezvan 🤷`, `nice https://…/nice.gif`); the emoji come from any
