@@ -31,7 +31,7 @@ BASE = {
  'ɻ': 'retroflex approximant', 'j': 'palatal approximant',
  'ɥ': 'labial-palatal approximant', 'w': 'labial-velar approximant',
  'l': 'alveolar lateral approximant', 'ɭ': 'retroflex lateral approximant',
- 'ʎ': 'palatal lateral approximant', 'ɬ': 'voiceless alveolar lateral fricative',
+ 'ʎ': 'palatal lateral approximant', 'ɬ': 'voiceless alveolar lateral fricative', 'c\u0327': 'voiceless palatal fricative',   # ç, as the lookup sees it (decomposed)
  'r': 'alveolar trill', 'ɾ': 'alveolar tap', 'ɽ': 'retroflex flap',
  'ts': 'voiceless alveolar affricate', 'dz': 'voiced alveolar affricate',
  'tʃ': 'voiceless postalveolar affricate', 'dʒ': 'voiced postalveolar affricate',

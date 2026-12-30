@@ -311,7 +311,8 @@
     /* A text with its first point capitalized. */
     function capital(text) {
       const toks = read(text);
-      for (const t of toks) if (!isRaw(t)) { t.caps = true; break; }
+      // ʼ has no capital: the next letter takes it (ʼAh̤mad)
+      for (const t of toks) if (!isRaw(t) && t.c[0].toUpperCase() !== t.c[0]) { t.caps = true; break; }
       return writeToks(toks, text.includes(ZWJ));
     }
 

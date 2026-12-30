@@ -142,3 +142,46 @@ yēšūaʿ:      {lang: arc, t: jéṣúa̦, note: "the vowels follow the later 
 राजा:       {lang: sa, t: ráx̣á}
 अवतार:      {lang: sa, t: avatára}
 उपनिषद्:     {lang: sa, t: upanis̤ad}
+
+# Latin names: read by the Latin table (la.yaml), listed here so that a
+# host's suffixed form is caught as well (Caesarnak)
+caesar:       {lang: la}
+cicero:       {lang: la}
+augustus:     {lang: la}
+julius:       {lang: la}
+marcus:       {lang: la}
+aurelius:     {lang: la}
+vergilius:    {lang: la}
+horatius:     {lang: la}
+ovidius:      {lang: la}
+seneca:       {lang: la}
+nero:         {lang: la}
+traianus:     {lang: la}
+hadrianus:    {lang: la}
+constantinus: {lang: la}
+tacitus:      {lang: la}
+livius:       {lang: la}
+plinius:      {lang: la}
+lucretius:    {lang: la}
+catullus:     {lang: la}
+brutus:       {lang: la}
+pompeius:     {lang: la}
+scipio:       {lang: la}
+romulus:      {lang: la}
+spartacus:    {lang: la}
+
+# Egyptian, keyed by the transliteration. The vowels are reconstructed
+# (Loprieno 1995, from Coptic and from the names in cuneiform), so every
+# form here is one scholar's reading; no host spelling is given until the
+# forms are checked against the sources.
+rꜥ:        {lang: egy, t: ría̦uu̦, note: "the sun god (Ra, Ré); cuneiform writes Ria, Coptic has Rē"}
+jmn:       {lang: egy, t: jamánuu̦, note: "Amun; cuneiform writes Amānu, Coptic has Amun"}
+ḥrw:       {lang: egy, t: h̤áruu̦, note: "Horus; Coptic has Hōr"}
+ꜣst:       {lang: egy, t: ʼúsat, note: "Isis; Coptic has Ēse. ꜣ is read as the glottal stop"}
+kmt:       {lang: egy, t: kúmat, note: "Egypt, the black land; Coptic has Kēme"}
+nṯr:       {lang: egy, t: náțar, note: "god; Coptic has nute"}
+rmṯ:       {lang: egy, t: rámaț, note: "man, person; Coptic has rōme"}
+ꜥnḫ:       {lang: egy, t: a̦ánaḳ, note: "life, to live (ankh); Coptic has ōnh"}
+mꜣꜥt:      {lang: egy, t: muʼa̦at, note: "truth, order (Maat); cuneiform writes mua. ꜣ is read as the glottal stop"}
+jmn-ḥtp:   {lang: egy, t: jamanuu̦h̤atpau̦, note: "Amenhotep; cuneiform writes Amanḫatpi"}
+rꜥ-ms-sw:  {lang: egy, t: ría̦amasísuu̦, note: "Ramesses; cuneiform writes Riamašeša"}

@@ -1,0 +1,65 @@
+# Egyptian (Middle Egyptian, as reconstructed); phoneme metadata only (IPA
+# inventory, coarse frequency, speakers). No point mapping. freq:
+# L frequent · M ordinary · S infrequent · X marginal/loan. See
+# data/README.md.
+#
+# The inventory follows J. P. Allen, The Ancient Egyptian Language (2013)
+# and A. Loprieno, Ancient Egyptian (1995), with the Egyptian phonology
+# overview as cross-check. The script wrote no vowels: three of them,
+# short and long, are reconstructed from Coptic and from Egyptian names in
+# cuneiform, and a word's vowels are known only where one of the two shows
+# them. The consonants are the letters of the transliteration, with these
+# readings: ꜣ the glottal stop (earlier a kind of r or l), j and y the
+# glide /j/, ꜥ /ʕ/, ḥ /ħ/, ḫ /x/, ẖ /ç/, š /ʃ/, ṯ ḏ the palatal stops, z
+# and s one sound by this stage. Loprieno and Allen read d ḏ g q as
+# ejective or plain against aspirated t ṯ k, not as voiced. The reading
+# Egyptologists say aloud (an e between consonants, ꜣ and ꜥ as a) is a
+# convention for speaking the consonants and no reading of the language.
+code: egy
+name: Egyptian
+native_name: r n kmt
+speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  Middle Egyptian, as reconstructed. The script wrote no vowels; they are
+  known only where Coptic or cuneiform shows them. The stops written d ḏ g
+  may have been ejectives, and ꜣ a kind of r in the oldest stage.
+consonants:
+  p: M
+  b: M
+  t: L
+  d: M
+  c: M
+  ɟ: M
+  k: M
+  g: S
+  q: S
+  ʔ: L
+  f: M
+  s: L
+  ʃ: M
+  ç: S
+  x: M
+  ħ: M
+  ʕ: M
+  h: M
+  m: L
+  n: L
+  r: L
+  j: L
+  w: L
+vowels:
+  a: L
+  i: M
+  u: M
+  aː: M
+  iː: M
+  uː: M
+notes:
+  ʔ: Written ꜣ in transliteration.
+  ʕ: Written ꜥ in transliteration.
+  ħ: Written ḥ in transliteration.
+  x: Written ḫ in transliteration.
+  ç: Written ẖ in transliteration.
+  ʃ: Written š in transliteration.
+  c: Written ṯ in transliteration.
+  ɟ: Written ḏ in transliteration.
