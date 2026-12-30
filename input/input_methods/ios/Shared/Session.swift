@@ -61,7 +61,8 @@ final class Session {
     private var runText = ""
 
     /// The word and the run a single space has just ended: their emoji stay offered
-    /// after that one space, and one picked still takes their place, the space kept.
+    /// after that one space. Picked then, a word's emoji goes in after the space and the
+    /// word stays (without the space it takes the word's place); an emoticon's takes its place.
     /// Any other key, a backspace or an edit from outside lets them go.
     private var held: (word: String, plain: Bool, run: String, text: String)?
     var heldWord: String { held?.word ?? "" }
@@ -193,14 +194,20 @@ final class Session {
         word = ""; run = ""; runText = ""
     }
 
-    /// An emoji picked after the one space that ended its word, or its emoticon: it takes
-    /// their place and the space stays after it. They go only if the editor still ends
-    /// with them and the space (or has not caught up with our own edit yet); otherwise
-    /// the emoji goes in where the cursor is.
+    /// An emoji picked after the one space that ended its word goes in where the cursor
+    /// is: the word and the space stay. After an emoticon's space it takes the emoticon's
+    /// place and the space stays after it; the emoticon goes only if the editor still ends
+    /// with it and the space (or has not caught up with our own edit yet).
     func pickHeld(_ emoji: String, emoticon: Bool) {
-        guard let h = held else { sink.insertText(emoji); return }
+        guard let h = held, emoticon else {
+            held = nil
+            sink.insertText(emoji)
+            lastEdit = Date()
+            word = ""; run = ""; runText = ""
+            return
+        }
         held = nil
-        let text = emoticon ? h.text : (h.plain ? h.word : render(h.word))
+        let text = h.text
         let ours = !text.isEmpty && (sink.contextBefore.map { $0.hasSuffix(text + " ") } ?? settling)
         if ours {
             for _ in 0..<(text.count + 1) { sink.deleteBackward() }

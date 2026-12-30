@@ -50,7 +50,8 @@ its emoji (🐶🐶🐶, 🤷😅🤷): through single spaces and the backspace,
 spaces in a row (the second writes nothing), Return, or a letter or sign
 typed. Next to an emoji with no such list, the strip offers that emoji
 again. A word's emoji stay through the
-space after it: a tap then takes the word's place, the space kept; a second
+space after it: a tap then keeps the word and writes the emoji after the
+space (an emoticon's still takes its place); a second
 space closes the offer and writes nothing more (so no full stop). While a
 word's emoji show, a `123` key at the strip's end brings the digits back, so
 a tone can be typed; the digits then stay, with the word's first emoji on

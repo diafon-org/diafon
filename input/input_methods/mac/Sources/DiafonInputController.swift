@@ -185,6 +185,10 @@ public class DiafonInputController: IMKInputController {
             if kept { kept = false; keptSpace = false; wordRect = nil; wordAsked = false }      // a new word, a new list in its own place
             wordKeys.append(ch); wordHead += committed
             suggest(client)
+        } else if ch == " ", tail.isEmpty, !wordKeys.isEmpty, EmojiBar.shared.shows(for: self) {
+            // the one space after the word: its list stays, and an emoji picked now goes
+            // in after the space, the word kept; a second space puts the list away
+            wordKeys = ""; wordHead = ""; kept = true; keptSpace = true
         } else { endWord() }
     }
 

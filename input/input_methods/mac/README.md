@@ -75,7 +75,9 @@ in the menu bar and type `sy cq aq`: it streams out as `ș c̣ á`.
   data/emoji_not.yaml (`legyen` is not the fly). The bar
   changes nothing by itself. The down or the right arrow steps into it,
   the left and right arrows move, Return or the space puts the emoji in
-  place of the word; a click picks too. After a pick the bar stays as it
+  place of the word; a click picks too. The bar stays through the one
+  space after the word, and an emoji picked then goes in after the space,
+  the word kept. After a pick the bar stays as it
   was, where it was, to pick from again (🤷😅🤷): through one space, until
   a second space (which writes nothing) or any other key typed. An app
   that names the same place for a word somewhere else (VS Code) is not
