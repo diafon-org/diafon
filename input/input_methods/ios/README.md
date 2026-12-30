@@ -44,9 +44,12 @@ letter on:
 - a classic emoticon typed after a space (`:)` `:D` `<3`) offers its emoji,
   read from the keys themselves, not the field.
 
-A tap puts the emoji in place of the word or the emoticon. Right after an
-emoji the strip offers it again, first, so a tap repeats it (🐶🐶🐶); the rest
-of the list it was picked from follows. A word's emoji stay through the
+A tap puts the emoji in place of the word or the emoticon. The list it
+was picked from then stays as it was, in its order, so taps repeat and mix
+its emoji (🐶🐶🐶, 🤷😅🤷): through single spaces and the backspace, until two
+spaces in a row (the second writes nothing), Return, or a letter or sign
+typed. Next to an emoji with no such list, the strip offers that emoji
+again. A word's emoji stay through the
 space after it: a tap then takes the word's place, the space kept; a second
 space closes the offer and writes nothing more (so no full stop). While a
 word's emoji show, a `123` key at the strip's end brings the digits back, so

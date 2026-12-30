@@ -29,6 +29,14 @@ public class DiafonInputController: IMKInputController {
     private var wordHead = ""
     private var quiet = false
     private var wordRect: NSRect?            // where the bar stands for this word
+    private var wordAsked = false            // the app was asked where this word is
+    /// The list an emoji was picked from stays up as it was, to pick from again and again
+    /// (🤷😅🤷): through one space, until two in a row, or anything else typed.
+    private var kept = false, keptSpace = false
+    /// Where each app said its last word was, and at which character: an app that names the
+    /// same place for a word somewhere else (VS Code: a caret of long ago, wherever the text
+    /// is) is not believed, and the bar goes to the bottom of the screen.
+    private static var lastPlace: [String: (at: Int, rect: NSRect)] = [:]
     /// Apps that take the tail as marked text: they cannot give back the text before the caret.
     private static var markedOnly: Set<String> = ["com.apple.Terminal", "com.googlecode.iterm2"]
     private let anyRange = NSRange(location: NSNotFound, length: NSNotFound)
@@ -105,7 +113,8 @@ public class DiafonInputController: IMKInputController {
             } else if event.keyCode == 125 || event.keyCode == 124 {
                 bar.stepIn(); return true
             } else if event.keyCode == 126 || event.keyCode == 53 {
-                quiet = true; bar.hide(); return true
+                if kept { endWord() } else { quiet = true; bar.hide() }
+                return true
             }
         }
 
@@ -113,6 +122,7 @@ public class DiafonInputController: IMKInputController {
         if !event.modifierFlags.intersection([.command, .control, .option]).isEmpty { flush(client); return false }
         switch event.keyCode {
         case 51:                                               // backspace edits the tail first
+            keptSpace = false
             if pending.isEmpty { return false }
             if !direct { pending.removeLast(); mark(client); return true }
             // a tail of one key is one plain letter: the app deletes it itself
@@ -133,6 +143,12 @@ public class DiafonInputController: IMKInputController {
         default: break
         }
         guard let chars = event.characters, !chars.isEmpty else { return false }
+        if kept, pending.isEmpty, chars == " " {               // the kept list: one space is typed, the second puts the list away
+            if keptSpace { endWord(); return true }
+            keptSpace = true
+            flushKeeping(client, " ")
+            return true
+        }
         for ch in chars {
             if ch.isLetter || ch.isNumber || ch == " " || ch.isPunctuation || ch.isSymbol { type(client, ch) }
             else { flush(client); return false }
@@ -166,6 +182,7 @@ public class DiafonInputController: IMKInputController {
         shown = tail.isEmpty ? "" : render()(tail)
         // the word, for its emoji: letters, and the digits after them (tones)
         if ch.isLetter || (ch.isNumber && !wordKeys.isEmpty) {
+            if kept { kept = false; keptSpace = false; wordRect = nil; wordAsked = false }      // a new word, a new list in its own place
             wordKeys.append(ch); wordHead += committed
             suggest(client)
         } else { endWord() }
@@ -173,8 +190,15 @@ public class DiafonInputController: IMKInputController {
 
     // MARK: the word's emoji (EmojiBar), when turned on in the menu
 
+    /// A space typed while the list is kept: written as it is, the list stays.
+    private func flushKeeping(_ client: IMKTextInput, _ text: String) {
+        trace("key \(Self.q(text)), the list kept", client)
+        client.insertText(text, replacementRange: anyRange)
+    }
+
     private func endWord() {
-        wordKeys = ""; wordHead = ""; quiet = false; wordRect = nil
+        wordKeys = ""; wordHead = ""; quiet = false; wordRect = nil; wordAsked = false
+        kept = false; keptSpace = false
         if EmojiBar.shared.owner === self { EmojiBar.shared.hide() }
     }
 
@@ -193,12 +217,17 @@ public class DiafonInputController: IMKInputController {
         // asked once per word, at the caret as the app itself reports it, and kept: the bar
         // stays put while the word grows, and an app that answers for the caret alone
         // (Chromium gives its window's corner for any other place) is asked nothing else
-        if wordRect == nil {
+        if !wordAsked {
+            wordAsked = true
             var rect = NSRect.zero
             let sel = client.selectedRange()
-            client.attributes(forCharacterIndex: sel.location == NSNotFound ? 0 : sel.location, lineHeightRectangle: &rect)
-            if rect.height > 0, !(rect.origin.x == 0 && rect.origin.y == 0) { wordRect = rect }
-            trace("emoji bar at \(rect)", client)
+            let at = sel.location == NSNotFound ? 0 : sel.location
+            client.attributes(forCharacterIndex: at, lineHeightRectangle: &rect)
+            let id = client.bundleIdentifier() ?? ""
+            let stale = Self.lastPlace[id].map { $0.rect == rect && $0.at != at } ?? false
+            Self.lastPlace[id] = (at, rect)
+            if rect.height > 0, !(rect.origin.x == 0 && rect.origin.y == 0), !stale { wordRect = rect }
+            trace("emoji bar at \(rect)\(stale ? ", the same as for the last word: not believed" : "")", client)
         }
         EmojiBar.shared.show(list, under: wordRect, owner: self) { [weak self] e in
             guard let self, let client = self.client() else { return }
@@ -219,7 +248,8 @@ public class DiafonInputController: IMKInputController {
         trace("emoji \(emoji) over \(Self.q(word)): \(range.location == NSNotFound ? "at the caret" : "in its place")", client)
         client.insertText(emoji, replacementRange: range)
         pending = ""; shown = ""; earlier = []
-        endWord()
+        // the list stays where it is, as it is, for the next pick
+        wordKeys = ""; wordHead = ""; kept = true; keptSpace = false
     }
 
     // MARK: the tail as ordinary text

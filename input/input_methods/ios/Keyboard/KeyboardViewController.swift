@@ -59,10 +59,14 @@ final class KeyboardViewController: UIInputViewController {
     /// The settings, in the keys' place while open (the logo key was held); made when first asked for.
     private var panel: SettingsPanel?
     private var settingOpen: Bool { panel?.isHidden == false }
-    /// The emoji picked last and when, and the list it came from: it is offered again at
-    /// once, before the host's context has it, and the rest of its list stays after it.
+    /// The emoji picked last and when: next to an emoji with no list kept, it is offered
+    /// again at once, before the host's context has it.
     private var picked: (emoji: String, at: Date)?
-    private var pickedFrom: [String] = []
+    /// The list on the strip, and the list an emoji was picked from: that one stays as it
+    /// was, in its order, to pick from again and again (🤷😅🤷), through single spaces and
+    /// the backspace, until two spaces in a row, Return or a letter or sign typed.
+    private var offered: [String] = []
+    private var kept: [String] = []
     private var observer: NSObjectProtocol?
 
     /// Keys at the screen's edges answer at once, not after the system's edge gestures.
@@ -209,6 +213,7 @@ final class KeyboardViewController: UIInputViewController {
         if key != .space { lastSpaceAt = .distantPast }
         switch key {
         case .char(let c):
+            kept = []
             let ch = (shifted || capsLock) && c.isLetter ? Character(String(c).uppercased()) : c
             if shifted, !capsLock { setShift(false) }
             type(ch)
@@ -217,7 +222,10 @@ final class KeyboardViewController: UIInputViewController {
             // while the word's emoji are still offered after its space, it closes the offer
             // and writes nothing
             let now = Date()
-            if session.holds, case .emoji? = strip.content {
+            if !kept.isEmpty, !session.holds, session.word.isEmpty, session.pending.isEmpty, lastSpaceAt != .distantPast {
+                kept = []                             // the second space in a row puts the kept list away
+                lastSpaceAt = .distantPast
+            } else if session.holds, case .emoji? = strip.content {
                 session.dropHeld()
                 lastSpaceAt = .distantPast
             } else if now.timeIntervalSince(lastSpaceAt) < 0.6, stopFits() {
@@ -238,6 +246,7 @@ final class KeyboardViewController: UIInputViewController {
             else { setShift(!shifted) }
             lastShiftTap = now
         case .enter:
+            kept = []
             session.insertFinal("\n")
             keys.symbolsPage = false
         case .logo:
@@ -338,14 +347,19 @@ final class KeyboardViewController: UIInputViewController {
             let own = OwnWords.lookup(typed: word, shown: session.render(word))
             if !own.isEmpty { emoji = own + emoji.filter { !own.contains($0) } }
         }
-        // next to an emoji, with no word begun: the emoji again, first, so a tap repeats
-        // it; after it the rest of the list it was picked from
+        // with no word begun: the list an emoji was picked from, as it was; without one,
+        // next to an emoji, that emoji, so a tap repeats it
         if emoji.isEmpty, session.holds { session.dropHeld() }      // nothing to keep open after the space
         if emoji.isEmpty, session.word.isEmpty, session.pending.isEmpty {
-            var last = Emoji.last(of: textDocumentProxy.documentContextBeforeInput)
-            if last == nil, session.run.isEmpty, let p = picked, Date().timeIntervalSince(p.at) < Session.settle { last = p.emoji }
-            if let last { emoji = [last] + (pickedFrom.contains(last) ? pickedFrom.filter { $0 != last } : []) }
+            if !kept.isEmpty {
+                emoji = kept
+            } else {
+                var last = Emoji.last(of: textDocumentProxy.documentContextBeforeInput)
+                if last == nil, session.run.isEmpty, let p = picked, Date().timeIntervalSince(p.at) < Session.settle { last = p.emoji }
+                if let last { emoji = [last] }
+            }
         }
+        offered = emoji
         Trace.log("strip word \(Trace.q(session.word)) run \(Trace.q(session.run)) pending \(Trace.q(session.pending)) -> \(emoji.prefix(4).joined())")
         strip.show(emoji.isEmpty ? .digits(nil) : prefs.stripDigits ? .digits(emoji[0]) : .emoji(emoji))
     }
@@ -353,8 +367,9 @@ final class KeyboardViewController: UIInputViewController {
     /// An emoji from the strip takes the place of the word or the emoticon it came from.
     private func pickEmoji(_ e: String) {
         Trace.log("pick \(e) word \(Trace.q(session.word)) ctx \(Trace.q(textDocumentProxy.documentContextBeforeInput))")
-        if case .emoji(let list)? = strip.content { pickedFrom = list }
+        kept = offered
         picked = (e, Date())
+        lastSpaceAt = .distantPast
         if session.holds {
             session.pickHeld(e, emoticon: emoticon)
         } else if emoticon {
