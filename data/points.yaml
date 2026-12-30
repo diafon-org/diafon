@@ -7,7 +7,7 @@ b:
   glyph: b
   capital: B
   readings:
-    b: [ar, bn, cs, de, en, es, fa, fr, grc, he, hi, hu, id, ig, it, ja, ka, la, nl, pl, pt, ro, ru, sw, th, tr, uk]
+    b: [akk, ar, arc, bn, cs, de, en, es, fa, fr, grc, he, hi, hu, id, ig, it, ja, ka, la, nl, pl, pt, ro, ru, sw, th, tr, uk]
     ɓ: [vi]
 bʲ:
   letter: b
@@ -67,7 +67,7 @@ d:
   glyph: d
   capital: D
   readings:
-    d: [ar, cs, de, en, es, fa, fi, fr, grc, he, hu, id, ig, it, ja, ka, la, nl, pl, pt, ro, ru, sw, th, tr, uk]
+    d: [akk, ar, arc, cs, de, en, es, fa, fi, fr, grc, he, hu, id, ig, it, ja, ka, la, nl, pl, pt, ro, ru, sw, th, tr, uk]
     d̪: [bn, hi]
     ɗ: [vi]
 ɟ:
@@ -87,7 +87,7 @@ d:
   glyph: ḍ
   capital: Ḍ
   readings:
-    ð: [ar, el, en]
+    ð: [ar, arc, el, en]
 ɖ:
   letter: d
   marks: [twodots]
@@ -104,7 +104,7 @@ f:
   glyph: f
   capital: F
   readings:
-    f: [ar, cs, de, el, en, es, fa, fr, he, hu, ig, it, la, nl, pl, pt, ro, ru, sw, th, tr, vi, zh]
+    f: [ar, arc, cs, de, el, en, es, fa, fr, he, hu, ig, it, la, nl, pl, pt, ro, ru, sw, th, tr, vi, zh]
 fʲ:
   letter: f
   marks: [anchor]
@@ -120,7 +120,7 @@ g:
   glyph: g
   capital: G
   readings:
-    g: [bn, de, en, es, fa, fr, grc, he, hi, hu, id, ig, it, ja, ka, la, pl, pt, ro, ru, sw, tr]
+    g: [akk, arc, bn, de, en, es, fa, fr, grc, he, hi, hu, id, ig, it, ja, ka, la, pl, pt, ro, ru, sw, tr]
 gʲ:
   letter: g
   marks: [anchor]
@@ -136,7 +136,7 @@ gʲ:
   glyph: ġ
   capital: G̣
   readings:
-    ɣ: [el, ig, vi]
+    ɣ: [arc, el, ig, vi]
     ʁ: [ar, de, fr, he, ka, pt]
 h:
   letter: h
@@ -145,7 +145,7 @@ h:
   glyph: h
   capital: H
   readings:
-    h: [ar, bn, de, en, et, fa, fi, grc, he, hi, hu, id, ja, ka, ko, la, nl, ro, sw, th, tr, vi]
+    h: [ar, arc, bn, de, en, et, fa, fi, grc, he, hi, hu, id, ja, ka, ko, la, nl, ro, sw, th, tr, vi]
     ɦ: [cs, ig, uk]
 ħ:
   letter: h
@@ -154,7 +154,7 @@ h:
   glyph: h̤
   capital: H̤
   readings:
-    ħ: [ar]
+    ħ: [ar, arc]
 j:
   letter: j
   marks: []
@@ -162,7 +162,7 @@ j:
   glyph: j
   capital: J
   readings:
-    j: [ar, bn, cs, de, en, et, fa, fi, fr, he, hi, hu, id, ig, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi]
+    j: [akk, ar, arc, bn, cs, de, en, et, fa, fi, fr, he, hi, hu, id, ig, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi]
 k:
   letter: k
   marks: []
@@ -170,7 +170,7 @@ k:
   glyph: k
   capital: K
   readings:
-    k: [ar, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    k: [akk, ar, arc, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
     kʼ: [ka]
 kː:
   letter: k
@@ -195,7 +195,7 @@ x:
   glyph: ḳ
   capital: Ḳ
   readings:
-    x: [ar, cs, de, el, es, fa, he, nl, pl, ru, uk, vi, zh]
+    x: [akk, ar, arc, cs, de, el, es, fa, he, nl, pl, ru, uk, vi, zh]
     χ: [ka]
 q:
   letter: k
@@ -204,7 +204,7 @@ q:
   glyph: k̤
   capital: K̤
   readings:
-    q: [ar, fa]
+    q: [akk, ar, arc, fa]
     qʼ: [ka]
 l:
   letter: l
@@ -213,7 +213,7 @@ l:
   glyph: l
   capital: L
   readings:
-    l: [ar, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    l: [akk, ar, arc, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
 ʎ:
   letter: l
   marks: [anchor]
@@ -238,7 +238,7 @@ m:
   glyph: m
   capital: M
   readings:
-    m: [ar, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    m: [akk, ar, arc, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
 mʲ:
   letter: m
   marks: [anchor]
@@ -261,7 +261,7 @@ n:
   glyph: n
   capital: N
   readings:
-    n: [ar, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    n: [akk, ar, arc, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
 ɲ:
   letter: n
   marks: [anchor]
@@ -295,7 +295,7 @@ p:
   glyph: p
   capital: P
   readings:
-    p: [bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, zh]
+    p: [akk, arc, bn, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, zh]
     pʼ: [ka]
 pː:
   letter: p
@@ -320,7 +320,7 @@ r:
   glyph: r
   capital: R
   readings:
-    r: [ar, bn, cs, el, et, fa, fi, grc, hi, hu, id, it, ja, ka, la, nl, pl, ro, ru, sw, th, uk]
+    r: [akk, ar, arc, bn, cs, el, et, fa, fi, grc, hi, hu, id, it, ja, ka, la, nl, pl, ro, ru, sw, th, uk]
     ɹ: [en, ig]
     ɾ: [es, pt, ta, tr]
 rː:
@@ -365,7 +365,7 @@ s:
   glyph: s
   capital: S
   readings:
-    s: [ar, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, th, tr, uk, vi, zh]
+    s: [akk, ar, arc, cs, de, el, en, es, et, fa, fi, fr, grc, he, hi, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, th, tr, uk, vi, zh]
 sː:
   letter: s
   marks: []
@@ -398,7 +398,7 @@ sː:
   glyph: ṣ
   capital: Ṣ
   readings:
-    ʃ: [ar, bn, cs, de, en, fa, fr, he, hi, hu, ig, it, ka, pt, ro, sw, tr, uk]
+    ʃ: [akk, ar, arc, bn, cs, de, en, fa, fr, he, hi, hu, ig, it, ka, pt, ro, sw, tr, uk]
 ʂ:
   letter: s
   marks: [twodots]
@@ -406,7 +406,7 @@ sː:
   glyph: s̤
   capital: S̤
   readings:
-    sˤ: [ar]
+    sˤ: [akk, ar, arc]
     ʂ: [pl, ru, zh]
 t:
   letter: t
@@ -415,7 +415,7 @@ t:
   glyph: t
   capital: T
   readings:
-    t: [ar, cs, de, el, en, es, et, fa, fi, fr, grc, he, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, th, tr, uk, vi, zh]
+    t: [akk, ar, arc, cs, de, el, en, es, et, fa, fi, fr, grc, he, hu, id, ig, it, ja, ko, la, nl, pl, pt, ro, ru, sw, th, tr, uk, vi, zh]
     tʼ: [ka]
     t̪: [bn, hi, ta]
 tː:
@@ -442,7 +442,7 @@ c:
   glyph: ṭ
   capital: Ṭ
   readings:
-    θ: [ar, el, en, es]
+    θ: [ar, arc, el, en, es]
 ʈ:
   letter: t
   marks: [twodots]
@@ -450,7 +450,7 @@ c:
   glyph: t̤
   capital: T̤
   readings:
-    tˤ: [ar]
+    tˤ: [akk, ar, arc]
     ʈ: [bn, hi, ta]
 v:
   letter: v
@@ -459,7 +459,7 @@ v:
   glyph: v
   capital: V
   readings:
-    v: [cs, de, el, en, et, fa, fi, fr, he, hu, ig, it, ka, nl, pl, pt, ro, ru, sw, ta, tr, uk, vi]
+    v: [arc, cs, de, el, en, et, fa, fi, fr, he, hu, ig, it, ka, nl, pl, pt, ro, ru, sw, ta, tr, uk, vi]
     ʋ: [hi]
 vʲ:
   letter: v
@@ -508,7 +508,7 @@ z:
   glyph: z
   capital: Z
   readings:
-    z: [ar, cs, de, el, en, fa, fr, he, hu, ig, it, ja, ka, nl, pl, pt, ro, ru, sw, tr, uk, vi]
+    z: [akk, ar, arc, cs, de, el, en, fa, fr, he, hu, ig, it, ja, ka, nl, pl, pt, ro, ru, sw, tr, uk, vi]
 ʑ:
   letter: z
   marks: [anchor]
@@ -542,7 +542,7 @@ z:
   glyph: ʼ
   capital: ʼ
   readings:
-    ʔ: [ar, fa, he, th, vi]
+    ʔ: [akk, ar, arc, fa, he, th, vi]
 w:
   letter: u
   marks: [anchor]
@@ -550,7 +550,7 @@ w:
   glyph: u̦
   capital: U̦
   readings:
-    w: [ar, en, fr, id, ig, ja, ko, la, nl, pl, pt, ro, sw, th, vi]
+    w: [akk, ar, arc, en, fr, id, ig, ja, ko, la, nl, pl, pt, ro, sw, th, vi]
 ɥ:
   letter: u
   marks: [flip, anchor]
@@ -566,7 +566,7 @@ w:
   glyph: a̦
   capital: A̦
   readings:
-    ʕ: [ar]
+    ʕ: [ar, arc]
 a:
   letter: a
   marks: []
@@ -574,7 +574,7 @@ a:
   glyph: a
   capital: A
   readings:
-    a: [ar, bn, cs, de, el, es, fr, grc, he, id, ig, it, ja, ka, ko, la, pl, pt, ro, ru, ta, th, tr, uk, vi, zh]
+    a: [akk, ar, arc, bn, cs, de, el, es, fr, grc, he, id, ig, it, ja, ka, ko, la, pl, pt, ro, ru, ta, th, tr, uk, vi, zh]
     ɐ: [pt]
     ɑ: [et, fi, nl, sw]
     ɒ: [fa, hu]
@@ -586,7 +586,7 @@ aː:
   glyph: á
   capital: Á
   readings:
-    aː: [ar, cs, de, grc, hu, ja, la, nl, ta, th, vi]
+    aː: [akk, ar, arc, cs, de, grc, hu, ja, la, nl, ta, th, vi]
     ɑː: [en, et, fi, hi]
 æ:
   letter: a
@@ -611,7 +611,7 @@ e:
   glyph: e
   capital: E
   readings:
-    e: [bn, el, es, et, fa, fi, fr, grc, he, id, ig, it, ja, ka, ko, la, pt, ro, ru, ta, th, tr, vi]
+    e: [akk, bn, el, es, et, fa, fi, fr, grc, he, id, ig, it, ja, ka, ko, la, pt, ro, ru, ta, th, tr, vi]
     ɛ: [cs, de, en, hu, ko, nl, pl, sw, uk]
 eː:
   letter: e
@@ -620,7 +620,7 @@ eː:
   glyph: é
   capital: É
   readings:
-    eː: [de, et, fi, grc, hi, hu, ja, la, nl, ta, th]
+    eː: [akk, arc, de, et, fi, grc, hi, hu, ja, la, nl, ta, th]
     ɛː: [cs, de]
 ɤ:
   letter: e
@@ -629,7 +629,7 @@ eː:
   glyph: ë
   capital: Ë
   readings:
-    ə: [de, en, fr, hi, id, nl, ro, vi, zh]
+    ə: [arc, de, en, fr, hi, id, nl, ro, vi, zh]
     ɤ: [et, th, zh]
     ʌ: [ko]
 ɤː:
@@ -664,7 +664,7 @@ i:
   glyph: i
   capital: I
   readings:
-    i: [ar, bn, cs, el, es, et, fa, fi, fr, grc, he, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    i: [akk, ar, arc, bn, cs, el, es, et, fa, fi, fr, grc, he, hu, id, ig, it, ja, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
     ɪ: [de, en, hi]
 iː:
   letter: i
@@ -673,7 +673,7 @@ iː:
   glyph: í
   capital: Í
   readings:
-    iː: [ar, cs, de, en, et, fi, grc, hi, hu, ja, la, ta, th]
+    iː: [akk, ar, arc, cs, de, en, et, fi, grc, hi, hu, ja, la, ta, th]
 ɯ:
   letter: i
   marks: [flip]
@@ -715,7 +715,7 @@ oː:
   glyph: ó
   capital: Ó
   readings:
-    oː: [cs, de, et, fi, grc, hi, hu, ja, la, nl, ta, th]
+    oː: [arc, cs, de, et, fi, grc, hi, hu, ja, la, nl, ta, th]
     ɔː: [en]
 ø:
   letter: o
@@ -758,7 +758,7 @@ u:
   glyph: u
   capital: U
   readings:
-    u: [ar, bn, cs, el, es, et, fa, fi, fr, he, hu, id, ig, it, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
+    u: [akk, ar, arc, bn, cs, el, es, et, fa, fi, fr, he, hu, id, ig, it, ka, ko, la, nl, pl, pt, ro, ru, sw, ta, th, tr, uk, vi, zh]
     ʊ: [de, en, hi]
 uː:
   letter: u
@@ -767,7 +767,7 @@ uː:
   glyph: ú
   capital: Ú
   readings:
-    uː: [ar, cs, de, en, et, fi, hi, hu, la, ta, th]
+    uː: [akk, ar, arc, cs, de, en, et, fi, hi, hu, la, ta, th]
 ʊ:
   letter: u
   marks: [underdot]

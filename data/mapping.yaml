@@ -251,6 +251,12 @@ overrides:
     dˤ: ɖ
     sˤ: ʂ
     ðˤ: ʐ
+  akk:           # ṭ ṣ of the transliteration, read as emphatics: the double dot below, as in Arabic
+    tˤ: ʈ
+    sˤ: ʂ
+  arc:           # the emphatics: the double dot below, as in Arabic
+    tˤ: ʈ
+    sˤ: ʂ
   es:            # pero, perro: the tap is r, the trill the long one (rr)
     r: rː
   ta:            # ர and ற: the tap is r, the trill the long one

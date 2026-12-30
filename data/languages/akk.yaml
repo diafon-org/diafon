@@ -1,0 +1,51 @@
+# Akkadian (Old Babylonian, in the reading its transliteration gives);
+# phoneme metadata only (IPA inventory, coarse frequency, speakers). No
+# point mapping. freq: L frequent · M ordinary · S infrequent ·
+# X marginal/loan. See data/README.md.
+#
+# The inventory follows J. Huehnergard, A Grammar of Akkadian (3rd ed.,
+# 2011), with the Akkadian phonology overview as cross-check. The language
+# is known from cuneiform alone, so the values are reconstructed: ṭ ṣ q are
+# given here as the emphatics the tradition reads (as in Arabic); they may
+# have been ejectives, and s z ṣ affricates (N. J. C. Kouwenberg, The
+# Akkadian Verb and its Semitic Background, 2010). ḫ is /x/, š is /ʃ/.
+code: akk
+name: Akkadian
+native_name: Akkadû
+speakers: {native: 0, total: 0}   # millions, rough 2025
+geminates: true
+consonants:
+  p: M
+  b: L
+  t: L
+  d: M
+  k: L
+  g: M
+  q: M
+  ʔ: S
+  s: M
+  z: M
+  ʃ: L
+  x: M
+  m: L
+  n: L
+  l: L
+  r: L
+  w: M
+  j: S
+  tˤ: M
+  sˤ: M
+vowels:
+  a: L
+  e: M
+  i: L
+  u: L
+  aː: L
+  eː: M
+  iː: M
+  uː: M
+notes:
+  x: Written ḫ in transliteration.
+  ʃ: Written š in transliteration.
+  tˤ: Written ṭ in transliteration.
+  sˤ: Written ṣ in transliteration.

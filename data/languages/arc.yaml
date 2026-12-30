@@ -1,0 +1,67 @@
+# Aramaic (Imperial and Biblical Aramaic, as reconstructed); phoneme
+# metadata only (IPA inventory, coarse frequency, speakers). No point
+# mapping. freq: L frequent · M ordinary · S infrequent ·
+# X marginal/loan. See data/README.md.
+#
+# The inventory follows F. Rosenthal, A Grammar of Biblical Aramaic (7th
+# ed., 2006), with the Aramaic and Biblical Aramaic phonology overviews as
+# cross-checks: the 22 consonants of the alphabet, and the six fricatives
+# that b g d k p t became after a vowel (begadkefat). These began as
+# place-made variants; lost vowels left them standing where nothing
+# predicts them, and the reading traditions mark each one (the Syriac dot
+# below, rukkakha), so they are listed. The vowels are the reconstructed
+# system before the Tiberian pointing: three short and five long ones, and
+# the reduced vowel (shwa). Old Aramaic's further sounds (ś, the
+# interdentals of its own) are outside this stage.
+code: arc
+name: Aramaic
+native_name: ארמיא
+speakers: {native: 0, total: 0}   # millions, rough 2025
+geminates: true
+consonants:
+  p: M
+  b: L
+  t: L
+  d: L
+  k: M
+  g: M
+  q: M
+  ʔ: L
+  f: S
+  v: M
+  θ: M
+  ð: M
+  x: M
+  ɣ: S
+  s: M
+  z: M
+  ʃ: M
+  ħ: M
+  ʕ: M
+  h: L
+  m: L
+  n: L
+  l: L
+  r: L
+  w: L
+  j: L
+  tˤ: M
+  sˤ: M
+vowels:
+  a: L
+  i: M
+  u: M
+  ə: L
+  aː: L
+  eː: M
+  iː: M
+  oː: M
+  uː: M
+notes:
+  f: p after a vowel.
+  v: b after a vowel.
+  θ: t after a vowel.
+  ð: d after a vowel.
+  x: k after a vowel.
+  ɣ: g after a vowel.
+  ə: The reduced vowel (shwa).
