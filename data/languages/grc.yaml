@@ -1,0 +1,65 @@
+# Ancient Greek (Classical Attic, 5th century BC, as reconstructed);
+# phoneme metadata only (IPA inventory, coarse frequency, speakers). No
+# point mapping. freq: L frequent · M ordinary · S infrequent ·
+# X marginal/loan. See data/README.md.
+#
+# The inventory follows W. S. Allen, Vox Graeca (3rd ed., 1987), with the
+# Ancient Greek phonology overview as cross-check: three series of stops
+# (φ θ χ are the aspirates), seven long vowels against five short ones
+# (ει ου are the long close mid vowels, η ω the open ones), υ is [y].
+# ζ is the sequence zd and ξ ψ are ks ps: no phonemes of their own; [ŋ]
+# (γ before κ γ χ) and [z] are place-made variants of n and s.
+code: grc
+name: Ancient Greek
+native_name: Ἑλληνική
+speakers: {native: 0, total: 0}   # millions, rough 2025
+geminates: true
+tones:   # the pitch accent: number -> standard contour (defined in data/README.md)
+  1: high      # the acute on a short vowel
+  2: rising    # the acute on a long vowel or diphthong
+  4: falling   # the circumflex
+consonants:
+  p: M
+  b: S
+  pʰ: M
+  t: L
+  d: M
+  tʰ: M
+  k: L
+  g: M
+  kʰ: M
+  s: L
+  h: M
+  m: L
+  n: L
+  l: M
+  r: L
+vowels:
+  i: L
+  y: M
+  e: L
+  a: L
+  o: L
+  iː: M
+  yː: S
+  eː: M
+  ɛː: L
+  aː: M
+  ɔː: L
+  oː: M
+  ai: L
+  au: M
+  oi: M
+  eu: M
+  yi: S
+  aːi: S
+  ɛːi: M
+  ɔːi: M
+  ɛːu: S
+notes:
+  h: The rough breathing, at a word's start only.
+  eː: Written ει.
+  ɛː: Written η.
+  oː: Written ου.
+  ɔː: Written ω.
+  y: Written υ.

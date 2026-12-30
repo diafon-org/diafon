@@ -128,6 +128,7 @@
      "es",
      "fa",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -303,6 +304,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hu",
      "id",
@@ -457,6 +459,7 @@
      "es",
      "fa",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -533,6 +536,7 @@
      "et",
      "fa",
      "fi",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -630,6 +634,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -757,6 +762,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -838,6 +844,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -911,6 +918,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -1032,6 +1040,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -1105,6 +1114,7 @@
      "et",
      "fa",
      "fi",
+     "grc",
      "hi",
      "hu",
      "id",
@@ -1223,6 +1233,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hi",
      "hu",
@@ -1370,6 +1381,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hu",
      "id",
@@ -1794,6 +1806,7 @@
      "el",
      "es",
      "fr",
+     "grc",
      "he",
      "id",
      "ig",
@@ -1843,6 +1856,7 @@
      "ar",
      "cs",
      "de",
+     "grc",
      "hu",
      "ja",
      "la",
@@ -1909,6 +1923,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "id",
      "ig",
@@ -1950,6 +1965,7 @@
      "de",
      "et",
      "fi",
+     "grc",
      "hi",
      "hu",
      "ja",
@@ -2045,6 +2061,7 @@
    "capital": "Ẹ́",
    "readings": {
     "ɛː": [
+     "grc",
      "th"
     ]
    }
@@ -2067,6 +2084,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hu",
      "id",
@@ -2111,6 +2129,7 @@
      "en",
      "et",
      "fi",
+     "grc",
      "hi",
      "hu",
      "ja",
@@ -2195,6 +2214,7 @@
      "fa",
      "fi",
      "fr",
+     "grc",
      "he",
      "hu",
      "id",
@@ -2234,6 +2254,7 @@
      "de",
      "et",
      "fi",
+     "grc",
      "hi",
      "hu",
      "ja",
@@ -2324,6 +2345,7 @@
    "capital": "Ọ́",
    "readings": {
     "ɔː": [
+     "grc",
      "th"
     ]
    }
@@ -2426,6 +2448,7 @@
      "et",
      "fi",
      "fr",
+     "grc",
      "hu",
      "nl",
      "tr",
@@ -2450,6 +2473,7 @@
      "de",
      "et",
      "fi",
+     "grc",
      "hu"
     ]
    }
@@ -5979,6 +6003,239 @@
       "ⁿ"
      ],
      "frequency": "M"
+    }
+   }
+  },
+  "grc": {
+   "name": "Ancient Greek",
+   "sounds": {
+    "p": {
+     "points": [
+      "p"
+     ],
+     "frequency": "M"
+    },
+    "b": {
+     "points": [
+      "b"
+     ],
+     "frequency": "S"
+    },
+    "pʰ": {
+     "points": [
+      "p",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "t": {
+     "points": [
+      "t"
+     ],
+     "frequency": "L"
+    },
+    "d": {
+     "points": [
+      "d"
+     ],
+     "frequency": "M"
+    },
+    "tʰ": {
+     "points": [
+      "t",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "k": {
+     "points": [
+      "k"
+     ],
+     "frequency": "L"
+    },
+    "g": {
+     "points": [
+      "g"
+     ],
+     "frequency": "M"
+    },
+    "kʰ": {
+     "points": [
+      "k",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "s": {
+     "points": [
+      "s"
+     ],
+     "frequency": "L"
+    },
+    "h": {
+     "points": [
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "m": {
+     "points": [
+      "m"
+     ],
+     "frequency": "L"
+    },
+    "n": {
+     "points": [
+      "n"
+     ],
+     "frequency": "L"
+    },
+    "l": {
+     "points": [
+      "l"
+     ],
+     "frequency": "M"
+    },
+    "r": {
+     "points": [
+      "r"
+     ],
+     "frequency": "L"
+    },
+    "i": {
+     "points": [
+      "i"
+     ],
+     "frequency": "L"
+    },
+    "y": {
+     "points": [
+      "y"
+     ],
+     "frequency": "M"
+    },
+    "e": {
+     "points": [
+      "e"
+     ],
+     "frequency": "L"
+    },
+    "a": {
+     "points": [
+      "a"
+     ],
+     "frequency": "L"
+    },
+    "o": {
+     "points": [
+      "o"
+     ],
+     "frequency": "L"
+    },
+    "iː": {
+     "points": [
+      "iː"
+     ],
+     "frequency": "M"
+    },
+    "yː": {
+     "points": [
+      "yː"
+     ],
+     "frequency": "S"
+    },
+    "eː": {
+     "points": [
+      "eː"
+     ],
+     "frequency": "M"
+    },
+    "ɛː": {
+     "points": [
+      "ɛː"
+     ],
+     "frequency": "L"
+    },
+    "aː": {
+     "points": [
+      "aː"
+     ],
+     "frequency": "M"
+    },
+    "ɔː": {
+     "points": [
+      "ɔː"
+     ],
+     "frequency": "L"
+    },
+    "oː": {
+     "points": [
+      "oː"
+     ],
+     "frequency": "M"
+    },
+    "ai": {
+     "points": [
+      "a",
+      "j"
+     ],
+     "frequency": "L"
+    },
+    "au": {
+     "points": [
+      "a",
+      "w"
+     ],
+     "frequency": "M"
+    },
+    "oi": {
+     "points": [
+      "o",
+      "j"
+     ],
+     "frequency": "M"
+    },
+    "eu": {
+     "points": [
+      "e",
+      "w"
+     ],
+     "frequency": "M"
+    },
+    "yi": {
+     "points": [
+      "y",
+      "j"
+     ],
+     "frequency": "S"
+    },
+    "aːi": {
+     "points": [
+      "aː",
+      "j"
+     ],
+     "frequency": "S"
+    },
+    "ɛːi": {
+     "points": [
+      "ɛː",
+      "j"
+     ],
+     "frequency": "M"
+    },
+    "ɔːi": {
+     "points": [
+      "ɔː",
+      "j"
+     ],
+     "frequency": "M"
+    },
+    "ɛːu": {
+     "points": [
+      "ɛː",
+      "w"
+     ],
+     "frequency": "S"
     }
    }
   },

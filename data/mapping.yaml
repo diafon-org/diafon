@@ -202,6 +202,15 @@ vowels:
   ɔʏ: [o, ɥ]
   œy: [ø, ɥ]
   ʌu: [ɤ, w]
+  ai: [a, j]        # Ancient Greek's diphthongs, and the long ones (ᾳ ῃ ῳ ηυ)
+  au: [a, w]
+  oi: [o, j]
+  eu: [e, w]
+  yi: [y, j]
+  aːi: [aː, j]
+  ɛːi: [eː, j]
+  ɔːi: [oː, j]
+  ɛːu: [eː, w]
 
 # The vowel areas. A point covers an area of the vowel space and means the
 # same in every language: e is the front mid vowel, close or open. Where a
