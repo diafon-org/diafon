@@ -20,7 +20,7 @@ descenders: [g, j, p]
 
 marks:
   anchor:        {below: "̦", above: "̓"}   # the tongue raised to the palate: the soft consonant; on a vowel, its glide (u̦ a̦)
-  dot:           {below: "̣", above: "̇"}   # the letter opened: a stop's fricative (ṭ ḳ), the nasal (ṇ ṃ); on s z c x the hush
+  dot:           {below: "̣", above: "̇"}   # the letter opened: a stop's fricative (ṭ ḳ), the l's (ḷ), the nasal (ṇ ṃ); on s z c x the hush
   twodots:       {below: "̤", above: "̈"}   # the tongue pulled back (retroflex, emphatic, uvular, pharyngeal)
   underdot:      {below: "̣"}                    # on a vowel the dot: the more open vowel of an area (ɪ ɛ ɔ)
   acute:         {above: "́"}                    # a long vowel
@@ -33,6 +33,8 @@ marks:
 # Every point has a long partner, named with ː: a vowel takes the acute, a
 # consonant doubles. A letter with marks that no point here names is still
 # script (an open composition): it reads and writes, and has no name yet.
+# One of them has its reading settled: ḷ (l dot) is [ɬ], the l opened to a
+# fricative. It takes its name here with the first language that has the sound.
 points:
   # consonants
   b: b

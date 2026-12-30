@@ -33,7 +33,7 @@ for (const path of process.argv.slice(2)) {
 {
   const p = JSON.parse(fs.readFileSync(process.argv.slice(2).find(x => x.endsWith('diafon-v2.json')), 'utf8'));
   const k = K.create(p, {unused: 'drop'});
-  for (const [t, want] of [['tw', 't'], ['tww', 'tw'], ['two', 'to'], ['we you', 'we you'], ['lq', 'l'], ['lqw', 'l̤'], ['sy syy', 'ș sy'], ['ey bq twy', 'e b t']]) {
+  for (const [t, want] of [['tw', 't'], ['tww', 'tw'], ['two', 'to'], ['we you', 'we you'], ['rq', 'r'], ['lq', 'ḷ'], ['lqw', 'l̤'], ['sy syy', 'ș sy'], ['ey bq twy', 'e b t']]) {
     n++; if (k.render(t) !== want) bad.push(['diafon-v2', 'unused: drop ' + t, k.render(t), want]);
   }
 }

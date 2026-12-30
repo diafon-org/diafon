@@ -44,7 +44,7 @@ def test_sound():
             comp = (v['to'][0], tuple(v['to'][1:]))
             assert comp in alphabet.COMPS, (pid, key)
             assert v['point'] == alphabet.NAME.get(comp), (pid, key)
-            for i in range(1, len(key)):                  # a prefix is a key, or it writes its own letters (lq, on the way to lqw)
+            for i in range(1, len(key)):                  # a prefix is a key, or it writes its own letters (rq, on the way to rqw)
                 assert key[:i] in c['keys'] or eng.render(key[:i]) == key[:i], (pid, key, 'a prefix writes something else')
             if not v.get('alias'):
                 assert seen.setdefault((comp, v['long']), key) == key, (pid, key, seen[comp, v['long']])
@@ -71,12 +71,12 @@ def test_vectors():
                         ('rw rqw ry', 'r̈ r̤ r̦'), ('nwne mwtu vlwk', 'n̈ne m̈tu vl̈k'), ('h22o', 'h2o'),
                         ('ahqmad sahhqal', 'aʼmad saʼʼal'), ("don't", "don't"), ('kasya kasqwa sqwajf', 'kașa kas̤a s̤ajf'), ('iy uwy', 'iy ü̦'),
                         ('satooja aa aaq', 'satooja aa aá'), ('szo; es a;b', 'szo; es a;b'), ('tw sweet two', 'tw sweet two'),
-                        ('tww oww', 'tww ow'), ('rq lq lqw', 'rq lq l̤'), ('saayala huuya auyuyal', 'saa̦ala huu̦a au̦u̦al'),
+                        ('tww oww', 'tww ow'), ('rq lq lqw', 'rq ḷ l̤'), ('saayala huuya auyuyal', 'saa̦ala huu̦a au̦u̦al'),
                         ('Aq AQ SSQ Ssq', 'Á Á ṢṢ Ṣṣ'), ('nny ttqw', 'n̦n̦ t̤t̤'), ('berrw nnw rwrw', 'berr̈ nn̈ r̈r̈'),
                         ('ejtttq hoqrsssquq', 'ejtṭ hórsṣú'), ('ttt ttttq tttqtq rrrw', 'ttt ttṭ tṭṭ rrr̈')]:
         assert eng.render(typed) == want, (typed, eng.render(typed), want)
     # a key not yet whole waits, and so does a run of one consonant: a mark may still part it
-    assert compile_profile.trace(eng, 'lqw') == [['l', '', 'l'], ['lq', '', 'lq'], ['lqw', '', 'lqw']]
+    assert compile_profile.trace(eng, 'rqw') == [['r', '', 'r'], ['rq', '', 'rq'], ['rqw', '', 'rqw']]
     assert [x[1:] for x in compile_profile.trace(eng, 'tttq')] == [['', 't'], ['', 'tt'], ['', 'ttt'], ['t', 'tq']]
 
 

@@ -38,7 +38,7 @@ TEXTS = ['cqak a joq soq', 'ni3 kqau3, syi4 cyie4', 'tqinqk dqis sqip uyi', 'ber
          'miwl myil', 'sqowqn peqygq eqw oqw owq', 'uyud auyuyal saayala huuya', 'SQOK Ssq SSQ Aq AQ', 'iy ja uwy uwi',
          'rqw nqw lqw tqw hqw kqw', 'tw sw kw rq lq ey oy', 'you quick we bq', 'nny ttqw ssq rrw nnw rwrw', 'ttt tttq tttqtq rrrw',
          'satooja aa aaq aay oow', 'bomq vemq', 'h22o abc1123 x99 ni33 ma3 a2233',
-         'M61 M6 M661 ni34 a10 b12a c7 d123', 'lq lqw llqw lllqw lqq lqa']
+         'M61 M6 M661 ni34 a10 b12a c7 d123', 'lq lqw llqw lllqw lqq lqa', 'rq rqw rrqw rqq rqa']
 
 
 def vectors(eng):

@@ -131,7 +131,7 @@ class KeyEngine:
         return sorted(self.keys)
 
     def partial(self, segs):
-        """Where a key not yet whole starts at the end of the segments (lq, on the way to lqw), or None:
+        """Where a key not yet whole starts at the end of the segments (rq, on the way to rqw), or None:
         a letter and operators it does not take so far, which the next key may complete."""
         k = len(segs) - 1
         while k > 0 and segs[k][2] is False and segs[k][0].lower() in self.ops:
