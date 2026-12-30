@@ -167,6 +167,7 @@ vowels:
   ə: ɤ          # the schwa is the ë area's: the mid vowel that is neither front nor rounded
   ɐ: ɤ
   ɚ: ɝ
+  r̩: ɝ          # the r that makes a syllable (Old Persian ṛ): r̈
   ɝ: ɝ
   # long (the acute)
   iː: iː
@@ -208,6 +209,7 @@ vowels:
   eu: [e, w]
   yi: [y, j]
   aːi: [aː, j]
+  aːu: [aː, w]
   ɛːi: [eː, j]
   ɔːi: [oː, j]
   ɛːu: [eː, w]
@@ -432,4 +434,6 @@ shares:
     ɝ: primary
     ɚ:
       zh: er (儿/二); the same rhotacized schwa
+    r̩:
+      peo: ṛ, the r that makes a syllable
   # the double dot below: per-language readings by design (none listed)

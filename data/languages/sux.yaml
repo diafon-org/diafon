@@ -17,6 +17,10 @@ code: sux
 name: Sumerian
 native_name: Emegir
 speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  The reading its transliteration gives; the least certain of the languages
+  here. In another reading b d g are plain voiceless stops, p t k their
+  aspirates and z an affricate: the same letters write it (p t k, ph th kh, c).
 consonants:
   p: S
   b: L

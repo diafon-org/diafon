@@ -1,0 +1,56 @@
+# Old Persian (the language of the Achaemenid inscriptions, as
+# reconstructed); phoneme metadata only (IPA inventory, coarse frequency,
+# speakers). No point mapping. freq: L frequent · M ordinary ·
+# S infrequent · X marginal/loan. See data/README.md.
+#
+# The inventory follows R. G. Kent, Old Persian (2nd ed., 1953) and
+# P. O. Skjærvø, An Introduction to Old Persian (2016), with the Old
+# Persian phonology overview as cross-check. v and y of the
+# transliteration are the glides /w/ /j/, c and j the affricates, ṛ the r
+# that makes a syllable. One sound is left out: ç (puça, son), a sibilant
+# of its own whose value is not known. l is in foreign names only.
+code: peo
+name: Old Persian
+native_name: Ariya
+speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  The language of the Achaemenid inscriptions, as reconstructed. The sound
+  written ç in transliteration is left out: its value is not known.
+consonants:
+  p: M
+  b: M
+  t: L
+  d: L
+  k: M
+  g: M
+  tʃ: M
+  dʒ: S
+  f: M
+  θ: M
+  x: M
+  s: M
+  z: M
+  ʃ: L
+  h: L
+  m: L
+  n: L
+  r: L
+  l: X
+  j: L
+  w: L
+vowels:
+  a: L
+  i: L
+  u: L
+  aː: L
+  iː: S
+  uː: S
+  ai: M
+  au: M
+  aːi: S
+  aːu: S
+  r̩: M
+notes:
+  w: Written v in transliteration.
+  j: Written y in transliteration.
+  r̩: Written ṛ in transliteration.

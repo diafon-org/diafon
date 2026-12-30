@@ -8,6 +8,11 @@
 #          is meeting, one Diafon form; written back in the original spelling
 #   spell  how the host writes the word back, and reads it (Czech Jamajka)
 # Matched as a stem (jamaicai, Jamaicában), ahead of the host's dictionary.
+#   note   where the word has more than one reading in scholarship: which one
+#          `t` gives and what the others are; for people, read by no program
+# A word of a language known only as reconstructed follows that language's
+# table (data/languages), so its one reading is the table's; keyed by the
+# original spelling, or by the transliteration where the script is cuneiform.
 # Built by scripts/gen_lexicon.py into loans.json; each host builds its stems.
 jamaica: {lang: en, t: x̣ëmejkë, spell: {cs: Jamajka}}
 bach:    {lang: de, t: baḳ}
@@ -16,3 +21,69 @@ cudjoe:  {lang: en, t: këx̣ou̦}
 ocho:    {lang: es, t: oc̣o}
 meeting: {lang: en, also: {hu: míting}}
 like:    {lang: en, spell: {hu: lájk}}  # Hungarian writes it lájk (lájkol); like reads the same
+
+# Ancient Greek: names and words, Classical Attic, the pitch accent written
+σωκράτης:    {lang: grc, t: sọ́kraˉtẹ́s, spell: {hu: Szókratész}}
+πλάτων:      {lang: grc, t: plaˉtọ́n, spell: {hu: Platón}}
+ἀριστοτέλης: {lang: grc, t: aristoteˉlẹ́s, spell: {hu: Arisztotelész}}
+ὅμηρος:      {lang: grc, t: hoˉmẹ́ros, spell: {hu: Homérosz}}
+περικλῆς:    {lang: grc, t: periklẹ́sˋ, spell: {hu: Periklész}}
+πυθαγόρας:   {lang: grc, t: pűthagoˉrás, spell: {hu: Püthagorasz}}
+ἀλέξανδρος:  {lang: grc, t: aleˉksandros, spell: {hu: Alexandrosz}}
+ἡρόδοτος:    {lang: grc, t: hẹ́roˉdotos, spell: {hu: Hérodotosz}}
+σοφοκλῆς:    {lang: grc, t: sophoklẹ́sˋ, spell: {hu: Szophoklész}}
+ἀρχιμήδης:   {lang: grc, t: arkhimẹ́ˊdẹ́s, spell: {hu: Arkhimédész}}
+εὐκλείδης:   {lang: grc, t: eu̦kléˊdẹ́s, spell: {hu: Eukleidész}}
+ὀδυσσεύς:    {lang: grc, t: odüsseu̦sˊ, spell: {hu: Odüsszeusz}}
+ἀχιλλεύς:    {lang: grc, t: akhilleu̦sˊ, spell: {hu: Akhilleusz}}
+ζεύς:        {lang: grc, t: zdeu̦sˊ, spell: {hu: Zeusz}, note: "ζ is read zd; some read it dz"}
+ἀθηνᾶ:       {lang: grc, t: athẹ́náˋ}
+ἀθῆναι:      {lang: grc, t: athẹ́ˋnaj}
+λόγος:       {lang: grc, t: loˉgos}
+πόλις:       {lang: grc, t: poˉlis}
+δῆμος:       {lang: grc, t: dẹ́ˋmos}
+κόσμος:      {lang: grc, t: koˉsmos}
+ψυχή:        {lang: grc, t: psűkhẹ́ˊ}
+ἀγορά:       {lang: grc, t: agoráˊ}
+φιλοσοφία:   {lang: grc, t: philosophiˉá}
+δημοκρατία:  {lang: grc, t: dẹ́mokratiˉá}
+
+# Akkadian, keyed by the transliteration
+ḫammurapi:         {lang: akk, t: ḳammurapi, spell: {hu: Hammurapi}, also: {hu: hammurabi}, note: "the last part is read rapi or rabi (Ḫammurabi)"}
+gilgameš:          {lang: akk, t: gilgameṣ, spell: {hu: Gilgames}, note: "the Akkadian form; the older Sumerian one is Bilgames"}
+šarru-kīn:         {lang: akk, t: ṣarrukín, spell: {hu: Sarrukín}, also: {hu: sargon}}
+aššur-bāni-apli:   {lang: akk, t: aṣṣurbániapli, spell: {hu: Assurbanipal}}
+nabû-kudurri-uṣur: {lang: akk, t: nabúkudurrius̤ur, spell: {hu: Nabukodonozor}}
+marduk:            {lang: akk, t: marduk}
+ištar:             {lang: akk, t: iṣtar, spell: {hu: Istár}}
+ziqqurratu:        {lang: akk, t: zik̤k̤urratu}
+šarrum:            {lang: akk, t: ṣarrum}
+ṭuppum:            {lang: akk, t: t̤uppum}
+awīlum:            {lang: akk, t: au̦ílum}
+
+# Sumerian, keyed by the transliteration
+enlil:       {lang: sux, t: enlil}
+inanna:      {lang: sux, t: inanna}
+enkidu:      {lang: sux, t: enkidu}
+enḫeduanna:  {lang: sux, t: enḳeduanna}
+šulgi:       {lang: sux, t: ṣulgi}
+gudea:       {lang: sux, t: gudea}
+lugal:       {lang: sux, t: lugal}
+diĝir:       {lang: sux, t: diṇir}
+dubsar:      {lang: sux, t: dubsar}
+
+# Old Persian, keyed by the transliteration
+dārayavauš:  {lang: peo, t: dárajau̦au̦ṣ, spell: {hu: Dareiosz}}
+xšayaṛšā:    {lang: peo, t: ḳṣajar̈ṣá, spell: {hu: Xerxész}}
+kuruš:       {lang: peo, t: kuruṣ, spell: {hu: Kürosz}, note: "the length of the first u is not known (Kūruš)"}
+haxāmaniš:   {lang: peo, t: haḳámaniṣ, spell: {hu: Akhaimenész}}
+auramazdā:   {lang: peo, t: au̦ramazdá}
+pārsa:       {lang: peo, t: pársa}
+xšāyaθiya:   {lang: peo, t: ḳṣájaṭija}
+
+# Aramaic, keyed by the transliteration
+malkā:       {lang: arc, t: malká}
+ʾabbā:       {lang: arc, t: ʼabbá}
+šlāmā:       {lang: arc, t: ṣlámá}
+ʾaḥīqar:     {lang: arc, t: ʼah̤ík̤ar}
+yēšūaʿ:      {lang: arc, t: jéṣúa̦, note: "the vowels follow the later pointing; a shorter Yēšū is also read"}

@@ -17,6 +17,9 @@ code: arc
 name: Aramaic
 native_name: ארמיא
 speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  Imperial and Biblical Aramaic, as reconstructed. The vowels are those held to
+  come before the Tiberian pointing; other reconstructions differ.
 geminates: true
 consonants:
   p: M

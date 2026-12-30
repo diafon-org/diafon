@@ -13,6 +13,9 @@ code: grc
 name: Ancient Greek
 native_name: Ἑλληνική
 speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  Classical Attic of the 5th century BC, as reconstructed. The accent is a
+  pitch: high on a short vowel, rising or falling on a long one.
 geminates: true
 tones:   # the pitch accent: number -> standard contour (defined in data/README.md)
   1: high      # the acute on a short vowel

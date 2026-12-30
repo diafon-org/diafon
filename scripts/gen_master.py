@@ -326,6 +326,8 @@ def language_tables():
                      [(fmt(sp['native']), 'native'), (fmt(sp['total']), 'overall')])]
         accent = (f'<p class="lede">{ACCENT[code]} The other accent has its own table, '
                   f'<a href="#table={other}">{html.escape(table_name(langs[other]))}</a>.</p>\n') if other else ''
+        if d.get('about'):                                # which reading the table gives, and what is not agreed on
+            accent += f'<p class="lede">{html.escape(" ".join(d["about"].split()))}</p>\n'
         secs.append(
             f'<section id="sec-{code}" hidden data-name="{plain_name(d)}">'
             f'<h2 id="{code}">{table_title(d)}</h2>\n'

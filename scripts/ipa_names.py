@@ -60,11 +60,11 @@ BASE = {
 MODS = {
  'ʰ': 'aspirated', 'ʱ': 'breathy-voiced', 'ʲ': 'palatalized', 'ʷ': 'labialized',
  'ˤ': 'pharyngealized', 'ʼ': 'ejective', 'ː': 'long',
- '̃': 'nasalized', '̪': 'dental', '͈': 'fortis',
+ '̃': 'nasalized', '̪': 'dental', '͈': 'fortis', '̩': 'syllabic',
  '͡': '',  # tie bar: cosmetic
 }
 DIPH = {'aɪ', 'aʊ', 'ɔɪ', 'eɪ', 'oʊ', 'ɔʏ', 'ɛi', 'œy', 'ʌu', 'əʊ', 'ɪə', 'eə', 'ʊə',
-        'ai', 'au', 'oi', 'eu', 'yi', 'aːi', 'ɛːi', 'ɔːi', 'ɛːu'}
+        'ai', 'au', 'oi', 'eu', 'yi', 'aːi', 'ɛːi', 'ɔːi', 'ɛːu', 'aːu'}
 
 
 def name(sym):

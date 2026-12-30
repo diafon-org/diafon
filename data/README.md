@@ -30,6 +30,8 @@ consonants:           # the phonemes the language contrasts, as IPA
   p: M                # value = coarse frequency, see below
 vowels:
   ɒ: L
+about: Old Babylonian …   # only where the reading is one of several: which one the table gives, and
+                      #   what is not agreed on; shown above the language's table
 notes:                # only where a sound needs a word in the language's table
   ʎ: Written ly …     # IPA -> a line shown under its reading
 ```

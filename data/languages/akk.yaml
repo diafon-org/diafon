@@ -13,6 +13,10 @@ code: akk
 name: Akkadian
 native_name: Akkadû
 speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  Old Babylonian, in the reading its transliteration gives. The emphatics ṭ ṣ q
+  are written as in Arabic; many scholars read them as ejectives, and s z ṣ as
+  affricates.
 geminates: true
 consonants:
   p: M
