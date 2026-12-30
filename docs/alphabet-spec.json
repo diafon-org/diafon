@@ -147,6 +147,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "th",
@@ -267,6 +268,7 @@
      "it",
      "peo",
      "ro",
+     "sa",
      "sw",
      "ta",
      "tr",
@@ -336,7 +338,8 @@
     ],
     "d̪": [
      "bn",
-     "hi"
+     "hi",
+     "sa"
     ],
     "ɗ": [
      "vi"
@@ -401,7 +404,8 @@
     ],
     "ɖ": [
      "bn",
-     "hi"
+     "hi",
+     "sa"
     ]
    }
   },
@@ -493,6 +497,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "tr"
@@ -581,6 +586,7 @@
     "ɦ": [
      "cs",
      "ig",
+     "sa",
      "uk"
     ]
    }
@@ -637,6 +643,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sw",
      "ta",
      "th",
@@ -685,6 +692,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -825,6 +833,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -913,6 +922,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -992,6 +1002,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -1029,6 +1040,7 @@
      "it",
      "pl",
      "pt",
+     "sa",
      "sw",
      "ta",
      "vi"
@@ -1054,6 +1066,7 @@
      "ig",
      "ko",
      "nl",
+     "sa",
      "sux",
      "sw",
      "th",
@@ -1077,6 +1090,7 @@
    "readings": {
     "ɳ": [
      "hi",
+     "sa",
      "ta"
     ]
    }
@@ -1119,6 +1133,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -1195,6 +1210,7 @@
      "pl",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "th",
@@ -1277,7 +1293,8 @@
    "capital": "R̈",
    "readings": {
     "r̩": [
-     "peo"
+     "peo",
+     "sa"
     ],
     "ɚ": [
      "zh"
@@ -1286,6 +1303,22 @@
      "en"
     ]
    }
+  },
+  {
+   "id": "ɝː",
+   "letter": "r",
+   "marks": [
+    "flip"
+   ],
+   "long": true,
+   "glyph": "r̈r̈",
+   "capital": "R̈r̈",
+   "readings": {
+    "r̩ː": [
+     "sa"
+    ]
+   },
+   "joined": "r̈‍r̈"
   },
   {
    "id": "s",
@@ -1326,6 +1359,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "th",
@@ -1368,6 +1402,7 @@
     "ɕ": [
      "ja",
      "pl",
+     "sa",
      "zh"
     ]
    }
@@ -1444,6 +1479,7 @@
     "ʂ": [
      "pl",
      "ru",
+     "sa",
      "zh"
     ]
    }
@@ -1499,6 +1535,7 @@
     "t̪": [
      "bn",
      "hi",
+     "sa",
      "ta"
     ]
    }
@@ -1578,6 +1615,7 @@
     "ʈ": [
      "bn",
      "hi",
+     "sa",
      "ta"
     ]
    }
@@ -1618,7 +1656,8 @@
      "vi"
     ],
     "ʋ": [
-     "hi"
+     "hi",
+     "sa"
     ]
    }
   },
@@ -1695,6 +1734,7 @@
      "ka",
      "peo",
      "ro",
+     "sa",
      "tr",
      "uk"
     ]
@@ -1937,6 +1977,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "ta",
      "th",
@@ -1983,6 +2024,7 @@
      "la",
      "nl",
      "peo",
+     "sa",
      "ta",
      "th",
      "vi"
@@ -2098,6 +2140,7 @@
      "ja",
      "la",
      "nl",
+     "sa",
      "ta",
      "th"
     ],
@@ -2233,6 +2276,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -2272,6 +2316,7 @@
      "ja",
      "la",
      "peo",
+     "sa",
      "ta",
      "th"
     ]
@@ -2400,6 +2445,7 @@
      "ja",
      "la",
      "nl",
+     "sa",
      "ta",
      "th"
     ],
@@ -2526,6 +2572,7 @@
      "pt",
      "ro",
      "ru",
+     "sa",
      "sux",
      "sw",
      "ta",
@@ -2563,6 +2610,7 @@
      "hu",
      "la",
      "peo",
+     "sa",
      "ta",
      "th"
     ]
@@ -10529,6 +10577,293 @@
     }
    }
   },
+  "sa": {
+   "name": "Sanskrit",
+   "sounds": {
+    "p": {
+     "points": [
+      "p"
+     ],
+     "frequency": "M"
+    },
+    "pʰ": {
+     "points": [
+      "p",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "b": {
+     "points": [
+      "b"
+     ],
+     "frequency": "M"
+    },
+    "bʱ": {
+     "points": [
+      "b",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "t̪": {
+     "points": [
+      "t"
+     ],
+     "frequency": "L"
+    },
+    "t̪ʰ": {
+     "points": [
+      "t",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "d̪": {
+     "points": [
+      "d"
+     ],
+     "frequency": "M"
+    },
+    "d̪ʱ": {
+     "points": [
+      "d",
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "ʈ": {
+     "points": [
+      "ʈ"
+     ],
+     "frequency": "S"
+    },
+    "ʈʰ": {
+     "points": [
+      "ʈ",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "ɖ": {
+     "points": [
+      "ɖ"
+     ],
+     "frequency": "S"
+    },
+    "ɖʱ": {
+     "points": [
+      "ɖ",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "k": {
+     "points": [
+      "k"
+     ],
+     "frequency": "L"
+    },
+    "kʰ": {
+     "points": [
+      "k",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "g": {
+     "points": [
+      "g"
+     ],
+     "frequency": "M"
+    },
+    "gʱ": {
+     "points": [
+      "g",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "tʃ": {
+     "points": [
+      "tʃ"
+     ],
+     "frequency": "M"
+    },
+    "tʃʰ": {
+     "points": [
+      "tʃ",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "dʒ": {
+     "points": [
+      "dʒ"
+     ],
+     "frequency": "M"
+    },
+    "dʒʱ": {
+     "points": [
+      "dʒ",
+      "h"
+     ],
+     "frequency": "S"
+    },
+    "m": {
+     "points": [
+      "m"
+     ],
+     "frequency": "L"
+    },
+    "n": {
+     "points": [
+      "n"
+     ],
+     "frequency": "L"
+    },
+    "ɳ": {
+     "points": [
+      "ɳ"
+     ],
+     "frequency": "M"
+    },
+    "ɲ": {
+     "points": [
+      "ɲ"
+     ],
+     "frequency": "S"
+    },
+    "ŋ": {
+     "points": [
+      "ŋ"
+     ],
+     "frequency": "S"
+    },
+    "s": {
+     "points": [
+      "s"
+     ],
+     "frequency": "L"
+    },
+    "ɕ": {
+     "points": [
+      "ɕ"
+     ],
+     "frequency": "M"
+    },
+    "ʂ": {
+     "points": [
+      "ʂ"
+     ],
+     "frequency": "M"
+    },
+    "ɦ": {
+     "points": [
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "r": {
+     "points": [
+      "r"
+     ],
+     "frequency": "L"
+    },
+    "l": {
+     "points": [
+      "l"
+     ],
+     "frequency": "M"
+    },
+    "j": {
+     "points": [
+      "j"
+     ],
+     "frequency": "L"
+    },
+    "ʋ": {
+     "points": [
+      "v"
+     ],
+     "frequency": "L"
+    },
+    "a": {
+     "points": [
+      "a"
+     ],
+     "frequency": "L"
+    },
+    "aː": {
+     "points": [
+      "aː"
+     ],
+     "frequency": "L"
+    },
+    "i": {
+     "points": [
+      "i"
+     ],
+     "frequency": "L"
+    },
+    "iː": {
+     "points": [
+      "iː"
+     ],
+     "frequency": "M"
+    },
+    "u": {
+     "points": [
+      "u"
+     ],
+     "frequency": "M"
+    },
+    "uː": {
+     "points": [
+      "uː"
+     ],
+     "frequency": "S"
+    },
+    "eː": {
+     "points": [
+      "eː"
+     ],
+     "frequency": "L"
+    },
+    "oː": {
+     "points": [
+      "oː"
+     ],
+     "frequency": "M"
+    },
+    "ai": {
+     "points": [
+      "a",
+      "j"
+     ],
+     "frequency": "S"
+    },
+    "au": {
+     "points": [
+      "a",
+      "w"
+     ],
+     "frequency": "S"
+    },
+    "r̩": {
+     "points": [
+      "ɝ"
+     ],
+     "frequency": "M"
+    },
+    "r̩ː": {
+     "points": [
+      "ɝː"
+     ],
+     "frequency": "S"
+    }
+   }
+  },
   "sux": {
    "name": "Sumerian",
    "sounds": {
@@ -12862,11 +13197,11 @@
    "output": true,
    "sizes": {
     "read": 3,
-    "write": 86,
+    "write": 114,
     "native": 84834
    },
    "file": "data/lexicon/hu.json",
-   "sha256": "2a21b998df894a9aef9a3e8234252648306ec29706cc2ac4c3d88d44f53d3146"
+   "sha256": "677fb9ce40617e36e93efa15beb741b0c7cf07c69143ed0073577a1fa7f9b031"
   },
   "la": {
    "name": "Latin",
@@ -12895,10 +13230,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41418
+    "write": 41446
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "a37dad404d3344bcdc0725912adb1790d4b3b5a995a10ab5e82c3b35f0932f4c"
+   "sha256": "4df8ba780879f0b3ebe53a0a71ce6102705223e14830cff51a516ac57024aae1"
   },
   "zh": {
    "name": "Mandarin",
@@ -13549,6 +13884,21 @@
      }
     ],
     "R̈"
+   ],
+   [
+    [
+     "ɝː"
+    ],
+    "r̈r̈"
+   ],
+   [
+    [
+     {
+      "p": "ɝː",
+      "caps": true
+     }
+    ],
+    "R̈r̈"
    ],
    [
     [

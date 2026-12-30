@@ -23,20 +23,20 @@ meeting: {lang: en, also: {hu: míting}}
 like:    {lang: en, spell: {hu: lájk}}  # Hungarian writes it lájk (lájkol); like reads the same
 
 # Ancient Greek: names and words, Classical Attic, the pitch accent written
-σωκράτης:    {lang: grc, t: sọ́kraˉtẹ́s, spell: {hu: Szókratész}}
-πλάτων:      {lang: grc, t: plaˉtọ́n, spell: {hu: Platón}}
-ἀριστοτέλης: {lang: grc, t: aristoteˉlẹ́s, spell: {hu: Arisztotelész}}
-ὅμηρος:      {lang: grc, t: hoˉmẹ́ros, spell: {hu: Homérosz}}
-περικλῆς:    {lang: grc, t: periklẹ́sˋ, spell: {hu: Periklész}}
-πυθαγόρας:   {lang: grc, t: pűthagoˉrás, spell: {hu: Püthagorasz}}
-ἀλέξανδρος:  {lang: grc, t: aleˉksandros, spell: {hu: Alexandrosz}}
-ἡρόδοτος:    {lang: grc, t: hẹ́roˉdotos, spell: {hu: Hérodotosz}}
-σοφοκλῆς:    {lang: grc, t: sophoklẹ́sˋ, spell: {hu: Szophoklész}}
-ἀρχιμήδης:   {lang: grc, t: arkhimẹ́ˊdẹ́s, spell: {hu: Arkhimédész}}
-εὐκλείδης:   {lang: grc, t: eu̦kléˊdẹ́s, spell: {hu: Eukleidész}}
-ὀδυσσεύς:    {lang: grc, t: odüsseu̦sˊ, spell: {hu: Odüsszeusz}}
-ἀχιλλεύς:    {lang: grc, t: akhilleu̦sˊ, spell: {hu: Akhilleusz}}
-ζεύς:        {lang: grc, t: zdeu̦sˊ, spell: {hu: Zeusz}, note: "ζ is read zd; some read it dz"}
+σωκράτης:    {lang: grc, t: sọ́kraˉtẹ́s, spell: {hu: szókratész}}
+πλάτων:      {lang: grc, t: plaˉtọ́n, spell: {hu: platón}}
+ἀριστοτέλης: {lang: grc, t: aristoteˉlẹ́s, spell: {hu: arisztotelész}}
+ὅμηρος:      {lang: grc, t: hoˉmẹ́ros, spell: {hu: homérosz}}
+περικλῆς:    {lang: grc, t: periklẹ́sˋ, spell: {hu: periklész}}
+πυθαγόρας:   {lang: grc, t: pűthagoˉrás, spell: {hu: püthagorasz}}
+ἀλέξανδρος:  {lang: grc, t: aleˉksandros, spell: {hu: alexandrosz}}
+ἡρόδοτος:    {lang: grc, t: hẹ́roˉdotos, spell: {hu: hérodotosz}}
+σοφοκλῆς:    {lang: grc, t: sophoklẹ́sˋ, spell: {hu: szophoklész}}
+ἀρχιμήδης:   {lang: grc, t: arkhimẹ́ˊdẹ́s, spell: {hu: arkhimédész}}
+εὐκλείδης:   {lang: grc, t: eu̦kléˊdẹ́s, spell: {hu: eukleidész}}
+ὀδυσσεύς:    {lang: grc, t: odüsseu̦sˊ, spell: {hu: odüsszeusz}}
+ἀχιλλεύς:    {lang: grc, t: akhilleu̦sˊ, spell: {hu: akhilleusz}}
+ζεύς:        {lang: grc, t: zdeu̦sˊ, spell: {hu: zeusz}, note: "ζ is read zd; some read it dz"}
 ἀθηνᾶ:       {lang: grc, t: athẹ́náˋ}
 ἀθῆναι:      {lang: grc, t: athẹ́ˋnaj}
 λόγος:       {lang: grc, t: loˉgos}
@@ -49,34 +49,34 @@ like:    {lang: en, spell: {hu: lájk}}  # Hungarian writes it lájk (lájkol); 
 δημοκρατία:  {lang: grc, t: dẹ́mokratiˉá}
 
 # Akkadian, keyed by the transliteration
-ḫammurapi:         {lang: akk, t: ḳammurapi, spell: {hu: Hammurapi}, also: {hu: hammurabi}, note: "the last part is read rapi or rabi (Ḫammurabi)"}
-gilgameš:          {lang: akk, t: gilgameṣ, spell: {hu: Gilgames}, note: "the Akkadian form; the older Sumerian one is Bilgames"}
-šarru-kīn:         {lang: akk, t: ṣarrukín, spell: {hu: Sarrukín}, also: {hu: sargon}}
-aššur-bāni-apli:   {lang: akk, t: aṣṣurbániapli, spell: {hu: Assurbanipal}}
-nabû-kudurri-uṣur: {lang: akk, t: nabúkudurrius̤ur, spell: {hu: Nabukodonozor}}
-marduk:            {lang: akk, t: marduk}
-ištar:             {lang: akk, t: iṣtar, spell: {hu: Istár}}
+ḫammurapi:         {lang: akk, t: ḳammurapi, spell: {hu: hammurapi}, also: {hu: hammurabi}, note: "the last part is read rapi or rabi (Ḫammurabi)"}
+gilgameš:          {lang: akk, t: gilgameṣ, spell: {hu: gilgames}, note: "the Akkadian form; the older Sumerian one is Bilgames"}
+šarru-kīn:         {lang: akk, t: ṣarrukín, spell: {hu: sarrukín}, also: {hu: sargon}}
+aššur-bāni-apli:   {lang: akk, t: aṣṣurbániapli, spell: {hu: assurbanipal}}
+nabû-kudurri-uṣur: {lang: akk, t: nabúkudurrius̤ur, spell: {hu: nabukodonozor}}
+marduk:            {lang: akk, t: marduk, spell: {hu: marduk}}
+ištar:             {lang: akk, t: iṣtar, spell: {hu: istár}}
 ziqqurratu:        {lang: akk, t: zik̤k̤urratu}
 šarrum:            {lang: akk, t: ṣarrum}
 ṭuppum:            {lang: akk, t: t̤uppum}
 awīlum:            {lang: akk, t: au̦ílum}
 
 # Sumerian, keyed by the transliteration
-enlil:       {lang: sux, t: enlil}
-inanna:      {lang: sux, t: inanna}
-enkidu:      {lang: sux, t: enkidu}
+enlil:       {lang: sux, t: enlil, spell: {hu: enlil}}
+inanna:      {lang: sux, t: inanna, spell: {hu: inanna}}
+enkidu:      {lang: sux, t: enkidu, spell: {hu: enkidu}}
 enḫeduanna:  {lang: sux, t: enḳeduanna}
 šulgi:       {lang: sux, t: ṣulgi}
-gudea:       {lang: sux, t: gudea}
-lugal:       {lang: sux, t: lugal}
+gudea:       {lang: sux, t: gudea, spell: {hu: gudea}}
+lugal:       {lang: sux, t: lugal, spell: {hu: lugal}}
 diĝir:       {lang: sux, t: diṇir}
-dubsar:      {lang: sux, t: dubsar}
+dubsar:      {lang: sux, t: dubsar, spell: {hu: dubsar}}
 
 # Old Persian, keyed by the transliteration
-dārayavauš:  {lang: peo, t: dárajau̦au̦ṣ, spell: {hu: Dareiosz}}
-xšayaṛšā:    {lang: peo, t: ḳṣajar̈ṣá, spell: {hu: Xerxész}}
-kuruš:       {lang: peo, t: kuruṣ, spell: {hu: Kürosz}, note: "the length of the first u is not known (Kūruš)"}
-haxāmaniš:   {lang: peo, t: haḳámaniṣ, spell: {hu: Akhaimenész}}
+dārayavauš:  {lang: peo, t: dárajau̦au̦ṣ, spell: {hu: dareiosz}}
+xšayaṛšā:    {lang: peo, t: ḳṣajar̈ṣá, spell: {hu: xerxész}}
+kuruš:       {lang: peo, t: kuruṣ, spell: {hu: kürosz}, note: "the length of the first u is not known (Kūruš)"}
+haxāmaniš:   {lang: peo, t: haḳámaniṣ, spell: {hu: akhaimenész}}
 auramazdā:   {lang: peo, t: au̦ramazdá}
 pārsa:       {lang: peo, t: pársa}
 xšāyaθiya:   {lang: peo, t: ḳṣájaṭija}
@@ -111,3 +111,34 @@ yēšūaʿ:      {lang: arc, t: jéṣúa̦, note: "the vowels follow the later 
 מָשִׁיחַ:      {lang: hbo, t: mọṣiah̤}
 אֱלֹהִים:      {lang: hbo, t: ʼẹlohim}
 שָׂטָן:        {lang: hbo, t: sọt̤ọn, note: "ś is read s; in the biblical period it was the lateral fricative (ḷọt̤ọn)"}
+
+# Sanskrit, keyed by the Devanagari spelling. The words that live on in a
+# host as its own (jóga, karma, guru) get no host spelling.
+बुद्ध:       {lang: sa, t: buddha, spell: {hu: buddha}}
+कृष्ण:       {lang: sa, t: kr̈s̤n̤a, spell: {hu: krisna}}
+राम:        {lang: sa, t: ráma, spell: {hu: ráma}}
+अर्जुन:      {lang: sa, t: arx̣una, spell: {hu: ardzsuna}}
+अशोक:       {lang: sa, t: așóka, spell: {hu: asóka}}
+पाणिनि:      {lang: sa, t: pán̤ini, spell: {hu: pánini}}
+कालिदास:     {lang: sa, t: kálidása, spell: {hu: kálidásza}}
+गौतम:       {lang: sa, t: gau̦tama}
+शिव:        {lang: sa, t: șiva}
+विष्णु:       {lang: sa, t: vis̤n̤u, spell: {hu: visnu}}
+इन्द्र:       {lang: sa, t: indra, spell: {hu: indra}}
+महाभारत:     {lang: sa, t: mahábhárata, spell: {hu: mahábhárata}}
+रामायण:      {lang: sa, t: rámájan̤a, spell: {hu: rámájana}}
+संस्कृतम्:     {lang: sa, t: saṃskr̈tam}
+योग:        {lang: sa, t: jóga, spell: {hu: jóga}}
+कर्म:        {lang: sa, t: karma, spell: {hu: karma}}
+धर्म:        {lang: sa, t: dharma}
+निर्वाण:      {lang: sa, t: nirván̤a}
+मन्त्र:       {lang: sa, t: mantra, spell: {hu: mantra}}
+गुरु:        {lang: sa, t: guru, spell: {hu: guru}}
+वेद:        {lang: sa, t: véda, spell: {hu: véda}}
+आत्मन्:      {lang: sa, t: átman, spell: {hu: átman}}
+ब्रह्मन्:      {lang: sa, t: brahman, spell: {hu: brahman}}
+अहिंसा:      {lang: sa, t: ahiṃsá}
+चक्र:        {lang: sa, t: c̣akra}
+राजा:       {lang: sa, t: ráx̣á}
+अवतार:      {lang: sa, t: avatára}
+उपनिषद्:     {lang: sa, t: upanis̤ad}

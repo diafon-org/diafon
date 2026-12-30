@@ -167,7 +167,8 @@ vowels:
   ə: ɤ          # the schwa is the ë area's: the mid vowel that is neither front nor rounded
   ɐ: ɤ
   ɚ: ɝ
-  r̩: ɝ          # the r that makes a syllable (Old Persian ṛ): r̈
+  r̩: ɝ          # the r that makes a syllable (Old Persian and Sanskrit ṛ): r̈
+  r̩ː: ɝː
   ɝ: ɝ
   # long (the acute)
   iː: iː
@@ -318,12 +319,14 @@ shares:
     t̪:
       bn: the dental series on the plain slot; the retroflex is t̤
       hi: the dental series; ʈ is carried by t̤
+      sa: the dental series; ʈ is carried by t̤
       ta: dental t̪ against retroflex ʈ (t̤); the plain slot is the dental
   d:
     d: primary
     d̪:
       bn: the dental series on the plain slot
       hi: the dental series; ɖ is carried by d̤
+      sa: the dental series; ɖ is carried by d̤
     ɗ:
       vi: implosive realisation of its only voiced coronal stop; the exotic licence
   b:
@@ -394,10 +397,12 @@ shares:
     ɦ:
       cs: voiced h; its only glottal fricative
       uk: г; voiced h, its only glottal fricative
+      sa: voiced h; its only h as a phoneme
   v:
     v: primary
     ʋ:
       hi: the labial approximant; its only v-like sound
+      sa: the labial approximant; its only v-like sound
   c:
     c: primary
     tʲ:
@@ -439,4 +444,5 @@ shares:
       zh: er (儿/二); the same rhotacized schwa
     r̩:
       peo: ṛ, the r that makes a syllable
+      sa: ṛ, the r that makes a syllable
   # the double dot below: per-language readings by design (none listed)
