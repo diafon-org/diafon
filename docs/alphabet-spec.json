@@ -145,6 +145,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "th",
      "tr",
@@ -322,6 +323,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "th",
      "tr",
@@ -481,6 +483,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "tr"
     ]
@@ -664,6 +667,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -731,6 +735,7 @@
      "nl",
      "pl",
      "ru",
+     "sux",
      "uk",
      "vi",
      "zh"
@@ -798,6 +803,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -883,6 +889,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -959,6 +966,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -1020,6 +1028,7 @@
      "ig",
      "ko",
      "nl",
+     "sux",
      "sw",
      "th",
      "vi",
@@ -1082,6 +1091,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -1155,6 +1165,7 @@
      "pl",
      "ro",
      "ru",
+     "sux",
      "sw",
      "th",
      "uk"
@@ -1280,6 +1291,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "th",
      "tr",
@@ -1369,6 +1381,7 @@
      "ka",
      "pt",
      "ro",
+     "sux",
      "sw",
      "tr",
      "uk"
@@ -1432,6 +1445,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "th",
      "tr",
@@ -1685,6 +1699,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "tr",
      "uk",
@@ -1869,6 +1884,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "ta",
      "th",
      "tr",
@@ -1988,6 +2004,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "ta",
      "th",
      "tr",
@@ -2157,6 +2174,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -2444,6 +2462,7 @@
      "pt",
      "ro",
      "ru",
+     "sux",
      "sw",
      "ta",
      "th",
@@ -10020,6 +10039,125 @@
       "u"
      ],
      "frequency": "M"
+    }
+   }
+  },
+  "sux": {
+   "name": "Sumerian",
+   "sounds": {
+    "p": {
+     "points": [
+      "p"
+     ],
+     "frequency": "S"
+    },
+    "b": {
+     "points": [
+      "b"
+     ],
+     "frequency": "L"
+    },
+    "t": {
+     "points": [
+      "t"
+     ],
+     "frequency": "M"
+    },
+    "d": {
+     "points": [
+      "d"
+     ],
+     "frequency": "L"
+    },
+    "k": {
+     "points": [
+      "k"
+     ],
+     "frequency": "L"
+    },
+    "g": {
+     "points": [
+      "g"
+     ],
+     "frequency": "L"
+    },
+    "s": {
+     "points": [
+      "s"
+     ],
+     "frequency": "M"
+    },
+    "z": {
+     "points": [
+      "z"
+     ],
+     "frequency": "M"
+    },
+    "ʃ": {
+     "points": [
+      "ʃ"
+     ],
+     "frequency": "M"
+    },
+    "x": {
+     "points": [
+      "x"
+     ],
+     "frequency": "M"
+    },
+    "m": {
+     "points": [
+      "m"
+     ],
+     "frequency": "L"
+    },
+    "n": {
+     "points": [
+      "n"
+     ],
+     "frequency": "L"
+    },
+    "ŋ": {
+     "points": [
+      "ŋ"
+     ],
+     "frequency": "M"
+    },
+    "l": {
+     "points": [
+      "l"
+     ],
+     "frequency": "L"
+    },
+    "r": {
+     "points": [
+      "r"
+     ],
+     "frequency": "L"
+    },
+    "a": {
+     "points": [
+      "a"
+     ],
+     "frequency": "L"
+    },
+    "e": {
+     "points": [
+      "e"
+     ],
+     "frequency": "L"
+    },
+    "i": {
+     "points": [
+      "i"
+     ],
+     "frequency": "L"
+    },
+    "u": {
+     "points": [
+      "u"
+     ],
+     "frequency": "L"
     }
    }
   },

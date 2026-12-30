@@ -1,0 +1,44 @@
+# Sumerian (in the reading its transliteration gives); phoneme metadata
+# only (IPA inventory, coarse frequency, speakers). No point mapping.
+# freq: L frequent · M ordinary · S infrequent · X marginal/loan. See
+# data/README.md.
+#
+# The inventory is the conventional one of D. O. Edzard, Sumerian Grammar
+# (2003), with the Sumerian phonology overview as cross-check. Sumerian is
+# known through cuneiform and through Akkadian ears, so the values are the
+# least certain of any language here: the letters of the transliteration
+# are taken at face value (ḫ is /x/, š is /ʃ/, ĝ is /ŋ/). In the reading
+# of B. Jagersma (A Descriptive Grammar of Sumerian, 2010) b d g were
+# plain voiceless stops, p t k their aspirates and z an affricate; the
+# script writes that reading too (p t k, ph th kh, c). Sounds proposed and
+# not agreed on are left out: h, the glottal stop, j, the ř of some signs,
+# a vowel o and vowel length.
+code: sux
+name: Sumerian
+native_name: Emegir
+speakers: {native: 0, total: 0}   # millions, rough 2025
+consonants:
+  p: S
+  b: L
+  t: M
+  d: L
+  k: L
+  g: L
+  s: M
+  z: M
+  ʃ: M
+  x: M
+  m: L
+  n: L
+  ŋ: M
+  l: L
+  r: L
+vowels:
+  a: L
+  e: L
+  i: L
+  u: L
+notes:
+  x: Written ḫ in transliteration.
+  ʃ: Written š in transliteration.
+  ŋ: Written ĝ in transliteration.
