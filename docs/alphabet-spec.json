@@ -124,6 +124,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -257,6 +258,7 @@
    "readings": {
     "tʃ": [
      "bn",
+     "cop",
      "cs",
      "de",
      "en",
@@ -423,6 +425,7 @@
     "f": [
      "ar",
      "arc",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -565,6 +568,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "de",
      "egy",
      "en",
@@ -628,6 +632,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -674,6 +679,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -741,6 +747,7 @@
    "capital": "K̦",
    "readings": {
     "kʲ": [
+     "cop",
      "pl",
      "ro",
      "ru"
@@ -819,6 +826,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "el",
@@ -906,6 +914,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -987,6 +996,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -1120,6 +1130,7 @@
      "akk",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -1205,6 +1216,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "egy",
      "el",
@@ -1347,6 +1359,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -1457,6 +1470,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -1516,6 +1530,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -1892,6 +1907,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "egy",
      "fa",
      "hbo",
@@ -1915,6 +1931,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "egy",
      "en",
      "fr",
@@ -1982,6 +1999,7 @@
      "ar",
      "arc",
      "bn",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -2109,6 +2127,7 @@
     "e": [
      "akk",
      "bn",
+     "cop",
      "el",
      "es",
      "et",
@@ -2158,6 +2177,7 @@
     "eː": [
      "akk",
      "arc",
+     "cop",
      "de",
      "et",
      "fi",
@@ -2189,6 +2209,7 @@
    "readings": {
     "ə": [
      "arc",
+     "cop",
      "de",
      "en",
      "fr",
@@ -2333,6 +2354,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -2419,6 +2441,7 @@
    "readings": {
     "o": [
      "bn",
+     "cop",
      "cs",
      "el",
      "es",
@@ -2464,6 +2487,7 @@
    "readings": {
     "oː": [
      "arc",
+     "cop",
      "cs",
      "de",
      "et",
@@ -2631,6 +2655,7 @@
      "akk",
      "ar",
      "arc",
+     "cop",
      "cs",
      "de",
      "egy",
@@ -4711,6 +4736,179 @@
      "points": [
       "u",
       "ⁿ"
+     ],
+     "frequency": "M"
+    }
+   }
+  },
+  "cop": {
+   "name": "Coptic",
+   "sounds": {
+    "p": {
+     "points": [
+      "p"
+     ],
+     "frequency": "M"
+    },
+    "t": {
+     "points": [
+      "t"
+     ],
+     "frequency": "L"
+    },
+    "k": {
+     "points": [
+      "k"
+     ],
+     "frequency": "M"
+    },
+    "kʲ": {
+     "points": [
+      "kʲ"
+     ],
+     "frequency": "S"
+    },
+    "tʃ": {
+     "points": [
+      "tʃ"
+     ],
+     "frequency": "M"
+    },
+    "ʔ": {
+     "points": [
+      "ʔ"
+     ],
+     "frequency": "S"
+    },
+    "b": {
+     "points": [
+      "b"
+     ],
+     "frequency": "M"
+    },
+    "f": {
+     "points": [
+      "f"
+     ],
+     "frequency": "M"
+    },
+    "s": {
+     "points": [
+      "s"
+     ],
+     "frequency": "L"
+    },
+    "ʃ": {
+     "points": [
+      "ʃ"
+     ],
+     "frequency": "M"
+    },
+    "h": {
+     "points": [
+      "h"
+     ],
+     "frequency": "M"
+    },
+    "m": {
+     "points": [
+      "m"
+     ],
+     "frequency": "L"
+    },
+    "n": {
+     "points": [
+      "n"
+     ],
+     "frequency": "L"
+    },
+    "l": {
+     "points": [
+      "l"
+     ],
+     "frequency": "M"
+    },
+    "r": {
+     "points": [
+      "r"
+     ],
+     "frequency": "L"
+    },
+    "j": {
+     "points": [
+      "j"
+     ],
+     "frequency": "M"
+    },
+    "w": {
+     "points": [
+      "w"
+     ],
+     "frequency": "M"
+    },
+    "d": {
+     "points": [
+      "d"
+     ],
+     "frequency": "X"
+    },
+    "g": {
+     "points": [
+      "g"
+     ],
+     "frequency": "X"
+    },
+    "z": {
+     "points": [
+      "z"
+     ],
+     "frequency": "X"
+    },
+    "a": {
+     "points": [
+      "a"
+     ],
+     "frequency": "L"
+    },
+    "e": {
+     "points": [
+      "e"
+     ],
+     "frequency": "L"
+    },
+    "o": {
+     "points": [
+      "o"
+     ],
+     "frequency": "L"
+    },
+    "ə": {
+     "points": [
+      "ɤ"
+     ],
+     "frequency": "L"
+    },
+    "eː": {
+     "points": [
+      "eː"
+     ],
+     "frequency": "M"
+    },
+    "iː": {
+     "points": [
+      "iː"
+     ],
+     "frequency": "M"
+    },
+    "oː": {
+     "points": [
+      "oː"
+     ],
+     "frequency": "M"
+    },
+    "uː": {
+     "points": [
+      "uː"
      ],
      "frequency": "M"
     }
@@ -13407,11 +13605,11 @@
    "output": true,
    "sizes": {
     "read": 3,
-    "write": 149,
+    "write": 165,
     "native": 84832
    },
    "file": "data/lexicon/hu.json",
-   "sha256": "ab15c4cb4af59881e68f134ab185a7a18a549a5eac553caaf0c17483de8ee785"
+   "sha256": "1130388cd596a057bfcf1b0b15d030fa6bc9a831d4e112555d6d4d44f546fa24"
   },
   "la": {
    "name": "Latin",
@@ -13440,10 +13638,10 @@
    "output": false,
    "sizes": {
     "read": 2,
-    "write": 41503
+    "write": 41517
    },
    "file": "data/lexicon/loans.json",
-   "sha256": "cda91443183b045edd542fa820ce37d250ac6cabcc2e931f17e69c5a2a5fb69a"
+   "sha256": "ea04e1bf320043444f5068d3b1d221f22d44e782919c9a66a64672a07ed5b1c1"
   },
   "zh": {
    "name": "Mandarin",
@@ -32313,7 +32511,7 @@
     "nnọ, kedụ ka ị mere",
     "stage:ig",
     "stage:hu",
-    "n̈nọ, kedụ ka ị mere"
+    "n̈nọ, kedụ ka ị ⲙⲉre"
    ],
    [
     "nnọ, kedụ ka ị mere",

@@ -1,0 +1,64 @@
+# Coptic (Sahidic); phoneme metadata only (IPA inventory, coarse
+# frequency, speakers). No point mapping. freq: L frequent · M ordinary ·
+# S infrequent · X marginal/loan. See data/README.md.
+#
+# The inventory follows A. Loprieno, Ancient Egyptian (1995) and B. Layton,
+# A Coptic Grammar (2000), with C. Peust, Egyptian Phonology (1999) and the
+# Coptic phonology overview as cross-check. Sahidic is the classical
+# literary dialect. The letters: ϣ /ʃ/, ϥ /f/, ϩ /h/, ϫ /tʃ/, ϭ /kʲ/, ϯ the
+# sequence ti; ⲑ ⲫ ⲭ are t p k with h, ⲯ ⲝ are ps ks; ⲅ ⲇ ⲍ stand in Greek
+# words. The vowels follow Loprieno: ⲏ and ⲱ the long partners of ⲉ and ⲟ,
+# ⲓ and ⲟⲩ long under stress, the unstressed ⲉ a schwa. Peust and Allen
+# read ⲏ ⲱ against ⲉ ⲟ as closer against opener with no length. A vowel
+# written twice is read as vowel and glottal stop (ⲙⲁⲁⲩ /maʔw/); others
+# read it as a long vowel. ⲃ was a /b/ said loosely, [β]. Bohairic differs:
+# aspirated stops of its own, ϧ /x/, and ϭ as /tʃʰ/.
+code: cop
+name: Coptic
+native_name: ⲧⲙⲛⲧⲣⲙⲛⲕⲏⲙⲉ
+speakers: {native: 0, total: 0}   # millions, rough 2025
+about: >-
+  Sahidic Coptic, the classical literary dialect. ⲏ and ⲱ are read long
+  against ⲉ and ⲟ; they may have differed in height and not in length. A
+  vowel written twice is read with a glottal stop after it; it may have
+  been a long vowel.
+consonants:
+  p: M
+  t: L
+  k: M
+  kʲ: S
+  tʃ: M
+  ʔ: S
+  b: M
+  f: M
+  s: L
+  ʃ: M
+  h: M
+  m: L
+  n: L
+  l: M
+  r: L
+  j: M
+  w: M
+  d: X
+  g: X
+  z: X
+vowels:
+  a: L
+  e: L
+  o: L
+  ə: L
+  eː: M
+  iː: M
+  oː: M
+  uː: M
+notes:
+  kʲ: Written ϭ.
+  tʃ: Written ϫ.
+  ʃ: Written ϣ.
+  h: Written ϩ.
+  f: Written ϥ.
+  ʔ: Not written by a letter of its own; the vowel before it is written twice.
+  d: In Greek words (ⲇ).
+  g: In Greek words (ⲅ).
+  z: In Greek words (ⲍ).

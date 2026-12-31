@@ -185,3 +185,21 @@ rmṯ:       {lang: egy, t: rámaț, note: "man, person; Coptic has rōme"}
 mꜣꜥt:      {lang: egy, t: muʼa̦at, note: "truth, order (Maat); cuneiform writes mua. ꜣ is read as the glottal stop"}
 jmn-ḥtp:   {lang: egy, t: jamanuu̦h̤atpau̦, note: "Amenhotep; cuneiform writes Amanḫatpi"}
 rꜥ-ms-sw:  {lang: egy, t: ría̦amasísuu̦, note: "Ramesses; cuneiform writes Riamašeša"}
+
+# Coptic (Sahidic), read after Loprieno: ⲏ ⲱ long, the unstressed ⲉ a schwa.
+ⲛⲟⲩⲧⲉ:     {lang: cop, t: nútë, note: "god; Egyptian nṯr"}
+ⲣⲱⲙⲉ:      {lang: cop, t: rómë, note: "man, person; Egyptian rmṯ"}
+ⲕⲏⲙⲉ:      {lang: cop, t: kémë, note: "Egypt; Egyptian kmt"}
+ⲣⲏ:        {lang: cop, t: ré, note: "the sun, and the sun god; Egyptian rꜥ"}
+ⲁⲙⲟⲩⲛ:     {lang: cop, t: amún, note: "Amun; Egyptian jmn"}
+ⲏⲥⲉ:       {lang: cop, t: ésë, note: "Isis; Egyptian ꜣst"}
+ϩⲱⲣ:       {lang: cop, t: hór, note: "Horus; Egyptian ḥrw"}
+ⲟⲩⲥⲓⲣⲉ:    {lang: cop, t: usírë, note: "Osiris"}
+ⲱⲛϩ:       {lang: cop, t: ónh, note: "life, to live; Egyptian ꜥnḫ"}
+ⲙⲉ:        {lang: cop, t: me, note: "truth; Egyptian mꜣꜥt"}
+ⲉⲓⲱⲧ:      {lang: cop, t: jót, note: "father"}
+ⲙⲁⲁⲩ:      {lang: cop, t: maʼu̦, note: "mother; the doubled vowel is read with a glottal stop"}
+ⲥⲟⲛ:       {lang: cop, t: son, note: "brother"}
+ϫⲟⲉⲓⲥ:     {lang: cop, t: c̣ojs, note: "lord"}
+ϣⲉⲛⲟⲩⲧⲉ:   {lang: cop, t: ṣënútë, note: "Shenoute, abbot and the great Sahidic writer"}
+ⲡⲁϩⲱⲙ:     {lang: cop, t: pahóm, note: "Pachomius, founder of communal monasticism"}
