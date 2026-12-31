@@ -902,6 +902,21 @@
    }
   },
   {
+   "id": "l̩",
+   "letter": "l",
+   "marks": [
+    "flip"
+   ],
+   "long": false,
+   "glyph": "l̈",
+   "capital": "L̈",
+   "readings": {
+    "l̩": [
+     "sa"
+    ]
+   }
+  },
+  {
    "id": "m",
    "letter": "m",
    "marks": [],
@@ -3041,6 +3056,19 @@
    "joined_capital": "L̤‍l̤"
   },
   {
+   "letter": "l",
+   "marks": [
+    "flip"
+   ],
+   "id": "l̩",
+   "glyph": "l̈",
+   "capital": "L̈",
+   "long": "l̈l̈",
+   "long_capital": "L̈l̈",
+   "joined": "l̈‍l̈",
+   "joined_capital": "L̈‍l̈"
+  },
+  {
    "letter": "m",
    "marks": [],
    "id": "m",
@@ -3710,19 +3738,6 @@
    "long_capital": "J̣j̣",
    "joined": "j̇‍j̇",
    "joined_capital": "J̣‍j̣"
-  },
-  {
-   "letter": "l",
-   "marks": [
-    "flip"
-   ],
-   "id": null,
-   "glyph": "l̈",
-   "capital": "L̈",
-   "long": "l̈l̈",
-   "long_capital": "L̈l̈",
-   "joined": "l̈‍l̈",
-   "joined_capital": "L̈‍l̈"
   },
   {
    "letter": "l",
@@ -11269,6 +11284,12 @@
       "ɝː"
      ],
      "frequency": "S"
+    },
+    "l̩": {
+     "points": [
+      "l̩"
+     ],
+     "frequency": "S"
     }
    }
   },
@@ -14070,6 +14091,21 @@
    ],
    [
     [
+     "l̩"
+    ],
+    "l̈"
+   ],
+   [
+    [
+     {
+      "p": "l̩",
+      "caps": true
+     }
+    ],
+    "L̈"
+   ],
+   [
+    [
      "m"
     ],
     "m"
@@ -15230,29 +15266,6 @@
      {
       "c": [
        "l",
-       "flip"
-      ]
-     }
-    ],
-    "l̈"
-   ],
-   [
-    [
-     {
-      "c": [
-       "l",
-       "flip"
-      ],
-      "caps": true
-     }
-    ],
-    "L̈"
-   ],
-   [
-    [
-     {
-      "c": [
-       "l",
        "dot"
       ]
      }
@@ -16281,6 +16294,21 @@
    ],
    [
     [
+     "l̩ː"
+    ],
+    "l̈‍l̈"
+   ],
+   [
+    [
+     {
+      "p": "l̩ː",
+      "caps": true
+     }
+    ],
+    "L̈‍l̈"
+   ],
+   [
+    [
      "mː"
     ],
     "m‍m"
@@ -16969,31 +16997,6 @@
      }
     ],
     "J̣‍j̣"
-   ],
-   [
-    [
-     {
-      "c": [
-       "l",
-       "flip"
-      ],
-      "long": true
-     }
-    ],
-    "l̈‍l̈"
-   ],
-   [
-    [
-     {
-      "c": [
-       "l",
-       "flip"
-      ],
-      "long": true,
-      "caps": true
-     }
-    ],
-    "L̈‍l̈"
    ],
    [
     [

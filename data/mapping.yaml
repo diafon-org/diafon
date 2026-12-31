@@ -170,6 +170,7 @@ vowels:
   ɚ: ɝ
   r̩: ɝ          # the r that makes a syllable (Old Persian and Sanskrit ṛ): r̈
   r̩ː: ɝː
+  l̩: l̩          # the l that makes a syllable (Sanskrit ḷ): l̈
   ɝ: ɝ
   # long (the acute)
   iː: iː
@@ -235,6 +236,7 @@ areas:
   ɯ: {core: ɯ}
   ɤ: {core: ɤ}
   ɝ: {core: ɝ}
+  l̩: {core: l̩}
 
 # Review state of each language's mapping: reviewed (checked against the
 # sources); absent entries are not reviewed.

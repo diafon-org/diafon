@@ -311,7 +311,8 @@ def added_table():
         comps, where = rows[label]
         row([pair(letter(c), ' '.join(sorted(comps[c]))) for c in sorted(comps, key=order)], label, where)
     # the r that is a syllable's vowel, and the glides of ü and a
-    for comp, label in [(script.POINTS['ɝ'], 'the r that is its syllable\'s vowel'), (script.POINTS['ɥ'], 'the glide that goes with ü'),
+    for comp, label in [(script.POINTS['ɝ'], 'the r that is its syllable\'s vowel'), (script.POINTS['l̩'], 'the l that is its syllable\'s vowel'),
+                        (script.POINTS['ɥ'], 'the glide that goes with ü'),
                         (script.POINTS['ʕ'], 'the glide that goes with a')]:
         sounds, where = [], set()
         for c in langs:

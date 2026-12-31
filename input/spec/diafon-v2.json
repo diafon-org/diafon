@@ -860,7 +860,7 @@
     "l",
     "flip"
    ],
-   "point": null,
+   "point": "l̩",
    "long": false,
    "writes": {
     "glyph": "l̈",
@@ -1426,6 +1426,7 @@
   "ar",
   "arc",
   "bn",
+  "cop",
   "cs",
   "de",
   "egy",

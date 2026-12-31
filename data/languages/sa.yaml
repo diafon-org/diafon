@@ -9,9 +9,9 @@
 # little is reconstructed. Five rows of stops, each plain, aspirated,
 # voiced and breathy; three sibilants (ś ṣ s); ṛ, the r that makes a
 # syllable. e and o are always long. The anusvara (ṃ) is the nasal letter
-# and the visarga (ḥ) is h: marks of a place in the word, no phonemes. The
-# l that makes a syllable (ḷ, in one root only) is left out; the script
-# writes it l̈. The pitch accent of the Vedic hymns is not part of the classical language.
+# and the visarga (ḥ) is h: marks of a place in the word, no phonemes. ḷ,
+# the l that makes a syllable, stands in one root only (kḷp). The pitch
+# accent of the Vedic hymns is not part of the classical language.
 code: sa
 name: Sanskrit
 native_name: संस्कृतम्
@@ -64,9 +64,11 @@ vowels:
   au: S
   r̩: M
   r̩ː: S
+  l̩: S
 notes:
   ɕ: Written ś in transliteration.
   ʂ: Written ṣ in transliteration.
   tʃ: Written c in transliteration.
   dʒ: Written j in transliteration.
   r̩: Written ṛ in transliteration.
+  l̩: Written ḷ in transliteration; in the one root kḷp.

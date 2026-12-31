@@ -231,6 +231,14 @@ l:
   capital: L̤
   readings:
     ɭ: [ta]
+l̩:
+  letter: l
+  marks: [flip]
+  long: false
+  glyph: l̈
+  capital: L̈
+  readings:
+    l̩: [sa]
 m:
   letter: m
   marks: []

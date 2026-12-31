@@ -62,6 +62,7 @@ points:
   l: l
   ʎ: l anchor
   ɭ: l twodots
+  l̩: l flip           # the l that is its syllable's vowel, as r̈ is the r
   m: m
   mʲ: m anchor
   ⁿ: m dot            # the nasal letter: after a vowel (and its glide) it makes the vowel nasal, as h aspirates
