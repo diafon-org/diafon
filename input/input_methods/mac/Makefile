@@ -39,7 +39,7 @@ install: clean app
 	-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$$HOME/Library/Input Methods/$(APP).app" 2>/dev/null
 	@echo ""
 	@echo "Installed. Enable it once: System Settings → Keyboard → Input Sources → Edit… → + →"
-	@echo "search “Diafon” (under English). Pick it from the input menu and type: sy cq aq → ș c̣ á."
+	@echo "search “Diafon”. Pick it from the input menu and type: sy cq aq → ș c̣ á."
 
 enable:
 	swift tools/enable.swift

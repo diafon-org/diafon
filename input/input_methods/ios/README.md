@@ -44,10 +44,14 @@ letter on:
 - a classic emoticon typed after a space (`:)` `:D` `<3`) offers its emoji,
   read from the keys themselves, not the field.
 
-A tap puts the emoji in place of the word or the emoticon. Right after an
-emoji the strip offers it again, first, so a tap repeats it (🐶🐶🐶); the rest
-of the list it was picked from follows. A word's emoji stay through the
-space after it: a tap then takes the word's place, the space kept; a second
+A tap puts the emoji in place of the word or the emoticon. The list it
+was picked from then stays as it was, in its order, so taps repeat and mix
+its emoji (🐶🐶🐶, 🤷😅🤷): through single spaces and the backspace, until two
+spaces in a row (the second writes nothing), Return, or a letter or sign
+typed. Next to an emoji with no such list, the strip offers that emoji
+again. A word's emoji stay through the
+space after it: a tap then keeps the word and writes the emoji after the
+space (an emoticon's still takes its place); a second
 space closes the offer and writes nothing more (so no full stop). While a
 word's emoji show, a `123` key at the strip's end brings the digits back, so
 a tone can be typed; the digits then stay, with the word's first emoji on
@@ -57,7 +61,7 @@ strip is the digits alone; the emoji of a `:)` typed there show on the way
 back to the letters. Select text in a language's spelling and the strip
 offers to convert it to Diafon, the one target.
 
-**Your own words.** A word can be given emoji of its own, or a link (a GIF's
+**Custom emoji triggers.** A word can be given emoji of its own, or a link (a GIF's
 address, written as text: the app typed into shows it as it shows any link).
 In any text, write the word and after it the emoji (from any keyboard, or
 pasted) or the link, select both (`ezvan 🤷`), and the strip shows them with
@@ -203,7 +207,7 @@ Info.plist that names DiafonKit's `KeyboardViewController` as its class.
 
 The keyboard has one setting (hold the logo key): whether a y, q or w after
 a letter that takes no such mark writes itself or nothing. Under it stands
-the list of the person's own words. The rest is fixed:
+the list of custom emoji triggers. The rest is fixed:
 the QWERTY layout, tones written, no capital at a sentence start, the tail
 as plain text rewritten in place.
 
