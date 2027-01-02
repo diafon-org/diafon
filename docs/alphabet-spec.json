@@ -613,7 +613,8 @@
    "readings": {
     "ç": [
      "de",
-     "egy"
+     "egy",
+     "ja"
     ]
    }
   },
@@ -8924,6 +8925,12 @@
     "ɕ": {
      "points": [
       "ɕ"
+     ],
+     "frequency": "M"
+    },
+    "ç": {
+     "points": [
+      "ç"
      ],
      "frequency": "M"
     },
