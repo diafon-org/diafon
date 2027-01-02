@@ -147,6 +147,14 @@ h:
   readings:
     h: [ar, arc, bn, cop, de, egy, en, et, fa, fi, grc, hbo, he, hi, hu, id, ja, ka, ko, la, nl, peo, ro, sw, th, tr, vi]
     ɦ: [cs, ig, sa, uk]
+ç:
+  letter: h
+  marks: [anchor]
+  long: false
+  glyph: h̦
+  capital: H̦
+  readings:
+    ç: [egy]
 ħ:
   letter: h
   marks: [twodots]
@@ -399,7 +407,6 @@ sː:
   capital: Ș
   readings:
     sʲ: [et, ru, uk]
-    ç: [egy]
     ɕ: [ja, pl, sa, zh]
 ɕː:
   letter: s

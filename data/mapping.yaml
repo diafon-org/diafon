@@ -56,7 +56,7 @@ consonants:
   dz: dz
   x: x
   ɣ: ɣ
-  ç: ɕ          # the palatal fricative on the soft hush's letter (Egyptian ẖ)
+  ç: ç          # the palatal fricative is the soft h, h̦ (Egyptian ẖ)
   q: q
   ʔ: ʔ      # the letter ʼ
   ɾ: r      # the tap and the short trill are r; a language with both writes the trill long (overrides)
@@ -354,8 +354,6 @@ shares:
       ka: the ejective; the bare letter is the licensed approximation
   ɕ:
     ɕ: primary
-    ç:
-      egy: ẖ, the palatal fricative; its only soft fricative
     sʲ:
       et: the soft s; its marginal ʃ is the hush (ṣ)
       ru: сь; the soft s, beside the long soft one щ (șș)

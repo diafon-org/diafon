@@ -602,6 +602,21 @@
    }
   },
   {
+   "id": "ç",
+   "letter": "h",
+   "marks": [
+    "anchor"
+   ],
+   "long": false,
+   "glyph": "h̦",
+   "capital": "H̦",
+   "readings": {
+    "ç": [
+     "egy"
+    ]
+   }
+  },
+  {
    "id": "ħ",
    "letter": "h",
    "marks": [
@@ -1442,9 +1457,6 @@
      "et",
      "ru",
      "uk"
-    ],
-    "ç": [
-     "egy"
     ],
     "ɕ": [
      "ja",
@@ -2947,6 +2959,19 @@
   {
    "letter": "h",
    "marks": [
+    "anchor"
+   ],
+   "id": "ç",
+   "glyph": "h̦",
+   "capital": "H̦",
+   "long": "h̦h̦",
+   "long_capital": "H̦h̦",
+   "joined": "h̦‍h̦",
+   "joined_capital": "H̦‍h̦"
+  },
+  {
+   "letter": "h",
+   "marks": [
     "twodots"
    ],
    "id": "ħ",
@@ -3699,19 +3724,6 @@
    "long_capital": "G̤g̤",
    "joined": "g̈‍g̈",
    "joined_capital": "G̤‍g̤"
-  },
-  {
-   "letter": "h",
-   "marks": [
-    "anchor"
-   ],
-   "id": null,
-   "glyph": "h̦",
-   "capital": "H̦",
-   "long": "h̦h̦",
-   "long_capital": "H̦h̦",
-   "joined": "h̦‍h̦",
-   "joined_capital": "H̦‍h̦"
   },
   {
    "letter": "h",
@@ -5542,7 +5554,7 @@
     },
     "ç": {
      "points": [
-      "ɕ"
+      "ç"
      ],
      "frequency": "S"
     },
@@ -13941,6 +13953,21 @@
    ],
    [
     [
+     "ç"
+    ],
+    "h̦"
+   ],
+   [
+    [
+     {
+      "p": "ç",
+      "caps": true
+     }
+    ],
+    "H̦"
+   ],
+   [
+    [
      "ħ"
     ],
     "h̤"
@@ -15197,29 +15224,6 @@
      {
       "c": [
        "h",
-       "anchor"
-      ]
-     }
-    ],
-    "h̦"
-   ],
-   [
-    [
-     {
-      "c": [
-       "h",
-       "anchor"
-      ],
-      "caps": true
-     }
-    ],
-    "H̦"
-   ],
-   [
-    [
-     {
-      "c": [
-       "h",
        "dot"
       ]
      }
@@ -16159,6 +16163,21 @@
    ],
    [
     [
+     "çː"
+    ],
+    "h̦‍h̦"
+   ],
+   [
+    [
+     {
+      "p": "çː",
+      "caps": true
+     }
+    ],
+    "H̦‍h̦"
+   ],
+   [
+    [
      "ħː"
     ],
     "h̤‍h̤"
@@ -16922,31 +16941,6 @@
      }
     ],
     "G̤‍g̤"
-   ],
-   [
-    [
-     {
-      "c": [
-       "h",
-       "anchor"
-      ],
-      "long": true
-     }
-    ],
-    "h̦‍h̦"
-   ],
-   [
-    [
-     {
-      "c": [
-       "h",
-       "anchor"
-      ],
-      "long": true,
-      "caps": true
-     }
-    ],
-    "H̦‍h̦"
    ],
    [
     [
