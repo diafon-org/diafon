@@ -612,6 +612,7 @@
    "capital": "H̦",
    "readings": {
     "ç": [
+     "de",
      "egy"
     ]
    }
@@ -5267,6 +5268,12 @@
       "ʒ"
      ],
      "frequency": "X"
+    },
+    "ç": {
+     "points": [
+      "ç"
+     ],
+     "frequency": "M"
     },
     "x": {
      "points": [
